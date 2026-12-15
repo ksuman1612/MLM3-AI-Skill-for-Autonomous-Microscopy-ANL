@@ -8,7 +8,7 @@ get() {  # url folder commit
   git -C "external/$2" checkout -q "$3"
 }
 mkdir -p external runs
-get https://github.com/christophys/MLM3_Challenges MLM3_Challenges 611a912
+get https://github.com/christophys/MLM3_Challenges MLM3_Challenges c1c12eb
 get https://github.com/ben-mengz/EDMORE EDMORE 82263a1
 pixi install
 pixi run playwright install chromium

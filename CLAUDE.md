@@ -25,10 +25,22 @@ Tested on an Apple Silicon Mac. Linux is in `pixi.toml` but untested.
 6. Read `runs/factory/<run>/callNN_reply.md` (the diagnosis) and `ledger.json` (scores, LLM calls, twin time).
 7. If the LLM is stuck, improve the instructions or the evidence, not the skill by hand. A hand-made skill goes to `reference/`.
 8. Copy the chosen skill to `skills/<task>.py`, and the prompts, replies, `ledger.json` and exam files to `results/<task>/`.
-9. Run the official scorer: start the twin with `pixi run twin`, then `pixi run bench skills --seeds 5 --tasks <task>`.
+9. Run the organizers' check on a fresh twin: `pixi run twin`, then in another terminal
+   `pixi run bench skills --seeds 5 --first-seed 100 --tasks <task>`. Do this once, at the end, and save `skills/result.json` in
+   `results/<task>/`. If it fails, use other seeds to find the cause.
+10. `pixi run python -m factory.report > results/SUMMARY.md`, and write `results/<task>/README.md`: which attempts failed and why.
+
+## What the organizers want (their answer and README, 15 December 2026)
+- **Skills**: one Python file per task. No LLM, network or `twin.*` call inside.
+- **Factory**: the loop code, all prompts, and the model (name, version, how it is called). Others should be able to re-run it.
+- **Log of each development run**: iterations, LLM calls, tokens, twin time, which attempts failed and why, and a summary table.
+- **One-page write-up**: how the factory works, what it found hard, what the numbers show.
+- **Scoring**: 3 seeds the factory never saw. One failure in three drops a skill from about 0.97 to 0.65, so reliability matters more
+  than speed. A skill must measure its own start state. Tuned defaults are fine, values that fit only our seeds are not.
+- The scorer passes only the task's own parameters. Everything else needs a default in `run()`.
 
 ## Rules
-- Never show exam seeds (501-540) or `stress_exam` specimens to the LLM, and do not tune on them.
+- Never show exam seeds (501-540), check seeds (100-104) or `stress_exam` specimens to the LLM, and do not tune on them.
 - A skill uses only image data and normal microscope readings. No `twin.*` calls, files, network or LLM. `factory/checker.py`
   enforces this. Do not weaken the checker to make a skill pass.
 - Report failures too. Every number in `README.md` or the summary needs a file in `results/`.

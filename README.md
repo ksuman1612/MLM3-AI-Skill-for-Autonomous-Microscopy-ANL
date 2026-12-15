@@ -45,6 +45,13 @@ different sessions). On starts over a hole, MgO cubes and SrTiO3, the first
 draft passed 2/9 and the repaired skill 6/9; SrTiO3 is still 0/3. Both runs together: 6 LLM calls, about 85 minutes of twin
 time. All prompts, replies and measurements are in [results/tem_autofocus](results/tem_autofocus).
 
+## Model and development log
+
+- **LLM:** Claude Opus 5.5 (`claude-opus-5-5`), called through the Claude Code CLI (`claude -p`) with no tools and no access to our
+  files. The call is one function in [factory/llm.py](factory/llm.py), so another model can replace it.
+- **Iterations, LLM calls, tokens and twin time per task:** [results/SUMMARY.md](results/SUMMARY.md)
+- **Which attempts failed and why:** [autofocus](results/tem_autofocus/README.md)
+
 ## Folders
 
 | Folder | Content |
