@@ -1,0 +1,7 @@
+13:48:25 LLM call 1: 89 s, 9227 tokens out. The skill measures defocus from Thon rings, not sharpness. All images show the same area, so at each spatial frequency the power is `B(k) + S(k)·sin²(πλk²z + φ)`, where only z changes, by known lens steps. B and S are solved linearly per k, so no background or particle-shape model is needed. One global search finds the focus setting and the amplitude-contrast phase φ. Unequal lens steps resolve the sign.  - **Round 1:** three wide steps locate focus, searching ±7 µm. - **Round 2:** three new ima
+13:49:27   v01 on train: pass 1.00, 10.3 s, score 0.967
+13:52:38   v01 on validation: pass 1.00, 11.0 s, score 0.965
+13:52:38   v01 passes every validation seed
+14:00:57   v01 on exam: pass 1.00, 10.9 s, score 0.965
+14:00:57 chosen v01 | LLM calls 1, tokens out 9227 | twin time 752 s | exam {'rate': 1.0, 'mean_seconds': 10.933000000000002, 'score': 0.9648380840888551}
+runs/factory/20261215-134656-tem_autofocus/v01/tem_autofocus.py

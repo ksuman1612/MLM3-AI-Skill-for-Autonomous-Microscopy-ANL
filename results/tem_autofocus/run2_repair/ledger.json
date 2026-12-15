@@ -1,0 +1,116 @@
+{
+ "task": "tem_autofocus",
+ "model": "opus",
+ "llm_calls": [
+  {
+   "seconds": 138.9,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 15635,
+   "output_tokens": 15102,
+   "list_price_usd": 0.42711200000000005
+  },
+  {
+   "seconds": 85.4,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 12997,
+   "output_tokens": 10309,
+   "list_price_usd": 0.310148
+  },
+  {
+   "seconds": 158.2,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 18562,
+   "output_tokens": 17514,
+   "list_price_usd": 0.498768
+  },
+  {
+   "seconds": 138.9,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 21173,
+   "output_tokens": 16306,
+   "list_price_usd": 0.49549600000000005
+  },
+  {
+   "seconds": 259.5,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 23254,
+   "output_tokens": 28160,
+   "list_price_usd": 0.749224
+  }
+ ],
+ "twin_seconds": 4374.053775310516,
+ "versions": [
+  {
+   "version": "v00",
+   "problems": [],
+   "train": 0.9656424419166072,
+   "validation": 0.966222991383438,
+   "validation_rate": 1.0,
+   "stress": 0.20008203363378985,
+   "stress_rate": 0.2222222222222222
+  },
+  {
+   "version": "v01",
+   "problems": [
+    "line 206: getattr is not allowed"
+   ]
+  },
+  {
+   "version": "v02",
+   "problems": [],
+   "train": 0.9670369343639799,
+   "validation": 0.967122145377801,
+   "validation_rate": 1.0,
+   "stress": 0.6087497632639809,
+   "stress_rate": 0.6666666666666666
+  },
+  {
+   "version": "v03",
+   "problems": [],
+   "train": 0.9579155757072609,
+   "validation": 0.966717007559727,
+   "validation_rate": 1.0,
+   "stress": 0.5431486326233174,
+   "stress_rate": 0.6666666666666666
+  },
+  {
+   "version": "v04",
+   "problems": [],
+   "train": 0.968948432564419,
+   "validation": 0.9631354553704432,
+   "validation_rate": 1.0,
+   "stress": 0.6038080158868598,
+   "stress_rate": 0.6666666666666666
+  },
+  {
+   "version": "v05",
+   "problems": [],
+   "train": 0.9590302286328064,
+   "validation": 0.9607419489824676,
+   "validation_rate": 1.0,
+   "stress": 0.5784303328866566,
+   "stress_rate": 0.6666666666666666
+  }
+ ],
+ "chosen": "v02",
+ "exam": {
+  "rate": 1.0,
+  "mean_seconds": 13.567250000000001,
+  "score": 0.9567325669373955
+ },
+ "stress_exam": {
+  "rate": 0.9166666666666666,
+  "mean_seconds": 21.519166666666667,
+  "score": 0.8553144835844415
+ }
+}

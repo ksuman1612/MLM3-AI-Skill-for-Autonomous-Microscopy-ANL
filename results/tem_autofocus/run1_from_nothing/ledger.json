@@ -1,0 +1,31 @@
+{
+ "task": "tem_autofocus",
+ "model": "opus",
+ "llm_calls": [
+  {
+   "seconds": 89.0,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 1748,
+   "output_tokens": 9227,
+   "list_price_usd": 0.19851600000000003
+  }
+ ],
+ "twin_seconds": 751.9198904037476,
+ "versions": [
+  {
+   "version": "v01",
+   "problems": [],
+   "train": 0.9668374746205163,
+   "validation": 0.964613682937913,
+   "validation_rate": 1.0
+  }
+ ],
+ "chosen": "v01",
+ "exam": {
+  "rate": 1.0,
+  "mean_seconds": 10.933000000000002,
+  "score": 0.9648380840888551
+ }
+}

@@ -1,0 +1,11 @@
+name: tem_autofocus
+instrument: TEM
+goal: >-
+  Bring the objective lens to focus (true defocus zero) in TEM imaging. The start defocus is 0.5 to 3 um, either sign, at 200 kx on gold particles on holey carbon.
+success: "abs(true defocus) < 50 nm"
+parameters: {}
+trace_metrics: [defocus_nm]   # ground truth shown to the factory after a run, never available to the skill
+time_limit_s: 60
+seeds: {train: [1, 5], validation: [21, 35], exam: [501, 540]}   # inclusive; the exam is never fed back to the LLM
+stress: {specimens: [hole, MgO_cubes_on_lacey, SrTiO3_ion_milled], seeds: [1, 3]}            # shown to the LLM when they fail
+stress_exam: {specimens: [nanotubes_on_lacey, Ag_nanoprisms, metallic_glass, MgO_small_cubes], seeds: [1, 3]}   # never shown

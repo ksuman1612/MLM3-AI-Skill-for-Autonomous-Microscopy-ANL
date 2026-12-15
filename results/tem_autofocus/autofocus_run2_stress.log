@@ -1,0 +1,26 @@
+14:13:58   v00 on train: pass 1.00, 10.7 s, score 0.966
+14:17:02   v00 on validation: pass 1.00, 10.5 s, score 0.966
+14:22:57   v00 on stress: pass 0.22, 33.2 s, score 0.200
+14:25:16 LLM call 1: 139 s, 15102 tokens out. **Diagnosis.** In every failing trace shown, contrast × √mean stays at about 2.32 at any defocus, which is pure shot noise. These views are empty. The SrTiO3 traces aren't shown, but they have the same signature: about 27-30 images and a wandering focus.  v00 missed this because three noise spectra fit the model with r2 of 0.38-0.44, above its 0.35 "no signal" gate. It never moved the stage, then bracketed around random estimates. Its 0.47 µm fallback hop might not have left a hole anyway.  **Re
+14:25:16   v01 rejected by the rule checker: ['line 206: getattr is not allowed']
+14:26:42 LLM call 2: 85 s, 10309 tokens out. **Diagnosis** - v01 never ran: the checker refused `getattr`. I replaced it with a plain attribute read inside `try/except`. - On holes, v00 fitted noise. The contrast (about 0.019) follows 1/sqrt(mean), so it is pure shot noise. The wide fit still gave r2 = 0.385, above the 0.35 gate, so v00 never moved the stage (`stage_moves: 0`) and chased random minima. - The SrTiO3 failures and MgO seed 3 have similar image counts and run times, so I suspect the same cause. Their logs aren't shown, so this
+14:27:43   v02 on train: pass 1.00, 10.2 s, score 0.967
+14:30:42   v02 on validation: pass 1.00, 10.2 s, score 0.967
+14:35:49   v02 on stress: pass 0.67, 28.5 s, score 0.609
+14:38:28 LLM call 3: 158 s, 17514 tokens out. **Diagnosis.** Contrast of 2.83 in the 20 kx survey images means only about 1/9 of the field is lit, a disc about 1.1 µm wide. The beam edge leaks through the background subtraction and is taken for specimen texture. The survey therefore follows its own beam in 0.15 µm steps (half a patch) and never reaches the lower magnification. The "hole" runs escaped by luck. The SrTiO3 views match vacuum in mean and noise, so they are probably inside a wide perforation.  **Repair.** - The survey spreads th
+14:39:45   v03 on train: pass 1.00, 13.2 s, score 0.958
+14:42:45   v03 on validation: pass 1.00, 10.3 s, score 0.967
+14:54:08   v03 on stress: pass 0.67, 68.2 s, score 0.543
+14:56:27 LLM call 4: 139 s, 16306 tokens out. **Diagnosis** - **Stall:** in v03, every SrTiO3 run stopped after one image. That first pass took about 31 s (418 s for seed 1), past the 30 s relocation limit, so the survey never started. v02 made the same first call without this delay, so it looks like a one-off stall. - **Blank test:** seed 1's image had contrast 0.245, about 13 times shot noise, yet was called blank. The low/high-k ratio fails when the signal also reaches high k, as lattice reflections could.  **Repairs** - A first-image st
+14:57:26   v04 on train: pass 1.00, 9.6 s, score 0.969
+15:00:44   v04 on validation: pass 1.00, 11.5 s, score 0.963
+15:06:47   v04 on stress: pass 0.67, 31.2 s, score 0.604
+15:11:06 LLM call 5: 260 s, 28160 tokens out. **Diagnosis (inferred from the evidence, not run):** - **Empty start:** the SrTiO3 views start in vacuum. Comparing the three seeds, the specimen edge lies a few µm towards stage -x. - **Wrong direction:** v04 saw the edge at the top of the survey image, but its assumed image-to-stage map sent the stage along -y or +x, into vacuum. - **Lost time:** the wide survey image containing SrTiO3 seems to take about 25 to 45 s, leaving no time to correct.  **Repair:** - An empty start now triggers four s
+15:12:23   v05 on train: pass 1.00, 12.8 s, score 0.959
+15:15:55   v05 on validation: pass 1.00, 12.3 s, score 0.961
+15:24:01   v05 on stress: pass 0.67, 45.8 s, score 0.578
+15:24:01   no improvement in 3 versions, stopping
+15:34:11   v02 on exam: pass 1.00, 13.6 s, score 0.957
+15:38:49   v02 on stress_exam: pass 0.92, 21.5 s, score 0.855
+15:38:49 chosen v02 | LLM calls 5, tokens out 87391 | twin time 4374 s | exam {'rate': 1.0, 'mean_seconds': 13.567250000000001, 'score': 0.9567325669373955}
+runs/factory/20261215-141254-tem_autofocus/v02/tem_autofocus.py
