@@ -1,0 +1,18 @@
+ 410000 x v02 seed 1: 857 -> -7 nm ok self-check True 10.5 s
+ 410000 x v02 seed 2: -2542 -> -10 nm ok self-check True 10.4 s
+ 410000 x v02 seed 3: 2503 -> -7 nm ok self-check True 10.7 s
+ 410000 x v4 seed 1: 860 -> 2 nm ok self-check True 2.6 s
+ 410000 x v4 seed 2: -2542 -> 0 nm ok self-check True 2.3 s
+ 410000 x v4 seed 3: 2503 -> 1 nm ok self-check True 2.3 s
+ 660000 x v02 seed 1: 860 -> 0 nm ok self-check True 30.5 s
+ 660000 x v02 seed 2: -2542 -> -10 nm ok self-check True 20.8 s
+ 660000 x v02 seed 3: 2503 -> -5 nm ok self-check True 32.1 s
+ 660000 x v4 seed 1: 860 -> -5 nm ok self-check True 16.1 s
+ 660000 x v4 seed 2: -2542 -> -7 nm ok self-check True 21.2 s
+ 660000 x v4 seed 3: 2503 -> -7 nm ok self-check True 17.9 s
+1050000 x v02 seed 1: 860 -> -4 nm ok self-check False 32.1 s
+1050000 x v02 seed 2: -2542 -> -18 nm ok self-check True 31.0 s
+1050000 x v02 seed 3: 2503 -> -9 nm ok self-check True 32.6 s
+1050000 x v4 seed 1: 860 -> 860 nm FAIL self-check False 21.7 s
+1050000 x v4 seed 2: -2536 -> -8 nm ok self-check True 7.2 s
+1050000 x v4 seed 3: 2503 -> 2497 nm FAIL self-check False 23.0 s

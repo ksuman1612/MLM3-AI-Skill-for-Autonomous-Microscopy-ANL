@@ -42,7 +42,9 @@ pixi run python -m factory.loop center_c2_aperture --calls 5   # builds a skill,
 
 Timed on one Mac, on different seeds, so compare times with care (the example took 18 to 29 s in
 different sessions). On starts over a hole, MgO cubes and SrTiO3, the first
-draft passed 2/9 and the repaired skill 6/9; SrTiO3 is still 0/3. Both runs together: 6 LLM calls, about 85 minutes of twin
+draft passed 2/9 and the repaired skill 6/9; SrTiO3 is still 0/3. Over all 13 other specimens we tried, the repaired skill passes
+29/39 and v4 27/39. On gold it also passes 9/9 from 410 kx to 1050 kx, where atoms appear. It fails on SrTiO3, Si3N4 and steel
+([details](results/tem_autofocus/README.md)). Both runs together: 6 LLM calls, about 85 minutes of twin
 time. All prompts, replies and measurements are in [results/tem_autofocus](results/tem_autofocus).
 
 ## Model and development log

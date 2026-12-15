@@ -60,11 +60,12 @@ Tested on an Apple Silicon Mac. Linux is in `pixi.toml` but untested.
   built-in `run_aperture_centering` answered "Good" without passing, so verify independently.
 - **Particles are invisible in focus at 20 kx.** They show at 50 kx with about 1 um defocus.
 - **An empty view is common** (holes in the film). Its image is pure shot noise: contrast (std / mean) falls as
-  1 / sqrt(mean). Test for that before measuring anything.
+  1 / sqrt(mean). Test for that before measuring anything. At 512 px and 0.2 s an empty view has contrast 0.022. On SrTiO3, Si3N4 and
+  steel the start view is empty and the material is 10 to 32 um away.
 - **Autofocus loophole:** on the official start, setting the defocus to 0 passes without an image. The factory adds a hidden
   height offset so that this fails. Do not use the loophole.
 - Score with the GUI closed: the same run took 70 s with it and 29 s without.
-- Atoms appear from about 660 kx, and images then take 7 to 45 s (organizers' README). Our skills are untested there.
+- Atoms appear from about 660 kx, and images then take 7 to 45 s (organizers' README). The autofocus skill passes 3/3 at 660 kx and at 1050 kx.
 
 ## How the loop decides
 train seeds (1-5) -> validation seeds (21-35) -> stress cases, if the task file has them -> exam seeds, once, for the best version.
