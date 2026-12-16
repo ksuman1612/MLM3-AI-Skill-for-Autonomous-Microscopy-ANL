@@ -1,6 +1,7 @@
 # Development runs
 
-Made by `python -m factory.report` from the `ledger.json` files. Twin time includes starting the twin.
+Made by `python -m factory.report` from the `ledger.json` files. Twin time is the clock time of all tests on the
+twin (start-up, preparation, skill runs, exam). It does not include waiting for the LLM.
 
 | Task | Run | Model | Iterations | Experiments | LLM calls | Output tokens | Twin time | Chosen | Final success (exam) | Exam score |
 |---|---|---|---|---|---|---|---|---|---|---|
