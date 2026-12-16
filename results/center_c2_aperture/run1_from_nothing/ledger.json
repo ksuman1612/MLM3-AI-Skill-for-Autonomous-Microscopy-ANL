@@ -1,0 +1,75 @@
+{
+ "task": "center_c2_aperture",
+ "model": "opus",
+ "llm_calls": [
+  {
+   "seconds": 27.9,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 2242,
+   "output_tokens": 3060,
+   "list_price_usd": 0.079128
+  },
+  {
+   "seconds": 152.0,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 15678,
+   "output_tokens": 15859,
+   "list_price_usd": 0.4363716
+  },
+  {
+   "seconds": 124.7,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 24566,
+   "output_tokens": 13227,
+   "list_price_usd": 0.4548356
+  },
+  {
+   "seconds": 144.0,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 37993,
+   "output_tokens": 15357,
+   "list_price_usd": 0.6048515999999999
+  }
+ ],
+ "twin_seconds": 507.9962236881256,
+ "versions": [
+  {
+   "version": "v02",
+   "problems": [],
+   "train": 0.0
+  },
+  {
+   "version": "v04",
+   "problems": [],
+   "train": 0.0
+  }
+ ],
+ "prompts": {
+  "id": "fe4462d9",
+  "folder": "prompts"
+ },
+ "experiments": [
+  {
+   "experiment": "e01",
+   "problems": []
+  },
+  {
+   "experiment": "e03",
+   "problems": []
+  }
+ ],
+ "chosen": "v02",
+ "exam": {
+  "rate": 0.0,
+  "mean_seconds": 6.257250000000001,
+  "score": 0.0
+ }
+}

@@ -27,7 +27,7 @@ pixi run python -m factory.loop center_c2_aperture --calls 5   # builds a skill,
 |---|---|---|
 | `tem_autofocus` | Joseph | done, see below |
 | `eucentric_height` | | open |
-| `center_c2_aperture` | | open |
+| `center_c2_aperture` | Joseph | done: exam 40/40, 8.7 s, score 0.972 ([details](results/center_c2_aperture/README.md)) |
 | `find_particles` | | open |
 | `raster_count` | | open |
 
@@ -52,7 +52,8 @@ time. All prompts, replies and measurements are in [results/tem_autofocus](resul
 - **LLM:** Claude Opus 5.5 (`claude-opus-5-5`), called through the Claude Code CLI (`claude -p`) with no tools and no access to our
   files. The call is one function in [factory/llm.py](factory/llm.py), so another model can replace it.
 - **Iterations, LLM calls, tokens and twin time per task:** [results/SUMMARY.md](results/SUMMARY.md)
-- **Which attempts failed and why:** [autofocus](results/tem_autofocus/README.md)
+- **Which attempts failed and why:** [autofocus](results/tem_autofocus/README.md), [C2 aperture](results/center_c2_aperture/README.md)
+- **Comparing prompt versions:** `pixi run python -m factory.prompt_eval`
 
 ## Folders
 

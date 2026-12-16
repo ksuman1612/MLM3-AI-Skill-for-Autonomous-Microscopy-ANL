@@ -1,0 +1,94 @@
+{
+ "score": 0.38137443678300403,
+ "tasks": {
+  "tem_autofocus": {
+   "score": 0.9349289454001495,
+   "success_rate": 1.0,
+   "mean_seconds": 20.880000000000003,
+   "runs": [
+    {
+     "seed": 100,
+     "ok": true,
+     "seconds": 22.5,
+     "error": null,
+     "defocus_nm": -7.092908433776078
+    },
+    {
+     "seed": 101,
+     "ok": true,
+     "seconds": 19.6,
+     "error": null,
+     "defocus_nm": -12.046072991486836
+    },
+    {
+     "seed": 102,
+     "ok": true,
+     "seconds": 21.5,
+     "error": null,
+     "defocus_nm": -9.58478989976614
+    },
+    {
+     "seed": 103,
+     "ok": true,
+     "seconds": 19.7,
+     "error": null,
+     "defocus_nm": -6.972510996284032
+    },
+    {
+     "seed": 104,
+     "ok": true,
+     "seconds": 21.1,
+     "error": null,
+     "defocus_nm": -4.197631523727972
+    }
+   ]
+  },
+  "center_c2_aperture": {
+   "score": 0.9719432385148707,
+   "success_rate": 1.0,
+   "mean_seconds": 8.66,
+   "runs": [
+    {
+     "seed": 100,
+     "ok": true,
+     "seconds": 8.7,
+     "error": null,
+     "start": 0.5966295499800955,
+     "end": 0.000291760308172427
+    },
+    {
+     "seed": 101,
+     "ok": true,
+     "seconds": 9.0,
+     "error": null,
+     "start": 0.5112484515281098,
+     "end": 0.0002937867563271592
+    },
+    {
+     "seed": 102,
+     "ok": true,
+     "seconds": 8.2,
+     "error": null,
+     "start": 0.427138432630518,
+     "end": 0.0002543703524932319
+    },
+    {
+     "seed": 103,
+     "ok": true,
+     "seconds": 8.4,
+     "error": null,
+     "start": 0.3951625403637534,
+     "end": 0.00042282100041089786
+    },
+    {
+     "seed": 104,
+     "ok": true,
+     "seconds": 9.0,
+     "error": null,
+     "start": 0.37829294541644554,
+     "end": 0.0002822217027576211
+    }
+   ]
+  }
+ }
+}

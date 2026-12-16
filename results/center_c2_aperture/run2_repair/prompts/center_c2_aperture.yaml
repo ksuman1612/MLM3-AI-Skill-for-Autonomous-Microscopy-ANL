@@ -1,0 +1,10 @@
+name: center_c2_aperture
+instrument: TEM
+goal: >-
+  Centre the C2 aperture so the beam spreads and converges concentrically. The start is 20 kx with a misaligned column: the beam is off centre and astigmatic.
+success: "true C2 misalignment metric < 0.01"
+parameters: {}
+trace_metrics: [c2Aperture, beamShift, c2Stig]   # ground truth shown to the factory after a run, never available to the skill
+error: end   # key of the official check that measures the remaining error; breaks ties between versions
+time_limit_s: 180
+seeds: {train: [1, 5], validation: [21, 35], exam: [501, 540]}   # inclusive; the exam is never fed back to the LLM

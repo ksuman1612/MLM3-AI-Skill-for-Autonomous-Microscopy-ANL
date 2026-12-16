@@ -3,11 +3,14 @@
     python -m factory.loop tem_autofocus --calls 10
 
 Train seeds are always shown to the LLM. Validation seeds are shown only once the skill fails on them. Stress
-cases (other specimens, holes) come after validation. Exam seeds and exam specimens are
+cases (other specimens, holes) come after validation. Instead of a skill, the LLM may send an experiment: a short file in the
+same format, run on two train seeds, whose measurements come back before it writes the skill. Exam seeds and exam specimens are
 run once, on the chosen version, and are never shown. Everything (prompts, replies, versions, evidence) is kept in runs/factory/."""
 import argparse
+import hashlib
 import json
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -19,6 +22,7 @@ from . import checker, llm, twin
 
 ROOT = Path(__file__).resolve().parents[1]
 PROMPTS = Path(__file__).parent / "prompts"
+EXPERIMENT_SEEDS = [1, 2]                                            # train seeds only
 
 
 def span(pair):
@@ -29,7 +33,7 @@ def stress_cases(spec):
     return [{"seed": s, "specimen": n} for n in spec["specimens"] for s in span(spec["seeds"])]
 
 
-def evidence(res, failures=3, passes=1):
+def evidence(res, failures=3, passes=1, chars=700):
     """Compact, readable account of an evaluation for the LLM."""
     if res["load_error"]:
         return "The file could not be loaded:\n" + res["load_error"]
@@ -39,7 +43,7 @@ def evidence(res, failures=3, passes=1):
     bad, good = [r for r in res["runs"] if not r["ok"]], [r for r in res["runs"] if r["ok"]]
     for r in bad[:failures] + good[:passes]:
         out.append("\n--- seed %s (%s): start %s\nreturned: %s" % (r["seed"], "pass" if r["ok"] else "FAIL", r["start"],
-                                                                   json.dumps(r["returned"], default=str)[:700]))
+                                                                   json.dumps(r["returned"], default=str)[:chars]))
         if r["error"]:
             out.append("error:\n" + r["error"][-900:])
         out.append("images in order (true values from the twin, which the skill cannot see):")
@@ -47,14 +51,26 @@ def evidence(res, failures=3, passes=1):
     return "\n".join(out)
 
 
+def closeness(res, key):
+    """Minus the median final error (task key `error`), so that of two versions that score the same the closer one ranks higher."""
+    e = sorted(abs(r["check"][key]) for r in res["runs"] if key and r["check"].get(key) is not None)
+    return -e[len(e) // 2] if e else float("-inf")
+
+
 class Factory:
-    def __init__(self, task, calls, model, port):
+    def __init__(self, task, calls, model, port, experiments=0, prompts=PROMPTS, exam=True):
         self.task = yaml.safe_load((ROOT / "tasks" / (task + ".yaml")).read_text())
         self.calls, self.model, self.port = calls, model, port
         self.dir = ROOT / "runs" / "factory" / (time.strftime("%Y%m%d-%H%M%S-") + task)
         self.dir.mkdir(parents=True)
         self.ledger = {"task": task, "model": model, "llm_calls": [], "twin_seconds": 0.0, "versions": []}
-        self.system = (PROMPTS / "system.md").read_text()
+        self.experiments, self.prompts, self.exam = experiments, Path(prompts), exam
+        self.system = (self.prompts / "system.md").read_text()
+        texts = [(self.prompts / n).read_text() for n in ("system.md", "api.md")]
+        self.ledger["prompts"] = {"id": hashlib.sha1("\0".join(texts).encode()).hexdigest()[:8], "folder": self.prompts.name}
+        self.ledger["experiments"] = []
+        shutil.copytree(self.prompts, self.dir / "prompts", ignore=shutil.ignore_patterns(".*"))   # which prompt made which skill
+        shutil.copy(ROOT / "tasks" / (task + ".yaml"), self.dir / "prompts")
 
     def say(self, *a):
         print(time.strftime("%H:%M:%S"), *a, flush=True)
@@ -69,10 +85,33 @@ class Factory:
         (self.dir / ("call%02d_reply.md" % n)).write_text(r["text"])
         self.ledger["llm_calls"].append({k: v for k, v in r.items() if k != "text"})
         self.save()
-        blocks = re.findall(r"```python\n(.*?)```", r["text"], re.S)
+        blocks = re.findall(r"```(python|experiment)\n(.*?)```", r["text"], re.S)
         why = r["text"].split("```")[0].strip()
         self.say("LLM call %d: %.0f s, %d tokens out. %s" % (n, r["seconds"], r["output_tokens"], why[:500].replace("\n", " ")))
-        return blocks[-1] if blocks else ""
+        return blocks[-1] if blocks else ("python", "")
+
+    def budget(self):
+        left = self.calls - len(self.ledger["llm_calls"])
+        tries = min(self.experiments - len(self.ledger["experiments"]), left - 1)        # the last call must be a skill
+        return tries, "\n\n# Budget\nReplies left, including this one: %d. Experiments you may still run: %d.%s" % (
+            left, max(tries, 0), "" if tries > 0 else " Reply with the complete skill in a ```python block.")
+
+    def experiment(self, code):
+        """Run the LLM's own measurement on train seeds; return what it found, as text for the next messages."""
+        name = "e%02d" % len(self.ledger["llm_calls"])
+        path = self.dir / name / (self.task["name"] + ".py")
+        path.parent.mkdir()
+        path.write_text(code)
+        problems = checker.check(code)
+        self.ledger["experiments"].append({"experiment": name, "problems": problems})
+        if problems:
+            self.say("  %s rejected by the rule checker: %s" % (name, problems[:4]))
+            found = "Not run, the rule checker refused it:\n" + "\n".join(problems)
+        else:
+            found = evidence(self.test(path, EXPERIMENT_SEEDS, "experiment"), failures=2, passes=2, chars=7000)
+        self.save()
+        return "\n# Your experiment %s\n```python\n%s\n```\n\n## What it found\nAn experiment is not scored: ignore pass, FAIL and score. Settings it leaves behind carry over to the second start.\n%s\n" % (
+            name, code, found)
 
     def test(self, path, seeds, label):
         out, t = path.parent / ("%s_%s.json" % (path.parent.name, label)), time.time()
@@ -89,12 +128,19 @@ class Factory:
         return res
 
     def build(self, start=None):
-        t, best, feedback, stale = self.task, None, None, 0
+        t, best, feedback, stale, notes = self.task, None, None, 0, ""
         base = "# Task\n%s\n\n%s\n# Score\nsuccess rate / (1 + mean run time / 300 s), on seeds you have not seen.\n" % (
             yaml.safe_dump({k: t[k] for k in ("name", "goal", "success", "parameters", "time_limit_s")}, sort_keys=False, width=110),
-            (PROMPTS / "api.md").read_text())
+            (self.prompts / "api.md").read_text())
         while len(self.ledger["llm_calls"]) < self.calls:
-            code = start or self.ask(base + (feedback or "\nWrite the first version."))
+            if start:
+                code = start
+            else:
+                tries, budget = self.budget()
+                kind, code = self.ask(base + notes + (feedback or "\nWrite the first version.") + budget)
+                if kind == "experiment" and tries > 0:
+                    notes += self.experiment(code)
+                    continue
             v, start = "v%02d" % len(self.ledger["llm_calls"]), None   # v00: a given skill, tested before the LLM sees it
             path = self.dir / v / (t["name"] + ".py")
             path.parent.mkdir()
@@ -106,10 +152,10 @@ class Factory:
                 report, rank = "Not run, the rule checker refused it:\n" + "\n".join(rec["problems"]), (-1.0, 0.0)
             else:
                 train = self.test(path, span(t["seeds"]["train"]), "train")
-                rec["train"], report, rank = train["score"], "## Train seeds\n" + evidence(train), (0.0, train["score"])
+                rec["train"], report, rank = train["score"], "## Train seeds\n" + evidence(train), (0.0, train["score"], closeness(train, t.get("error")))
                 if train["rate"] == 1:
                     val = self.test(path, span(t["seeds"]["validation"]), "validation")
-                    rec["validation"], rank = val["score"], (1.0, val["score"])
+                    rec["validation"], rank = val["score"], (1.0, val["score"], closeness(val, t.get("error")))
                     report = "## Validation seeds (new to the skill)\n" + evidence(val)
                     rec["validation_rate"] = val["rate"]
                     if val["rate"] == 1 and "stress" in t:
@@ -134,7 +180,7 @@ class Factory:
                     best[1].parent.name, best[2], best[3][:3000])
             feedback += "\nFind the cause of the failures in the evidence, then write the repaired complete file."
         self.ledger["chosen"] = best[1].parent.name
-        if best[0][0] >= 0:
+        if best[0][0] >= 0 and self.exam:
             exam = self.test(best[1], span(t["seeds"]["exam"]), "exam")
             self.ledger["exam"] = {k: exam[k] for k in ("rate", "mean_seconds", "score")}
             if "stress_exam" in t:
@@ -153,6 +199,8 @@ if __name__ == "__main__":
     ap.add_argument("--calls", type=int, default=10, help="most LLM calls allowed")
     ap.add_argument("--model", default="opus")
     ap.add_argument("--port", type=int, default=7530)
+    ap.add_argument("--experiments", type=int, default=2, help="most calls the LLM may spend on experiments of its own")
+    ap.add_argument("--prompts", default=PROMPTS, help="folder with system.md and api.md")
     ap.add_argument("--start", help="skill file to improve instead of starting from nothing")
     a = ap.parse_args()
-    Factory(a.task, a.calls, a.model, a.port).build(Path(a.start).read_text() if a.start else None)
+    Factory(a.task, a.calls, a.model, a.port, a.experiments, a.prompts).build(Path(a.start).read_text() if a.start else None)

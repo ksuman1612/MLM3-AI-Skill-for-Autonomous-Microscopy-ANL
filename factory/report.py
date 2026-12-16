@@ -4,8 +4,8 @@ import json
 from .loop import ROOT
 
 print("# Development runs\n\nMade by `python -m factory.report` from the `ledger.json` files. Twin time includes starting the twin.\n")
-print("| Task | Run | Model | Iterations | LLM calls | Output tokens | Twin time | Chosen | Final success (exam) | Exam score |")
-print("|---|---|---|---|---|---|---|---|---|---|")
+print("| Task | Run | Model | Iterations | Experiments | LLM calls | Output tokens | Twin time | Chosen | Final success (exam) | Exam score |")
+print("|---|---|---|---|---|---|---|---|---|---|---|")
 notes, totals = [], {}
 for f in sorted((ROOT / "results").glob("*/*/ledger.json")):
     d = json.loads(f.read_text())
@@ -13,8 +13,8 @@ for f in sorted((ROOT / "results").glob("*/*/ledger.json")):
     tokens, minutes = sum(c["output_tokens"] for c in calls), d["twin_seconds"] / 60
     models = sorted({m for c in calls for m in c["models"]})
     new = [v for v in d["versions"] if v["version"] != "v00"]        # v00 is a skill given to the run, not an LLM attempt
-    print("| `%s` | %s | %s | %d | %d | %s | %.0f min | %s | %s | %s |" % (
-        d["task"], f.parent.name, ", ".join(models), len(new), len(calls), format(tokens, ","), minutes, d.get("chosen", "-"),
+    print("| `%s` | %s | %s | %d | %d | %d | %s | %.0f min | %s | %s | %s |" % (
+        d["task"], f.parent.name, ", ".join(models), len(new), len(d.get("experiments", [])), len(calls), format(tokens, ","), minutes, d.get("chosen", "-"),
         "%.0f %%" % (100 * exam["rate"]) if exam else "-", "%.3f" % exam["score"] if exam else "-"))
     t = totals.setdefault(d["task"], [0, 0, 0, 0.0])
     for i, x in enumerate((len(new), len(calls), tokens, minutes)):

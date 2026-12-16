@@ -1,0 +1,983 @@
+{
+ "rate": 1.0,
+ "mean_seconds": 8.512,
+ "score": 0.9724095010890986,
+ "load_error": null,
+ "runs": [
+  {
+   "seed": 1,
+   "ok": true,
+   "seconds": 8.05,
+   "params": {},
+   "start": {
+    "c2Aperture": 0.5505067490929213,
+    "beamShift": 0.6694758792058565,
+    "c2Stig": 0.5905133694643155
+   },
+   "check": {
+    "start": 0.5505067490929213,
+    "end": 0.0003343604775810276
+   },
+   "returned": {
+    "verified": true,
+    "message": "aperture at the wobble null plus the calibrated centre offset; position confirmed by a second pair of images",
+    "time_s": 8.1,
+    "residual_um": 0.004,
+    "wobble_null_um": [
+     2.068,
+     0.287
+    ],
+    "applied_offset_um": [
+     4.575,
+     3.429
+    ],
+    "history": [
+     {
+      "err_um": 11.011,
+      "d_ap": [
+       -5.684,
+       9.431
+      ],
+      "slope": [
+       3.631,
+       2.125
+      ],
+      "centre": [
+       0.302,
+       0.177
+      ],
+      "ellip": [
+       -0.105,
+       -0.528
+      ],
+      "dI": 0.1672,
+      "ap": [
+       12.326,
+       -5.71
+      ]
+     },
+     {
+      "err_um": 0.004,
+      "d_ap": [
+       0.001,
+       -0.004
+      ],
+      "slope": [
+       1.598,
+       -1.199
+      ],
+      "centre": [
+       0.012,
+       0.025
+      ],
+      "ellip": [
+       0.001,
+       0.007
+      ],
+      "dI": 0.084,
+      "ap": [
+       6.642,
+       3.72
+      ]
+     }
+    ],
+    "log_cols": "dI,cx,cy,a,b,cover,rms_px",
+    "log": [
+     [
+      -0.07,
+      -1.479,
+      0.082,
+      2.719,
+      1.642,
+      1.0,
+      0.007
+     ],
+     [
+      -0.07,
+      -0.0,
+      -0.0,
+      2.719,
+      1.642,
+      1.0,
+      0.009
+     ],
+     [
+      0.0972,
+      0.607,
+      0.355,
+      2.738,
+      1.661,
+      1.0,
+      0.007
+     ],
+     [
+      0.0552,
+      0.079,
+      -0.026,
+      1.107,
+      1.093,
+      1.0,
+      0.007
+     ],
+     [
+      -0.0287,
+      -0.055,
+      0.075,
+      1.107,
+      1.093,
+      1.0,
+      0.007
+     ]
+    ]
+   },
+   "error": null,
+   "images": [
+    {
+     "c2Aperture": 0.551,
+     "beamShift": 0.669,
+     "c2Stig": 0.591,
+     "size": 512,
+     "lens_nm": 0,
+     "stage_xy_um": [
+      0.05,
+      1.8
+     ],
+     "mean": 28566.8,
+     "contrast": 1.8996
+    },
+    {
+     "c2Aperture": 0.551,
+     "beamShift": 0.081,
+     "c2Stig": 0.591,
+     "size": 512,
+     "lens_nm": 0,
+     "stage_xy_um": [
+      0.05,
+      1.8
+     ],
+     "mean": 28568.4,
+     "contrast": 1.8996
+    },
+    {
+     "c2Aperture": 0.551,
+     "beamShift": 0.081,
+     "c2Stig": 0.591,
+     "size": 512,
+     "lens_nm": 0,
+     "stage_xy_um": [
+      0.05,
+      1.8
+     ],
+     "mean": 28601.2,
+     "contrast": 1.878
+    },
+    {
+     "c2Aperture": 0.0,
+     "beamShift": 0.219,
+     "c2Stig": 0.008,
+     "size": 512,
+     "lens_nm": 0,
+     "stage_xy_um": [
+      0.05,
+      1.8
+     ],
+     "mean": 28527.4,
+     "contrast": 3.9805
+    },
+    {
+     "c2Aperture": 0.0,
+     "beamShift": 0.219,
+     "c2Stig": 0.008,
+     "size": 512,
+     "lens_nm": 0,
+     "stage_xy_um": [
+      0.05,
+      1.8
+     ],
+     "mean": 28578.2,
+     "contrast": 3.9804
+    }
+   ]
+  },
+  {
+   "seed": 2,
+   "ok": true,
+   "seconds": 9.48,
+   "params": {},
+   "start": {
+    "c2Aperture": 1.0004532426781738,
+    "beamShift": 0.9506852234112535,
+    "c2Stig": 1.0339711631687194
+   },
+   "check": {
+    "start": 1.0004532426781738,
+    "end": 0.0004500071706078724
+   },
+   "returned": {
+    "verified": true,
+    "message": "aperture at the wobble null plus the calibrated centre offset; position confirmed by a second pair of images",
+    "time_s": 9.5,
+    "residual_um": 0.01,
+    "wobble_null_um": [
+     -17.13,
+     -5.379
+    ],
+    "applied_offset_um": [
+     4.575,
+     3.429
+    ],
+    "history": [
+     {
+      "err_um": 20.009,
+      "d_ap": [
+       -19.188,
+       -5.673
+      ],
+      "slope": [
+       8.348,
+       -3.151
+      ],
+      "centre": [
+       0.792,
+       -0.299
+      ],
+      "ellip": [
+       -0.243,
+       0.911
+      ],
+      "dI": 0.1788,
+      "ap": [
+       6.642,
+       3.72
+      ]
+     },
+     {
+      "err_um": 0.01,
+      "d_ap": [
+       -0.009,
+       0.003
+      ],
+      "slope": [
+       1.601,
+       -1.197
+      ],
+      "centre": [
+       -0.027,
+       0.004
+      ],
+      "ellip": [
+       0.003,
+       -0.012
+      ],
+      "dI": 0.084,
+      "ap": [
+       -12.545,
+       -1.953
+      ]
+     }
+    ],
+    "log_cols": "dI,cx,cy,a,b,cover,rms_px",
+    "log": [
+     [
+      -0.07,
+      0.834,
+      1.497,
+      3.427,
+      1.542,
+      0.833,
+      0.006
+     ],
+     [
+      -0.07,
+      0.0,
+      -0.0,
+      3.427,
+      1.542,
+      1.0,
+      0.006
+     ],
+     [
+      0.1088,
+      1.493,
+      -0.563,
+      3.142,
+      1.256,
+      0.917,
+      0.005
+     ],
+     [
+      0.0668,
+      0.04,
+      -0.046,
+      1.112,
+      1.088,
+      1.0,
+      0.007
+     ],
+     [
+      -0.0172,
+      -0.094,
+      0.054,
+      1.112,
+      1.087,
+      1.0,
+      0.007
+     ]
+    ]
+   },
+   "error": null,
+   "images": [
+    {
+     "c2Aperture": 1.0,
+     "beamShift": 0.951,
+     "c2Stig": 1.034,
+     "size": 512,
+     "lens_nm": 0,
+     "stage_xy_um": [
+      -0.95,
+      -0.8
+     ],
+     "mean": 33228.1,
+     "contrast": 1.7286
+    },
+    {
+     "c2Aperture": 1.0,
+     "beamShift": 0.464,
+     "c2Stig": 1.034,
+     "size": 512,
+     "lens_nm": 0,
+     "stage_xy_um": [
+      -0.95,
+      -0.8
+     ],
+     "mean": 33990.0,
+     "contrast": 1.7006
+    },
+    {
+     "c2Aperture": 1.0,
+     "beamShift": 0.464,
+     "c2Stig": 1.034,
+     "size": 512,
+     "lens_nm": 0,
+     "stage_xy_um": [
+      -0.95,
+      -0.8
+     ],
+     "mean": 33933.1,
+     "contrast": 2.0503
+    },
+    {
+     "c2Aperture": 0.0,
+     "beamShift": 0.149,
+     "c2Stig": 0.013,
+     "size": 512,
+     "lens_nm": 0,
+     "stage_xy_um": [
+      -0.95,
+      -0.8
+     ],
+     "mean": 34028.6,
+     "contrast": 3.9801
+    },
+    {
+     "c2Aperture": 0.0,
+     "beamShift": 0.149,
+     "c2Stig": 0.013,
+     "size": 512,
+     "lens_nm": 0,
+     "stage_xy_um": [
+      -0.95,
+      -0.8
+     ],
+     "mean": 34090.5,
+     "contrast": 3.9805
+    }
+   ]
+  },
+  {
+   "seed": 3,
+   "ok": true,
+   "seconds": 8.12,
+   "params": {},
+   "start": {
+    "c2Aperture": 1.11701385972716,
+    "beamShift": 0.9552991258445555,
+    "c2Stig": 0.506886352950454
+   },
+   "check": {
+    "start": 1.11701385972716,
+    "end": 0.00020267608487040034
+   },
+   "returned": {
+    "verified": true,
+    "message": "aperture at the wobble null plus the calibrated centre offset; position confirmed by a second pair of images",
+    "time_s": 8.1,
+    "residual_um": 0.004,
+    "wobble_null_um": [
+     2.409,
+     5.451
+    ],
+    "applied_offset_um": [
+     4.575,
+     3.429
+    ],
+    "history": [
+     {
+      "err_um": 22.337,
+      "d_ap": [
+       19.532,
+       10.836
+      ],
+      "slope": [
+       -5.177,
+       2.616
+      ],
+      "centre": [
+       -0.444,
+       0.224
+      ],
+      "ellip": [
+       -0.127,
+       -0.445
+      ],
+      "dI": 0.1696,
+      "ap": [
+       -12.545,
+       -1.953
+      ]
+     },
+     {
+      "err_um": 0.004,
+      "d_ap": [
+       -0.003,
+       -0.003
+      ],
+      "slope": [
+       1.599,
+       -1.199
+      ],
+      "centre": [
+       -0.044,
+       0.019
+      ],
+      "ellip": [
+       0.002,
+       0.006
+      ],
+      "dI": 0.084,
+      "ap": [
+       6.987,
+       8.883
+      ]
+     }
+    ],
+    "log_cols": "dI,cx,cy,a,b,cover,rms_px",
+    "log": [
+     [
+      -0.07,
+      -1.252,
+      -1.112,
+      2.707,
+      1.782,
+      1.0,
+      0.006
+     ],
+     [
+      -0.07,
+      0.0,
+      -0.0,
+      2.707,
+      1.782,
+      1.0,
+      0.006
+     ],
+     [
+      0.0996,
+      -0.878,
+      0.444,
+      2.662,
+      1.737,
+      1.0,
+      0.006
+     ],
+     [
+      0.0577,
+      0.024,
+      -0.031,
+      1.106,
+      1.094,
+      1.0,
+      0.007
+     ],
+     [
+      -0.0263,
+      -0.111,
+      0.07,
+      1.106,
+      1.094,
+      1.0,
+      0.007
+     ]
+    ]
+   },
+   "error": null,
+   "images": [
+    {
+     "c2Aperture": 1.117,
+     "beamShift": 0.955,
+     "c2Stig": 0.507,
+     "size": 512,
+     "lens_nm": 0,
+     "stage_xy_um": [
+      -1.66,
+      -1.05
+     ],
+     "mean": 34656.5,
+     "contrast": 1.8087
+    },
+    {
+     "c2Aperture": 1.117,
+     "beamShift": 0.362,
+     "c2Stig": 0.507,
+     "size": 512,
+     "lens_nm": 0,
+     "stage_xy_um": [
+      -1.66,
+      -1.05
+     ],
+     "mean": 34636.1,
+     "contrast": 1.8088
+    },
+    {
+     "c2Aperture": 1.117,
+     "beamShift": 0.362,
+     "c2Stig": 0.507,
+     "size": 512,
+     "lens_nm": 0,
+     "stage_xy_um": [
+      -1.66,
+      -1.05
+     ],
+     "mean": 34600.3,
+     "contrast": 1.8587
+    },
+    {
+     "c2Aperture": 0.0,
+     "beamShift": 0.192,
+     "c2Stig": 0.007,
+     "size": 512,
+     "lens_nm": 0,
+     "stage_xy_um": [
+      -1.66,
+      -1.05
+     ],
+     "mean": 34628.0,
+     "contrast": 3.9804
+    },
+    {
+     "c2Aperture": 0.0,
+     "beamShift": 0.192,
+     "c2Stig": 0.007,
+     "size": 512,
+     "lens_nm": 0,
+     "stage_xy_um": [
+      -1.66,
+      -1.05
+     ],
+     "mean": 34664.3,
+     "contrast": 3.9805
+    }
+   ]
+  },
+  {
+   "seed": 4,
+   "ok": true,
+   "seconds": 8.66,
+   "params": {},
+   "start": {
+    "c2Aperture": 0.46533238462122745,
+    "beamShift": 1.0007788409290796,
+    "c2Stig": 0.1805498751968052
+   },
+   "check": {
+    "start": 0.46533238462122745,
+    "end": 0.0005657880607336096
+   },
+   "returned": {
+    "verified": true,
+    "message": "aperture at the wobble null plus the calibrated centre offset; position confirmed by a second pair of images",
+    "time_s": 8.7,
+    "residual_um": 0.01,
+    "wobble_null_um": [
+     -2.709,
+     -2.328
+    ],
+    "applied_offset_um": [
+     4.575,
+     3.429
+    ],
+    "history": [
+     {
+      "err_um": 9.312,
+      "d_ap": [
+       -5.111,
+       -7.784
+      ],
+      "slope": [
+       3.431,
+       -3.888
+      ],
+      "centre": [
+       0.336,
+       -0.381
+      ],
+      "ellip": [
+       0.143,
+       0.081
+      ],
+      "dI": 0.182,
+      "ap": [
+       6.987,
+       8.883
+      ]
+     },
+     {
+      "err_um": 0.01,
+      "d_ap": [
+       -0.01,
+       0.003
+      ],
+      "slope": [
+       1.601,
+       -1.197
+      ],
+      "centre": [
+       -0.016,
+       0.015
+      ],
+      "ellip": [
+       -0.002,
+       -0.001
+      ],
+      "dI": 0.084,
+      "ap": [
+       1.876,
+       1.099
+      ]
+     }
+    ],
+    "log_cols": "dI,cx,cy,a,b,cover,rms_px",
+    "log": [
+     [
+      -0.07,
+      1.381,
+      1.096,
+      2.732,
+      2.403,
+      0.917,
+      0.007
+     ],
+     [
+      -0.07,
+      0.0,
+      0.0,
+      2.732,
+      2.403,
+      1.0,
+      0.007
+     ],
+     [
+      0.112,
+      0.624,
+      -0.707,
+      2.364,
+      2.035,
+      1.0,
+      0.006
+     ],
+     [
+      0.07,
+      0.051,
+      -0.035,
+      1.102,
+      1.098,
+      1.0,
+      0.006
+     ],
+     [
+      -0.014,
+      -0.083,
+      0.065,
+      1.102,
+      1.098,
+      1.0,
+      0.007
+     ]
+    ]
+   },
+   "error": null,
+   "images": [
+    {
+     "c2Aperture": 0.465,
+     "beamShift": 1.001,
+     "c2Stig": 0.181,
+     "size": 512,
+     "lens_nm": 0,
+     "stage_xy_um": [
+      1.76,
+      0.03
+     ],
+     "mean": 58661.8,
+     "contrast": 1.4683
+    },
+    {
+     "c2Aperture": 0.465,
+     "beamShift": 0.349,
+     "c2Stig": 0.181,
+     "size": 512,
+     "lens_nm": 0,
+     "stage_xy_um": [
+      1.76,
+      0.03
+     ],
+     "mean": 58773.4,
+     "contrast": 1.4665
+    },
+    {
+     "c2Aperture": 0.465,
+     "beamShift": 0.349,
+     "c2Stig": 0.181,
+     "size": 512,
+     "lens_nm": 0,
+     "stage_xy_um": [
+      1.76,
+      0.03
+     ],
+     "mean": 58815.0,
+     "contrast": 1.814
+    },
+    {
+     "c2Aperture": 0.001,
+     "beamShift": 0.261,
+     "c2Stig": 0.002,
+     "size": 512,
+     "lens_nm": 0,
+     "stage_xy_um": [
+      1.76,
+      0.03
+     ],
+     "mean": 58963.8,
+     "contrast": 3.9807
+    },
+    {
+     "c2Aperture": 0.001,
+     "beamShift": 0.261,
+     "c2Stig": 0.002,
+     "size": 512,
+     "lens_nm": 0,
+     "stage_xy_um": [
+      1.76,
+      0.03
+     ],
+     "mean": 59067.2,
+     "contrast": 3.9808
+    }
+   ]
+  },
+  {
+   "seed": 5,
+   "ok": true,
+   "seconds": 8.25,
+   "params": {},
+   "start": {
+    "c2Aperture": 0.7037588009652422,
+    "beamShift": 1.235646346065953,
+    "c2Stig": 0.18378202396233886
+   },
+   "check": {
+    "start": 0.7037588009652422,
+    "end": 0.0004747367109804798
+   },
+   "returned": {
+    "verified": true,
+    "message": "aperture at the wobble null plus the calibrated centre offset; position confirmed by a second pair of images",
+    "time_s": 8.2,
+    "residual_um": 0.009,
+    "wobble_null_um": [
+     -12.08,
+     -12.835
+    ],
+    "applied_offset_um": [
+     4.575,
+     3.429
+    ],
+    "history": [
+     {
+      "err_um": 14.079,
+      "d_ap": [
+       -9.373,
+       -10.506
+      ],
+      "slope": [
+       4.92,
+       -4.839
+      ],
+      "centre": [
+       0.47,
+       -0.462
+      ],
+      "ellip": [
+       0.087,
+       0.143
+      ],
+      "dI": 0.1794,
+      "ap": [
+       1.876,
+       1.099
+      ]
+     },
+     {
+      "err_um": 0.009,
+      "d_ap": [
+       -0.009,
+       0.001
+      ],
+      "slope": [
+       1.601,
+       -1.197
+      ],
+      "centre": [
+       -0.017,
+       0.012
+      ],
+      "ellip": [
+       -0.001,
+       -0.002
+      ],
+      "dI": 0.084,
+      "ap": [
+       -7.496,
+       -9.408
+      ]
+     }
+    ],
+    "log_cols": "dI,cx,cy,a,b,cover,rms_px",
+    "log": [
+     [
+      -0.07,
+      -1.361,
+      -2.891,
+      2.669,
+      2.334,
+      0.639,
+      0.008
+     ],
+     [
+      -0.07,
+      -0.0,
+      0.0,
+      2.669,
+      2.333,
+      1.0,
+      0.008
+     ],
+     [
+      0.1094,
+      0.883,
+      -0.868,
+      2.367,
+      2.032,
+      1.0,
+      0.007
+     ],
+     [
+      0.0675,
+      0.05,
+      -0.038,
+      1.102,
+      1.098,
+      1.0,
+      0.007
+     ],
+     [
+      -0.0165,
+      -0.085,
+      0.062,
+      1.102,
+      1.098,
+      1.0,
+      0.007
+     ]
+    ]
+   },
+   "error": null,
+   "images": [
+    {
+     "c2Aperture": 0.704,
+     "beamShift": 1.236,
+     "c2Stig": 0.184,
+     "size": 512,
+     "lens_nm": 0,
+     "stage_xy_um": [
+      1.23,
+      1.23
+     ],
+     "mean": 19029.6,
+     "contrast": 1.786
+    },
+    {
+     "c2Aperture": 0.704,
+     "beamShift": 0.28,
+     "c2Stig": 0.184,
+     "size": 512,
+     "lens_nm": 0,
+     "stage_xy_um": [
+      1.23,
+      1.23
+     ],
+     "mean": 23955.4,
+     "contrast": 1.5231
+    },
+    {
+     "c2Aperture": 0.704,
+     "beamShift": 0.28,
+     "c2Stig": 0.184,
+     "size": 512,
+     "lens_nm": 0,
+     "stage_xy_um": [
+      1.23,
+      1.23
+     ],
+     "mean": 23934.0,
+     "contrast": 1.8141
+    },
+    {
+     "c2Aperture": 0.0,
+     "beamShift": 0.161,
+     "c2Stig": 0.002,
+     "size": 512,
+     "lens_nm": 0,
+     "stage_xy_um": [
+      1.23,
+      1.23
+     ],
+     "mean": 23919.4,
+     "contrast": 3.9805
+    },
+    {
+     "c2Aperture": 0.0,
+     "beamShift": 0.161,
+     "c2Stig": 0.002,
+     "size": 512,
+     "lens_nm": 0,
+     "stage_xy_um": [
+      1.23,
+      1.23
+     ],
+     "mean": 23874.3,
+     "contrast": 3.9805
+    }
+   ]
+  }
+ ]
+}

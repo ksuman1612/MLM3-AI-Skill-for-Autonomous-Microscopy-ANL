@@ -5,6 +5,7 @@ goal: >-
 success: "abs(true defocus) < 50 nm"
 parameters: {}
 trace_metrics: [defocus_nm]   # ground truth shown to the factory after a run, never available to the skill
+error: defocus_nm   # key of the official check that measures the remaining error; breaks ties between versions
 time_limit_s: 60
 seeds: {train: [1, 5], validation: [21, 35], exam: [501, 540]}   # inclusive; the exam is never fed back to the LLM
 stress: {specimens: [hole, MgO_cubes_on_lacey, SrTiO3_ion_milled], seeds: [1, 3]}            # shown to the LLM when they fail

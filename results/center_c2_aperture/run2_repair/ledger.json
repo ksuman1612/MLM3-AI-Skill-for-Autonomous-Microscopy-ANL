@@ -1,0 +1,41 @@
+{
+ "task": "center_c2_aperture",
+ "model": "opus",
+ "llm_calls": [
+  {
+   "seconds": 101.3,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 11555,
+   "output_tokens": 11967,
+   "list_price_usd": 0.32554760000000005
+  }
+ ],
+ "twin_seconds": 611.010345697403,
+ "versions": [
+  {
+   "version": "v00",
+   "problems": [],
+   "train": 0.0
+  },
+  {
+   "version": "v01",
+   "problems": [],
+   "train": 0.9724095010890986,
+   "validation": 0.972365376013691,
+   "validation_rate": 1.0
+  }
+ ],
+ "prompts": {
+  "id": "fe4462d9",
+  "folder": "prompts"
+ },
+ "experiments": [],
+ "chosen": "v01",
+ "exam": {
+  "rate": 1.0,
+  "mean_seconds": 8.69575,
+  "score": 0.9718306779409824
+ }
+}

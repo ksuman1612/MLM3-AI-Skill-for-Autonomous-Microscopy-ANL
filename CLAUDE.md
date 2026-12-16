@@ -21,9 +21,13 @@ Tested on an Apple Silicon Mac. Linux is in `pixi.toml` but untested.
 3. Look at the start states: `pixi run twin-gui`, then in another terminal `pixi run python evaluation/show.py <task> <seed>`.
 4. Add to `factory/prompts/api.md` any AutoScript command the task needs. Try it on the twin first.
 5. `pixi run python -m factory.loop <task> --calls 5`. Each call counts against your Claude usage, so agree on the number first.
-   To improve an existing skill: add `--start path/to/skill.py`.
+   To improve an existing skill: add `--start path/to/skill.py`. Up to 2 of the calls may be experiments (`--experiments N`): the LLM
+   measures something on two train starts before it writes the skill.
 6. Read `runs/factory/<run>/callNN_reply.md` (the diagnosis) and `ledger.json` (scores, LLM calls, twin time).
 7. If the LLM is stuck, improve the instructions or the evidence, not the skill by hand. A hand-made skill goes to `reference/`.
+   Add only general lessons to `system.md`, never the answer for one sample. Every run keeps a copy of its prompts and their ID.
+   `pixi run python -m factory.prompt_eval` compares prompt versions over the logged runs; with a task and `--prompts A B` it makes new
+   runs, which cost LLM calls.
 8. Copy the chosen skill to `skills/<task>.py`, and the prompts, replies, `ledger.json` and exam files to `results/<task>/`.
 9. Run the organizers' check on a fresh twin: `pixi run twin`, then in another terminal
    `pixi run bench skills --seeds 5 --first-seed 100 --tasks <task>`. Do this once, at the end, and save `skills/result.json` in
@@ -56,6 +60,7 @@ Tested on an Apple Silicon Mac. Linux is in `pixi.toml` but untested.
 - **The view drifts** from the commanded stage position, by up to 2 um within minutes. This matters for particle positions.
 - **`eucentric_height`**: errors of 18 to 45 um on seeds 1 to 5, not the 2 to 15 um in the scorer's notes. The camera image is
   almost black at the start, because the beam is off the field.
+- **The aperture position survives a change of seed**, and the new error is added on top.
 - **`center_c2_aperture`**: `C2.position` moves the aperture, and the image shows the beam off centre and stretched. The
   built-in `run_aperture_centering` answered "Good" without passing, so verify independently.
 - **Particles are invisible in focus at 20 kx.** They show at 50 kx with about 1 um defocus.

@@ -5,5 +5,6 @@ goal: >-
 success: "abs(count error) <= 15 %"
 parameters: {region_nm: '[x0, y0, x1, y1]'}
 trace_metrics: [beamShift, defocus_nm]   # ground truth shown to the factory after a run, never available to the skill
+error: relative_error   # key of the official check that measures the remaining error; breaks ties between versions
 time_limit_s: 400
 seeds: {train: [1, 5], validation: [21, 35], exam: [501, 540]}   # inclusive; the exam is never fed back to the LLM
