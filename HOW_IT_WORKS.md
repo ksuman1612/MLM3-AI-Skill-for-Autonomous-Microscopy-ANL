@@ -84,7 +84,7 @@ Eucentric height, particle finding and raster counting. A missing skill scores 0
 | Skill | LLM calls | List price | Twin time |
 |---|---|---|---|
 | Autofocus | 6 | $2.68 | 85 min |
-| C2 aperture | 5 | $1.91 | 19 min |
+| C2 aperture | 5 | $1.90 | 19 min |
 
 ## What we learned about the factory
 
