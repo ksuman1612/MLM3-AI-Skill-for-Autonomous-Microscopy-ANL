@@ -1,0 +1,96 @@
+21:18:15 tem_twin: Settings: ./external/EDMORE/vendor/talos-twin/twin_settings.yaml
+21:18:15 tem_twin: Instrument: Titan 300 (3217) · modes tem_imaging, tem_diffraction, stem, eds · 300 kV
+21:18:15 tem_twin: Column from NeXus titan_3217_tem.yaml + profile (apertures_um, cs_mm): c2 aperture 50/70/100/150 um; objective aperture 10/20/40 um; sa aperture 10/40/100/200 um; camera 4096 px x 14 um; stage x -1000 um..1000 um, y -1000 um..1000 um, z -375 um..375 um, a -70 deg..70 deg, b -30 deg..30 deg; Cs 1.3 mm; Cc 1.4 mm; energy spread 0.8 eV FWHM
+21:18:15 tem_twin.link: Waiting for the twin page on ws://127.0.0.1:8530
+21:18:15 tem_twin.orc: AutoScript twin server listening on 127.0.0.1:7530
+21:18:15 tem_twin: AutoScript calls: 244 act on the twin, 7 report 'not modelled', 144 answered from a typed state store
+21:18:15 tem_twin: Twin running headless
+21:18:17 tem_twin.link: Twin page connected
+21:18:17 tem_twin: Start-up high tension 200 kV: Titan 300 (3217) offers [300] kV; 300 kV used
+21:18:17 tem_twin.orc: Client connected from 127.0.0.1:65096
+21:18:17 tem_twin.orc: Client 127.0.0.1:65096 disconnected
+21:18:17 tem_twin: Calibrated to talos_f200x_calibration: field per step; image rotation per step; image shift moves the picture; stage-Z walk; condenser; crossover at intensity 0.4786; aligned column (residual 0.05); C2 150 µm
+21:18:17 tem_twin: Column stability slight (drift only; the calibrated misalignment stays)
+21:18:17 tem_twin: Twin ready at 300 kV: column valves closed, beam off. Insert the specimen holder (Specimen tab), wait for the column vacuum (Column tab: Ready), open the column valves, beam on.
+21:18:18 tem_twin.orc: Client connected from 127.0.0.1:65112
+21:18:20 tem_twin.multiscale: multiscale specimen active: Au nanoparticles on holey carbon (200 mesh Cu)
+21:18:22 tem_twin.handlers: fluorescent screen lifted for the BM-Ceta acquisition
+21:18:46 tem_twin.orc: Client connected from 127.0.0.1:65457
+21:18:46 tem_twin.multiscale: multiscale specimen active: Au nanoparticles on holey carbon (200 mesh Cu)
+21:19:11 tem_twin.orc: Client connected from 127.0.0.1:49396
+21:19:12 tem_twin.multiscale: multiscale specimen active: Au nanoparticles on holey carbon (200 mesh Cu)
+21:19:39 tem_twin.orc: Client connected from 127.0.0.1:49746
+21:19:39 tem_twin.multiscale: multiscale specimen active: Au nanoparticles on holey carbon (200 mesh Cu)
+21:20:00 tem_twin.orc: Client connected from 127.0.0.1:50022
+21:20:01 tem_twin.multiscale: multiscale specimen active: Au nanoparticles on holey carbon (200 mesh Cu)
+21:20:21 tem_twin.orc: Client connected from 127.0.0.1:50300
+21:20:21 tem_twin.multiscale: multiscale specimen active: Au nanoparticles on holey carbon (200 mesh Cu)
+21:20:42 tem_twin.orc: Client connected from 127.0.0.1:50573
+21:20:43 tem_twin.multiscale: multiscale specimen active: Au nanoparticles on holey carbon (200 mesh Cu)
+21:21:09 tem_twin.orc: Client connected from 127.0.0.1:50910
+21:21:09 tem_twin.multiscale: multiscale specimen active: Au nanoparticles on holey carbon (200 mesh Cu)
+21:21:27 tem_twin.orc: Client connected from 127.0.0.1:51147
+21:21:28 tem_twin.multiscale: multiscale specimen active: Au nanoparticles on holey carbon (200 mesh Cu)
+21:21:47 tem_twin.orc: Client connected from 127.0.0.1:51427
+21:21:48 tem_twin.multiscale: multiscale specimen active: Au nanoparticles on holey carbon (200 mesh Cu)
+21:22:10 tem_twin.orc: Client connected from 127.0.0.1:51724
+21:22:10 tem_twin.multiscale: multiscale specimen active: Au nanoparticles on holey carbon (200 mesh Cu)
+21:22:29 tem_twin.orc: Client connected from 127.0.0.1:51975
+21:22:29 tem_twin.multiscale: multiscale specimen active: Au nanoparticles on holey carbon (200 mesh Cu)
+21:22:50 tem_twin.orc: Client connected from 127.0.0.1:52235
+21:22:50 tem_twin.multiscale: multiscale specimen active: Au nanoparticles on holey carbon (200 mesh Cu)
+21:23:15 tem_twin.orc: Client connected from 127.0.0.1:52564
+21:23:16 tem_twin.multiscale: multiscale specimen active: Au nanoparticles on holey carbon (200 mesh Cu)
+21:23:36 tem_twin.orc: Client connected from 127.0.0.1:52816
+21:23:37 tem_twin.multiscale: multiscale specimen active: Au nanoparticles on holey carbon (200 mesh Cu)
+21:24:02 tem_twin.orc: Client connected from 127.0.0.1:53138
+21:24:02 tem_twin.multiscale: multiscale specimen active: Au nanoparticles on holey carbon (200 mesh Cu)
+21:24:27 tem_twin.orc: Client connected from 127.0.0.1:53448
+21:24:28 tem_twin.multiscale: multiscale specimen active: Au nanoparticles on holey carbon (200 mesh Cu)
+21:24:47 tem_twin.orc: Client connected from 127.0.0.1:53701
+21:24:48 tem_twin.multiscale: multiscale specimen active: Au nanoparticles on holey carbon (200 mesh Cu)
+21:25:13 tem_twin.orc: Client connected from 127.0.0.1:54013
+21:25:13 tem_twin.multiscale: multiscale specimen active: Au nanoparticles on holey carbon (200 mesh Cu)
+21:25:33 tem_twin.orc: Client connected from 127.0.0.1:54268
+21:25:34 tem_twin.multiscale: multiscale specimen active: Au nanoparticles on holey carbon (200 mesh Cu)
+21:25:56 tem_twin.orc: Client connected from 127.0.0.1:54557
+21:25:57 tem_twin.multiscale: multiscale specimen active: Au nanoparticles on holey carbon (200 mesh Cu)
+21:26:19 tem_twin.orc: Client connected from 127.0.0.1:54832
+21:26:19 tem_twin.multiscale: multiscale specimen active: Au nanoparticles on holey carbon (200 mesh Cu)
+21:26:40 tem_twin.orc: Client connected from 127.0.0.1:55098
+21:26:40 tem_twin.multiscale: multiscale specimen active: Au nanoparticles on holey carbon (200 mesh Cu)
+21:27:00 tem_twin.orc: Client connected from 127.0.0.1:55349
+21:27:00 tem_twin.multiscale: multiscale specimen active: Au nanoparticles on holey carbon (200 mesh Cu)
+21:27:19 tem_twin.orc: Client connected from 127.0.0.1:55603
+21:27:19 tem_twin.multiscale: multiscale specimen active: Au nanoparticles on holey carbon (200 mesh Cu)
+21:27:42 tem_twin.orc: Client connected from 127.0.0.1:55895
+21:27:43 tem_twin.multiscale: multiscale specimen active: Au nanoparticles on holey carbon (200 mesh Cu)
+21:28:12 tem_twin.orc: Client connected from 127.0.0.1:56274
+21:28:12 tem_twin.multiscale: multiscale specimen active: Au nanoparticles on holey carbon (200 mesh Cu)
+21:28:40 tem_twin.orc: Client connected from 127.0.0.1:56626
+21:28:40 tem_twin.multiscale: multiscale specimen active: Au nanoparticles on holey carbon (200 mesh Cu)
+21:29:10 tem_twin.orc: Client connected from 127.0.0.1:56997
+21:29:10 tem_twin.multiscale: multiscale specimen active: Au nanoparticles on holey carbon (200 mesh Cu)
+21:29:32 tem_twin.orc: Client connected from 127.0.0.1:57261
+21:29:32 tem_twin.multiscale: multiscale specimen active: Au nanoparticles on holey carbon (200 mesh Cu)
+21:29:55 tem_twin.orc: Client connected from 127.0.0.1:57549
+21:29:55 tem_twin.multiscale: multiscale specimen active: Au nanoparticles on holey carbon (200 mesh Cu)
+21:30:17 tem_twin.orc: Client connected from 127.0.0.1:57828
+21:30:18 tem_twin.multiscale: multiscale specimen active: Au nanoparticles on holey carbon (200 mesh Cu)
+21:30:40 tem_twin.orc: Client connected from 127.0.0.1:58111
+21:30:40 tem_twin.multiscale: multiscale specimen active: Au nanoparticles on holey carbon (200 mesh Cu)
+21:30:59 tem_twin.orc: Client connected from 127.0.0.1:58354
+21:31:00 tem_twin.multiscale: multiscale specimen active: Au nanoparticles on holey carbon (200 mesh Cu)
+21:31:23 tem_twin.orc: Client connected from 127.0.0.1:58671
+21:31:23 tem_twin.multiscale: multiscale specimen active: Au nanoparticles on holey carbon (200 mesh Cu)
+21:31:46 tem_twin.orc: Client connected from 127.0.0.1:58966
+21:31:46 tem_twin.multiscale: multiscale specimen active: Au nanoparticles on holey carbon (200 mesh Cu)
+21:32:08 tem_twin.orc: Client connected from 127.0.0.1:59251
+21:32:08 tem_twin.multiscale: multiscale specimen active: Au nanoparticles on holey carbon (200 mesh Cu)
+21:32:34 tem_twin.orc: Client connected from 127.0.0.1:59574
+21:32:34 tem_twin.multiscale: multiscale specimen active: Au nanoparticles on holey carbon (200 mesh Cu)
+21:32:59 tem_twin.orc: Client connected from 127.0.0.1:59891
+21:32:59 tem_twin.multiscale: multiscale specimen active: Au nanoparticles on holey carbon (200 mesh Cu)
+21:33:23 tem_twin.orc: Client connected from 127.0.0.1:60202
+21:33:24 tem_twin.multiscale: multiscale specimen active: Au nanoparticles on holey carbon (200 mesh Cu)
+21:33:52 tem_twin.orc: Client 127.0.0.1:58966 disconnected

@@ -1,0 +1,52 @@
+clean {'beamShift': 0.031, 'c2Aperture': 0.017, 'c2Stig': 0.028, 'gunTilt': 0.032, 'eucentricZ_um': 0, 'rotationCentre_mrad': 0.172, 'objApertureOffset_mrad': None, 'projector': 0, 'objStig_nm': 1.239, 'defocus_nm': -0.001, 'scherzer_nm': -60.708, 'gunShift': 0.013, 'pivotX': 0.05, 'pivotY': 0.065, 'comaFree_mrad': 0.172, 'diffStig': 0.012, 'saAperture_um': None, 'seed': 20260925, 'threefoldAstig_nm': 284.513, 'voltageCentre_mrad': 0.156, 'level': 'slight', 'c2LensOffAxis_um': None, 'intensityWalk_nm': 2014.095, 'htDrift_ppm': -0.001, 'htDefocus_nm': 0, 'gunDrift': 0.0}
+eucentric_height 104 True
+center_c2_aperture 104 True
+before {'beamShift': 0.044, 'c2Aperture': 0.0, 'c2Stig': 0.006, 'gunTilt': 0.608, 'eucentricZ_um': 0.02, 'rotationCentre_mrad': 4.401, 'objApertureOffset_mrad': None, 'projector': 0.382, 'objStig_nm': 285.68, 'defocus_nm': 20.318, 'scherzer_nm': -60.708, 'gunShift': 0.294, 'pivotX': 1.171, 'pivotY': 1.16, 'comaFree_mrad': 4.401, 'diffStig': 0.273, 'saAperture_um': None, 'seed': 104, 'threefoldAstig_nm': 285.358, 'voltageCentre_mrad': 4.685, 'level': '', 'c2LensOffAxis_um': None, 'intensityWalk_nm': 1998.889, 'htDrift_ppm': 0, 'htDefocus_nm': 0, 'gunDrift': 0.001} stage z um -16.63 a deg 0.000
+start 100 630 s False {'true': 277, 'found': 199, 'matched': 0, 'f1': 0.0} ERROR corner [-6.1, 8.3] after walk [-19.9, 4.4] end [-21.4   7.3] | particles need shift by ([21.3, -7.5], 156) stage error left [3470.  497.] rot centre 0.188 | pictures 16 [[0.02, 10.0, 67], [0, 1, 2]] {'weakest_match': 66.7, 'last_match': 6.4, 'focus_series_run': False, 'focus_rel_um': None, 'focus_ratio': 0.508, 'beam_tilt_mrad': [[-3.17, -3.18, 40], [0.06, -0.02, 52]], 'exposure_factor': 6.16, 'intensity': 0.7, 'final_evenness': 0.989, 'seconds_locate': 371.1, 'seconds_back': 501.9}
+before {'beamShift': 0.044, 'c2Aperture': 0.0, 'c2Stig': 0.006, 'gunTilt': 0.604, 'eucentricZ_um': 0.02, 'rotationCentre_mrad': 0.188, 'objApertureOffset_mrad': None, 'projector': 0.382, 'objStig_nm': 285.68, 'defocus_nm': 23.557, 'scherzer_nm': -60.708, 'gunShift': 0.294, 'pivotX': 1.171, 'pivotY': 1.16, 'comaFree_mrad': 0.188, 'diffStig': 0.273, 'saAperture_um': None, 'seed': 104, 'threefoldAstig_nm': 285.358, 'voltageCentre_mrad': 0.395, 'level': '', 'c2LensOffAxis_um': None, 'intensityWalk_nm': 1998.889, 'htDrift_ppm': 0.171, 'htDefocus_nm': 0.24, 'gunDrift': 0.004} stage z um -16.63 a deg 0.000
+start 101 528 s False {'true': 194, 'found': 1, 'matched': 0, 'f1': 0.0} ERROR corner None after walk [-19.9, 4.4] end None | particles need shift by ([-64.3, -66.0], 1) stage error left [-18661. -11608.] rot centre 4.272 | pictures 0 [] {'weakest_match': None, 'last_match': None, 'focus_series_run': True, 'focus_rel_um': 16.25, 'focus_ratio': 0.928, 'beam_tilt_mrad': [[0.46, -0.05, 52]], 'exposure_factor': 6.03, 'intensity': 0.76, 'final_evenness': 0.968, 'seconds_locate': 258.0, 'seconds_back': 258.0}
+before {'beamShift': 0.726, 'c2Aperture': 0, 'c2Stig': 0.415, 'gunTilt': 0.031, 'eucentricZ_um': -16.628, 'rotationCentre_mrad': 4.272, 'objApertureOffset_mrad': None, 'projector': 0, 'objStig_nm': 1.646, 'defocus_nm': -16630.573, 'scherzer_nm': -60.708, 'gunShift': 0.015, 'pivotX': 0.059, 'pivotY': 0.058, 'comaFree_mrad': 4.272, 'diffStig': 0.014, 'saAperture_um': None, 'seed': 104, 'threefoldAstig_nm': 285.358, 'voltageCentre_mrad': 4.258, 'level': 'slight', 'c2LensOffAxis_um': None, 'intensityWalk_nm': 2000, 'htDrift_ppm': 0.023, 'htDefocus_nm': 0.03, 'gunDrift': 0.002} stage z um -16.63 a deg 0.000
+start 103 1595 s False {'true': 40, 'found': 0, 'matched': 0, 'f1': 0.0} ERROR corner None after walk [-19.9, 4.4] end None | particles need shift by None stage error left [-16566.   9393.] rot centre 4.272 | pictures 0 [] {'weakest_match': None, 'last_match': None, 'focus_series_run': True, 'focus_rel_um': 16.0, 'focus_ratio': 1.0, 'beam_tilt_mrad': [[-1.55, 12.32, 4]], 'exposure_factor': 1.0, 'intensity': 0.76, 'final_evenness': 0.969, 'seconds_locate': 1474.6, 'seconds_back': 1474.7}
+before {'beamShift': 0.726, 'c2Aperture': 0, 'c2Stig': 0.415, 'gunTilt': 0.023, 'eucentricZ_um': -16.628, 'rotationCentre_mrad': 4.272, 'objApertureOffset_mrad': None, 'projector': 0, 'objStig_nm': 1.646, 'defocus_nm': -16630.368, 'scherzer_nm': -60.708, 'gunShift': 0.015, 'pivotX': 0.059, 'pivotY': 0.058, 'comaFree_mrad': 4.272, 'diffStig': 0.014, 'saAperture_um': None, 'seed': 104, 'threefoldAstig_nm': 285.358, 'voltageCentre_mrad': 4.258, 'level': 'slight', 'c2LensOffAxis_um': None, 'intensityWalk_nm': 2000, 'htDrift_ppm': 0.169, 'htDefocus_nm': 0.24, 'gunDrift': 0.016} stage z um -16.63 a deg 0.000
+Traceback (most recent call last):
+  File "runs/scratch/fp/find_particles.py", line 721, in run
+    place = locate(m, steps)
+            ^^^^^^^^^^^^^^^^
+  File "runs/scratch/order4.py", line 18, in loc
+    t=time.time(); r=L0(m_,log); E["corner"]=None if r is None else np.round(r[0]-TV(),1).tolist(); E["t"]=round(time.time()-t); return r
+                     ^^^^^^^^^^
+  File "runs/scratch/fp/find_particles.py", line 343, in locate
+    seen = find_corner(m)
+           ^^^^^^^^^^^^^^
+  File "runs/scratch/fp/find_particles.py", line 246, in find_corner
+    move(m, np.clip(d, -3600, 3600))
+  File "runs/scratch/fp/find_particles.py", line 192, in move
+    p = m.specimen.stage.position
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./.pixi/envs/default/lib/python3.12/site-packages/autoscript_tem_microscope_client/tem_microscope/specimen/_stage.py", line 175, in position
+    call_response = self.__application_client._perform_call(call_request)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./.pixi/envs/default/lib/python3.12/site-packages/autoscript_tem_microscope_client/tem_microscope_client.py", line 244, in _perform_call
+    call_response = self.__endpoint.perform_call(call_request)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./.pixi/envs/default/lib/python3.12/site-packages/autoscript_core/orc/engines.py", line 206, in perform_call
+    raise api_exception
+autoscript_core.common.ApiException: Digital twin page is not connected. Open tem-alignment-twin.html in a browser on this computer; it connects to the server automatically.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "runs/scratch/order4.py", line 24, in <module>
+    p=m.specimen.stage.position; r0=np.array([p.x,p.y])*1e9; t=time.time(); res=F.run(m,**par); t=time.time()-t
+                                                                                ^^^^^^^^^^^^^^
+  File "runs/scratch/fp/find_particles.py", line 781, in run
+    m.optics.magnification.value = mag0
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./.pixi/envs/default/lib/python3.12/site-packages/autoscript_tem_microscope_client/tem_microscope/optics/_magnification.py", line 76, in value
+    self.__application_client._perform_call(call_request)
+  File "./.pixi/envs/default/lib/python3.12/site-packages/autoscript_tem_microscope_client/tem_microscope_client.py", line 244, in _perform_call
+    call_response = self.__endpoint.perform_call(call_request)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./.pixi/envs/default/lib/python3.12/site-packages/autoscript_core/orc/engines.py", line 206, in perform_call
+    raise api_exception
+autoscript_core.common.ApiException: Digital twin page is not connected. Open tem-alignment-twin.html in a browser on this computer; it connects to the server automatically.

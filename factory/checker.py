@@ -38,7 +38,7 @@ def check(source: str) -> list[str]:
 
 
 if __name__ == "__main__":
-    problems = {f: check(open(f).read()) for f in sys.argv[1:]}
+    problems = {f: check(open(f, encoding="utf-8").read()) for f in sys.argv[1:]}
     for f, p in problems.items():
         print(f, "ok" if not p else p)
     sys.exit(any(problems.values()))

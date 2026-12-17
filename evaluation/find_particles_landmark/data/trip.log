@@ -1,0 +1,73 @@
+   look 0 true [42225. 42840.] dark 0.42 move 200.0 -600.0
+   picture 1 misfit 1.557 error None size None tracking [0. 0.]
+   picture 2 misfit 0.039 error [165.5 -21.5] size [476. 200.] tracking [-0.2 -0.5]
+   picture 3 misfit 0.053 error [40.5 -0.7] size [188. 120.] tracking [-0.5  0.3]
+   picture 4 misfit 0.165 error [21.2 -8.9] size [60. 44.] tracking [1.4 0.2]
+   picture 5 misfit 0.085 error [17.7  0.8] size [48. 16.] tracking [1.5 0.8]
+   picture 6 misfit 0.057 error [17.6  3. ] size [48. 12.] tracking [ 0.2 -1.1]
+   picture 7 misfit 0.152 error [17.6  3. ] size [48. 12.] tracking [ 0.4 -1.1]
+   picture 8 misfit 0.209 error [17.6  3. ] size [48. 12.] tracking [ 0.1 -1.6]
+   picture 9 misfit 0.304 error [17.6  3. ] size [48. 12.] tracking [ 0.4 -2.7]
+   picture 10 misfit 0.187 error [17.6  3. ] size [48. 12.] tracking [-1.1 -2.1]
+   picture 11 misfit 0.089 error [6.7 4.2] size [12.  8.] tracking [-0.4 -2.7]
+start 5 | at the corner: error    6.3    1.5 nm, 11 pictures 68 s (jump 1, look 5, fitting 4) | back: error    6.6    3.4 nm, off target -141 -177, weakest match 85, 22 pictures 128 s
+   look 0 true [39785. 41655.] dark 0.05 move 3500.0 3500.0
+   look 1 true [43969. 45321.] dark 0.86 move -2700.0 -3800.0
+   look 2 true [42262. 41171.] dark 0.22 move 200.0 3500.0
+   look 3 true [42461. 44362.] dark 0.68 move -800.0 -2200.0
+   look 4 true [41712. 42200.] dark 0.32 move 300.0 -100.0
+   picture 1 misfit 0.940 error None size None tracking [0. 0.]
+   picture 2 misfit 0.940 error None size None tracking [0.3 0.1]
+   picture 3 misfit 0.046 error [-91.7 -88.5] size [428. 548.] tracking [0.4 0.4]
+   picture 4 misfit 0.222 error [ -70.6 -129.3] size [368. 404.] tracking [0.1 1.1]
+   picture 5 misfit 0.632 error [ -72.3 -141.9] size [368. 404.] tracking [-1.1  0.3]
+   picture 6 misfit 0.043 error [ -0.5 -54.5] size [120. 144.] tracking [-0.4  0.8]
+   picture 7 misfit 0.048 error [ 15.7 -24.7] size [72. 60.] tracking [-0.2  2.3]
+   picture 8 misfit 0.048 error [ 16.8 -18.7] size [72. 56.] tracking [0.3 2.2]
+   picture 9 misfit 0.076 error [ 5.1 -9.5] size [40. 32.] tracking [1.6 3.4]
+   picture 10 misfit 0.060 error [ 5.1 -9.5] size [40. 32.] tracking [2.  5.2]
+   picture 11 misfit 0.043 error [-0.1 -3.9] size [40. 16.] tracking [2.  4.1]
+   picture 12 misfit 0.045 error [ 5.1 -7.1] size [32.  8.] tracking [2.  4.6]
+   picture 13 misfit 0.042 error [-0.4 -6.1] size [24.  8.] tracking [2.5 6. ]
+   picture 14 misfit 0.036 error [-0.4 -6.1] size [24.  8.] tracking [2.  3.7]
+start 2 | at the corner: error    1.6   -0.7 nm, 19 pictures 127 s (jump 1, look 32, fitting 8) | back: error   -0.0    4.1 nm, off target   17 -137, weakest match 76, 30 pictures 180 s
+   look 0 true [44550. 42383.] dark 0.66 move -1900.0 -600.0
+   look 1 true [42843. 41914.] dark 0.37 move 200.0 200.0
+   picture 1 misfit 1.380 error None size None tracking [0. 0.]
+   picture 2 misfit 0.652 error None size None tracking [0.5 0.1]
+   picture 3 misfit 0.038 error [-170.5  181.6] size [432. 592.] tracking [0.6 0.1]
+   picture 4 misfit 0.038 error [-39.   67.8] size [ 88. 188.] tracking [ 1.2 -1.3]
+   picture 5 misfit 0.037 error [-17.7  56.2] size [ 44. 172.] tracking [ 2.  -2.1]
+   picture 6 misfit 0.136 error [-16.5  45.4] size [ 44. 144.] tracking [ 3.2 -0.8]
+   picture 7 misfit 0.041 error [-11.9  14.2] size [44. 80.] tracking [ 2.5 -1.7]
+   picture 8 misfit 0.040 error [-13.1  17.4] size [44. 64.] tracking [ 3.1 -2.2]
+   picture 9 misfit 0.034 error [ 2.2 -1.5] size [ 8. 40.] tracking [ 1.8 -1.9]
+   picture 10 misfit 0.047 error [ 2.2 -3.4] size [ 8. 36.] tracking [ 4.1 -1.5]
+   picture 11 misfit 0.044 error [ 2.  -0.8] size [ 8. 32.] tracking [ 3.2 -2. ]
+   picture 12 misfit 0.045 error [1.7 4.9] size [4. 8.] tracking [ 2.5 -3.9]
+start 6 | at the corner: error    4.2    1.0 nm, 13 pictures 74 s (jump 1, look 9, fitting 6) | back: error    9.8    3.7 nm, off target   40  -19, weakest match 114, 24 pictures 126 s
+   look 0 true [46032. 36777.] dark 0.60 move -3000.0 3500.0
+   look 1 true [42514. 41202.] dark 0.25 move 200.0 3500.0
+   look 2 true [42663. 45007.] dark 0.78 move -1800.0 -3000.0
+   look 3 true [40813. 41829.] dark 0.16 move 3500.0 600.0
+   look 4 true [44397. 42305.] dark 0.68 move -2400.0 -800.0
+   look 5 true [41796. 41431.] dark 0.20 move 3500.0 3500.0
+   look 7 true [42719. 41345.] dark 0.32 move 0.0 3500.0
+   look 8 true [42718. 44257.] dark 0.68 move -1000.0 -2100.0
+   look 9 true [41720. 42715.] dark 0.40 move 100.0 -300.0
+   picture 1 misfit 0.716 error None size None tracking [0. 0.]
+   picture 2 misfit 0.039 error [ 4.  55.9] size [244. 244.] tracking [0.4 0.3]
+   picture 3 misfit 0.730 error [-30.   20.9] size [188. 204.] tracking [-0.7  1.2]
+   picture 4 misfit 0.463 error [ -8.6 -18.5] size [152.  88.] tracking [-1.2  1.5]
+   picture 5 misfit 0.663 error [-15.4 -18.4] size [152.  88.] tracking [-0.   1.3]
+   picture 6 misfit 0.661 error [-15.4 -18.4] size [152.  88.] tracking [0.6 1. ]
+   picture 7 misfit 0.554 error [-35.3 -11.3] size [104.  72.] tracking [-1.3  0.5]
+   picture 8 misfit 0.458 error [-35.3 -11.3] size [104.  72.] tracking [ 1.2 -0.7]
+   picture 9 misfit 0.578 error [-35.3 -11.3] size [104.  72.] tracking [-0.3 -1.2]
+   picture 10 misfit 0.617 error [-35.3 -11.3] size [104.  72.] tracking [-1.1 -0.2]
+   picture 11 misfit 0.040 error [ -4.9 -14.9] size [56. 60.] tracking [0.3 0.3]
+   picture 12 misfit 0.516 error [ -4.9 -14.9] size [56. 60.] tracking [-0.2  1.1]
+   picture 13 misfit 0.622 error [ -4.9 -14.9] size [56. 60.] tracking [1.5 0.4]
+   picture 14 misfit 0.532 error [ -4.9 -14.9] size [56. 60.] tracking [-0.3  3. ]
+start 3 | at the corner: error   -4.4  -14.6 nm, 24 pictures 129 s (jump 1, look 43, fitting 5) | back: error   -1.7  -13.7 nm, off target  -19  -13, weakest match 93, 36 pictures 188 s
+mean [ 3.7 -0.6] sd [4.7 7.6]

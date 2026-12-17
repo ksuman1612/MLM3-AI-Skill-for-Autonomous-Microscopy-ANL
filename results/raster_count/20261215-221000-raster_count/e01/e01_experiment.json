@@ -1,0 +1,244 @@
+{
+ "rate": 0.0,
+ "mean_seconds": 0.1,
+ "score": 0.0,
+ "load_error": null,
+ "runs": [
+  {
+   "seed": 1,
+   "ok": false,
+   "seconds": 0.06,
+   "params": {
+    "region_nm": [
+     -2423.361549121465,
+     794.5977885489755,
+     -423.36154912146503,
+     2794.5977885489756
+    ]
+   },
+   "start": {
+    "beamShift": 0.03081746007315815,
+    "defocus_nm": 0.007867769944657476
+   },
+   "check": {
+    "true": 223,
+    "count": -1,
+    "relative_error": 1.0044843049327354
+   },
+   "returned": {},
+   "error": "Traceback (most recent call last):\n  File \"./factory/evaluate.py\", line 116, in run\n    out = mod.run(m, **params)\n          ^^^^^^^^^^^^^^^^^^^^\n  File \"./runs/factory/20261215-221000-raster_count/e01/raster_count.py\", line 91, in run\n    out[\"stage_nm\"] = [round(1e9 * p.x, 1), round(1e9 * p.y, 1), round(1e9 * p.z, 1), round(p.a, 4), round(p.b, 4)]\n                                                                                                     ^^^^^^^^^^^^^\nTypeError: type NoneType doesn't define __round__ method\n",
+   "images": [],
+   "particles": {
+    "centre_nm": [
+     -1423,
+     1795
+    ],
+    "true_count": 223,
+    "nearest_to_centre [x, y, equivalent diameter, aspect]": [
+     [
+      -1187,
+      1929,
+      7.1,
+      1.0
+     ],
+     [
+      -1402,
+      2081,
+      6.7,
+      1.0
+     ],
+     [
+      -1378,
+      2123,
+      12.7,
+      1.0
+     ],
+     [
+      -1216,
+      2067,
+      3.1,
+      1.0
+     ],
+     [
+      -1452,
+      2172,
+      5.3,
+      1.0
+     ],
+     [
+      -1084,
+      1601,
+      9.6,
+      1.0
+     ],
+     [
+      -1085,
+      1557,
+      12.2,
+      1.0
+     ],
+     [
+      -1019,
+      1940,
+      8.2,
+      1.0
+     ],
+     [
+      -1345,
+      1359,
+      6.0,
+      1.0
+     ],
+     [
+      -1799,
+      2055,
+      6.1,
+      1.0
+     ],
+     [
+      -1626,
+      2208,
+      5.8,
+      1.0
+     ],
+     [
+      -1171,
+      1408,
+      6.6,
+      1.0
+     ],
+     [
+      -1879,
+      1917,
+      14.8,
+      1.0
+     ],
+     [
+      -1529,
+      1326,
+      10.3,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "seed": 2,
+   "ok": false,
+   "seconds": 0.14,
+   "params": {
+    "region_nm": [
+     256.9029623771213,
+     -2632.3362314596125,
+     2256.902962377121,
+     -632.3362314596125
+    ]
+   },
+   "start": {
+    "beamShift": 0.03081746007315815,
+    "defocus_nm": 0.01511978274125669
+   },
+   "check": {
+    "true": 210,
+    "count": -1,
+    "relative_error": 1.0047619047619047
+   },
+   "returned": {},
+   "error": "Traceback (most recent call last):\n  File \"./factory/evaluate.py\", line 116, in run\n    out = mod.run(m, **params)\n          ^^^^^^^^^^^^^^^^^^^^\n  File \"./runs/factory/20261215-221000-raster_count/e01/raster_count.py\", line 91, in run\n    out[\"stage_nm\"] = [round(1e9 * p.x, 1), round(1e9 * p.y, 1), round(1e9 * p.z, 1), round(p.a, 4), round(p.b, 4)]\n                                                                                                     ^^^^^^^^^^^^^\nTypeError: type NoneType doesn't define __round__ method\n",
+   "images": [],
+   "particles": {
+    "centre_nm": [
+     1257,
+     -1632
+    ],
+    "true_count": 210,
+    "nearest_to_centre [x, y, equivalent diameter, aspect]": [
+     [
+      1206,
+      -1604,
+      10.3,
+      1.0
+     ],
+     [
+      1290,
+      -1551,
+      7.5,
+      1.0
+     ],
+     [
+      1352,
+      -1655,
+      4.6,
+      1.0
+     ],
+     [
+      1144,
+      -1610,
+      9.1,
+      1.0
+     ],
+     [
+      1136,
+      -1539,
+      10.0,
+      1.0
+     ],
+     [
+      1060,
+      -1654,
+      8.8,
+      1.0
+     ],
+     [
+      1512,
+      -1622,
+      6.0,
+      1.0
+     ],
+     [
+      1086,
+      -1851,
+      16.2,
+      1.0
+     ],
+     [
+      1489,
+      -1461,
+      14.3,
+      1.0
+     ],
+     [
+      1073,
+      -1871,
+      12.6,
+      1.0
+     ],
+     [
+      1191,
+      -1331,
+      6.0,
+      1.0
+     ],
+     [
+      1067,
+      -1386,
+      7.0,
+      1.0
+     ],
+     [
+      1216,
+      -1943,
+      4.9,
+      1.0
+     ],
+     [
+      1571,
+      -1662,
+      7.2,
+      1.0
+     ]
+    ]
+   }
+  }
+ ]
+}

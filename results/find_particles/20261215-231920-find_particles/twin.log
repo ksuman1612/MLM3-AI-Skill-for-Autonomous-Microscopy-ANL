@@ -1,0 +1,69 @@
+00:02:30 tem_twin: Settings: ./external/EDMORE/vendor/talos-twin/twin_settings.yaml
+00:02:30 tem_twin: Instrument: Titan 300 (3217) · modes tem_imaging, tem_diffraction, stem, eds · 300 kV
+00:02:30 tem_twin: Column from NeXus titan_3217_tem.yaml + profile (apertures_um, cs_mm): c2 aperture 50/70/100/150 um; objective aperture 10/20/40 um; sa aperture 10/40/100/200 um; camera 4096 px x 14 um; stage x -1000 um..1000 um, y -1000 um..1000 um, z -375 um..375 um, a -70 deg..70 deg, b -30 deg..30 deg; Cs 1.3 mm; Cc 1.4 mm; energy spread 0.8 eV FWHM
+00:02:30 tem_twin.link: Waiting for the twin page on ws://127.0.0.1:8530
+00:02:30 tem_twin.orc: AutoScript twin server listening on 127.0.0.1:7530
+00:02:30 tem_twin: AutoScript calls: 244 act on the twin, 7 report 'not modelled', 144 answered from a typed state store
+00:02:30 tem_twin: Twin running headless
+00:02:32 tem_twin.link: Twin page connected
+00:02:32 tem_twin: Start-up high tension 200 kV: Titan 300 (3217) offers [300] kV; 300 kV used
+00:02:32 tem_twin.orc: Client connected from 127.0.0.1:54950
+00:02:33 tem_twin.orc: Client 127.0.0.1:54950 disconnected
+00:02:33 tem_twin: Calibrated to talos_f200x_calibration: field per step; image rotation per step; image shift moves the picture; stage-Z walk; condenser; crossover at intensity 0.4786; aligned column (residual 0.05); C2 150 µm
+00:02:33 tem_twin: Column stability slight (drift only; the calibrated misalignment stays)
+00:02:33 tem_twin: Twin ready at 300 kV: column valves closed, beam off. Insert the specimen holder (Specimen tab), wait for the column vacuum (Column tab: Ready), open the column valves, beam on.
+00:02:34 tem_twin.orc: Client connected from 127.0.0.1:54975
+00:02:36 tem_twin.multiscale: multiscale specimen active: composite powder: MgO cubes + Au spheres + ZnO rods on holey carbon
+00:02:37 tem_twin.handlers: fluorescent screen lifted for the BM-Ceta acquisition
+00:03:03 tem_twin.orc: Client connected from 127.0.0.1:55383
+00:03:03 tem_twin.multiscale: multiscale specimen active: composite powder: MgO cubes + Au spheres + ZnO rods on holey carbon
+00:03:21 tem_twin.orc: Client connected from 127.0.0.1:55673
+00:03:21 tem_twin.multiscale: multiscale specimen active: composite powder: MgO cubes + Au spheres + ZnO rods on holey carbon
+00:03:45 tem_twin.orc: Client connected from 127.0.0.1:55993
+00:03:45 tem_twin.multiscale: multiscale specimen active: composite powder: MgO cubes + Au spheres + ZnO rods on holey carbon
+00:04:05 tem_twin.orc: Client connected from 127.0.0.1:56272
+00:04:05 tem_twin.multiscale: multiscale specimen active: composite powder: MgO cubes + Au spheres + ZnO rods on holey carbon
+00:04:24 tem_twin.orc: Client connected from 127.0.0.1:56515
+00:04:24 tem_twin.multiscale: multiscale specimen active: composite powder: MgO cubes + Au spheres + ZnO rods on holey carbon
+00:04:52 tem_twin.orc: Client connected from 127.0.0.1:56882
+00:04:52 tem_twin.multiscale: multiscale specimen active: composite powder: MgO cubes + Au spheres + ZnO rods on holey carbon
+00:05:17 tem_twin.orc: Client connected from 127.0.0.1:57220
+00:05:17 tem_twin.multiscale: multiscale specimen active: composite powder: MgO cubes + Au spheres + ZnO rods on holey carbon
+00:05:35 tem_twin.orc: Client connected from 127.0.0.1:57461
+00:05:35 tem_twin.multiscale: multiscale specimen active: composite powder: MgO cubes + Au spheres + ZnO rods on holey carbon
+00:05:53 tem_twin.orc: Client connected from 127.0.0.1:57700
+00:05:53 tem_twin.multiscale: multiscale specimen active: composite powder: MgO cubes + Au spheres + ZnO rods on holey carbon
+00:06:14 tem_twin.orc: Client connected from 127.0.0.1:57956
+00:06:14 tem_twin.multiscale: multiscale specimen active: composite powder: MgO cubes + Au spheres + ZnO rods on holey carbon
+00:06:42 tem_twin.orc: Client connected from 127.0.0.1:58320
+00:06:42 tem_twin.multiscale: multiscale specimen active: composite powder: MgO cubes + Au spheres + ZnO rods on holey carbon
+00:07:02 tem_twin.orc: Client connected from 127.0.0.1:58586
+00:07:03 tem_twin.multiscale: multiscale specimen active: composite powder: MgO cubes + Au spheres + ZnO rods on holey carbon
+00:07:24 tem_twin.orc: Client connected from 127.0.0.1:58870
+00:07:24 tem_twin.multiscale: multiscale specimen active: composite powder: MgO cubes + Au spheres + ZnO rods on holey carbon
+00:07:47 tem_twin.orc: Client connected from 127.0.0.1:59155
+00:07:47 tem_twin.multiscale: multiscale specimen active: composite powder: MgO cubes + Au spheres + ZnO rods on holey carbon
+00:08:06 tem_twin.orc: Client connected from 127.0.0.1:59398
+00:08:06 tem_twin.multiscale: multiscale specimen active: composite powder: MgO cubes + Au spheres + ZnO rods on holey carbon
+00:08:24 tem_twin.orc: Client connected from 127.0.0.1:59624
+00:08:24 tem_twin.multiscale: multiscale specimen active: composite powder: MgO cubes + Au spheres + ZnO rods on holey carbon
+00:08:46 tem_twin.orc: Client connected from 127.0.0.1:59893
+00:08:46 tem_twin.multiscale: multiscale specimen active: composite powder: MgO cubes + Au spheres + ZnO rods on holey carbon
+00:09:05 tem_twin.orc: Client connected from 127.0.0.1:60155
+00:09:05 tem_twin.multiscale: multiscale specimen active: composite powder: MgO cubes + Au spheres + ZnO rods on holey carbon
+00:09:29 tem_twin.orc: Client connected from 127.0.0.1:60449
+00:09:29 tem_twin.multiscale: multiscale specimen active: composite powder: MgO cubes + Au spheres + ZnO rods on holey carbon
+00:09:53 tem_twin.orc: Client 127.0.0.1:57700 disconnected
+00:09:53 tem_twin.orc: Client 127.0.0.1:59624 disconnected
+00:09:53 tem_twin.orc: Client 127.0.0.1:58870 disconnected
+00:09:53 tem_twin.orc: Client 127.0.0.1:58586 disconnected
+00:09:53 tem_twin.orc: Client 127.0.0.1:60449 disconnected
+00:09:53 tem_twin.orc: Client 127.0.0.1:57461 disconnected
+00:09:53 tem_twin.orc: Client 127.0.0.1:60155 disconnected
+00:09:53 tem_twin.orc: Client 127.0.0.1:56515 disconnected
+00:09:53 tem_twin.orc: Client 127.0.0.1:58320 disconnected
+00:09:53 tem_twin.orc: Client 127.0.0.1:55993 disconnected
+00:09:53 tem_twin.orc: Client 127.0.0.1:56882 disconnected
+00:09:53 tem_twin.orc: Client 127.0.0.1:56272 disconnected
+00:09:53 tem_twin.orc: Client 127.0.0.1:55673 disconnected
+00:09:53 tem_twin.orc: Client 127.0.0.1:55383 disconnected

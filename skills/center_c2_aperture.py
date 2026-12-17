@@ -1,9 +1,9 @@
 SKILL = {"name": "center_c2_aperture", "task": "center_c2_aperture", "instrument": "TEM",
          "description": "Measure the C2 aperture position where the beam centre does not move with intensity, "
-                        "then go to the calibrated aperture centre, a fixed offset from that null. "
+                        "then go there, with a small calibrated correction for the width of the image pair. "
                         "Centres the beam and corrects condenser astigmatism on the way, and confirms "
                         "the final position with a second pair of images.",
-         "parameters": {"offset_wide_um": [4.712, 3.347], "offset_narrow_um": [4.575, 3.429]}}
+         "parameters": {"offset_wide_um": [0.137, -0.082], "offset_narrow_um": [0.0, 0.0]}}
 
 import time
 import numpy as np
@@ -16,8 +16,10 @@ from autoscript_tem_microscope_client.structures import Point
 # Instrument calibration, NOT measured by this skill: aperture centre minus apparent wobble null (um).
 # Obtained by trilateration on training starts. The apparent null differs slightly between the wide
 # first pair (beam radius about 2.2 um) and the narrow confirming pair (about 1.1 um).
-OFFSET_WIDE_UM = (4.712, 3.347)
-OFFSET_NARROW_UM = (4.575, 3.429)
+OFFSET_WIDE_UM = (0.137, -0.082)
+OFFSET_NARROW_UM = (0.0, 0.0)
+# Changed by hand on 17 December 2026: both offsets lost (4.575, 3.429), the lens-axis offset that the organizers removed from
+# the start of this task. What is left is the difference between the two pairs.
 # Largest residual accepted at the final position (um).
 ACCEPT_UM = 0.18
 

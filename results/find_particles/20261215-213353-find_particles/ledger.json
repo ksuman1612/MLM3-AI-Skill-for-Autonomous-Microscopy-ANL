@@ -1,0 +1,97 @@
+{
+ "task": "find_particles",
+ "model": "opus",
+ "llm_calls": [
+  {
+   "seconds": 40.0,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 2487,
+   "output_tokens": 4551,
+   "list_price_usd": 0.10468359999999999
+  },
+  {
+   "seconds": 56.0,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 17879,
+   "output_tokens": 6035,
+   "list_price_usd": 0.2574996
+  },
+  {
+   "seconds": 182.4,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 32948,
+   "output_tokens": 18763,
+   "list_price_usd": 0.6326115999999999
+  },
+  {
+   "seconds": 332.1,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 50035,
+   "output_tokens": 32907,
+   "list_price_usd": 1.0521876
+  },
+  {
+   "seconds": 349.3,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 62953,
+   "output_tokens": 35453,
+   "list_price_usd": 1.2064516
+  },
+  {
+   "seconds": 267.2,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 72854,
+   "output_tokens": 28626,
+   "list_price_usd": 1.1491196000000001
+  }
+ ],
+ "twin_seconds": 1652.5266153812408,
+ "versions": [
+  {
+   "version": "v04",
+   "problems": [],
+   "train": 0.0
+  },
+  {
+   "version": "v05",
+   "problems": [],
+   "train": 0.0
+  },
+  {
+   "version": "v06",
+   "problems": [],
+   "train": 0.0
+  }
+ ],
+ "prompts": {
+  "id": "7e8b022c",
+  "folder": "prompts"
+ },
+ "experiments": [
+  {
+   "experiment": "e01",
+   "problems": []
+  },
+  {
+   "experiment": "e02",
+   "problems": []
+  },
+  {
+   "experiment": "e03",
+   "problems": []
+  }
+ ],
+ "chosen": "v04"
+}

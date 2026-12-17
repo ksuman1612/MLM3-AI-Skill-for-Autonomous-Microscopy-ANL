@@ -46,6 +46,10 @@ def evidence(res, failures=3, passes=1, chars=700):
                                                                    json.dumps(r["returned"], default=str)[:chars]))
         if r["error"]:
             out.append("error:\n" + r["error"][-900:])
+        if r.get("params"):
+            out.append("parameters: " + json.dumps(r["params"]))
+        if r.get("particles"):
+            out.append("true particles (the skill cannot see them): " + json.dumps(r["particles"]))
         out.append("images in order (true values from the twin, which the skill cannot see):")
         out += ["  " + json.dumps(i) for i in r["images"][:30]]
     return "\n".join(out)
@@ -59,14 +63,14 @@ def closeness(res, key):
 
 class Factory:
     def __init__(self, task, calls, model, port, experiments=0, prompts=PROMPTS, exam=True):
-        self.task = yaml.safe_load((ROOT / "tasks" / (task + ".yaml")).read_text())
+        self.task = yaml.safe_load((ROOT / "tasks" / (task + ".yaml")).read_text(encoding="utf-8"))
         self.calls, self.model, self.port = calls, model, port
         self.dir = ROOT / "runs" / "factory" / (time.strftime("%Y%m%d-%H%M%S-") + task)
         self.dir.mkdir(parents=True)
         self.ledger = {"task": task, "model": model, "llm_calls": [], "twin_seconds": 0.0, "versions": []}
         self.experiments, self.prompts, self.exam = experiments, Path(prompts), exam
-        self.system = (self.prompts / "system.md").read_text()
-        texts = [(self.prompts / n).read_text() for n in ("system.md", "api.md")]
+        self.system = (self.prompts / "system.md").read_text(encoding="utf-8")
+        texts = [(self.prompts / n).read_text(encoding="utf-8") for n in ("system.md", "api.md")]
         self.ledger["prompts"] = {"id": hashlib.sha1("\0".join(texts).encode()).hexdigest()[:8], "folder": self.prompts.name}
         self.ledger["experiments"] = []
         shutil.copytree(self.prompts, self.dir / "prompts", ignore=shutil.ignore_patterns(".*"))   # which prompt made which skill
@@ -76,13 +80,13 @@ class Factory:
         print(time.strftime("%H:%M:%S"), *a, flush=True)
 
     def save(self):
-        (self.dir / "ledger.json").write_text(json.dumps(self.ledger, indent=1, default=str))
+        (self.dir / "ledger.json").write_text(json.dumps(self.ledger, indent=1, default=str), encoding="utf-8")
 
     def ask(self, prompt):
         n = len(self.ledger["llm_calls"]) + 1
-        (self.dir / ("call%02d_prompt.md" % n)).write_text(prompt)
+        (self.dir / ("call%02d_prompt.md" % n)).write_text(prompt, encoding="utf-8")
         r = llm.claude(self.system, prompt, self.model)
-        (self.dir / ("call%02d_reply.md" % n)).write_text(r["text"])
+        (self.dir / ("call%02d_reply.md" % n)).write_text(r["text"], encoding="utf-8")
         self.ledger["llm_calls"].append({k: v for k, v in r.items() if k != "text"})
         self.save()
         blocks = re.findall(r"```(python|experiment)\n(.*?)```", r["text"], re.S)
@@ -101,7 +105,7 @@ class Factory:
         name = "e%02d" % len(self.ledger["llm_calls"])
         path = self.dir / name / (self.task["name"] + ".py")
         path.parent.mkdir()
-        path.write_text(code)
+        path.write_text(code, encoding="utf-8")
         problems = checker.check(code)
         self.ledger["experiments"].append({"experiment": name, "problems": problems})
         if problems:
@@ -118,20 +122,20 @@ class Factory:
         with twin.fresh(self.port, self.dir / "twin.log"):
             arg = dict(path=str(path), task=self.task["name"], seeds=seeds, port=self.port, limit=self.task["time_limit_s"],
                        names=self.task["trace_metrics"], out=str(out))
-            p = subprocess.run([sys.executable, "-m", "factory.evaluate", json.dumps(arg)], cwd=ROOT, capture_output=True, text=True,
+            p = subprocess.run([sys.executable, "-m", "factory.evaluate", json.dumps(arg)], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace",
                                timeout=len(seeds) * (self.task["time_limit_s"] + 60) + 120)
         self.ledger["twin_seconds"] += time.time() - t
         if p.returncode:
             raise RuntimeError("evaluation harness failed: " + p.stderr[-1500:])
-        res = json.loads(out.read_text())
+        res = json.loads(out.read_text(encoding="utf-8"))
         self.say("  %s on %s: pass %.2f, %.1f s, score %.3f" % (path.parent.name, label, res["rate"], res["mean_seconds"], res["score"]))
         return res
 
     def build(self, start=None):
         t, best, feedback, stale, notes = self.task, None, None, 0, ""
         base = "# Task\n%s\n\n%s\n# Score\nsuccess rate / (1 + mean run time / 300 s), on seeds you have not seen.\n" % (
-            yaml.safe_dump({k: t[k] for k in ("name", "goal", "success", "parameters", "time_limit_s")}, sort_keys=False, width=110),
-            (self.prompts / "api.md").read_text())
+            yaml.safe_dump({k: t[k] for k in ("name", "goal", "success", "parameters", "time_limit_s", "starting_settings") if k in t}, sort_keys=False, width=110),
+            (self.prompts / "api.md").read_text(encoding="utf-8"))
         while len(self.ledger["llm_calls"]) < self.calls:
             if start:
                 code = start
@@ -144,7 +148,7 @@ class Factory:
             v, start = "v%02d" % len(self.ledger["llm_calls"]), None   # v00: a given skill, tested before the LLM sees it
             path = self.dir / v / (t["name"] + ".py")
             path.parent.mkdir()
-            path.write_text(code)
+            path.write_text(code, encoding="utf-8")
             rec = {"version": v, "problems": checker.check(code)}
             self.ledger["versions"].append(rec)
             if rec["problems"]:
@@ -180,7 +184,7 @@ class Factory:
                     best[1].parent.name, best[2], best[3][:3000])
             feedback += "\nFind the cause of the failures in the evidence, then write the repaired complete file."
         self.ledger["chosen"] = best[1].parent.name
-        if best[0][0] >= 0 and self.exam:
+        if best[0][0] >= 1 and self.exam:                          # an exam of a skill that fails its train seeds tells nothing
             exam = self.test(best[1], span(t["seeds"]["exam"]), "exam")
             self.ledger["exam"] = {k: exam[k] for k in ("rate", "mean_seconds", "score")}
             if "stress_exam" in t:
@@ -203,4 +207,5 @@ if __name__ == "__main__":
     ap.add_argument("--prompts", default=PROMPTS, help="folder with system.md and api.md")
     ap.add_argument("--start", help="skill file to improve instead of starting from nothing")
     a = ap.parse_args()
-    Factory(a.task, a.calls, a.model, a.port, a.experiments, a.prompts).build(Path(a.start).read_text() if a.start else None)
+    f = Factory(a.task, a.calls, a.model, a.port, a.experiments, a.prompts)
+    f.build(Path(a.start).read_text(encoding="utf-8") if a.start else None)

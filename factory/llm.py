@@ -1,5 +1,7 @@
 """The LLM behind the factory. One function, so another model (ALCF, API) can replace it."""
 import json
+import os
+import shutil
 import subprocess
 import tempfile
 import time
@@ -7,11 +9,19 @@ import time
 
 def claude(system: str, prompt: str, model: str = "opus") -> dict:
     """One isolated call of the Claude Code CLI: no tools, no settings, no project files, run in an empty folder."""
-    t = time.time()
-    with tempfile.TemporaryDirectory() as empty:
-        p = subprocess.run(["claude", "-p", "--model", model, "--system-prompt", system, "--tools", "", "--setting-sources", "",
+    t, exe = time.time(), shutil.which("claude")                      # which() also finds claude.cmd on Windows
+    if not exe:
+        raise RuntimeError("Claude Code is not installed or not on the PATH: https://claude.com/claude-code")
+    with tempfile.TemporaryDirectory() as empty, tempfile.TemporaryDirectory() as other:
+        say = ["--system-prompt", system]
+        if os.name == "nt":                                          # a Windows command line cannot carry a text of many lines
+            file = os.path.join(other, "system.md")
+            with open(file, "w", encoding="utf-8") as f:
+                f.write(system)
+            say = ["--system-prompt-file", file]
+        p = subprocess.run([exe, "-p", "--model", model, *say, "--tools", "", "--setting-sources", "",
                             "--strict-mcp-config", "--disable-slash-commands", "--no-session-persistence",
-                            "--output-format", "json"], input=prompt, capture_output=True, text=True, cwd=empty, timeout=1200)
+                            "--output-format", "json"], input=prompt, capture_output=True, text=True, encoding="utf-8", cwd=empty, timeout=1200)
     if p.returncode:
         raise RuntimeError("claude failed: " + (p.stderr or p.stdout)[-600:])
     r = json.loads(p.stdout)

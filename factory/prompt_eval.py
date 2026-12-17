@@ -52,5 +52,5 @@ if __name__ == "__main__":
                 f.build()
                 ledgers.append(f.ledger)
     else:
-        ledgers = [json.loads(f.read_text()) for f in sorted((loop.ROOT / "results").glob("*/*/ledger.json"))]
+        ledgers = [json.loads(f.read_text(encoding="utf-8")) for f in sorted((loop.ROOT / "results").glob("*/*/ledger.json"))]
     table([measure(d) for d in ledgers])

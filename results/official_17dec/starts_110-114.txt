@@ -1,0 +1,26 @@
+tem_autofocus        seed 110  ok    8.3 s  {"defocus_nm": -10.692328636046515}
+tem_autofocus        seed 111  ok    7.9 s  {"defocus_nm": -6.908908770835259}
+tem_autofocus        seed 112  ok    8.0 s  {"defocus_nm": -9.368783833216701}
+tem_autofocus        seed 113  ok    7.7 s  {"defocus_nm": -5.937445666666173}
+tem_autofocus        seed 114  ok    7.8 s  {"defocus_nm": -7.452464560916339}
+eucentric_height     seed 110  ok    8.4 s  {"start_um": -11.555352467880585, "end_um": -0.021314665632569785}
+eucentric_height     seed 111  ok    8.2 s  {"start_um": 9.92498654325027, "end_um": 0.02268310789578898}
+eucentric_height     seed 112  ok    8.7 s  {"start_um": -14.446021248819306, "end_um": -0.0007662044276131041}
+eucentric_height     seed 113  ok    8.5 s  {"start_um": -12.488111334736459, "end_um": 0.0011898985951894758}
+eucentric_height     seed 114  ok    7.5 s  {"start_um": -6.290606784168631, "end_um": 0.013192249482691487}
+center_c2_aperture   seed 110  ok    2.0 s  {"start": 0.4103079071245155, "end": 0.0005985054489931756}
+center_c2_aperture   seed 111  ok    1.1 s  {"start": 0.24303572065895424, "end": 0.0019903962661078967}
+center_c2_aperture   seed 112  ok    1.2 s  {"start": 0.3467483162204735, "end": 0.0006907879033626565}
+center_c2_aperture   seed 113  ok    1.1 s  {"start": 0.32820217962376774, "end": 0.0007242576441034665}
+center_c2_aperture   seed 114  ok    1.2 s  {"start": 0.40021081187296664, "end": 0.0013385948886847994}
+find_particles       seed 110  ok    8.2 s  {"true": 195, "found": 246, "matched": 168, "f1": 0.7619047619047619}
+find_particles       seed 111  ok    6.9 s  {"true": 34, "found": 28, "matched": 19, "f1": 0.6129032258064516}
+find_particles       seed 112  ok    27.2 s  {"true": 463, "found": 425, "matched": 405, "f1": 0.9121621621621622}
+find_particles       seed 113  ok    27.6 s  {"true": 36, "found": 28, "matched": 21, "f1": 0.6562499999999999}
+find_particles       seed 114  ok    6.8 s  {"true": 222, "found": 279, "matched": 188, "f1": 0.750499001996008}
+raster_count         seed 110  ok    12.7 s  {"true": 241, "count": 238, "relative_error": 0.012448132780082987}
+raster_count         seed 111  ok    10.6 s  {"true": 218, "count": 213, "relative_error": 0.022935779816513763}
+raster_count         seed 112  ok    12.7 s  {"true": 217, "count": 217, "relative_error": 0.0}
+raster_count         seed 113  ok    10.5 s  {"true": 240, "count": 234, "relative_error": 0.025}
+raster_count         seed 114  ok    11.7 s  {"true": 211, "count": 206, "relative_error": 0.023696682464454975}
+{"score": 0.9714085547878003, "tasks": {"tem_autofocus": {"score": 0.9742157563161655, "success_rate": 1.0, "mean_seconds": 7.94, "runs": [{"seed": 110, "ok": true, "seconds": 8.3, "error": null, "defocus_nm": -10.692328636046515}, {"seed": 111, "ok": true, "seconds": 7.9, "error": null, "defocus_nm": -6.908908770835259}, {"seed": 112, "ok": true, "seconds": 8.0, "error": null, "defocus_nm": -9.368783833216701}, {"seed": 113, "ok": true, "seconds": 7.7, "error": null, "defocus_nm": -5.937445666666173}, {"seed": 114, "ok": true, "seconds": 7.8, "error": null, "defocus_nm": -7.452464560916339}]}, "eucentric_height": {"score": 0.9732044378122363, "success_rate": 1.0, "mean_seconds": 8.26, "runs": [{"seed": 110, "ok": true, "seconds": 8.4, "error": null, "start_um": -11.555352467880585, "end_um": -0.021314665632569785}, {"seed": 111, "ok": true, "seconds": 8.2, "error": null, "start_um": 9.92498654325027, "end_um": 0.02268310789578898}, {"seed": 112, "ok": true, "seconds": 8.7, "error": null, "start_um": -14.446021248819306, "end_um": -0.0007662044276131041}, {"seed": 113, "ok": true, "seconds": 8.5, "error": null, "start_um": -12.488111334736459, "end_um": 0.0011898985951894758}, {"seed": 114, "ok": true, "seconds": 7.5, "error": null, "start_um": -6.290606784168631, "end_um": 0.013192249482691487}]}, "center_c2_aperture": {"score": 0.9956192751891677, "success_rate": 1.0, "mean_seconds": 1.32, "runs": [{"seed": 110, "ok": true, "seconds": 2.0, "error": null, "start": 0.41030790

@@ -1,0 +1,67 @@
+{
+ "task": "eucentric_height",
+ "model": "opus",
+ "llm_calls": [
+  {
+   "seconds": 40.1,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 2383,
+   "output_tokens": 4605,
+   "list_price_usd": 0.10493159999999997
+  },
+  {
+   "seconds": 147.8,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 16498,
+   "output_tokens": 14863,
+   "list_price_usd": 0.42301159999999993
+  },
+  {
+   "seconds": 82.6,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 21313,
+   "output_tokens": 9500,
+   "list_price_usd": 0.3542716
+  }
+ ],
+ "twin_seconds": 1583.5433700084686,
+ "versions": [
+  {
+   "version": "v02",
+   "problems": [
+    "line 318: setattr is not allowed",
+    "line 321: setattr is not allowed",
+    "line 322: setattr is not allowed"
+   ]
+  },
+  {
+   "version": "v03",
+   "problems": [],
+   "train": 0.926944420412552,
+   "validation": 0.9310197148596954,
+   "validation_rate": 1.0
+  }
+ ],
+ "prompts": {
+  "id": "7e8b022c",
+  "folder": "prompts"
+ },
+ "experiments": [
+  {
+   "experiment": "e01",
+   "problems": []
+  }
+ ],
+ "chosen": "v03",
+ "exam": {
+  "rate": 1.0,
+  "mean_seconds": 20.74625,
+  "score": 0.9353188073126343
+ }
+}

@@ -28,4 +28,6 @@ Lessons from earlier tasks:
 - A fit to pure noise can look acceptable. Test whether there is a signal before you trust a fit.
 - The edge of the beam is not specimen detail. Use only the evenly lit area when you measure the specimen.
 - Responses differ between starts. Measure the response of a control at run time instead of writing its sign or scale into the code.
+- Other skills run after yours on the same microscope. Always put back every setting you changed (lenses, beam shift, focus,
+  magnification, tilt) except the one the task asks you to correct, also after a success.
 - If the result cannot be verified, put the microscope back as it was and return "verified": False.

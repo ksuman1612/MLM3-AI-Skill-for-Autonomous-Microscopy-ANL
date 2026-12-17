@@ -1,0 +1,638 @@
+skill,test,kind,rules,start,result,seconds,measured,limit,file
+Autofocus,organizers' example,other,official rules until 16 Dec,1,pass,17.5,,,tem_autofocus/comparison/organizers_example_seeds1-5.json
+Autofocus,organizers' example,other,official rules until 16 Dec,2,pass,18.8,,,tem_autofocus/comparison/organizers_example_seeds1-5.json
+Autofocus,organizers' example,other,official rules until 16 Dec,3,pass,18.1,,,tem_autofocus/comparison/organizers_example_seeds1-5.json
+Autofocus,organizers' example,other,official rules until 16 Dec,4,FAIL,18.9,,,tem_autofocus/comparison/organizers_example_seeds1-5.json
+Autofocus,organizers' example,other,official rules until 16 Dec,5,pass,19.0,,,tem_autofocus/comparison/organizers_example_seeds1-5.json
+Autofocus,hand-made v4,other,official rules until 16 Dec,401,pass,3.6,2.834,below 50 nm,tem_autofocus/comparison/handmade_v4_official_seeds401-410.json
+Autofocus,hand-made v4,other,official rules until 16 Dec,402,pass,5.4,7.238,below 50 nm,tem_autofocus/comparison/handmade_v4_official_seeds401-410.json
+Autofocus,hand-made v4,other,official rules until 16 Dec,403,pass,3.7,5.946,below 50 nm,tem_autofocus/comparison/handmade_v4_official_seeds401-410.json
+Autofocus,hand-made v4,other,official rules until 16 Dec,404,pass,3.5,12.88,below 50 nm,tem_autofocus/comparison/handmade_v4_official_seeds401-410.json
+Autofocus,hand-made v4,other,official rules until 16 Dec,405,pass,3.3,5.964,below 50 nm,tem_autofocus/comparison/handmade_v4_official_seeds401-410.json
+Autofocus,hand-made v4,other,official rules until 16 Dec,406,pass,3.6,-3.51,below 50 nm,tem_autofocus/comparison/handmade_v4_official_seeds401-410.json
+Autofocus,hand-made v4,other,official rules until 16 Dec,407,pass,3.2,3.367,below 50 nm,tem_autofocus/comparison/handmade_v4_official_seeds401-410.json
+Autofocus,hand-made v4,other,official rules until 16 Dec,408,pass,3.9,5.07,below 50 nm,tem_autofocus/comparison/handmade_v4_official_seeds401-410.json
+Autofocus,hand-made v4,other,official rules until 16 Dec,409,pass,3.5,3.303,below 50 nm,tem_autofocus/comparison/handmade_v4_official_seeds401-410.json
+Autofocus,hand-made v4,other,official rules until 16 Dec,410,pass,5.3,4.32,below 50 nm,tem_autofocus/comparison/handmade_v4_official_seeds401-410.json
+Autofocus,"run 1 v01, exam",exam,official rules until 16 Dec,501,pass,11.1,-10.25,below 50 nm,tem_autofocus/run1_from_nothing/v01_exam.json
+Autofocus,"run 1 v01, exam",exam,official rules until 16 Dec,502,pass,10.8,-4.843,below 50 nm,tem_autofocus/run1_from_nothing/v01_exam.json
+Autofocus,"run 1 v01, exam",exam,official rules until 16 Dec,503,pass,11.0,-6.583,below 50 nm,tem_autofocus/run1_from_nothing/v01_exam.json
+Autofocus,"run 1 v01, exam",exam,official rules until 16 Dec,504,pass,11.1,-6.527,below 50 nm,tem_autofocus/run1_from_nothing/v01_exam.json
+Autofocus,"run 1 v01, exam",exam,official rules until 16 Dec,505,pass,10.6,-7.541,below 50 nm,tem_autofocus/run1_from_nothing/v01_exam.json
+Autofocus,"run 1 v01, exam",exam,official rules until 16 Dec,506,pass,11.1,-7.78,below 50 nm,tem_autofocus/run1_from_nothing/v01_exam.json
+Autofocus,"run 1 v01, exam",exam,official rules until 16 Dec,507,pass,10.9,-0.01665,below 50 nm,tem_autofocus/run1_from_nothing/v01_exam.json
+Autofocus,"run 1 v01, exam",exam,official rules until 16 Dec,508,pass,11.6,-6.034,below 50 nm,tem_autofocus/run1_from_nothing/v01_exam.json
+Autofocus,"run 1 v01, exam",exam,official rules until 16 Dec,509,pass,10.8,-1.84,below 50 nm,tem_autofocus/run1_from_nothing/v01_exam.json
+Autofocus,"run 1 v01, exam",exam,official rules until 16 Dec,510,pass,11.2,-6.438,below 50 nm,tem_autofocus/run1_from_nothing/v01_exam.json
+Autofocus,"run 1 v01, exam",exam,official rules until 16 Dec,511,pass,10.7,-6.964,below 50 nm,tem_autofocus/run1_from_nothing/v01_exam.json
+Autofocus,"run 1 v01, exam",exam,official rules until 16 Dec,512,pass,10.2,-6.967,below 50 nm,tem_autofocus/run1_from_nothing/v01_exam.json
+Autofocus,"run 1 v01, exam",exam,official rules until 16 Dec,513,pass,10.8,-9.225,below 50 nm,tem_autofocus/run1_from_nothing/v01_exam.json
+Autofocus,"run 1 v01, exam",exam,official rules until 16 Dec,514,pass,10.7,-8.005,below 50 nm,tem_autofocus/run1_from_nothing/v01_exam.json
+Autofocus,"run 1 v01, exam",exam,official rules until 16 Dec,515,pass,10.9,-6.072,below 50 nm,tem_autofocus/run1_from_nothing/v01_exam.json
+Autofocus,"run 1 v01, exam",exam,official rules until 16 Dec,516,pass,11.5,-7.28,below 50 nm,tem_autofocus/run1_from_nothing/v01_exam.json
+Autofocus,"run 1 v01, exam",exam,official rules until 16 Dec,517,pass,10.4,-6.786,below 50 nm,tem_autofocus/run1_from_nothing/v01_exam.json
+Autofocus,"run 1 v01, exam",exam,official rules until 16 Dec,518,pass,10.8,-10.41,below 50 nm,tem_autofocus/run1_from_nothing/v01_exam.json
+Autofocus,"run 1 v01, exam",exam,official rules until 16 Dec,519,pass,10.9,-0.8456,below 50 nm,tem_autofocus/run1_from_nothing/v01_exam.json
+Autofocus,"run 1 v01, exam",exam,official rules until 16 Dec,520,pass,10.4,-6.663,below 50 nm,tem_autofocus/run1_from_nothing/v01_exam.json
+Autofocus,"run 1 v01, exam",exam,official rules until 16 Dec,521,pass,11.0,0.9316,below 50 nm,tem_autofocus/run1_from_nothing/v01_exam.json
+Autofocus,"run 1 v01, exam",exam,official rules until 16 Dec,522,pass,11.0,-9.805,below 50 nm,tem_autofocus/run1_from_nothing/v01_exam.json
+Autofocus,"run 1 v01, exam",exam,official rules until 16 Dec,523,pass,13.5,-10.71,below 50 nm,tem_autofocus/run1_from_nothing/v01_exam.json
+Autofocus,"run 1 v01, exam",exam,official rules until 16 Dec,524,pass,11.9,-7.314,below 50 nm,tem_autofocus/run1_from_nothing/v01_exam.json
+Autofocus,"run 1 v01, exam",exam,official rules until 16 Dec,525,pass,11.9,-7.648,below 50 nm,tem_autofocus/run1_from_nothing/v01_exam.json
+Autofocus,"run 1 v01, exam",exam,official rules until 16 Dec,526,pass,10.5,-6.788,below 50 nm,tem_autofocus/run1_from_nothing/v01_exam.json
+Autofocus,"run 1 v01, exam",exam,official rules until 16 Dec,527,pass,9.6,-1.612,below 50 nm,tem_autofocus/run1_from_nothing/v01_exam.json
+Autofocus,"run 1 v01, exam",exam,official rules until 16 Dec,528,pass,10.1,-5.221,below 50 nm,tem_autofocus/run1_from_nothing/v01_exam.json
+Autofocus,"run 1 v01, exam",exam,official rules until 16 Dec,529,pass,10.0,-9.993,below 50 nm,tem_autofocus/run1_from_nothing/v01_exam.json
+Autofocus,"run 1 v01, exam",exam,official rules until 16 Dec,530,pass,10.0,-10.21,below 50 nm,tem_autofocus/run1_from_nothing/v01_exam.json
+Autofocus,"run 1 v01, exam",exam,official rules until 16 Dec,531,pass,9.6,-9.348,below 50 nm,tem_autofocus/run1_from_nothing/v01_exam.json
+Autofocus,"run 1 v01, exam",exam,official rules until 16 Dec,532,pass,9.6,-6.932,below 50 nm,tem_autofocus/run1_from_nothing/v01_exam.json
+Autofocus,"run 1 v01, exam",exam,official rules until 16 Dec,533,pass,14.3,-10.82,below 50 nm,tem_autofocus/run1_from_nothing/v01_exam.json
+Autofocus,"run 1 v01, exam",exam,official rules until 16 Dec,534,pass,12.7,-5.813,below 50 nm,tem_autofocus/run1_from_nothing/v01_exam.json
+Autofocus,"run 1 v01, exam",exam,official rules until 16 Dec,535,pass,13.1,-6.907,below 50 nm,tem_autofocus/run1_from_nothing/v01_exam.json
+Autofocus,"run 1 v01, exam",exam,official rules until 16 Dec,536,pass,11.1,-2.794,below 50 nm,tem_autofocus/run1_from_nothing/v01_exam.json
+Autofocus,"run 1 v01, exam",exam,official rules until 16 Dec,537,pass,10.0,-8.249,below 50 nm,tem_autofocus/run1_from_nothing/v01_exam.json
+Autofocus,"run 1 v01, exam",exam,official rules until 16 Dec,538,pass,9.7,-9.072,below 50 nm,tem_autofocus/run1_from_nothing/v01_exam.json
+Autofocus,"run 1 v01, exam",exam,official rules until 16 Dec,539,pass,9.9,-8.358,below 50 nm,tem_autofocus/run1_from_nothing/v01_exam.json
+Autofocus,"run 1 v01, exam",exam,official rules until 16 Dec,540,pass,10.0,-7.379,below 50 nm,tem_autofocus/run1_from_nothing/v01_exam.json
+Autofocus,"run 2 v00, hard cases",development,official rules until 16 Dec,1 on hole,FAIL,38.9,4538,below 50 nm,tem_autofocus/run2_repair/v00_stress.json
+Autofocus,"run 2 v00, hard cases",development,official rules until 16 Dec,2 on hole,FAIL,41.7,2666,below 50 nm,tem_autofocus/run2_repair/v00_stress.json
+Autofocus,"run 2 v00, hard cases",development,official rules until 16 Dec,3 on hole,FAIL,37.6,3210,below 50 nm,tem_autofocus/run2_repair/v00_stress.json
+Autofocus,"run 2 v00, hard cases",development,official rules until 16 Dec,1 on MgO_cubes_on_lacey,pass,11.5,-9.626,below 50 nm,tem_autofocus/run2_repair/v00_stress.json
+Autofocus,"run 2 v00, hard cases",development,official rules until 16 Dec,2 on MgO_cubes_on_lacey,pass,10.2,-9.588,below 50 nm,tem_autofocus/run2_repair/v00_stress.json
+Autofocus,"run 2 v00, hard cases",development,official rules until 16 Dec,3 on MgO_cubes_on_lacey,FAIL,38.6,7769,below 50 nm,tem_autofocus/run2_repair/v00_stress.json
+Autofocus,"run 2 v00, hard cases",development,official rules until 16 Dec,1 on SrTiO3_ion_milled,FAIL,40.8,2864,below 50 nm,tem_autofocus/run2_repair/v00_stress.json
+Autofocus,"run 2 v00, hard cases",development,official rules until 16 Dec,2 on SrTiO3_ion_milled,FAIL,41.4,-5150,below 50 nm,tem_autofocus/run2_repair/v00_stress.json
+Autofocus,"run 2 v00, hard cases",development,official rules until 16 Dec,3 on SrTiO3_ion_milled,FAIL,38.2,6975,below 50 nm,tem_autofocus/run2_repair/v00_stress.json
+Autofocus,"run 2 v02, hard cases",development,official rules until 16 Dec,1 on hole,pass,30.3,0.1443,below 50 nm,tem_autofocus/run2_repair/v02_stress.json
+Autofocus,"run 2 v02, hard cases",development,official rules until 16 Dec,2 on hole,pass,19.3,-0.452,below 50 nm,tem_autofocus/run2_repair/v02_stress.json
+Autofocus,"run 2 v02, hard cases",development,official rules until 16 Dec,3 on hole,pass,31.9,-2.276,below 50 nm,tem_autofocus/run2_repair/v02_stress.json
+Autofocus,"run 2 v02, hard cases",development,official rules until 16 Dec,1 on MgO_cubes_on_lacey,pass,13.5,-3.615,below 50 nm,tem_autofocus/run2_repair/v02_stress.json
+Autofocus,"run 2 v02, hard cases",development,official rules until 16 Dec,2 on MgO_cubes_on_lacey,pass,35.0,-9.57,below 50 nm,tem_autofocus/run2_repair/v02_stress.json
+Autofocus,"run 2 v02, hard cases",development,official rules until 16 Dec,3 on MgO_cubes_on_lacey,pass,25.7,7.155,below 50 nm,tem_autofocus/run2_repair/v02_stress.json
+Autofocus,"run 2 v02, hard cases",development,official rules until 16 Dec,1 on SrTiO3_ion_milled,FAIL,32.4,860.4,below 50 nm,tem_autofocus/run2_repair/v02_stress.json
+Autofocus,"run 2 v02, hard cases",development,official rules until 16 Dec,2 on SrTiO3_ion_milled,FAIL,36.2,-2536,below 50 nm,tem_autofocus/run2_repair/v02_stress.json
+Autofocus,"run 2 v02, hard cases",development,official rules until 16 Dec,3 on SrTiO3_ion_milled,FAIL,32.7,2509,below 50 nm,tem_autofocus/run2_repair/v02_stress.json
+Autofocus,"run 2 v02, exam",exam,official rules until 16 Dec,501,pass,10.7,-10.23,below 50 nm,tem_autofocus/run2_repair/v02_exam.json
+Autofocus,"run 2 v02, exam",exam,official rules until 16 Dec,502,pass,10.5,-0.8576,below 50 nm,tem_autofocus/run2_repair/v02_exam.json
+Autofocus,"run 2 v02, exam",exam,official rules until 16 Dec,503,pass,10.1,-6.538,below 50 nm,tem_autofocus/run2_repair/v02_exam.json
+Autofocus,"run 2 v02, exam",exam,official rules until 16 Dec,504,pass,10.1,-6.487,below 50 nm,tem_autofocus/run2_repair/v02_exam.json
+Autofocus,"run 2 v02, exam",exam,official rules until 16 Dec,505,pass,10.0,-7.552,below 50 nm,tem_autofocus/run2_repair/v02_exam.json
+Autofocus,"run 2 v02, exam",exam,official rules until 16 Dec,506,pass,9.9,0.2273,below 50 nm,tem_autofocus/run2_repair/v02_exam.json
+Autofocus,"run 2 v02, exam",exam,official rules until 16 Dec,507,pass,11.4,-7.966,below 50 nm,tem_autofocus/run2_repair/v02_exam.json
+Autofocus,"run 2 v02, exam",exam,official rules until 16 Dec,508,pass,15.4,-6.047,below 50 nm,tem_autofocus/run2_repair/v02_exam.json
+Autofocus,"run 2 v02, exam",exam,official rules until 16 Dec,509,pass,15.1,-1.785,below 50 nm,tem_autofocus/run2_repair/v02_exam.json
+Autofocus,"run 2 v02, exam",exam,official rules until 16 Dec,510,pass,12.5,-6.404,below 50 nm,tem_autofocus/run2_repair/v02_exam.json
+Autofocus,"run 2 v02, exam",exam,official rules until 16 Dec,511,pass,13.4,-6.914,below 50 nm,tem_autofocus/run2_repair/v02_exam.json
+Autofocus,"run 2 v02, exam",exam,official rules until 16 Dec,512,pass,12.5,-0.9954,below 50 nm,tem_autofocus/run2_repair/v02_exam.json
+Autofocus,"run 2 v02, exam",exam,official rules until 16 Dec,513,pass,15.5,-9.24,below 50 nm,tem_autofocus/run2_repair/v02_exam.json
+Autofocus,"run 2 v02, exam",exam,official rules until 16 Dec,514,pass,17.0,-8.109,below 50 nm,tem_autofocus/run2_repair/v02_exam.json
+Autofocus,"run 2 v02, exam",exam,official rules until 16 Dec,515,pass,17.2,-6.089,below 50 nm,tem_autofocus/run2_repair/v02_exam.json
+Autofocus,"run 2 v02, exam",exam,official rules until 16 Dec,516,pass,12.3,-7.209,below 50 nm,tem_autofocus/run2_repair/v02_exam.json
+Autofocus,"run 2 v02, exam",exam,official rules until 16 Dec,517,pass,15.4,-6.728,below 50 nm,tem_autofocus/run2_repair/v02_exam.json
+Autofocus,"run 2 v02, exam",exam,official rules until 16 Dec,518,pass,13.7,-10.37,below 50 nm,tem_autofocus/run2_repair/v02_exam.json
+Autofocus,"run 2 v02, exam",exam,official rules until 16 Dec,519,pass,15.2,-0.8962,below 50 nm,tem_autofocus/run2_repair/v02_exam.json
+Autofocus,"run 2 v02, exam",exam,official rules until 16 Dec,520,pass,15.2,-6.754,below 50 nm,tem_autofocus/run2_repair/v02_exam.json
+Autofocus,"run 2 v02, exam",exam,official rules until 16 Dec,521,pass,15.2,-5.116,below 50 nm,tem_autofocus/run2_repair/v02_exam.json
+Autofocus,"run 2 v02, exam",exam,official rules until 16 Dec,522,pass,16.8,-9.805,below 50 nm,tem_autofocus/run2_repair/v02_exam.json
+Autofocus,"run 2 v02, exam",exam,official rules until 16 Dec,523,pass,17.0,-10.69,below 50 nm,tem_autofocus/run2_repair/v02_exam.json
+Autofocus,"run 2 v02, exam",exam,official rules until 16 Dec,524,pass,13.6,-7.339,below 50 nm,tem_autofocus/run2_repair/v02_exam.json
+Autofocus,"run 2 v02, exam",exam,official rules until 16 Dec,525,pass,12.3,-7.585,below 50 nm,tem_autofocus/run2_repair/v02_exam.json
+Autofocus,"run 2 v02, exam",exam,official rules until 16 Dec,526,pass,13.1,-6.764,below 50 nm,tem_autofocus/run2_repair/v02_exam.json
+Autofocus,"run 2 v02, exam",exam,official rules until 16 Dec,527,pass,12.4,-1.647,below 50 nm,tem_autofocus/run2_repair/v02_exam.json
+Autofocus,"run 2 v02, exam",exam,official rules until 16 Dec,528,pass,12.5,-5.206,below 50 nm,tem_autofocus/run2_repair/v02_exam.json
+Autofocus,"run 2 v02, exam",exam,official rules until 16 Dec,529,pass,12.7,-10.01,below 50 nm,tem_autofocus/run2_repair/v02_exam.json
+Autofocus,"run 2 v02, exam",exam,official rules until 16 Dec,530,pass,14.6,-10.19,below 50 nm,tem_autofocus/run2_repair/v02_exam.json
+Autofocus,"run 2 v02, exam",exam,official rules until 16 Dec,531,pass,13.2,-7.398,below 50 nm,tem_autofocus/run2_repair/v02_exam.json
+Autofocus,"run 2 v02, exam",exam,official rules until 16 Dec,532,pass,12.6,-6.851,below 50 nm,tem_autofocus/run2_repair/v02_exam.json
+Autofocus,"run 2 v02, exam",exam,official rules until 16 Dec,533,pass,13.1,-10.79,below 50 nm,tem_autofocus/run2_repair/v02_exam.json
+Autofocus,"run 2 v02, exam",exam,official rules until 16 Dec,534,pass,13.3,-7.813,below 50 nm,tem_autofocus/run2_repair/v02_exam.json
+Autofocus,"run 2 v02, exam",exam,official rules until 16 Dec,535,pass,13.2,-6.918,below 50 nm,tem_autofocus/run2_repair/v02_exam.json
+Autofocus,"run 2 v02, exam",exam,official rules until 16 Dec,536,pass,18.1,-8.834,below 50 nm,tem_autofocus/run2_repair/v02_exam.json
+Autofocus,"run 2 v02, exam",exam,official rules until 16 Dec,537,pass,14.2,-8.207,below 50 nm,tem_autofocus/run2_repair/v02_exam.json
+Autofocus,"run 2 v02, exam",exam,official rules until 16 Dec,538,pass,16.1,-9.074,below 50 nm,tem_autofocus/run2_repair/v02_exam.json
+Autofocus,"run 2 v02, exam",exam,official rules until 16 Dec,539,pass,13.0,-8.358,below 50 nm,tem_autofocus/run2_repair/v02_exam.json
+Autofocus,"run 2 v02, exam",exam,official rules until 16 Dec,540,pass,12.4,-1.401,below 50 nm,tem_autofocus/run2_repair/v02_exam.json
+Autofocus,"run 2 v02, new hard cases",exam,official rules until 16 Dec,1 on nanotubes_on_lacey,pass,37.3,-14.57,below 50 nm,tem_autofocus/run2_repair/v02_stress_exam.json
+Autofocus,"run 2 v02, new hard cases",exam,official rules until 16 Dec,2 on nanotubes_on_lacey,pass,39.7,-7.528,below 50 nm,tem_autofocus/run2_repair/v02_stress_exam.json
+Autofocus,"run 2 v02, new hard cases",exam,official rules until 16 Dec,3 on nanotubes_on_lacey,pass,12.9,3.16,below 50 nm,tem_autofocus/run2_repair/v02_stress_exam.json
+Autofocus,"run 2 v02, new hard cases",exam,official rules until 16 Dec,1 on Ag_nanoprisms,pass,15.3,-5.637,below 50 nm,tem_autofocus/run2_repair/v02_stress_exam.json
+Autofocus,"run 2 v02, new hard cases",exam,official rules until 16 Dec,2 on Ag_nanoprisms,pass,13.2,-11.56,below 50 nm,tem_autofocus/run2_repair/v02_stress_exam.json
+Autofocus,"run 2 v02, new hard cases",exam,official rules until 16 Dec,3 on Ag_nanoprisms,pass,13.0,-0.835,below 50 nm,tem_autofocus/run2_repair/v02_stress_exam.json
+Autofocus,"run 2 v02, new hard cases",exam,official rules until 16 Dec,1 on metallic_glass,pass,12.6,0.4023,below 50 nm,tem_autofocus/run2_repair/v02_stress_exam.json
+Autofocus,"run 2 v02, new hard cases",exam,official rules until 16 Dec,2 on metallic_glass,pass,12.3,-9.587,below 50 nm,tem_autofocus/run2_repair/v02_stress_exam.json
+Autofocus,"run 2 v02, new hard cases",exam,official rules until 16 Dec,3 on metallic_glass,pass,14.5,-6.756,below 50 nm,tem_autofocus/run2_repair/v02_stress_exam.json
+Autofocus,"run 2 v02, new hard cases",exam,official rules until 16 Dec,1 on MgO_small_cubes,pass,24.6,-5.561,below 50 nm,tem_autofocus/run2_repair/v02_stress_exam.json
+Autofocus,"run 2 v02, new hard cases",exam,official rules until 16 Dec,2 on MgO_small_cubes,FAIL,36.2,-2536,below 50 nm,tem_autofocus/run2_repair/v02_stress_exam.json
+Autofocus,"run 2 v02, new hard cases",exam,official rules until 16 Dec,3 on MgO_small_cubes,pass,26.6,-4.858,below 50 nm,tem_autofocus/run2_repair/v02_stress_exam.json
+Autofocus,"run 2 v02, other specimens",other,official rules until 16 Dec,1 on FeOx_core_shell,pass,14.6,-6.6,below 50 nm,tem_autofocus/generalisation/other_specimens.json
+Autofocus,"run 2 v02, other specimens",other,official rules until 16 Dec,2 on FeOx_core_shell,pass,12.6,-9.521,below 50 nm,tem_autofocus/generalisation/other_specimens.json
+Autofocus,"run 2 v02, other specimens",other,official rules until 16 Dec,3 on FeOx_core_shell,pass,14.4,-6.757,below 50 nm,tem_autofocus/generalisation/other_specimens.json
+Autofocus,"run 2 v02, other specimens",other,official rules until 16 Dec,1 on needles_on_holey,pass,16.2,-5.585,below 50 nm,tem_autofocus/generalisation/other_specimens.json
+Autofocus,"run 2 v02, other specimens",other,official rules until 16 Dec,2 on needles_on_holey,pass,11.3,-9.532,below 50 nm,tem_autofocus/generalisation/other_specimens.json
+Autofocus,"run 2 v02, other specimens",other,official rules until 16 Dec,3 on needles_on_holey,pass,11.0,-6.806,below 50 nm,tem_autofocus/generalisation/other_specimens.json
+Autofocus,"run 2 v02, other specimens",other,official rules until 16 Dec,1 on MgO_Au_ZnO_powder,pass,15.9,-5.561,below 50 nm,tem_autofocus/generalisation/other_specimens.json
+Autofocus,"run 2 v02, other specimens",other,official rules until 16 Dec,2 on MgO_Au_ZnO_powder,pass,15.1,-13.56,below 50 nm,tem_autofocus/generalisation/other_specimens.json
+Autofocus,"run 2 v02, other specimens",other,official rules until 16 Dec,3 on MgO_Au_ZnO_powder,pass,13.9,-4.791,below 50 nm,tem_autofocus/generalisation/other_specimens.json
+Autofocus,"run 2 v02, other specimens",other,official rules until 16 Dec,1 on aSiN_membrane,pass,14.3,-5.522,below 50 nm,tem_autofocus/generalisation/other_specimens.json
+Autofocus,"run 2 v02, other specimens",other,official rules until 16 Dec,2 on aSiN_membrane,pass,12.1,-9.589,below 50 nm,tem_autofocus/generalisation/other_specimens.json
+Autofocus,"run 2 v02, other specimens",other,official rules until 16 Dec,3 on aSiN_membrane,pass,10.8,-6.792,below 50 nm,tem_autofocus/generalisation/other_specimens.json
+Autofocus,"run 2 v02, other specimens",other,official rules until 16 Dec,1 on aC_nanocrystalline,pass,10.6,-5.646,below 50 nm,tem_autofocus/generalisation/other_specimens.json
+Autofocus,"run 2 v02, other specimens",other,official rules until 16 Dec,2 on aC_nanocrystalline,pass,10.3,-9.58,below 50 nm,tem_autofocus/generalisation/other_specimens.json
+Autofocus,"run 2 v02, other specimens",other,official rules until 16 Dec,3 on aC_nanocrystalline,pass,10.5,1.213,below 50 nm,tem_autofocus/generalisation/other_specimens.json
+Autofocus,"run 2 v02, other specimens",other,official rules until 16 Dec,1 on Si3N4_ceramic_IGF,FAIL,36.4,854.4,below 50 nm,tem_autofocus/generalisation/other_specimens.json
+Autofocus,"run 2 v02, other specimens",other,official rules until 16 Dec,2 on Si3N4_ceramic_IGF,FAIL,30.7,-2536,below 50 nm,tem_autofocus/generalisation/other_specimens.json
+Autofocus,"run 2 v02, other specimens",other,official rules until 16 Dec,3 on Si3N4_ceramic_IGF,FAIL,31.1,2509,below 50 nm,tem_autofocus/generalisation/other_specimens.json
+Autofocus,"run 2 v02, other specimens",other,official rules until 16 Dec,1 on steel_P_segregation,FAIL,36.4,854.4,below 50 nm,tem_autofocus/generalisation/other_specimens.json
+Autofocus,"run 2 v02, other specimens",other,official rules until 16 Dec,2 on steel_P_segregation,FAIL,30.4,-2536,below 50 nm,tem_autofocus/generalisation/other_specimens.json
+Autofocus,"run 2 v02, other specimens",other,official rules until 16 Dec,3 on steel_P_segregation,FAIL,34.2,2509,below 50 nm,tem_autofocus/generalisation/other_specimens.json
+Eucentric height,"v03, training",development,official rules until 16 Dec,1,pass,24.5,0.01922,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_train.json
+Eucentric height,"v03, training",development,official rules until 16 Dec,2,pass,24.3,-0.003356,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_train.json
+Eucentric height,"v03, training",development,official rules until 16 Dec,3,pass,23.7,0.03402,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_train.json
+Eucentric height,"v03, training",development,official rules until 16 Dec,4,pass,22.9,-0.01248,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_train.json
+Eucentric height,"v03, training",development,official rules until 16 Dec,5,pass,22.8,-0.002848,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_train.json
+Eucentric height,"v03, validation",development,official rules until 16 Dec,21,pass,25.1,-0.009124,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_validation.json
+Eucentric height,"v03, validation",development,official rules until 16 Dec,22,pass,20.4,-0.06564,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_validation.json
+Eucentric height,"v03, validation",development,official rules until 16 Dec,23,pass,23.7,0.05695,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_validation.json
+Eucentric height,"v03, validation",development,official rules until 16 Dec,24,pass,18.2,-0.03051,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_validation.json
+Eucentric height,"v03, validation",development,official rules until 16 Dec,25,pass,22.0,0.006184,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_validation.json
+Eucentric height,"v03, validation",development,official rules until 16 Dec,26,pass,26.7,0.005462,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_validation.json
+Eucentric height,"v03, validation",development,official rules until 16 Dec,27,pass,26.2,-0.01234,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_validation.json
+Eucentric height,"v03, validation",development,official rules until 16 Dec,28,pass,26.0,-0.007517,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_validation.json
+Eucentric height,"v03, validation",development,official rules until 16 Dec,29,pass,22.7,0.0006014,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_validation.json
+Eucentric height,"v03, validation",development,official rules until 16 Dec,30,pass,20.7,-0.01736,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_validation.json
+Eucentric height,"v03, validation",development,official rules until 16 Dec,31,pass,18.9,0.007459,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_validation.json
+Eucentric height,"v03, validation",development,official rules until 16 Dec,32,pass,19.4,-0.0009046,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_validation.json
+Eucentric height,"v03, validation",development,official rules until 16 Dec,33,pass,17.7,0.01093,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_validation.json
+Eucentric height,"v03, validation",development,official rules until 16 Dec,34,pass,24.1,-0.001194,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_validation.json
+Eucentric height,"v03, validation",development,official rules until 16 Dec,35,pass,21.4,-0.003611,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_validation.json
+Eucentric height,"v03, exam",exam,official rules until 16 Dec,501,pass,25.0,-0.007475,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_exam.json
+Eucentric height,"v03, exam",exam,official rules until 16 Dec,502,pass,23.1,-0.01247,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_exam.json
+Eucentric height,"v03, exam",exam,official rules until 16 Dec,503,pass,25.0,-0.009186,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_exam.json
+Eucentric height,"v03, exam",exam,official rules until 16 Dec,504,pass,19.1,0.0121,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_exam.json
+Eucentric height,"v03, exam",exam,official rules until 16 Dec,505,pass,18.2,0.001096,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_exam.json
+Eucentric height,"v03, exam",exam,official rules until 16 Dec,506,pass,18.6,-0.04265,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_exam.json
+Eucentric height,"v03, exam",exam,official rules until 16 Dec,507,pass,23.7,-0.02245,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_exam.json
+Eucentric height,"v03, exam",exam,official rules until 16 Dec,508,pass,16.3,-0.006681,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_exam.json
+Eucentric height,"v03, exam",exam,official rules until 16 Dec,509,pass,17.4,0.001288,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_exam.json
+Eucentric height,"v03, exam",exam,official rules until 16 Dec,510,pass,19.4,0.006875,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_exam.json
+Eucentric height,"v03, exam",exam,official rules until 16 Dec,511,pass,16.6,0.02101,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_exam.json
+Eucentric height,"v03, exam",exam,official rules until 16 Dec,512,pass,18.1,0.009211,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_exam.json
+Eucentric height,"v03, exam",exam,official rules until 16 Dec,513,pass,23.0,0.05363,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_exam.json
+Eucentric height,"v03, exam",exam,official rules until 16 Dec,514,pass,17.9,0.02021,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_exam.json
+Eucentric height,"v03, exam",exam,official rules until 16 Dec,515,pass,22.9,0.04713,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_exam.json
+Eucentric height,"v03, exam",exam,official rules until 16 Dec,516,pass,22.6,-0.004814,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_exam.json
+Eucentric height,"v03, exam",exam,official rules until 16 Dec,517,pass,17.7,0.001223,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_exam.json
+Eucentric height,"v03, exam",exam,official rules until 16 Dec,518,pass,22.6,0.01699,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_exam.json
+Eucentric height,"v03, exam",exam,official rules until 16 Dec,519,pass,18.4,-0.01254,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_exam.json
+Eucentric height,"v03, exam",exam,official rules until 16 Dec,520,pass,20.5,-0.02623,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_exam.json
+Eucentric height,"v03, exam",exam,official rules until 16 Dec,521,pass,19.6,-0.03072,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_exam.json
+Eucentric height,"v03, exam",exam,official rules until 16 Dec,522,pass,18.7,0.02131,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_exam.json
+Eucentric height,"v03, exam",exam,official rules until 16 Dec,523,pass,17.8,-0.01275,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_exam.json
+Eucentric height,"v03, exam",exam,official rules until 16 Dec,524,pass,16.9,0.002274,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_exam.json
+Eucentric height,"v03, exam",exam,official rules until 16 Dec,525,pass,20.6,0.006538,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_exam.json
+Eucentric height,"v03, exam",exam,official rules until 16 Dec,526,pass,26.4,-0.02834,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_exam.json
+Eucentric height,"v03, exam",exam,official rules until 16 Dec,527,pass,25.6,-0.008969,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_exam.json
+Eucentric height,"v03, exam",exam,official rules until 16 Dec,528,pass,27.0,0.002352,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_exam.json
+Eucentric height,"v03, exam",exam,official rules until 16 Dec,529,pass,19.0,0.01854,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_exam.json
+Eucentric height,"v03, exam",exam,official rules until 16 Dec,530,pass,20.6,-0.001455,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_exam.json
+Eucentric height,"v03, exam",exam,official rules until 16 Dec,531,pass,19.6,-0.007681,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_exam.json
+Eucentric height,"v03, exam",exam,official rules until 16 Dec,532,pass,20.0,0.004583,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_exam.json
+Eucentric height,"v03, exam",exam,official rules until 16 Dec,533,pass,17.0,-0.01787,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_exam.json
+Eucentric height,"v03, exam",exam,official rules until 16 Dec,534,pass,21.6,0.007286,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_exam.json
+Eucentric height,"v03, exam",exam,official rules until 16 Dec,535,pass,19.7,-0.0679,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_exam.json
+Eucentric height,"v03, exam",exam,official rules until 16 Dec,536,pass,20.2,0.004507,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_exam.json
+Eucentric height,"v03, exam",exam,official rules until 16 Dec,537,pass,22.9,0.000134,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_exam.json
+Eucentric height,"v03, exam",exam,official rules until 16 Dec,538,pass,22.6,0.009971,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_exam.json
+Eucentric height,"v03, exam",exam,official rules until 16 Dec,539,pass,22.0,0.04387,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_exam.json
+Eucentric height,"v03, exam",exam,official rules until 16 Dec,540,pass,26.0,-0.008336,below 0.5 um,eucentric_height/20261215-210258-eucentric_height/v03/v03_exam.json
+C2 aperture,"run 1 v02, training",development,official rules until 16 Dec,1,FAIL,5.7,0.291,below 0.01,center_c2_aperture/run1_from_nothing/v02_train.json
+C2 aperture,"run 1 v02, training",development,official rules until 16 Dec,2,FAIL,6.6,0.2919,below 0.01,center_c2_aperture/run1_from_nothing/v02_train.json
+C2 aperture,"run 1 v02, training",development,official rules until 16 Dec,3,FAIL,5.0,0.2935,below 0.01,center_c2_aperture/run1_from_nothing/v02_train.json
+C2 aperture,"run 1 v02, training",development,official rules until 16 Dec,4,FAIL,5.6,0.2899,below 0.01,center_c2_aperture/run1_from_nothing/v02_train.json
+C2 aperture,"run 1 v02, training",development,official rules until 16 Dec,5,FAIL,6.9,0.4278,below 0.01,center_c2_aperture/run1_from_nothing/v02_train.json
+C2 aperture,"run 1 v04, training",development,official rules until 16 Dec,1,FAIL,9.4,0.01587,below 0.01,center_c2_aperture/run1_from_nothing/v04_train.json
+C2 aperture,"run 1 v04, training",development,official rules until 16 Dec,2,FAIL,9.4,0.0158,below 0.01,center_c2_aperture/run1_from_nothing/v04_train.json
+C2 aperture,"run 1 v04, training",development,official rules until 16 Dec,3,FAIL,8.4,0.01588,below 0.01,center_c2_aperture/run1_from_nothing/v04_train.json
+C2 aperture,"run 1 v04, training",development,official rules until 16 Dec,4,FAIL,8.5,0.0159,below 0.01,center_c2_aperture/run1_from_nothing/v04_train.json
+C2 aperture,"run 1 v04, training",development,official rules until 16 Dec,5,FAIL,9.0,0.0159,below 0.01,center_c2_aperture/run1_from_nothing/v04_train.json
+C2 aperture,"run 1 v02, exam",exam,official rules until 16 Dec,501,FAIL,5.2,0.2906,below 0.01,center_c2_aperture/run1_from_nothing/v02_exam.json
+C2 aperture,"run 1 v02, exam",exam,official rules until 16 Dec,502,FAIL,5.4,0.2909,below 0.01,center_c2_aperture/run1_from_nothing/v02_exam.json
+C2 aperture,"run 1 v02, exam",exam,official rules until 16 Dec,503,FAIL,5.3,0.2906,below 0.01,center_c2_aperture/run1_from_nothing/v02_exam.json
+C2 aperture,"run 1 v02, exam",exam,official rules until 16 Dec,504,FAIL,5.8,0.2911,below 0.01,center_c2_aperture/run1_from_nothing/v02_exam.json
+C2 aperture,"run 1 v02, exam",exam,official rules until 16 Dec,505,FAIL,5.5,0.2923,below 0.01,center_c2_aperture/run1_from_nothing/v02_exam.json
+C2 aperture,"run 1 v02, exam",exam,official rules until 16 Dec,506,FAIL,5.6,0.2912,below 0.01,center_c2_aperture/run1_from_nothing/v02_exam.json
+C2 aperture,"run 1 v02, exam",exam,official rules until 16 Dec,507,FAIL,5.6,0.2913,below 0.01,center_c2_aperture/run1_from_nothing/v02_exam.json
+C2 aperture,"run 1 v02, exam",exam,official rules until 16 Dec,508,FAIL,5.4,0.2916,below 0.01,center_c2_aperture/run1_from_nothing/v02_exam.json
+C2 aperture,"run 1 v02, exam",exam,official rules until 16 Dec,509,FAIL,5.9,0.2913,below 0.01,center_c2_aperture/run1_from_nothing/v02_exam.json
+C2 aperture,"run 1 v02, exam",exam,official rules until 16 Dec,510,FAIL,6.2,0.2901,below 0.01,center_c2_aperture/run1_from_nothing/v02_exam.json
+C2 aperture,"run 1 v02, exam",exam,official rules until 16 Dec,511,FAIL,5.1,0.292,below 0.01,center_c2_aperture/run1_from_nothing/v02_exam.json
+C2 aperture,"run 1 v02, exam",exam,official rules until 16 Dec,512,FAIL,4.6,0.2916,below 0.01,center_c2_aperture/run1_from_nothing/v02_exam.json
+C2 aperture,"run 1 v02, exam",exam,official rules until 16 Dec,513,FAIL,5.3,0.291,below 0.01,center_c2_aperture/run1_from_nothing/v02_exam.json
+C2 aperture,"run 1 v02, exam",exam,official rules until 16 Dec,514,FAIL,7.1,0.2911,below 0.01,center_c2_aperture/run1_from_nothing/v02_exam.json
+C2 aperture,"run 1 v02, exam",exam,official rules until 16 Dec,515,FAIL,7.3,0.8395,below 0.01,center_c2_aperture/run1_from_nothing/v02_exam.json
+C2 aperture,"run 1 v02, exam",exam,official rules until 16 Dec,516,FAIL,6.5,0.2905,below 0.01,center_c2_aperture/run1_from_nothing/v02_exam.json
+C2 aperture,"run 1 v02, exam",exam,official rules until 16 Dec,517,FAIL,5.7,0.8108,below 0.01,center_c2_aperture/run1_from_nothing/v02_exam.json
+C2 aperture,"run 1 v02, exam",exam,official rules until 16 Dec,518,FAIL,5.7,0.2929,below 0.01,center_c2_aperture/run1_from_nothing/v02_exam.json
+C2 aperture,"run 1 v02, exam",exam,official rules until 16 Dec,519,FAIL,7.5,0.2902,below 0.01,center_c2_aperture/run1_from_nothing/v02_exam.json
+C2 aperture,"run 1 v02, exam",exam,official rules until 16 Dec,520,FAIL,7.2,0.6255,below 0.01,center_c2_aperture/run1_from_nothing/v02_exam.json
+C2 aperture,"run 1 v02, exam",exam,official rules until 16 Dec,521,FAIL,5.3,0.2911,below 0.01,center_c2_aperture/run1_from_nothing/v02_exam.json
+C2 aperture,"run 1 v02, exam",exam,official rules until 16 Dec,522,FAIL,5.3,0.2913,below 0.01,center_c2_aperture/run1_from_nothing/v02_exam.json
+C2 aperture,"run 1 v02, exam",exam,official rules until 16 Dec,523,FAIL,5.1,0.2918,below 0.01,center_c2_aperture/run1_from_nothing/v02_exam.json
+C2 aperture,"run 1 v02, exam",exam,official rules until 16 Dec,524,FAIL,5.1,0.2913,below 0.01,center_c2_aperture/run1_from_nothing/v02_exam.json
+C2 aperture,"run 1 v02, exam",exam,official rules until 16 Dec,525,FAIL,9.6,0.2902,below 0.01,center_c2_aperture/run1_from_nothing/v02_exam.json
+C2 aperture,"run 1 v02, exam",exam,official rules until 16 Dec,526,FAIL,5.2,0.2899,below 0.01,center_c2_aperture/run1_from_nothing/v02_exam.json
+C2 aperture,"run 1 v02, exam",exam,official rules until 16 Dec,527,FAIL,5.0,0.2922,below 0.01,center_c2_aperture/run1_from_nothing/v02_exam.json
+C2 aperture,"run 1 v02, exam",exam,official rules until 16 Dec,528,FAIL,9.5,0.2919,below 0.01,center_c2_aperture/run1_from_nothing/v02_exam.json
+C2 aperture,"run 1 v02, exam",exam,official rules until 16 Dec,529,FAIL,5.1,0.2913,below 0.01,center_c2_aperture/run1_from_nothing/v02_exam.json
+C2 aperture,"run 1 v02, exam",exam,official rules until 16 Dec,530,FAIL,6.4,0.2907,below 0.01,center_c2_aperture/run1_from_nothing/v02_exam.json
+C2 aperture,"run 1 v02, exam",exam,official rules until 16 Dec,531,FAIL,5.4,0.2915,below 0.01,center_c2_aperture/run1_from_nothing/v02_exam.json
+C2 aperture,"run 1 v02, exam",exam,official rules until 16 Dec,532,FAIL,5.3,0.291,below 0.01,center_c2_aperture/run1_from_nothing/v02_exam.json
+C2 aperture,"run 1 v02, exam",exam,official rules until 16 Dec,533,FAIL,6.2,0.2923,below 0.01,center_c2_aperture/run1_from_nothing/v02_exam.json
+C2 aperture,"run 1 v02, exam",exam,official rules until 16 Dec,534,FAIL,6.3,0.2903,below 0.01,center_c2_aperture/run1_from_nothing/v02_exam.json
+C2 aperture,"run 1 v02, exam",exam,official rules until 16 Dec,535,FAIL,7.2,0.2914,below 0.01,center_c2_aperture/run1_from_nothing/v02_exam.json
+C2 aperture,"run 1 v02, exam",exam,official rules until 16 Dec,536,FAIL,4.8,0.2905,below 0.01,center_c2_aperture/run1_from_nothing/v02_exam.json
+C2 aperture,"run 1 v02, exam",exam,official rules until 16 Dec,537,FAIL,5.6,0.292,below 0.01,center_c2_aperture/run1_from_nothing/v02_exam.json
+C2 aperture,"run 1 v02, exam",exam,official rules until 16 Dec,538,FAIL,9.2,0.5429,below 0.01,center_c2_aperture/run1_from_nothing/v02_exam.json
+C2 aperture,"run 1 v02, exam",exam,official rules until 16 Dec,539,FAIL,13.8,0.4795,below 0.01,center_c2_aperture/run1_from_nothing/v02_exam.json
+C2 aperture,"run 1 v02, exam",exam,official rules until 16 Dec,540,FAIL,6.8,0.2919,below 0.01,center_c2_aperture/run1_from_nothing/v02_exam.json
+C2 aperture,"run 2 v00, training",development,official rules until 16 Dec,1,FAIL,8.3,0.01591,below 0.01,center_c2_aperture/run2_repair/v00_train.json
+C2 aperture,"run 2 v00, training",development,official rules until 16 Dec,2,FAIL,9.4,0.0158,below 0.01,center_c2_aperture/run2_repair/v00_train.json
+C2 aperture,"run 2 v00, training",development,official rules until 16 Dec,3,FAIL,8.5,0.01589,below 0.01,center_c2_aperture/run2_repair/v00_train.json
+C2 aperture,"run 2 v00, training",development,official rules until 16 Dec,4,FAIL,10.3,0.01591,below 0.01,center_c2_aperture/run2_repair/v00_train.json
+C2 aperture,"run 2 v00, training",development,official rules until 16 Dec,5,FAIL,8.7,0.01592,below 0.01,center_c2_aperture/run2_repair/v00_train.json
+C2 aperture,"run 2 v01, training",development,official rules until 16 Dec,1,pass,8.1,0.0003344,below 0.01,center_c2_aperture/run2_repair/v01_train.json
+C2 aperture,"run 2 v01, training",development,official rules until 16 Dec,2,pass,9.5,0.00045,below 0.01,center_c2_aperture/run2_repair/v01_train.json
+C2 aperture,"run 2 v01, training",development,official rules until 16 Dec,3,pass,8.1,0.0002027,below 0.01,center_c2_aperture/run2_repair/v01_train.json
+C2 aperture,"run 2 v01, training",development,official rules until 16 Dec,4,pass,8.7,0.0005658,below 0.01,center_c2_aperture/run2_repair/v01_train.json
+C2 aperture,"run 2 v01, training",development,official rules until 16 Dec,5,pass,8.2,0.0004747,below 0.01,center_c2_aperture/run2_repair/v01_train.json
+C2 aperture,"run 2 v01, validation",development,official rules until 16 Dec,21,pass,8.4,0.0002953,below 0.01,center_c2_aperture/run2_repair/v01_validation.json
+C2 aperture,"run 2 v01, validation",development,official rules until 16 Dec,22,pass,8.2,0.0004265,below 0.01,center_c2_aperture/run2_repair/v01_validation.json
+C2 aperture,"run 2 v01, validation",development,official rules until 16 Dec,23,pass,8.9,0.0003791,below 0.01,center_c2_aperture/run2_repair/v01_validation.json
+C2 aperture,"run 2 v01, validation",development,official rules until 16 Dec,24,pass,9.2,0.0005965,below 0.01,center_c2_aperture/run2_repair/v01_validation.json
+C2 aperture,"run 2 v01, validation",development,official rules until 16 Dec,25,pass,8.5,0.0003004,below 0.01,center_c2_aperture/run2_repair/v01_validation.json
+C2 aperture,"run 2 v01, validation",development,official rules until 16 Dec,26,pass,9.5,0.0005802,below 0.01,center_c2_aperture/run2_repair/v01_validation.json
+C2 aperture,"run 2 v01, validation",development,official rules until 16 Dec,27,pass,8.9,0.000218,below 0.01,center_c2_aperture/run2_repair/v01_validation.json
+C2 aperture,"run 2 v01, validation",development,official rules until 16 Dec,28,pass,9.1,0.0005365,below 0.01,center_c2_aperture/run2_repair/v01_validation.json
+C2 aperture,"run 2 v01, validation",development,official rules until 16 Dec,29,pass,8.4,0.000239,below 0.01,center_c2_aperture/run2_repair/v01_validation.json
+C2 aperture,"run 2 v01, validation",development,official rules until 16 Dec,30,pass,8.2,0.0005277,below 0.01,center_c2_aperture/run2_repair/v01_validation.json
+C2 aperture,"run 2 v01, validation",development,official rules until 16 Dec,31,pass,6.7,0.0005563,below 0.01,center_c2_aperture/run2_repair/v01_validation.json
+C2 aperture,"run 2 v01, validation",development,official rules until 16 Dec,32,pass,7.7,0.0006317,below 0.01,center_c2_aperture/run2_repair/v01_validation.json
+C2 aperture,"run 2 v01, validation",development,official rules until 16 Dec,33,pass,8.2,0.0006219,below 0.01,center_c2_aperture/run2_repair/v01_validation.json
+C2 aperture,"run 2 v01, validation",development,official rules until 16 Dec,34,pass,9.3,0.0003189,below 0.01,center_c2_aperture/run2_repair/v01_validation.json
+C2 aperture,"run 2 v01, validation",development,official rules until 16 Dec,35,pass,8.6,0.0005098,below 0.01,center_c2_aperture/run2_repair/v01_validation.json
+C2 aperture,"run 2 v01, exam",exam,official rules until 16 Dec,501,pass,9.6,0.0003088,below 0.01,center_c2_aperture/run2_repair/v01_exam.json
+C2 aperture,"run 2 v01, exam",exam,official rules until 16 Dec,502,pass,13.1,0.0002828,below 0.01,center_c2_aperture/run2_repair/v01_exam.json
+C2 aperture,"run 2 v01, exam",exam,official rules until 16 Dec,503,pass,10.6,0.0005481,below 0.01,center_c2_aperture/run2_repair/v01_exam.json
+C2 aperture,"run 2 v01, exam",exam,official rules until 16 Dec,504,pass,8.9,0.0002548,below 0.01,center_c2_aperture/run2_repair/v01_exam.json
+C2 aperture,"run 2 v01, exam",exam,official rules until 16 Dec,505,pass,8.3,0.0002995,below 0.01,center_c2_aperture/run2_repair/v01_exam.json
+C2 aperture,"run 2 v01, exam",exam,official rules until 16 Dec,506,pass,9.0,0.0004559,below 0.01,center_c2_aperture/run2_repair/v01_exam.json
+C2 aperture,"run 2 v01, exam",exam,official rules until 16 Dec,507,pass,8.6,0.0003182,below 0.01,center_c2_aperture/run2_repair/v01_exam.json
+C2 aperture,"run 2 v01, exam",exam,official rules until 16 Dec,508,pass,9.8,0.0002828,below 0.01,center_c2_aperture/run2_repair/v01_exam.json
+C2 aperture,"run 2 v01, exam",exam,official rules until 16 Dec,509,pass,8.9,0.0002611,below 0.01,center_c2_aperture/run2_repair/v01_exam.json
+C2 aperture,"run 2 v01, exam",exam,official rules until 16 Dec,510,pass,8.6,0.0002821,below 0.01,center_c2_aperture/run2_repair/v01_exam.json
+C2 aperture,"run 2 v01, exam",exam,official rules until 16 Dec,511,pass,8.8,0.0002577,below 0.01,center_c2_aperture/run2_repair/v01_exam.json
+C2 aperture,"run 2 v01, exam",exam,official rules until 16 Dec,512,pass,8.3,0.0003267,below 0.01,center_c2_aperture/run2_repair/v01_exam.json
+C2 aperture,"run 2 v01, exam",exam,official rules until 16 Dec,513,pass,9.2,0.0002758,below 0.01,center_c2_aperture/run2_repair/v01_exam.json
+C2 aperture,"run 2 v01, exam",exam,official rules until 16 Dec,514,pass,8.2,0.0002616,below 0.01,center_c2_aperture/run2_repair/v01_exam.json
+C2 aperture,"run 2 v01, exam",exam,official rules until 16 Dec,515,pass,8.8,0.0003021,below 0.01,center_c2_aperture/run2_repair/v01_exam.json
+C2 aperture,"run 2 v01, exam",exam,official rules until 16 Dec,516,pass,8.1,0.0005619,below 0.01,center_c2_aperture/run2_repair/v01_exam.json
+C2 aperture,"run 2 v01, exam",exam,official rules until 16 Dec,517,pass,8.6,0.0005642,below 0.01,center_c2_aperture/run2_repair/v01_exam.json
+C2 aperture,"run 2 v01, exam",exam,official rules until 16 Dec,518,pass,8.3,0.0002628,below 0.01,center_c2_aperture/run2_repair/v01_exam.json
+C2 aperture,"run 2 v01, exam",exam,official rules until 16 Dec,519,pass,8.8,0.0002892,below 0.01,center_c2_aperture/run2_repair/v01_exam.json
+C2 aperture,"run 2 v01, exam",exam,official rules until 16 Dec,520,pass,8.5,0.0004247,below 0.01,center_c2_aperture/run2_repair/v01_exam.json
+C2 aperture,"run 2 v01, exam",exam,official rules until 16 Dec,521,pass,8.3,0.0005412,below 0.01,center_c2_aperture/run2_repair/v01_exam.json
+C2 aperture,"run 2 v01, exam",exam,official rules until 16 Dec,522,pass,8.6,0.0003408,below 0.01,center_c2_aperture/run2_repair/v01_exam.json
+C2 aperture,"run 2 v01, exam",exam,official rules until 16 Dec,523,pass,7.8,0.0002797,below 0.01,center_c2_aperture/run2_repair/v01_exam.json
+C2 aperture,"run 2 v01, exam",exam,official rules until 16 Dec,524,pass,8.2,0.0002309,below 0.01,center_c2_aperture/run2_repair/v01_exam.json
+C2 aperture,"run 2 v01, exam",exam,official rules until 16 Dec,525,pass,7.9,0.0003658,below 0.01,center_c2_aperture/run2_repair/v01_exam.json
+C2 aperture,"run 2 v01, exam",exam,official rules until 16 Dec,526,pass,8.4,0.0005498,below 0.01,center_c2_aperture/run2_repair/v01_exam.json
+C2 aperture,"run 2 v01, exam",exam,official rules until 16 Dec,527,pass,8.2,0.0003207,below 0.01,center_c2_aperture/run2_repair/v01_exam.json
+C2 aperture,"run 2 v01, exam",exam,official rules until 16 Dec,528,pass,8.0,0.0002245,below 0.01,center_c2_aperture/run2_repair/v01_exam.json
+C2 aperture,"run 2 v01, exam",exam,official rules until 16 Dec,529,pass,8.4,0.0005867,below 0.01,center_c2_aperture/run2_repair/v01_exam.json
+C2 aperture,"run 2 v01, exam",exam,official rules until 16 Dec,530,pass,8.0,0.000478,below 0.01,center_c2_aperture/run2_repair/v01_exam.json
+C2 aperture,"run 2 v01, exam",exam,official rules until 16 Dec,531,pass,9.7,0.0002783,below 0.01,center_c2_aperture/run2_repair/v01_exam.json
+C2 aperture,"run 2 v01, exam",exam,official rules until 16 Dec,532,pass,8.3,0.0004002,below 0.01,center_c2_aperture/run2_repair/v01_exam.json
+C2 aperture,"run 2 v01, exam",exam,official rules until 16 Dec,533,pass,8.0,0.0004869,below 0.01,center_c2_aperture/run2_repair/v01_exam.json
+C2 aperture,"run 2 v01, exam",exam,official rules until 16 Dec,534,pass,8.5,0.0002828,below 0.01,center_c2_aperture/run2_repair/v01_exam.json
+C2 aperture,"run 2 v01, exam",exam,official rules until 16 Dec,535,pass,8.1,0.0004908,below 0.01,center_c2_aperture/run2_repair/v01_exam.json
+C2 aperture,"run 2 v01, exam",exam,official rules until 16 Dec,536,pass,8.3,0.000542,below 0.01,center_c2_aperture/run2_repair/v01_exam.json
+C2 aperture,"run 2 v01, exam",exam,official rules until 16 Dec,537,pass,8.3,0.0003235,below 0.01,center_c2_aperture/run2_repair/v01_exam.json
+C2 aperture,"run 2 v01, exam",exam,official rules until 16 Dec,538,pass,8.4,0.0004305,below 0.01,center_c2_aperture/run2_repair/v01_exam.json
+C2 aperture,"run 2 v01, exam",exam,official rules until 16 Dec,539,pass,8.2,0.0004466,below 0.01,center_c2_aperture/run2_repair/v01_exam.json
+C2 aperture,"run 2 v01, exam",exam,official rules until 16 Dec,540,pass,9.4,0.0002719,below 0.01,center_c2_aperture/run2_repair/v01_exam.json
+Find particles,"run 1 v04, training",development,official rules until 16 Dec,1,FAIL,46.3,0,F1 at least 0.6,find_particles/20261215-213353-find_particles/v04/v04_train.json
+Find particles,"run 1 v04, training",development,official rules until 16 Dec,2,FAIL,38.8,0.004219,F1 at least 0.6,find_particles/20261215-213353-find_particles/v04/v04_train.json
+Find particles,"run 1 v04, training",development,official rules until 16 Dec,3,FAIL,36.0,0,F1 at least 0.6,find_particles/20261215-213353-find_particles/v04/v04_train.json
+Find particles,"run 1 v04, training",development,official rules until 16 Dec,4,FAIL,30.3,0,F1 at least 0.6,find_particles/20261215-213353-find_particles/v04/v04_train.json
+Find particles,"run 1 v04, training",development,official rules until 16 Dec,5,FAIL,39.0,0,F1 at least 0.6,find_particles/20261215-213353-find_particles/v04/v04_train.json
+Find particles,"run 1 v05, training",development,official rules until 16 Dec,1,FAIL,50.1,0.006369,F1 at least 0.6,find_particles/20261215-213353-find_particles/v05/v05_train.json
+Find particles,"run 1 v05, training",development,official rules until 16 Dec,2,FAIL,47.9,0.01597,F1 at least 0.6,find_particles/20261215-213353-find_particles/v05/v05_train.json
+Find particles,"run 1 v05, training",development,official rules until 16 Dec,3,FAIL,60.5,0.01587,F1 at least 0.6,find_particles/20261215-213353-find_particles/v05/v05_train.json
+Find particles,"run 1 v05, training",development,official rules until 16 Dec,4,FAIL,53.5,0,F1 at least 0.6,find_particles/20261215-213353-find_particles/v05/v05_train.json
+Find particles,"run 1 v05, training",development,official rules until 16 Dec,5,FAIL,60.7,0.0274,F1 at least 0.6,find_particles/20261215-213353-find_particles/v05/v05_train.json
+Find particles,"run 1 v06, training",development,official rules until 16 Dec,1,FAIL,84.6,0.006319,F1 at least 0.6,find_particles/20261215-213353-find_particles/v06/v06_train.json
+Find particles,"run 1 v06, training",development,official rules until 16 Dec,2,FAIL,104.0,0.01911,F1 at least 0.6,find_particles/20261215-213353-find_particles/v06/v06_train.json
+Find particles,"run 1 v06, training",development,official rules until 16 Dec,3,FAIL,114.5,0.003484,F1 at least 0.6,find_particles/20261215-213353-find_particles/v06/v06_train.json
+Find particles,"run 1 v06, training",development,official rules until 16 Dec,4,FAIL,84.9,0.0107,F1 at least 0.6,find_particles/20261215-213353-find_particles/v06/v06_train.json
+Find particles,"run 1 v06, training",development,official rules until 16 Dec,5,FAIL,96.3,0.03155,F1 at least 0.6,find_particles/20261215-213353-find_particles/v06/v06_train.json
+Find particles,"run 2 v01, training",development,stage error taken out of the score,1,FAIL,44.5,0.4852,F1 at least 0.6,find_particles/20261215-231920-find_particles/v01/v01_train.json
+Find particles,"run 2 v01, training",development,stage error taken out of the score,2,pass,38.2,0.6995,F1 at least 0.6,find_particles/20261215-231920-find_particles/v01/v01_train.json
+Find particles,"run 2 v01, training",development,stage error taken out of the score,3,FAIL,39.6,0.2026,F1 at least 0.6,find_particles/20261215-231920-find_particles/v01/v01_train.json
+Find particles,"run 2 v01, training",development,stage error taken out of the score,4,pass,42.0,0.786,F1 at least 0.6,find_particles/20261215-231920-find_particles/v01/v01_train.json
+Find particles,"run 2 v01, training",development,stage error taken out of the score,5,FAIL,44.2,0.4884,F1 at least 0.6,find_particles/20261215-231920-find_particles/v01/v01_train.json
+Find particles,"run 2 v02, training",development,stage error taken out of the score,1,pass,53.0,0.7597,F1 at least 0.6,find_particles/20261215-231920-find_particles/v02/v02_train.json
+Find particles,"run 2 v02, training",development,stage error taken out of the score,2,pass,43.9,0.8707,F1 at least 0.6,find_particles/20261215-231920-find_particles/v02/v02_train.json
+Find particles,"run 2 v02, training",development,stage error taken out of the score,3,pass,44.1,0.6557,F1 at least 0.6,find_particles/20261215-231920-find_particles/v02/v02_train.json
+Find particles,"run 2 v02, training",development,stage error taken out of the score,4,pass,42.5,0.8071,F1 at least 0.6,find_particles/20261215-231920-find_particles/v02/v02_train.json
+Find particles,"run 2 v02, training",development,stage error taken out of the score,5,pass,44.7,0.823,F1 at least 0.6,find_particles/20261215-231920-find_particles/v02/v02_train.json
+Find particles,"run 2 v02, validation",development,stage error taken out of the score,21,pass,49.2,0.8173,F1 at least 0.6,find_particles/20261215-231920-find_particles/v02/v02_validation.json
+Find particles,"run 2 v02, validation",development,stage error taken out of the score,22,FAIL,47.3,0.4074,F1 at least 0.6,find_particles/20261215-231920-find_particles/v02/v02_validation.json
+Find particles,"run 2 v02, validation",development,stage error taken out of the score,23,FAIL,49.9,0.5368,F1 at least 0.6,find_particles/20261215-231920-find_particles/v02/v02_validation.json
+Find particles,"run 2 v02, validation",development,stage error taken out of the score,24,FAIL,55.4,0.4727,F1 at least 0.6,find_particles/20261215-231920-find_particles/v02/v02_validation.json
+Find particles,"run 2 v02, validation",development,stage error taken out of the score,25,FAIL,45.7,0.5207,F1 at least 0.6,find_particles/20261215-231920-find_particles/v02/v02_validation.json
+Find particles,"run 2 v02, validation",development,stage error taken out of the score,26,pass,50.0,0.7206,F1 at least 0.6,find_particles/20261215-231920-find_particles/v02/v02_validation.json
+Find particles,"run 2 v02, validation",development,stage error taken out of the score,27,pass,68.9,0.8219,F1 at least 0.6,find_particles/20261215-231920-find_particles/v02/v02_validation.json
+Find particles,"run 2 v02, validation",development,stage error taken out of the score,28,pass,47.0,0.7919,F1 at least 0.6,find_particles/20261215-231920-find_particles/v02/v02_validation.json
+Find particles,"run 2 v02, validation",development,stage error taken out of the score,29,FAIL,67.0,0.0778,F1 at least 0.6,find_particles/20261215-231920-find_particles/v02/v02_validation.json
+Find particles,"run 2 v02, validation",development,stage error taken out of the score,30,pass,53.6,0.7653,F1 at least 0.6,find_particles/20261215-231920-find_particles/v02/v02_validation.json
+Find particles,"run 2 v02, validation",development,stage error taken out of the score,31,pass,72.3,0.811,F1 at least 0.6,find_particles/20261215-231920-find_particles/v02/v02_validation.json
+Find particles,"run 2 v02, validation",development,stage error taken out of the score,32,pass,80.9,0.6486,F1 at least 0.6,find_particles/20261215-231920-find_particles/v02/v02_validation.json
+Find particles,"run 2 v02, validation",development,stage error taken out of the score,33,pass,50.5,0.8,F1 at least 0.6,find_particles/20261215-231920-find_particles/v02/v02_validation.json
+Find particles,"run 2 v02, validation",development,stage error taken out of the score,34,FAIL,111.5,0.00813,F1 at least 0.6,find_particles/20261215-231920-find_particles/v02/v02_validation.json
+Find particles,"run 2 v02, validation",development,stage error taken out of the score,35,FAIL,130.5,0.4906,F1 at least 0.6,find_particles/20261215-231920-find_particles/v02/v02_validation.json
+Find particles,"run 2 v03, training",development,stage error taken out of the score,1,pass,167.8,0.7805,F1 at least 0.6,find_particles/20261215-231920-find_particles/v03/v03_train.json
+Find particles,"run 2 v03, training",development,stage error taken out of the score,2,pass,49.3,0.9046,F1 at least 0.6,find_particles/20261215-231920-find_particles/v03/v03_train.json
+Find particles,"run 2 v03, training",development,stage error taken out of the score,3,pass,32.2,0.7093,F1 at least 0.6,find_particles/20261215-231920-find_particles/v03/v03_train.json
+Find particles,"run 2 v03, training",development,stage error taken out of the score,4,pass,16.1,0.8166,F1 at least 0.6,find_particles/20261215-231920-find_particles/v03/v03_train.json
+Find particles,"run 2 v03, training",development,stage error taken out of the score,5,pass,16.2,0.8945,F1 at least 0.6,find_particles/20261215-231920-find_particles/v03/v03_train.json
+Find particles,"run 2 v03, validation",development,stage error taken out of the score,21,pass,29.8,0.8892,F1 at least 0.6,find_particles/20261215-231920-find_particles/v03/v03_validation.json
+Find particles,"run 2 v03, validation",development,stage error taken out of the score,22,pass,20.8,0.6364,F1 at least 0.6,find_particles/20261215-231920-find_particles/v03/v03_validation.json
+Find particles,"run 2 v03, validation",development,stage error taken out of the score,23,pass,31.6,0.6748,F1 at least 0.6,find_particles/20261215-231920-find_particles/v03/v03_validation.json
+Find particles,"run 2 v03, validation",development,stage error taken out of the score,24,pass,20.9,0.6557,F1 at least 0.6,find_particles/20261215-231920-find_particles/v03/v03_validation.json
+Find particles,"run 2 v03, validation",development,stage error taken out of the score,25,pass,24.2,0.6584,F1 at least 0.6,find_particles/20261215-231920-find_particles/v03/v03_validation.json
+Find particles,"run 2 v03, validation",development,stage error taken out of the score,26,pass,20.9,0.8212,F1 at least 0.6,find_particles/20261215-231920-find_particles/v03/v03_validation.json
+Find particles,"run 2 v03, validation",development,stage error taken out of the score,27,pass,25.4,0.8532,F1 at least 0.6,find_particles/20261215-231920-find_particles/v03/v03_validation.json
+Find particles,"run 2 v03, validation",development,stage error taken out of the score,28,pass,23.0,0.8397,F1 at least 0.6,find_particles/20261215-231920-find_particles/v03/v03_validation.json
+Find particles,"run 2 v03, validation",development,stage error taken out of the score,29,pass,23.5,0.6528,F1 at least 0.6,find_particles/20261215-231920-find_particles/v03/v03_validation.json
+Find particles,"run 2 v03, validation",development,stage error taken out of the score,30,pass,20.8,0.8481,F1 at least 0.6,find_particles/20261215-231920-find_particles/v03/v03_validation.json
+Find particles,"run 2 v03, validation",development,stage error taken out of the score,31,pass,24.0,0.8871,F1 at least 0.6,find_particles/20261215-231920-find_particles/v03/v03_validation.json
+Find particles,"run 2 v03, validation",development,stage error taken out of the score,32,pass,20.6,0.9006,F1 at least 0.6,find_particles/20261215-231920-find_particles/v03/v03_validation.json
+Find particles,"run 2 v03, validation",development,stage error taken out of the score,33,pass,24.8,0.7794,F1 at least 0.6,find_particles/20261215-231920-find_particles/v03/v03_validation.json
+Find particles,"run 2 v03, validation",development,stage error taken out of the score,34,pass,26.6,0.7826,F1 at least 0.6,find_particles/20261215-231920-find_particles/v03/v03_validation.json
+Find particles,"run 2 v03, validation",development,stage error taken out of the score,35,pass,26.8,0.6667,F1 at least 0.6,find_particles/20261215-231920-find_particles/v03/v03_validation.json
+Find particles,"run 2 v03, exam",exam,stage error taken out of the score,501,pass,23.8,0.821,F1 at least 0.6,find_particles/20261215-231920-find_particles/v03/v03_exam.json
+Find particles,"run 2 v03, exam",exam,stage error taken out of the score,502,pass,16.4,0.8247,F1 at least 0.6,find_particles/20261215-231920-find_particles/v03/v03_exam.json
+Find particles,"run 2 v03, exam",exam,stage error taken out of the score,503,pass,20.7,0.729,F1 at least 0.6,find_particles/20261215-231920-find_particles/v03/v03_exam.json
+Find particles,"run 2 v03, exam",exam,stage error taken out of the score,504,pass,18.7,0.812,F1 at least 0.6,find_particles/20261215-231920-find_particles/v03/v03_exam.json
+Find particles,"run 2 v03, exam",exam,stage error taken out of the score,505,FAIL,17.0,0.5424,F1 at least 0.6,find_particles/20261215-231920-find_particles/v03/v03_exam.json
+Find particles,"run 2 v03, exam",exam,stage error taken out of the score,506,pass,25.5,0.8231,F1 at least 0.6,find_particles/20261215-231920-find_particles/v03/v03_exam.json
+Find particles,"run 2 v03, exam",exam,stage error taken out of the score,507,pass,22.2,0.6449,F1 at least 0.6,find_particles/20261215-231920-find_particles/v03/v03_exam.json
+Find particles,"run 2 v03, exam",exam,stage error taken out of the score,508,pass,16.3,0.9001,F1 at least 0.6,find_particles/20261215-231920-find_particles/v03/v03_exam.json
+Find particles,"run 2 v03, exam",exam,stage error taken out of the score,509,pass,15.9,0.6667,F1 at least 0.6,find_particles/20261215-231920-find_particles/v03/v03_exam.json
+Find particles,"run 2 v03, exam",exam,stage error taken out of the score,510,pass,18.2,0.8205,F1 at least 0.6,find_particles/20261215-231920-find_particles/v03/v03_exam.json
+Find particles,"run 2 v03, exam",exam,stage error taken out of the score,511,pass,26.7,0.777,F1 at least 0.6,find_particles/20261215-231920-find_particles/v03/v03_exam.json
+Find particles,"run 2 v03, exam",exam,stage error taken out of the score,512,pass,17.8,0.8624,F1 at least 0.6,find_particles/20261215-231920-find_particles/v03/v03_exam.json
+Find particles,"run 2 v03, exam",exam,stage error taken out of the score,513,pass,19.9,0.9025,F1 at least 0.6,find_particles/20261215-231920-find_particles/v03/v03_exam.json
+Find particles,"run 2 v03, exam",exam,stage error taken out of the score,514,pass,20.0,0.8878,F1 at least 0.6,find_particles/20261215-231920-find_particles/v03/v03_exam.json
+Find particles,"run 2 v03, exam",exam,stage error taken out of the score,515,FAIL,17.5,0.5484,F1 at least 0.6,find_particles/20261215-231920-find_particles/v03/v03_exam.json
+Find particles,"run 2 v03, exam",exam,stage error taken out of the score,516,pass,15.8,0.6897,F1 at least 0.6,find_particles/20261215-231920-find_particles/v03/v03_exam.json
+Find particles,"run 2 v03, exam",exam,stage error taken out of the score,517,pass,18.9,0.8847,F1 at least 0.6,find_particles/20261215-231920-find_particles/v03/v03_exam.json
+Find particles,"run 2 v03, exam",exam,stage error taken out of the score,518,pass,17.5,0.7917,F1 at least 0.6,find_particles/20261215-231920-find_particles/v03/v03_exam.json
+Find particles,"run 2 v03, exam",exam,stage error taken out of the score,519,pass,20.9,0.9206,F1 at least 0.6,find_particles/20261215-231920-find_particles/v03/v03_exam.json
+Find particles,"run 2 v03, exam",exam,stage error taken out of the score,520,pass,21.1,0.8392,F1 at least 0.6,find_particles/20261215-231920-find_particles/v03/v03_exam.json
+Find particles,"hand-made v2, alone",other,official rules until 16 Dec,4,pass,106.0,0.812,F1 at least 0.6,find_particles/landmark_v2_official_check_12_starts.txt
+Find particles,"hand-made v2, alone",other,official rules until 16 Dec,5,pass,147.0,0.896,F1 at least 0.6,find_particles/landmark_v2_official_check_12_starts.txt
+Find particles,"hand-made v2, alone",other,official rules until 16 Dec,6,pass,125.0,0.81,F1 at least 0.6,find_particles/landmark_v2_official_check_12_starts.txt
+Find particles,"hand-made v2, alone",other,official rules until 16 Dec,1,FAIL,98.0,0.048,F1 at least 0.6,find_particles/landmark_v2_official_check_12_starts.txt
+Find particles,"hand-made v2, alone",other,official rules until 16 Dec,2,pass,150.0,0.905,F1 at least 0.6,find_particles/landmark_v2_official_check_12_starts.txt
+Find particles,"hand-made v2, alone",other,official rules until 16 Dec,3,pass,75.0,0.713,F1 at least 0.6,find_particles/landmark_v2_official_check_12_starts.txt
+Find particles,"hand-made v2, alone",other,official rules until 16 Dec,21,pass,130.0,0.88,F1 at least 0.6,find_particles/landmark_v2_official_check_12_starts.txt
+Find particles,"hand-made v2, alone",other,official rules until 16 Dec,22,FAIL,110.0,0,F1 at least 0.6,find_particles/landmark_v2_official_check_12_starts.txt
+Find particles,"hand-made v2, alone",other,official rules until 16 Dec,23,pass,109.0,0.696,F1 at least 0.6,find_particles/landmark_v2_official_check_12_starts.txt
+Find particles,"hand-made v2, alone",other,official rules until 16 Dec,24,FAIL,109.0,0.581,F1 at least 0.6,find_particles/landmark_v2_official_check_12_starts.txt
+Find particles,"hand-made v2, alone",other,official rules until 16 Dec,25,FAIL,103.0,0.004,F1 at least 0.6,find_particles/landmark_v2_official_check_12_starts.txt
+Find particles,"hand-made v2, alone",other,official rules until 16 Dec,26,FAIL,132.0,0.013,F1 at least 0.6,find_particles/landmark_v2_official_check_12_starts.txt
+Find particles,"hand-made v3, alone",other,official rules until 16 Dec,22,pass,89.0,0.609,F1 at least 0.6,find_particles/landmark_v3_official_check_12_starts.txt
+Find particles,"hand-made v3, alone",other,official rules until 16 Dec,25,pass,63.0,0.642,F1 at least 0.6,find_particles/landmark_v3_official_check_12_starts.txt
+Find particles,"hand-made v3, alone",other,official rules until 16 Dec,26,pass,93.0,0.793,F1 at least 0.6,find_particles/landmark_v3_official_check_12_starts.txt
+Find particles,"hand-made v3, alone",other,official rules until 16 Dec,24,pass,80.0,0.623,F1 at least 0.6,find_particles/landmark_v3_official_check_12_starts.txt
+Find particles,"hand-made v3, alone",other,official rules until 16 Dec,1,FAIL,83.0,0,F1 at least 0.6,find_particles/landmark_v3_official_check_12_starts.txt
+Find particles,"hand-made v3, alone",other,official rules until 16 Dec,23,FAIL,92.0,0.008,F1 at least 0.6,find_particles/landmark_v3_official_check_12_starts.txt
+Find particles,"hand-made v3, alone",other,official rules until 16 Dec,27,pass,103.0,0.837,F1 at least 0.6,find_particles/landmark_v3_official_check_12_starts.txt
+Find particles,"hand-made v3, alone",other,official rules until 16 Dec,28,pass,79.0,0.821,F1 at least 0.6,find_particles/landmark_v3_official_check_12_starts.txt
+Find particles,"hand-made v3, alone",other,official rules until 16 Dec,29,FAIL,66.0,0.341,F1 at least 0.6,find_particles/landmark_v3_official_check_12_starts.txt
+Find particles,"hand-made v3, alone",other,official rules until 16 Dec,30,FAIL,94.0,0.014,F1 at least 0.6,find_particles/landmark_v3_official_check_12_starts.txt
+Find particles,"hand-made v3, alone",other,official rules until 16 Dec,31,FAIL,74.0,0.018,F1 at least 0.6,find_particles/landmark_v3_official_check_12_starts.txt
+Find particles,"hand-made v3, alone",other,official rules until 16 Dec,32,FAIL,67.0,0.027,F1 at least 0.6,find_particles/landmark_v3_official_check_12_starts.txt
+Find particles,"hand-made v5, alone",other,official rules until 16 Dec,1,FAIL,127.0,0.036,F1 at least 0.6,find_particles/landmark_v5_official_check_14_starts.txt
+Find particles,"hand-made v5, alone",other,official rules until 16 Dec,31,pass,64.0,0.889,F1 at least 0.6,find_particles/landmark_v5_official_check_14_starts.txt
+Find particles,"hand-made v5, alone",other,official rules until 16 Dec,32,pass,75.0,0.895,F1 at least 0.6,find_particles/landmark_v5_official_check_14_starts.txt
+Find particles,"hand-made v5, alone",other,official rules until 16 Dec,30,pass,73.0,0.611,F1 at least 0.6,find_particles/landmark_v5_official_check_14_starts.txt
+Find particles,"hand-made v5, alone",other,official rules until 16 Dec,29,FAIL,78.0,0.307,F1 at least 0.6,find_particles/landmark_v5_official_check_14_starts.txt
+Find particles,"hand-made v5, alone",other,official rules until 16 Dec,23,pass,95.0,0.664,F1 at least 0.6,find_particles/landmark_v5_official_check_14_starts.txt
+Find particles,"hand-made v5, alone",other,official rules until 16 Dec,33,pass,95.0,0.812,F1 at least 0.6,find_particles/landmark_v5_official_check_14_starts.txt
+Find particles,"hand-made v5, alone",other,official rules until 16 Dec,34,pass,100.0,0.773,F1 at least 0.6,find_particles/landmark_v5_official_check_14_starts.txt
+Find particles,"hand-made v5, alone",other,official rules until 16 Dec,35,pass,108.0,0.613,F1 at least 0.6,find_particles/landmark_v5_official_check_14_starts.txt
+Find particles,"hand-made v5, alone",other,official rules until 16 Dec,36,pass,85.0,0.908,F1 at least 0.6,find_particles/landmark_v5_official_check_14_starts.txt
+Find particles,"hand-made v5, alone",other,official rules until 16 Dec,37,FAIL,109.0,0,F1 at least 0.6,find_particles/landmark_v5_official_check_14_starts.txt
+Find particles,"hand-made v5, alone",other,official rules until 16 Dec,38,pass,105.0,0.821,F1 at least 0.6,find_particles/landmark_v5_official_check_14_starts.txt
+Find particles,"hand-made v5, alone",other,official rules until 16 Dec,39,pass,115.0,0.801,F1 at least 0.6,find_particles/landmark_v5_official_check_14_starts.txt
+Find particles,"hand-made v5, alone",other,official rules until 16 Dec,40,pass,102.0,0.886,F1 at least 0.6,find_particles/landmark_v5_official_check_14_starts.txt
+Find particles,"hand-made v6, in order",other,official rules until 16 Dec,100,FAIL,155.0,0.485,F1 at least 0.6,find_particles/official_order_v6_diagnosis.txt
+Find particles,"hand-made v6, in order",other,official rules until 16 Dec,101,FAIL,118.0,0.481,F1 at least 0.6,find_particles/official_order_v6_diagnosis.txt
+Find particles,"hand-made v6, in order",other,official rules until 16 Dec,102,FAIL,127.0,0.076,F1 at least 0.6,find_particles/official_order_v6_diagnosis.txt
+Find particles,"hand-made v6, in order",other,official rules until 16 Dec,103,FAIL,133.0,0.275,F1 at least 0.6,find_particles/official_order_v6_diagnosis.txt
+Find particles,"hand-made v6, in order",other,official rules until 16 Dec,104,FAIL,169.0,0.491,F1 at least 0.6,find_particles/official_order_v6_diagnosis.txt
+Find particles,"hand-made v7, in order",other,official rules until 16 Dec,100,FAIL,222.0,0.364,F1 at least 0.6,find_particles/official_order_v7_diagnosis.txt
+Find particles,"hand-made v7, in order",other,official rules until 16 Dec,101,FAIL,384.0,0.106,F1 at least 0.6,find_particles/official_order_v7_diagnosis.txt
+Find particles,"hand-made v7, in order",other,official rules until 16 Dec,102,pass,188.0,0.633,F1 at least 0.6,find_particles/official_order_v7_diagnosis.txt
+Find particles,"hand-made v7, in order",other,official rules until 16 Dec,103,FAIL,177.0,0,F1 at least 0.6,find_particles/official_order_v7_diagnosis.txt
+Find particles,"hand-made v7, in order",other,official rules until 16 Dec,104,FAIL,173.0,0.555,F1 at least 0.6,find_particles/official_order_v7_diagnosis.txt
+Find particles,"hand-made v8, in order",other,official rules until 16 Dec,100,FAIL,630.0,0,F1 at least 0.6,find_particles/official_order_v8_diagnosis.txt
+Find particles,"hand-made v8, in order",other,official rules until 16 Dec,101,FAIL,528.0,0,F1 at least 0.6,find_particles/official_order_v8_diagnosis.txt
+Find particles,"hand-made v8, in order",other,official rules until 16 Dec,103,FAIL,1595.0,0,F1 at least 0.6,find_particles/official_order_v8_diagnosis.txt
+Raster count,"v03, training",development,official rules until 16 Dec,1,pass,52.6,0.1076,at most 0.15,raster_count/20261215-221000-raster_count/v03/v03_train.json
+Raster count,"v03, training",development,official rules until 16 Dec,2,pass,24.4,0.04762,at most 0.15,raster_count/20261215-221000-raster_count/v03/v03_train.json
+Raster count,"v03, training",development,official rules until 16 Dec,3,pass,31.1,0.02834,at most 0.15,raster_count/20261215-221000-raster_count/v03/v03_train.json
+Raster count,"v03, training",development,official rules until 16 Dec,4,pass,20.6,0.02791,at most 0.15,raster_count/20261215-221000-raster_count/v03/v03_train.json
+Raster count,"v03, training",development,official rules until 16 Dec,5,pass,30.7,0.07812,at most 0.15,raster_count/20261215-221000-raster_count/v03/v03_train.json
+Raster count,"v03, validation",development,official rules until 16 Dec,21,pass,42.1,0.08095,at most 0.15,raster_count/20261215-221000-raster_count/v03/v03_validation.json
+Raster count,"v03, validation",development,official rules until 16 Dec,22,pass,25.3,0,at most 0.15,raster_count/20261215-221000-raster_count/v03/v03_validation.json
+Raster count,"v03, validation",development,official rules until 16 Dec,23,pass,24.8,0.004651,at most 0.15,raster_count/20261215-221000-raster_count/v03/v03_validation.json
+Raster count,"v03, validation",development,official rules until 16 Dec,24,pass,30.3,0.01261,at most 0.15,raster_count/20261215-221000-raster_count/v03/v03_validation.json
+Raster count,"v03, validation",development,official rules until 16 Dec,25,pass,29.9,0.004115,at most 0.15,raster_count/20261215-221000-raster_count/v03/v03_validation.json
+Raster count,"v03, validation",development,official rules until 16 Dec,26,pass,31.2,0.1,at most 0.15,raster_count/20261215-221000-raster_count/v03/v03_validation.json
+Raster count,"v03, validation",development,official rules until 16 Dec,27,pass,33.1,0.0641,at most 0.15,raster_count/20261215-221000-raster_count/v03/v03_validation.json
+Raster count,"v03, validation",development,official rules until 16 Dec,28,pass,34.1,0.03182,at most 0.15,raster_count/20261215-221000-raster_count/v03/v03_validation.json
+Raster count,"v03, validation",development,official rules until 16 Dec,29,pass,22.1,0.1224,at most 0.15,raster_count/20261215-221000-raster_count/v03/v03_validation.json
+Raster count,"v03, validation",development,official rules until 16 Dec,30,pass,26.0,0.008584,at most 0.15,raster_count/20261215-221000-raster_count/v03/v03_validation.json
+Raster count,"v03, validation",development,official rules until 16 Dec,31,pass,25.9,0.07203,at most 0.15,raster_count/20261215-221000-raster_count/v03/v03_validation.json
+Raster count,"v03, validation",development,official rules until 16 Dec,32,pass,26.9,0.0375,at most 0.15,raster_count/20261215-221000-raster_count/v03/v03_validation.json
+Raster count,"v03, validation",development,official rules until 16 Dec,33,pass,31.9,0,at most 0.15,raster_count/20261215-221000-raster_count/v03/v03_validation.json
+Raster count,"v03, validation",development,official rules until 16 Dec,34,pass,44.8,0.1429,at most 0.15,raster_count/20261215-221000-raster_count/v03/v03_validation.json
+Raster count,"v03, validation",development,official rules until 16 Dec,35,pass,40.7,0.08108,at most 0.15,raster_count/20261215-221000-raster_count/v03/v03_validation.json
+Raster count,"v03, exam",exam,official rules until 16 Dec,501,pass,77.7,0.04225,at most 0.15,raster_count/20261215-221000-raster_count/v03/v03_exam.json
+Raster count,"v03, exam",exam,official rules until 16 Dec,502,pass,34.7,0.008197,at most 0.15,raster_count/20261215-221000-raster_count/v03/v03_exam.json
+Raster count,"v03, exam",exam,official rules until 16 Dec,503,pass,34.8,0.03814,at most 0.15,raster_count/20261215-221000-raster_count/v03/v03_exam.json
+Raster count,"v03, exam",exam,official rules until 16 Dec,504,pass,48.7,0.08907,at most 0.15,raster_count/20261215-221000-raster_count/v03/v03_exam.json
+Raster count,"v03, exam",exam,official rules until 16 Dec,505,FAIL,49.9,0.1523,at most 0.15,raster_count/20261215-221000-raster_count/v03/v03_exam.json
+Raster count,"v03, exam",exam,official rules until 16 Dec,506,pass,44.2,0.0121,at most 0.15,raster_count/20261215-221000-raster_count/v03/v03_exam.json
+Raster count,"v03, exam",exam,official rules until 16 Dec,507,pass,30.7,0.03644,at most 0.15,raster_count/20261215-221000-raster_count/v03/v03_exam.json
+Raster count,"v03, exam",exam,official rules until 16 Dec,508,pass,41.8,0.01376,at most 0.15,raster_count/20261215-221000-raster_count/v03/v03_exam.json
+Raster count,"v03, exam",exam,official rules until 16 Dec,509,pass,40.8,0.0124,at most 0.15,raster_count/20261215-221000-raster_count/v03/v03_exam.json
+Raster count,"v03, exam",exam,official rules until 16 Dec,510,pass,49.4,0.08861,at most 0.15,raster_count/20261215-221000-raster_count/v03/v03_exam.json
+Raster count,"v03, exam",exam,official rules until 16 Dec,511,pass,52.3,0.02791,at most 0.15,raster_count/20261215-221000-raster_count/v03/v03_exam.json
+Raster count,"v03, exam",exam,official rules until 16 Dec,512,pass,41.5,0.0625,at most 0.15,raster_count/20261215-221000-raster_count/v03/v03_exam.json
+Raster count,"v03, exam",exam,official rules until 16 Dec,513,pass,27.3,0.03279,at most 0.15,raster_count/20261215-221000-raster_count/v03/v03_exam.json
+Raster count,"v03, exam",exam,official rules until 16 Dec,514,pass,31.0,0.01261,at most 0.15,raster_count/20261215-221000-raster_count/v03/v03_exam.json
+Raster count,"v03, exam",exam,official rules until 16 Dec,515,pass,36.2,0.1236,at most 0.15,raster_count/20261215-221000-raster_count/v03/v03_exam.json
+Raster count,"v03, exam",exam,official rules until 16 Dec,516,pass,38.2,0.04564,at most 0.15,raster_count/20261215-221000-raster_count/v03/v03_exam.json
+Raster count,"v03, exam",exam,official rules until 16 Dec,517,pass,33.1,0.03571,at most 0.15,raster_count/20261215-221000-raster_count/v03/v03_exam.json
+Raster count,"v03, exam",exam,official rules until 16 Dec,518,pass,28.2,0.1359,at most 0.15,raster_count/20261215-221000-raster_count/v03/v03_exam.json
+Raster count,"v03, exam",exam,official rules until 16 Dec,519,pass,31.8,0.004292,at most 0.15,raster_count/20261215-221000-raster_count/v03/v03_exam.json
+Raster count,"v03, exam",exam,official rules until 16 Dec,520,pass,22.7,0.04132,at most 0.15,raster_count/20261215-221000-raster_count/v03/v03_exam.json
+Autofocus,"official, 16 Dec, 100-104",official,official rules until 16 Dec,100,pass,21.5,-5.163,below 50 nm,official_100-104.json
+Autofocus,"official, 16 Dec, 100-104",official,official rules until 16 Dec,101,pass,11.9,-12.04,below 50 nm,official_100-104.json
+Autofocus,"official, 16 Dec, 100-104",official,official rules until 16 Dec,102,pass,10.6,-9.561,below 50 nm,official_100-104.json
+Autofocus,"official, 16 Dec, 100-104",official,official rules until 16 Dec,103,pass,11.3,-6.998,below 50 nm,official_100-104.json
+Autofocus,"official, 16 Dec, 100-104",official,official rules until 16 Dec,104,pass,11.0,-10.23,below 50 nm,official_100-104.json
+Eucentric height,"official, 16 Dec, 100-104",official,official rules until 16 Dec,100,pass,22.4,0.0383,below 0.5 um,official_100-104.json
+Eucentric height,"official, 16 Dec, 100-104",official,official rules until 16 Dec,101,pass,14.7,-0.01298,below 0.5 um,official_100-104.json
+Eucentric height,"official, 16 Dec, 100-104",official,official rules until 16 Dec,102,pass,12.2,0.0004728,below 0.5 um,official_100-104.json
+Eucentric height,"official, 16 Dec, 100-104",official,official rules until 16 Dec,103,pass,14.2,-0.02371,below 0.5 um,official_100-104.json
+Eucentric height,"official, 16 Dec, 100-104",official,official rules until 16 Dec,104,pass,19.2,0.02873,below 0.5 um,official_100-104.json
+C2 aperture,"official, 16 Dec, 100-104",official,official rules until 16 Dec,100,pass,18.2,0.0003027,below 0.01,official_100-104.json
+C2 aperture,"official, 16 Dec, 100-104",official,official rules until 16 Dec,101,pass,15.9,0.0003765,below 0.01,official_100-104.json
+C2 aperture,"official, 16 Dec, 100-104",official,official rules until 16 Dec,102,pass,10.0,0.0003455,below 0.01,official_100-104.json
+C2 aperture,"official, 16 Dec, 100-104",official,official rules until 16 Dec,103,pass,7.0,0.0005446,below 0.01,official_100-104.json
+C2 aperture,"official, 16 Dec, 100-104",official,official rules until 16 Dec,104,pass,7.5,0.0003207,below 0.01,official_100-104.json
+Raster count,"official, 16 Dec, 100-104",official,official rules until 16 Dec,100,pass,31.8,0.03347,at most 0.15,official_100-104.json
+Raster count,"official, 16 Dec, 100-104",official,official rules until 16 Dec,101,pass,16.5,0.05691,at most 0.15,official_100-104.json
+Raster count,"official, 16 Dec, 100-104",official,official rules until 16 Dec,102,pass,24.9,0.1166,at most 0.15,official_100-104.json
+Raster count,"official, 16 Dec, 100-104",official,official rules until 16 Dec,103,pass,18.5,0.148,at most 0.15,official_100-104.json
+Raster count,"official, 16 Dec, 100-104",official,official rules until 16 Dec,104,pass,18.4,0.02242,at most 0.15,official_100-104.json
+Autofocus,"official, 16 Dec, 110-114",official,official rules until 16 Dec,110,pass,25.9,-9.707,below 50 nm,official_110-114.json
+Autofocus,"official, 16 Dec, 110-114",official,official rules until 16 Dec,111,pass,13.5,-6.849,below 50 nm,official_110-114.json
+Autofocus,"official, 16 Dec, 110-114",official,official rules until 16 Dec,112,pass,11.9,-7.322,below 50 nm,official_110-114.json
+Autofocus,"official, 16 Dec, 110-114",official,official rules until 16 Dec,113,pass,12.9,-5.897,below 50 nm,official_110-114.json
+Autofocus,"official, 16 Dec, 110-114",official,official rules until 16 Dec,114,pass,11.4,-7.48,below 50 nm,official_110-114.json
+Eucentric height,"official, 16 Dec, 110-114",official,official rules until 16 Dec,110,pass,14.6,-0.01511,below 0.5 um,official_110-114.json
+Eucentric height,"official, 16 Dec, 110-114",official,official rules until 16 Dec,111,pass,15.3,0.008865,below 0.5 um,official_110-114.json
+Eucentric height,"official, 16 Dec, 110-114",official,official rules until 16 Dec,112,pass,15.0,-0.001797,below 0.5 um,official_110-114.json
+Eucentric height,"official, 16 Dec, 110-114",official,official rules until 16 Dec,113,pass,12.1,-0.000641,below 0.5 um,official_110-114.json
+Eucentric height,"official, 16 Dec, 110-114",official,official rules until 16 Dec,114,pass,13.5,0.02985,below 0.5 um,official_110-114.json
+C2 aperture,"official, 16 Dec, 110-114",official,official rules until 16 Dec,110,pass,5.1,0.0004554,below 0.01,official_110-114.json
+C2 aperture,"official, 16 Dec, 110-114",official,official rules until 16 Dec,111,pass,5.0,0.0003296,below 0.01,official_110-114.json
+C2 aperture,"official, 16 Dec, 110-114",official,official rules until 16 Dec,112,pass,5.4,0.0004823,below 0.01,official_110-114.json
+C2 aperture,"official, 16 Dec, 110-114",official,official rules until 16 Dec,113,pass,4.9,0.0004676,below 0.01,official_110-114.json
+C2 aperture,"official, 16 Dec, 110-114",official,official rules until 16 Dec,114,pass,5.4,0.0003834,below 0.01,official_110-114.json
+Raster count,"official, 16 Dec, 110-114",official,official rules until 16 Dec,110,pass,24.7,0.01299,at most 0.15,official_110-114.json
+Raster count,"official, 16 Dec, 110-114",official,official rules until 16 Dec,111,pass,14.9,0.1005,at most 0.15,official_110-114.json
+Raster count,"official, 16 Dec, 110-114",official,official rules until 16 Dec,112,pass,19.1,0.06881,at most 0.15,official_110-114.json
+Raster count,"official, 16 Dec, 110-114",official,official rules until 16 Dec,113,pass,15.3,0.02966,at most 0.15,official_110-114.json
+Raster count,"official, 16 Dec, 110-114",official,official rules until 16 Dec,114,FAIL,18.9,0.1531,at most 0.15,official_110-114.json
+Autofocus,"official, 16 Dec, with v5",official,official rules until 16 Dec,100,pass,19.1,-5.135,below 50 nm,official_five_skills_100-104.json
+Autofocus,"official, 16 Dec, with v5",official,official rules until 16 Dec,101,pass,14.3,-12.02,below 50 nm,official_five_skills_100-104.json
+Autofocus,"official, 16 Dec, with v5",official,official rules until 16 Dec,102,pass,13.6,-9.558,below 50 nm,official_five_skills_100-104.json
+Autofocus,"official, 16 Dec, with v5",official,official rules until 16 Dec,103,pass,15.8,-8.98,below 50 nm,official_five_skills_100-104.json
+Autofocus,"official, 16 Dec, with v5",official,official rules until 16 Dec,104,pass,17.1,-6.237,below 50 nm,official_five_skills_100-104.json
+Eucentric height,"official, 16 Dec, with v5",official,official rules until 16 Dec,100,pass,17.4,0.0383,below 0.5 um,official_five_skills_100-104.json
+Eucentric height,"official, 16 Dec, with v5",official,official rules until 16 Dec,101,pass,17.6,-0.01298,below 0.5 um,official_five_skills_100-104.json
+Eucentric height,"official, 16 Dec, with v5",official,official rules until 16 Dec,102,pass,17.2,0.0004728,below 0.5 um,official_five_skills_100-104.json
+Eucentric height,"official, 16 Dec, with v5",official,official rules until 16 Dec,103,pass,16.0,-0.02371,below 0.5 um,official_five_skills_100-104.json
+Eucentric height,"official, 16 Dec, with v5",official,official rules until 16 Dec,104,pass,18.0,0.02873,below 0.5 um,official_five_skills_100-104.json
+C2 aperture,"official, 16 Dec, with v5",official,official rules until 16 Dec,100,pass,10.3,0.0003192,below 0.01,official_five_skills_100-104.json
+C2 aperture,"official, 16 Dec, with v5",official,official rules until 16 Dec,101,pass,10.2,0.0003741,below 0.01,official_five_skills_100-104.json
+C2 aperture,"official, 16 Dec, with v5",official,official rules until 16 Dec,102,pass,7.8,0.0003349,below 0.01,official_five_skills_100-104.json
+C2 aperture,"official, 16 Dec, with v5",official,official rules until 16 Dec,103,pass,6.2,0.0005593,below 0.01,official_five_skills_100-104.json
+C2 aperture,"official, 16 Dec, with v5",official,official rules until 16 Dec,104,pass,5.7,0.0003342,below 0.01,official_five_skills_100-104.json
+Find particles,"official, 16 Dec, with v5",official,official rules until 16 Dec,100,FAIL,103.5,0.004141,F1 at least 0.6,official_five_skills_100-104.json
+Find particles,"official, 16 Dec, with v5",official,official rules until 16 Dec,101,FAIL,126.6,0.4829,F1 at least 0.6,official_five_skills_100-104.json
+Find particles,"official, 16 Dec, with v5",official,official rules until 16 Dec,102,FAIL,148.9,0.4549,F1 at least 0.6,official_five_skills_100-104.json
+Find particles,"official, 16 Dec, with v5",official,official rules until 16 Dec,103,FAIL,193.5,0,F1 at least 0.6,official_five_skills_100-104.json
+Find particles,"official, 16 Dec, with v5",official,official rules until 16 Dec,104,FAIL,186.4,0.521,F1 at least 0.6,official_five_skills_100-104.json
+Raster count,"official, 16 Dec, with v5",official,official rules until 16 Dec,100,pass,42.5,0.06695,at most 0.15,official_five_skills_100-104.json
+Raster count,"official, 16 Dec, with v5",official,official rules until 16 Dec,101,FAIL,17.9,0.3374,at most 0.15,official_five_skills_100-104.json
+Raster count,"official, 16 Dec, with v5",official,official rules until 16 Dec,102,pass,18.8,0.06278,at most 0.15,official_five_skills_100-104.json
+Raster count,"official, 16 Dec, with v5",official,official rules until 16 Dec,103,FAIL,19.5,0.5102,at most 0.15,official_five_skills_100-104.json
+Raster count,"official, 16 Dec, with v5",official,official rules until 16 Dec,104,FAIL,17.1,0.1704,at most 0.15,official_five_skills_100-104.json
+Autofocus,"official, 17 Dec, first run",official,official rules of 17 Dec,100,pass,8.4,-0.1746,below 50 nm,official_17dec/before_c2_fix_100-104.txt
+Autofocus,"official, 17 Dec, first run",official,official rules of 17 Dec,101,pass,8.3,-12.05,below 50 nm,official_17dec/before_c2_fix_100-104.txt
+Autofocus,"official, 17 Dec, first run",official,official rules of 17 Dec,102,pass,8.7,-9.533,below 50 nm,official_17dec/before_c2_fix_100-104.txt
+Autofocus,"official, 17 Dec, first run",official,official rules of 17 Dec,103,pass,8.3,-7.039,below 50 nm,official_17dec/before_c2_fix_100-104.txt
+Autofocus,"official, 17 Dec, first run",official,official rules of 17 Dec,104,pass,8.3,-8.187,below 50 nm,official_17dec/before_c2_fix_100-104.txt
+Eucentric height,"official, 17 Dec, first run",official,official rules of 17 Dec,100,pass,9.3,0.02238,below 0.5 um,official_17dec/before_c2_fix_100-104.txt
+Eucentric height,"official, 17 Dec, first run",official,official rules of 17 Dec,101,pass,8.0,-0.003804,below 0.5 um,official_17dec/before_c2_fix_100-104.txt
+Eucentric height,"official, 17 Dec, first run",official,official rules of 17 Dec,102,pass,8.0,0.01028,below 0.5 um,official_17dec/before_c2_fix_100-104.txt
+Eucentric height,"official, 17 Dec, first run",official,official rules of 17 Dec,103,pass,7.9,0.01556,below 0.5 um,official_17dec/before_c2_fix_100-104.txt
+Eucentric height,"official, 17 Dec, first run",official,official rules of 17 Dec,104,pass,8.0,-0.01544,below 0.5 um,official_17dec/before_c2_fix_100-104.txt
+C2 aperture,"official, 17 Dec, first run",official,official rules of 17 Dec,100,FAIL,3.4,0.2861,below 0.01,official_17dec/before_c2_fix_100-104.txt
+C2 aperture,"official, 17 Dec, first run",official,official rules of 17 Dec,101,FAIL,3.4,0.2861,below 0.01,official_17dec/before_c2_fix_100-104.txt
+C2 aperture,"official, 17 Dec, first run",official,official rules of 17 Dec,102,FAIL,3.2,0.2861,below 0.01,official_17dec/before_c2_fix_100-104.txt
+C2 aperture,"official, 17 Dec, first run",official,official rules of 17 Dec,103,FAIL,3.3,0.2861,below 0.01,official_17dec/before_c2_fix_100-104.txt
+C2 aperture,"official, 17 Dec, first run",official,official rules of 17 Dec,104,FAIL,3.2,0.2861,below 0.01,official_17dec/before_c2_fix_100-104.txt
+Find particles,"official, 17 Dec, first run",official,official rules of 17 Dec,100,pass,8.8,0.6667,F1 at least 0.6,official_17dec/before_c2_fix_100-104.txt
+Find particles,"official, 17 Dec, first run",official,official rules of 17 Dec,101,pass,6.6,0.7289,F1 at least 0.6,official_17dec/before_c2_fix_100-104.txt
+Find particles,"official, 17 Dec, first run",official,official rules of 17 Dec,102,pass,6.4,0.6436,F1 at least 0.6,official_17dec/before_c2_fix_100-104.txt
+Find particles,"official, 17 Dec, first run",official,official rules of 17 Dec,103,pass,6.8,0.6667,F1 at least 0.6,official_17dec/before_c2_fix_100-104.txt
+Find particles,"official, 17 Dec, first run",official,official rules of 17 Dec,104,pass,6.8,0.6709,F1 at least 0.6,official_17dec/before_c2_fix_100-104.txt
+Raster count,"official, 17 Dec, first run",official,official rules of 17 Dec,100,pass,17.0,0.02146,at most 0.15,official_17dec/before_c2_fix_100-104.txt
+Raster count,"official, 17 Dec, first run",official,official rules of 17 Dec,101,pass,9.8,0.0124,at most 0.15,official_17dec/before_c2_fix_100-104.txt
+Raster count,"official, 17 Dec, first run",official,official rules of 17 Dec,102,pass,11.8,0.004464,at most 0.15,official_17dec/before_c2_fix_100-104.txt
+Raster count,"official, 17 Dec, first run",official,official rules of 17 Dec,103,pass,12.2,0.03093,at most 0.15,official_17dec/before_c2_fix_100-104.txt
+Raster count,"official, 17 Dec, first run",official,official rules of 17 Dec,104,pass,11.5,0.02667,at most 0.15,official_17dec/before_c2_fix_100-104.txt
+Autofocus,"official, 17 Dec, 100-104",official,official rules of 17 Dec,100,pass,8.7,-10.16,below 50 nm,official_17dec/starts_100-104.json
+Autofocus,"official, 17 Dec, 100-104",official,official rules of 17 Dec,101,pass,7.7,-12.09,below 50 nm,official_17dec/starts_100-104.json
+Autofocus,"official, 17 Dec, 100-104",official,official rules of 17 Dec,102,pass,7.9,-9.572,below 50 nm,official_17dec/starts_100-104.json
+Autofocus,"official, 17 Dec, 100-104",official,official rules of 17 Dec,103,pass,7.8,-7.01,below 50 nm,official_17dec/starts_100-104.json
+Autofocus,"official, 17 Dec, 100-104",official,official rules of 17 Dec,104,pass,7.8,-4.186,below 50 nm,official_17dec/starts_100-104.json
+Eucentric height,"official, 17 Dec, 100-104",official,official rules of 17 Dec,100,pass,8.8,0.02238,below 0.5 um,official_17dec/starts_100-104.json
+Eucentric height,"official, 17 Dec, 100-104",official,official rules of 17 Dec,101,pass,8.2,-0.003804,below 0.5 um,official_17dec/starts_100-104.json
+Eucentric height,"official, 17 Dec, 100-104",official,official rules of 17 Dec,102,pass,8.0,0.01028,below 0.5 um,official_17dec/starts_100-104.json
+Eucentric height,"official, 17 Dec, 100-104",official,official rules of 17 Dec,103,pass,8.0,0.01556,below 0.5 um,official_17dec/starts_100-104.json
+Eucentric height,"official, 17 Dec, 100-104",official,official rules of 17 Dec,104,pass,7.7,-0.01544,below 0.5 um,official_17dec/starts_100-104.json
+C2 aperture,"official, 17 Dec, 100-104",official,official rules of 17 Dec,100,pass,1.3,0.001383,below 0.01,official_17dec/starts_100-104.json
+C2 aperture,"official, 17 Dec, 100-104",official,official rules of 17 Dec,101,pass,1.2,0.002178,below 0.01,official_17dec/starts_100-104.json
+C2 aperture,"official, 17 Dec, 100-104",official,official rules of 17 Dec,102,pass,1.1,0.0009792,below 0.01,official_17dec/starts_100-104.json
+C2 aperture,"official, 17 Dec, 100-104",official,official rules of 17 Dec,103,pass,1.3,0.002527,below 0.01,official_17dec/starts_100-104.json
+C2 aperture,"official, 17 Dec, 100-104",official,official rules of 17 Dec,104,pass,1.2,0.0001693,below 0.01,official_17dec/starts_100-104.json
+Find particles,"official, 17 Dec, 100-104",official,official rules of 17 Dec,100,pass,8.4,0.6735,F1 at least 0.6,official_17dec/starts_100-104.json
+Find particles,"official, 17 Dec, 100-104",official,official rules of 17 Dec,101,pass,6.7,0.7124,F1 at least 0.6,official_17dec/starts_100-104.json
+Find particles,"official, 17 Dec, 100-104",official,official rules of 17 Dec,102,pass,6.6,0.6283,F1 at least 0.6,official_17dec/starts_100-104.json
+Find particles,"official, 17 Dec, 100-104",official,official rules of 17 Dec,103,pass,6.8,0.625,F1 at least 0.6,official_17dec/starts_100-104.json
+Find particles,"official, 17 Dec, 100-104",official,official rules of 17 Dec,104,pass,6.7,0.6611,F1 at least 0.6,official_17dec/starts_100-104.json
+Raster count,"official, 17 Dec, 100-104",official,official rules of 17 Dec,100,pass,16.4,0.01717,at most 0.15,official_17dec/starts_100-104.json
+Raster count,"official, 17 Dec, 100-104",official,official rules of 17 Dec,101,pass,9.5,0.0124,at most 0.15,official_17dec/starts_100-104.json
+Raster count,"official, 17 Dec, 100-104",official,official rules of 17 Dec,102,pass,11.5,0.004464,at most 0.15,official_17dec/starts_100-104.json
+Raster count,"official, 17 Dec, 100-104",official,official rules of 17 Dec,103,pass,11.4,0.03093,at most 0.15,official_17dec/starts_100-104.json
+Raster count,"official, 17 Dec, 100-104",official,official rules of 17 Dec,104,pass,11.4,0.01778,at most 0.15,official_17dec/starts_100-104.json
+Autofocus,"official, 17 Dec, 110-114",official,official rules of 17 Dec,110,pass,8.3,-10.69,below 50 nm,official_17dec/starts_110-114.json
+Autofocus,"official, 17 Dec, 110-114",official,official rules of 17 Dec,111,pass,7.9,-6.909,below 50 nm,official_17dec/starts_110-114.json
+Autofocus,"official, 17 Dec, 110-114",official,official rules of 17 Dec,112,pass,8.0,-9.369,below 50 nm,official_17dec/starts_110-114.json
+Autofocus,"official, 17 Dec, 110-114",official,official rules of 17 Dec,113,pass,7.7,-5.937,below 50 nm,official_17dec/starts_110-114.json
+Autofocus,"official, 17 Dec, 110-114",official,official rules of 17 Dec,114,pass,7.8,-7.452,below 50 nm,official_17dec/starts_110-114.json
+Eucentric height,"official, 17 Dec, 110-114",official,official rules of 17 Dec,110,pass,8.4,-0.02131,below 0.5 um,official_17dec/starts_110-114.json
+Eucentric height,"official, 17 Dec, 110-114",official,official rules of 17 Dec,111,pass,8.2,0.02268,below 0.5 um,official_17dec/starts_110-114.json
+Eucentric height,"official, 17 Dec, 110-114",official,official rules of 17 Dec,112,pass,8.7,-0.0007662,below 0.5 um,official_17dec/starts_110-114.json
+Eucentric height,"official, 17 Dec, 110-114",official,official rules of 17 Dec,113,pass,8.5,0.00119,below 0.5 um,official_17dec/starts_110-114.json
+Eucentric height,"official, 17 Dec, 110-114",official,official rules of 17 Dec,114,pass,7.5,0.01319,below 0.5 um,official_17dec/starts_110-114.json
+C2 aperture,"official, 17 Dec, 110-114",official,official rules of 17 Dec,110,pass,2.0,0.0005985,below 0.01,official_17dec/starts_110-114.json
+C2 aperture,"official, 17 Dec, 110-114",official,official rules of 17 Dec,111,pass,1.1,0.00199,below 0.01,official_17dec/starts_110-114.json
+C2 aperture,"official, 17 Dec, 110-114",official,official rules of 17 Dec,112,pass,1.2,0.0006908,below 0.01,official_17dec/starts_110-114.json
+C2 aperture,"official, 17 Dec, 110-114",official,official rules of 17 Dec,113,pass,1.1,0.0007243,below 0.01,official_17dec/starts_110-114.json
+C2 aperture,"official, 17 Dec, 110-114",official,official rules of 17 Dec,114,pass,1.2,0.001339,below 0.01,official_17dec/starts_110-114.json
+Find particles,"official, 17 Dec, 110-114",official,official rules of 17 Dec,110,pass,8.2,0.7619,F1 at least 0.6,official_17dec/starts_110-114.json
+Find particles,"official, 17 Dec, 110-114",official,official rules of 17 Dec,111,pass,6.9,0.6129,F1 at least 0.6,official_17dec/starts_110-114.json
+Find particles,"official, 17 Dec, 110-114",official,official rules of 17 Dec,112,pass,27.2,0.9122,F1 at least 0.6,official_17dec/starts_110-114.json
+Find particles,"official, 17 Dec, 110-114",official,official rules of 17 Dec,113,pass,27.6,0.6562,F1 at least 0.6,official_17dec/starts_110-114.json
+Find particles,"official, 17 Dec, 110-114",official,official rules of 17 Dec,114,pass,6.8,0.7505,F1 at least 0.6,official_17dec/starts_110-114.json
+Raster count,"official, 17 Dec, 110-114",official,official rules of 17 Dec,110,pass,12.7,0.01245,at most 0.15,official_17dec/starts_110-114.json
+Raster count,"official, 17 Dec, 110-114",official,official rules of 17 Dec,111,pass,10.6,0.02294,at most 0.15,official_17dec/starts_110-114.json
+Raster count,"official, 17 Dec, 110-114",official,official rules of 17 Dec,112,pass,12.7,0,at most 0.15,official_17dec/starts_110-114.json
+Raster count,"official, 17 Dec, 110-114",official,official rules of 17 Dec,113,pass,10.5,0.025,at most 0.15,official_17dec/starts_110-114.json
+Raster count,"official, 17 Dec, 110-114",official,official rules of 17 Dec,114,pass,11.7,0.0237,at most 0.15,official_17dec/starts_110-114.json
+C2 aperture,"official, 17 Dec, ours corrected",official,official rules of 17 Dec,100,pass,3.2,0.0003259,below 0.01,official_17dec/our_corrected_c2_100-104.txt
+C2 aperture,"official, 17 Dec, ours corrected",official,official rules of 17 Dec,101,pass,3.1,0.000309,below 0.01,official_17dec/our_corrected_c2_100-104.txt
+C2 aperture,"official, 17 Dec, ours corrected",official,official rules of 17 Dec,102,pass,3.3,0.0003637,below 0.01,official_17dec/our_corrected_c2_100-104.txt
+C2 aperture,"official, 17 Dec, ours corrected",official,official rules of 17 Dec,103,pass,3.3,0.0003346,below 0.01,official_17dec/our_corrected_c2_100-104.txt
+C2 aperture,"official, 17 Dec, ours corrected",official,official rules of 17 Dec,104,pass,3.3,0.0003301,below 0.01,official_17dec/our_corrected_c2_100-104.txt

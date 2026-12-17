@@ -1,0 +1,63 @@
+{
+ "task": "raster_count",
+ "model": "opus",
+ "llm_calls": [
+  {
+   "seconds": 44.2,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 2482,
+   "output_tokens": 5101,
+   "list_price_usd": 0.11564359999999999
+  },
+  {
+   "seconds": 53.9,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 7421,
+   "output_tokens": 6343,
+   "list_price_usd": 0.17999560000000003
+  },
+  {
+   "seconds": 188.2,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 25026,
+   "output_tokens": 18669,
+   "list_price_usd": 0.5673556000000001
+  }
+ ],
+ "twin_seconds": 1874.5672075748444,
+ "versions": [
+  {
+   "version": "v03",
+   "problems": [],
+   "train": 0.9038703729369159,
+   "validation": 0.9055838298951334,
+   "validation_rate": 1.0
+  }
+ ],
+ "prompts": {
+  "id": "5bf2cf49",
+  "folder": "prompts"
+ },
+ "experiments": [
+  {
+   "experiment": "e01",
+   "problems": []
+  },
+  {
+   "experiment": "e02",
+   "problems": []
+  }
+ ],
+ "chosen": "v03",
+ "exam": {
+  "rate": 0.95,
+  "mean_seconds": 39.755,
+  "score": 0.8388397521743609
+ }
+}

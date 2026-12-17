@@ -1,8 +1,10 @@
 """Run one skill on seeds with the official prepare / check, recording every image with its ground truth as evidence."""
+import _thread
 import importlib.util
 import json
-import signal
+import math
 import sys
+import threading
 import time
 import traceback
 import warnings
@@ -10,23 +12,6 @@ import warnings
 import numpy as np
 
 warnings.filterwarnings("ignore")
-
-
-class TooSlow(Exception):
-    pass
-
-
-def _alarm(*_):
-    raise TooSlow("time limit reached")
-
-
-def decouple_lens(m, skills, seed):
-    """Autofocus only: the official start leaves the lens reading equal to the true defocus within a few nm, so setting it to
-    zero would pass without looking at an image. A hidden height change breaks that link and keeps the true start defocus."""
-    from autoscript_tem_microscope_client.structures import StagePosition
-    lens, start = m.optics.focusing.tem, skills.metrics(m)["defocus_nm"]
-    m.specimen.stage.absolute_move(StagePosition(z=float(np.random.default_rng([seed, 313]).uniform(-4e-6, 4e-6))))
-    lens.defocus = lens.defocus + (start - skills.metrics(m)["defocus_nm"]) * 1e-9
 
 
 def prepare_stress(m, skills, case):
@@ -49,6 +34,35 @@ def prepare_stress(m, skills, case):
     return {}, {}
 
 
+def particle_truth(skills, task, params, truth, out, n=14):
+    """Find / count tasks: true particles next to the start or region centre, and what became of the skill's own positions."""
+    ox, oy = truth.get("offset_nm", (0.0, 0.0))                       # as the official check: true = stage reading + offset
+    if task == "find_particles":
+        (cx, cy), lo, hi = truth["centre_nm"], params["size_nm"], params["aspect"]
+        ps = [p for p in skills._particles("MgO_Au_ZnO_powder", cx + ox - 3000, cy + oy - 3000, cx + ox + 3000, cy + oy + 3000)
+              if lo[0] <= p["equivalent_diameter_nm"] <= lo[1] and hi[0] <= skills._aspect(p) <= hi[1]]
+    elif task == "raster_count":
+        x0, y0, x1, y1 = params["region_nm"]
+        cx, cy, ps = (x0 + x1) / 2, (y0 + y1) / 2, skills._particles("Au_on_holey_carbon", x0 + ox, y0 + oy, x1 + ox, y1 + oy)
+    else:
+        return None
+    ps = [dict(p, x_nm=p["x_nm"] - ox, y_nm=p["y_nm"] - oy) for p in ps]   # shown to the LLM in the frame its skill sees
+
+    def row(p):
+        return [round(p["x_nm"]), round(p["y_nm"]), round(p["equivalent_diameter_nm"], 1), round(skills._aspect(p), 1)]
+    near = sorted(ps, key=lambda p: math.hypot(p["x_nm"] - cx, p["y_nm"] - cy))[:n]
+    res = {"centre_nm": [round(cx), round(cy)], "true_count": len(ps), "nearest_to_centre [x, y, equivalent diameter, aspect]": [row(p) for p in near]}
+    found = out.get("positions_nm") if isinstance(out, dict) else None
+    if found and ps:
+        d = []
+        for x, y in list(found)[:400]:
+            p = min(ps, key=lambda p: math.hypot(p["x_nm"] - x, p["y_nm"] - y))
+            d.append([round(float(x)), round(float(y)), round(p["x_nm"] - float(x)), round(p["y_nm"] - float(y))])
+        d.sort(key=lambda v: math.hypot(v[2], v[3]))
+        res["found, with the step to the nearest true particle [x, y, dx, dy], best and worst"] = d[:8] + d[-6:]
+    return res
+
+
 def run(path, task, seeds, port, limit, names):
     from mlm3 import skills
     spec = importlib.util.spec_from_file_location("candidate", path)
@@ -57,7 +71,6 @@ def run(path, task, seeds, port, limit, names):
         spec.loader.exec_module(mod)
     except Exception:
         load_error = traceback.format_exc(limit=-2)
-    signal.signal(signal.SIGALRM, _alarm)
     for case in seeds if not load_error else []:                     # a case is an official seed, or {seed, specimen} for stress
         m = skills.connect(port)
         stress = isinstance(case, dict)
@@ -65,8 +78,6 @@ def run(path, task, seeds, port, limit, names):
         if stress and hasattr(type(m.acquisition), "_factory_original"):
             type(m.acquisition).acquire_camera_image = type(m.acquisition)._factory_original
         params, truth = prepare_stress(m, skills, case) if stress else skills.prepare(m, task, seed)
-        if task == "tem_autofocus":
-            decouple_lens(m, skills, seed)
         trace, camera = [], type(m.acquisition)                       # instances are read-only, so hook the class
         acquire = getattr(camera, "_factory_original", None) or camera.acquire_camera_image
         camera._factory_original = acquire
@@ -76,24 +87,34 @@ def run(path, task, seeds, port, limit, names):
             q, im, p = skills.metrics(m), np.asarray(r.data, float), m.specimen.stage.position
             trace.append(dict({n: None if q.get(n) is None else round(q[n], 3) for n in names}, size=im.shape[0],
                               lens_nm=round(m.optics.focusing.tem.defocus * 1e9), stage_xy_um=[round(p.x * 1e6, 2), round(p.y * 1e6, 2)], mean=round(im.mean(), 1), contrast=round(im.std() / max(im.mean(), 1e-9), 4)))
+            if task in ("find_particles", "raster_count"):            # the stage reading hides an error of every move
+                c = json.loads(skills._cfg(m).get_value("twin.mtruth"))["last"]["centre_nm"]
+                trace[-1]["true_view_centre_minus_stage_reading_nm"] = [round(c[0] - p.x * 1e9), round(c[1] - p.y * 1e9)]
             return r
 
         camera.acquire_camera_image = spy
         start = {n: skills.metrics(m).get(n) for n in names}
         out, err, t = {}, None, time.time()
-        signal.alarm(int(limit))
+        timer = threading.Timer(limit, _thread.interrupt_main)       # the time limit; signal.alarm does not exist on Windows
+        timer.start()
         try:
             out = mod.run(m, **params)
+        except KeyboardInterrupt:                                    # raised by the timer
+            err = "TooSlow: time limit reached\n" + traceback.format_exc(limit=-3)
         except Exception:
             err = traceback.format_exc(limit=-3)
         finally:
-            signal.alarm(0)
+            timer.cancel()
         dt = time.time() - t
         if err and "TooSlow" in err:
             m = skills.connect(port)
         ok, det = skills.check(m, task, params, truth, out if isinstance(out, dict) else {})
         runs.append({"seed": "%s on %s" % (seed, case["specimen"]) if stress else seed, "ok": bool(ok), "seconds": round(dt, 2), "params": params, "start": start, "check": det,
                      "returned": out, "error": err, "images": trace})
+        try:
+            runs[-1]["particles"] = particle_truth(skills, task, params, truth, out)
+        except Exception as e:                                       # malformed output of a skill must not stop the evaluation
+            runs[-1]["particles"] = "not available: %r" % e
     rate = float(np.mean([r["ok"] for r in runs])) if runs else 0.0
     sec = float(np.mean([r["seconds"] for r in runs])) if runs else 0.0
     return {"rate": rate, "mean_seconds": sec, "score": rate / (1 + sec / 300), "load_error": load_error, "runs": runs}
@@ -101,4 +122,4 @@ def run(path, task, seeds, port, limit, names):
 
 if __name__ == "__main__":
     a = json.loads(sys.argv[1])
-    json.dump(run(a["path"], a["task"], a["seeds"], a["port"], a["limit"], a["names"]), open(a["out"], "w"), indent=1, default=str)
+    json.dump(run(a["path"], a["task"], a["seeds"], a["port"], a["limit"], a["names"]), open(a["out"], "w", encoding="utf-8"), indent=1, default=str)

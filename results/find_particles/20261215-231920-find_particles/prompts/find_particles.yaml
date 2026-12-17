@@ -1,0 +1,19 @@
+name: find_particles
+instrument: TEM
+goal: >-
+  Find every particle whose equivalent diameter lies in size_nm [min, max] and whose aspect ratio (length / diameter) lies in aspect [min, max], within a 6 x 6 um box centred on the start position, in a powder of MgO cubes, Au spheres and ZnO needles. Return {'positions_nm': [[x, y], ...]} in specimen coordinates (nm).
+success: "F1 >= 0.6, a match being within half a particle size + 5 nm"
+parameters: {size_nm: '[min, max]', aspect: '[min, max]'}
+trace_metrics: [beamShift, defocus_nm]   # ground truth shown to the factory after a run, never available to the skill
+time_limit_s: 400
+seeds: {train: [1, 5], validation: [21, 35], exam: [501, 520]}   # inclusive; the exam is never fed back to the LLM
+starting_settings: >-
+  Found by operating the twin by hand on starts 1 and 2 (ground truth was used to find them; a skill may use them as constants).
+  Magnification 8300x (field 7.15 um) holds the whole box in one image, so no stage move is needed. C2 intensity 0.70 lights it evenly.
+  Defocus about -16 um from focus is best: every particle of every material gets a closed dark outline with a white rim; at 4 um thick
+  cubes break up, in focus most particles are invisible. One 2048 image, 1 s, is enough (3.5 nm per pixel).
+  Detection: divide by a wide local mean, smooth by 0.5 pixel, threshold 5 robust sigma below the median, close 1 pixel, fill holes, label.
+  This sees about 97 % of all particles. Length and width from second moments, sqrt(12 * eigenvalue).
+  Round (length/width < 1.5): edge = sqrt(area) - 5 nm, equivalent diameter 1.2407 * edge. Needles (ratio >= 2.6): (1.5 * width^2 * length)^(1/3).
+  Image to specimen at 8300x: with u = (column - centre) * px, v = -(row - centre) * px and t = 276.5 degrees,
+  x = x0 + u cos t + v sin t, y = y0 - u sin t + v cos t.

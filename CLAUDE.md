@@ -10,10 +10,14 @@ Goal: five microscope skills made by one factory. Deadline: 17 December 2026, 23
 
 ## Setup
 1. Install [pixi](https://pixi.sh) and the [Claude Code CLI](https://claude.com/claude-code), and log in to the CLI.
-2. `./setup.sh` downloads the organizers' repositories into `external/` (never commit or edit them) and the environment.
+2. macOS or Linux: `./setup.sh`. Windows (PowerShell): `powershell -ExecutionPolicy Bypass -File setup.ps1`. Both download the
+   organizers' repositories into `external/` (never commit or edit them) and the environment. Run it again after each update of
+   the pinned versions.
 3. `pixi run python -m factory.selftest` must print a pass rate of 1.00 for `tem_autofocus`.
 
-Tested on an Apple Silicon Mac. Linux is in `pixi.toml` but untested.
+`pixi.lock` covers Apple Silicon and Intel Macs, Linux and Windows. Run so far only on an Apple Silicon Mac; on the other
+systems step 3 is the test. Without pixi: Python 3.12 with the packages of `pixi.toml`, and the two repositories in `external/`;
+the factory finds them by itself. Keep it that way: no `signal.alarm`, no fixed paths, and `encoding="utf-8"` for every file.
 
 ## Build a skill
 1. Put your name next to the task in `README.md`, so two people do not build the same one.
@@ -51,12 +55,12 @@ Tested on an Apple Silicon Mac. Linux is in `pixi.toml` but untested.
 - Work on your own branch and open a pull request. Do not commit `runs/` or `external/`.
 
 ## What we learned about the twin
-- **Settings survive between runs.** Misalignment, stage Z and aperture position stay until something changes them, and a seed
-  adds its hidden error on top. The factory starts a fresh twin for every evaluation for this reason.
+- **Settings survive between runs**, so the factory starts a fresh twin for every evaluation. Since 17 December 2026 the official
+  `prepare` also resets the column for each seed.
 - **One twin per port.** The factory uses port 7530 (and 8530). A second run on the same machine needs `--port 7540`. The GUI
   twin uses 7524. Two programs on one twin spoil each other's results.
-- **`find_particles` and `raster_count` may start with a misaligned beam**, because the official scorer runs them after the
-  height and C2 tasks in the same session. Do not assume a centred beam.
+- **`find_particles` and `raster_count` move the stage exactly** since 17 December 2026. In the other tasks a move still shifts the
+  view only part of the way, and the reading does not show it. Results from before that date used the old rules.
 - **The view drifts** from the commanded stage position, by up to 2 um within minutes. This matters for particle positions.
 - **`eucentric_height`**: errors of 18 to 45 um on seeds 1 to 5, not the 2 to 15 um in the scorer's notes. The camera image is
   almost black at the start, because the beam is off the field.

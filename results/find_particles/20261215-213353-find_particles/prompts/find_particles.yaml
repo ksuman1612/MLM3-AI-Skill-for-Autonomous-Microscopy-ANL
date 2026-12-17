@@ -1,0 +1,9 @@
+name: find_particles
+instrument: TEM
+goal: >-
+  Find every particle whose equivalent diameter lies in size_nm [min, max] and whose aspect ratio (length / diameter) lies in aspect [min, max], within a 6 x 6 um box centred on the start position, in a powder of MgO cubes, Au spheres and ZnO needles. Return {'positions_nm': [[x, y], ...]} in specimen coordinates (nm).
+success: "F1 >= 0.6, a match being within half a particle size + 5 nm"
+parameters: {size_nm: '[min, max]', aspect: '[min, max]'}
+trace_metrics: [beamShift, defocus_nm]   # ground truth shown to the factory after a run, never available to the skill
+time_limit_s: 400
+seeds: {train: [1, 5], validation: [21, 35], exam: [501, 520]}   # inclusive; the exam is never fed back to the LLM

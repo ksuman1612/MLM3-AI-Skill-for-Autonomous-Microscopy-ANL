@@ -1,0 +1,13 @@
+rule check: ok
+start 22 89 s {'true': 40, 'found': 29, 'matched': 21, 'f1': 0.609, 'passed': True} position error [-2.6 12.3] | corner pictures 18 [[0.029, 15.0]] locate/back s 49.4 73.8 weakest 47.1 last 3.8 | stage error left [  453. -1700.]
+start 25 63 s {'true': 319, 'found': 232, 'matched': 177, 'f1': 0.642, 'passed': True} position error [-7.  -5.4] | corner pictures 10 [[0.027, 20.0]] locate/back s 30.7 52.3 weakest 51.8 last 3.9 | stage error left [-3311. -3852.]
+start 26 93 s {'true': 325, 'found': 263, 'matched': 233, 'f1': 0.793, 'passed': True} position error [  3.  -12.9] | corner pictures 23 [[0.025, 20.0]] locate/back s 57.8 82.2 weakest 47.5 last 3.7 | stage error left [6388. -545.]
+start 24 80 s {'true': 35, 'found': 26, 'matched': 19, 'f1': 0.623, 'passed': True} position error [-2.6 -1. ] | corner pictures 13 [[0.031, 5.0]] locate/back s 45.4 69.0 weakest 58.3 last 3.9 | stage error left [7738. 1008.]
+start 1 83 s {'true': 209, 'found': 264, 'matched': 0, 'f1': 0.0, 'passed': False} position error None | corner pictures 24 [[0.049, 105.0]] locate/back s 74.2 74.2 weakest None last None | stage error left [10708.   153.]
+start 23 92 s {'true': 283, 'found': 213, 'matched': 2, 'f1': 0.008, 'passed': False} position error None | corner pictures 24 [[0.048, 100.0]] locate/back s 81.0 81.1 weakest None last None | stage error left [12692.  8847.]
+start 27 103 s {'true': 157, 'found': 132, 'matched': 121, 'f1': 0.837, 'passed': True} position error [-3.6  0.1] | corner pictures 24 [[0.025, 35.0]] locate/back s 69.4 91.5 weakest 31.7 last 5.2 | stage error left [15322.  9467.]
+start 28 79 s {'true': 174, 'found': 145, 'matched': 131, 'f1': 0.821, 'passed': True} position error [-1.3  2.3] | corner pictures 12 [[0.025, 15.0]] locate/back s 44.2 67.3 weakest 65.0 last 5.7 | stage error left [21313. 11953.]
+start 29 66 s {'true': 298, 'found': 224, 'matched': 89, 'f1': 0.341, 'passed': False} position error [  6.  -15.6] | corner pictures 8 [[0.02, 10.0]] locate/back s 30.0 53.7 weakest 49.4 last 3.7 | stage error left [14007. 13828.]
+start 30 94 s {'true': 306, 'found': 274, 'matched': 4, 'f1': 0.014, 'passed': False} position error None | corner pictures 24 [[0.757, 70.0]] locate/back s 83.2 83.2 weakest None last None | stage error left [ 7063. 20457.]
+start 31 74 s {'true': 415, 'found': 372, 'matched': 7, 'f1': 0.018, 'passed': False} position error None | corner pictures 24 [[0.062, 65.0]] locate/back s 64.8 64.9 weakest None last None | stage error left [ 5581. 12508.]
+start 32 67 s {'true': 425, 'found': 389, 'matched': 11, 'f1': 0.027, 'passed': False} position error [ 601.3 2834.1] | corner pictures 11 [[0.025, 15.0]] locate/back s 32.7 54.3 weakest 4.6 last 4.2 | stage error left [6684. 9737.]

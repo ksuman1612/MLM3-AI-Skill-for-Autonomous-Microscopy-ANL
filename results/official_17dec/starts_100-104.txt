@@ -1,0 +1,26 @@
+tem_autofocus        seed 100  ok    8.7 s  {"defocus_nm": -10.156781347135977}
+tem_autofocus        seed 101  ok    7.7 s  {"defocus_nm": -12.089404274493164}
+tem_autofocus        seed 102  ok    7.9 s  {"defocus_nm": -9.571913761994876}
+tem_autofocus        seed 103  ok    7.8 s  {"defocus_nm": -7.0103983375377705}
+tem_autofocus        seed 104  ok    7.8 s  {"defocus_nm": -4.186453924191577}
+eucentric_height     seed 100  ok    8.8 s  {"start_um": 9.924679435766302, "end_um": 0.022376000411821195}
+eucentric_height     seed 101  ok    8.2 s  {"start_um": 5.718892738432624, "end_um": -0.003803669833311041}
+eucentric_height     seed 102  ok    8.0 s  {"start_um": 6.52231060329359, "end_um": 0.010282330127473926}
+eucentric_height     seed 103  ok    8.0 s  {"start_um": -6.417131621553563, "end_um": 0.015557137681775579}
+eucentric_height     seed 104  ok    7.7 s  {"start_um": 5.493814231851139, "end_um": -0.015442096443591069}
+center_c2_aperture   seed 100  ok    1.3 s  {"start": 0.3423413100163454, "end": 0.0013831773691041379}
+center_c2_aperture   seed 101  ok    1.2 s  {"start": 0.3443399111717008, "end": 0.002177599597897055}
+center_c2_aperture   seed 102  ok    1.1 s  {"start": 0.39387763166334466, "end": 0.0009791930555537332}
+center_c2_aperture   seed 103  ok    1.3 s  {"start": 0.2506917457398958, "end": 0.00252661033130392}
+center_c2_aperture   seed 104  ok    1.2 s  {"start": 0.38829193304758514, "end": 0.0001692664417527606}
+find_particles       seed 100  ok    8.4 s  {"true": 275, "found": 212, "matched": 164, "f1": 0.673511293634497}
+find_particles       seed 101  ok    6.7 s  {"true": 194, "found": 272, "matched": 166, "f1": 0.7124463519313304}
+find_particles       seed 102  ok    6.6 s  {"true": 284, "found": 203, "matched": 153, "f1": 0.6283367556468172}
+find_particles       seed 103  ok    6.8 s  {"true": 39, "found": 25, "matched": 20, "f1": 0.625}
+find_particles       seed 104  ok    6.7 s  {"true": 274, "found": 201, "matched": 157, "f1": 0.6610526315789473}
+raster_count         seed 100  ok    16.4 s  {"true": 233, "count": 229, "relative_error": 0.017167381974248927}
+raster_count         seed 101  ok    9.5 s  {"true": 242, "count": 239, "relative_error": 0.012396694214876033}
+raster_count         seed 102  ok    11.5 s  {"true": 224, "count": 225, "relative_error": 0.004464285714285714}
+raster_count         seed 103  ok    11.4 s  {"true": 194, "count": 188, "relative_error": 0.030927835051546393}
+raster_count         seed 104  ok    11.4 s  {"true": 225, "count": 221, "relative_error": 0.017777777777777778}
+{"score": 0.9764218122664481, "tasks": {"tem_autofocus": {"score": 0.9740892265731541, "success_rate": 1.0, "mean_seconds": 7.979999999999999, "runs": [{"seed": 100, "ok": true, "seconds": 8.7, "error": null, "defocus_nm": -10.156781347135977}, {"seed": 101, "ok": true, "seconds": 7.7, "error": null, "defocus_nm": -12.089404274493164}, {"seed": 102, "ok": true, "seconds": 7.9, "error": null, "defocus_nm": -9.571913761994876}, {"seed": 103, "ok": true, "seconds": 7.8, "error": null, "defocus_nm": -7.0103983375377705}, {"seed": 104, "ok": true, "seconds": 7.8, "error": null, "defocus_nm": -4.186453924191577}]}, "eucentric_height": {"score": 0.9735834361004739, "success_rate": 1.0, "mean_seconds": 8.14, "runs": [{"seed": 100, "ok": true, "seconds": 8.8, "error": null, "start_um": 9.924679435766302, "end_um": 0.022376000411821195}, {"seed": 101, "ok": true, "seconds": 8.2, "error": null, "start_um": 5.718892738432624, "end_um": -0.003803669833311041}, {"seed": 102, "ok": true, "seconds": 8.0, "error": null, "start_um": 6.52231060329359, "end_um": 0.010282330127473926}, {"seed": 103, "ok": true, "seconds": 8.0, "error": null, "start_um": -6.417131621553563, "end_um": 0.015557137681775579}, {"seed": 104, "ok": true, "seconds": 7.7, "error": null, "start_um": 5.493814231851139, "end_um": -0.015442096443591069}]}, "center_c2_aperture": {"score": 0.9959498041298719, "success_rate": 1.0, "mean_seconds": 1.2200000000000002, "runs": [{"seed": 100, "ok": true, "seconds": 1.3, "error": nul

@@ -6,9 +6,10 @@ from .loop import ROOT
 print("# Development runs\n\nMade by `python -m factory.report` from the `ledger.json` files. Twin time is the clock time of all tests on the\ntwin (start-up, preparation, skill runs, exam). It does not include waiting for the LLM.\n")
 print("| Task | Run | Model | Iterations | Experiments | LLM calls | Output tokens | Twin time | Chosen | Final success (exam) | Exam score |")
 print("|---|---|---|---|---|---|---|---|---|---|---|")
+FILES = sorted((ROOT / "results").glob("*/*/ledger.json"))
 notes, totals = [], {}
-for f in sorted((ROOT / "results").glob("*/*/ledger.json")):
-    d = json.loads(f.read_text())
+for f in FILES:
+    d = json.loads(f.read_text(encoding="utf-8"))
     calls, exam = d["llm_calls"], d.get("exam")
     tokens, minutes = sum(c["output_tokens"] for c in calls), d["twin_seconds"] / 60
     models = sorted({m for c in calls for m in c["models"]})
@@ -28,7 +29,22 @@ for f in sorted((ROOT / "results").glob("*/*/ledger.json")):
     if "stress_exam" in d:
         notes.append("\nSpecimens never shown to the LLM: %.0f %% passed, mean %.1f s." % (
             100 * d["stress_exam"]["rate"], d["stress_exam"]["mean_seconds"]))
-print("\n**Total per task**\n\n| Task | Iterations | LLM calls | Output tokens | Twin time |\n|---|---|---|---|---|")
-for k, t in totals.items():
-    print("| `%s` | %d | %d | %s | %.0f min |" % (k, t[0], t[1], format(t[2], ","), t[3]))
+NAMES = {"tem_autofocus": "Autofocus", "eucentric_height": "Eucentric height", "center_c2_aperture": "C2 aperture",
+         "find_particles": "Find particles", "raster_count": "Raster count"}
+print("\n## What it cost per skill\n\n| Skill | Runs | LLM calls | of these experiments | Input tokens | Output tokens | List price | Waiting for the LLM | Twin time |")
+print("|---|---|---|---|---|---|---|---|---|")
+cost = {}
+for f in FILES:
+    d = json.loads(f.read_text(encoding="utf-8"))
+    c = d["llm_calls"]
+    row = [1, len(c), len(d.get("experiments") or []), sum(x["input_tokens"] for x in c), sum(x["output_tokens"] for x in c),
+           sum(x["list_price_usd"] or 0 for x in c), sum(x["seconds"] for x in c) / 60, d["twin_seconds"] / 60]
+    for key in (d["task"], "total"):
+        cost[key] = [a + b for a, b in zip(cost.get(key, [0] * 8), row)]
+for key in [*NAMES, "total"]:
+    if key in cost:
+        print("| %s | %d | %d | %d | %s | %s | $%.2f | %.0f min | %.0f min |" % (
+            NAMES.get(key, "**Total**"), *cost[key][:3], format(cost[key][3], ","), format(cost[key][4], ","), *cost[key][5:]))
+print("\nList price is what the calls would cost over the API. Not counted: work by hand on the twin, above all for find particles, and the "
+      "official checks.\nfind_particles run 2 was scored with the hidden stage error taken out. That was not the official rule when it was made.")
 print("\n".join(notes))

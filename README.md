@@ -18,20 +18,27 @@ task file -> LLM writes a skill -> rule checker -> digital twin -> passes: final
 
 ```sh
 git clone https://github.com/ksuman1612/MLM3-Challenge-TEMSkill-ANL && cd MLM3-Challenge-TEMSkill-ANL
-./setup.sh                                                # needs pixi (https://pixi.sh)
+./setup.sh                                                # needs pixi (https://pixi.sh); Windows: powershell -ExecutionPolicy Bypass -File setup.ps1
 pixi run python -m factory.selftest                       # checks the setup, no LLM call
 pixi run python -m factory.loop center_c2_aperture --calls 5   # builds a skill, needs the Claude Code CLI, logged in
 ```
 
 ## Status
 
-| Skill | Owner | State |
-|---|---|---|
-| `tem_autofocus` | Joseph | done, see below |
-| `eucentric_height` | | open |
-| `center_c2_aperture` | Joseph | done: exam 40/40, 8.7 s, score 0.972 ([details](results/center_c2_aperture/README.md)) |
-| `find_particles` | | open |
-| `raster_count` | | open |
+Official scorer with the rules of 17 December 2026 ([all runs](results/official_17dec/README.md)):
+
+| Skill | Passed | Mean time | Score | Notes |
+|---|---|---|---|---|
+| `tem_autofocus` | 10/10 | 8.0 s | 0.974 | [details](results/tem_autofocus/README.md) |
+| `eucentric_height` | 10/10 | 8.2 s | 0.973 | two lines edited by hand, [details](results/eucentric_height/README.md) |
+| `center_c2_aperture` | 5/5 | 3.2 s | 0.989 | two numbers changed by hand after the rule change, [details](results/center_c2_aperture/README.md) |
+| `find_particles` | 10/10 | 11.2 s | 0.964 | thin margin: lowest F1 0.61, limit 0.60, [details](results/find_particles/README.md) |
+| `raster_count` | 10/10 | 11.8 s | 0.962 | [details](results/raster_count/README.md) |
+| **Total** | 45/45 | | **0.973** | 26 LLM calls, $11.83 list price, 234 min of twin time |
+
+With Suman's C2 skill in place of ours, the whole set passed 50/50 in complete runs, total 0.974. **Which skill of each task we hand in is
+still open.** See the [checklist](CHECKLIST.md), the [scoreboard of every test](results/scoreboard/README.md), [pictures of every
+skill](results/gallery/README.md) and the [project notes](NOTES.md).
 
 ## Autofocus results
 

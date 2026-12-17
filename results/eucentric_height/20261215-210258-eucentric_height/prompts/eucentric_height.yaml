@@ -1,0 +1,10 @@
+name: eucentric_height
+instrument: TEM
+goal: >-
+  Set the stage Z so that the specimen is at the eucentric height. The start is 100 kx with a hidden height error of tens of um and a misaligned column: the beam may be off the camera.
+success: "abs(true height error) < 0.5 um"
+parameters: {}
+trace_metrics: [eucentricZ_um, defocus_nm, beamShift]   # ground truth shown to the factory after a run, never available to the skill
+error: end_um   # key of the official check that measures the remaining error; breaks ties between versions
+time_limit_s: 180
+seeds: {train: [1, 5], validation: [21, 35], exam: [501, 540]}   # inclusive; the exam is never fed back to the LLM

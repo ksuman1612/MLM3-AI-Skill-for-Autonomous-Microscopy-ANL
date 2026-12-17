@@ -1,0 +1,67 @@
+{
+ "task": "find_particles",
+ "model": "opus",
+ "llm_calls": [
+  {
+   "seconds": 103.1,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 3161,
+   "output_tokens": 11353,
+   "list_price_usd": 0.25234
+  },
+  {
+   "seconds": 116.3,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 16889,
+   "output_tokens": 13583,
+   "list_price_usd": 0.400017
+  },
+  {
+   "seconds": 138.2,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 18769,
+   "output_tokens": 15104,
+   "list_price_usd": 0.445477
+  }
+ ],
+ "twin_seconds": 2674.448795557022,
+ "versions": [
+  {
+   "version": "v01",
+   "problems": [],
+   "train": 0.3511914168817714
+  },
+  {
+   "version": "v02",
+   "problems": [],
+   "train": 0.8679048776254121,
+   "validation": 0.43796659409803523,
+   "validation_rate": 0.5333333333333333
+  },
+  {
+   "version": "v03",
+   "problems": [],
+   "train": 0.8418689490669287,
+   "validation": 0.9252272460919428,
+   "validation_rate": 1.0
+  }
+ ],
+ "prompts": {
+  "id": "b15c069d",
+  "folder": "prompts"
+ },
+ "experiments": [],
+ "stage_error_removed_from_score": true,
+ "chosen": "v03",
+ "exam": {
+  "rate": 0.9,
+  "mean_seconds": 19.534500000000005,
+  "score": 0.8449791806518545
+ }
+}
