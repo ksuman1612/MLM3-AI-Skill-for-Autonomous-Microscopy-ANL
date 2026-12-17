@@ -1,0 +1,47 @@
+{
+ "score": 0.1932242689681824,
+ "tasks": {
+  "tem_autofocus": {
+   "score": 0.966121344840912,
+   "success_rate": 1.0,
+   "mean_seconds": 10.52,
+   "runs": [
+    {
+     "seed": 100,
+     "ok": true,
+     "seconds": 11.0,
+     "error": null,
+     "defocus_nm": -5.129999918797411
+    },
+    {
+     "seed": 101,
+     "ok": true,
+     "seconds": 10.2,
+     "error": null,
+     "defocus_nm": -12.002637770174157
+    },
+    {
+     "seed": 102,
+     "ok": true,
+     "seconds": 9.8,
+     "error": null,
+     "defocus_nm": -9.597098261148206
+    },
+    {
+     "seed": 103,
+     "ok": true,
+     "seconds": 10.4,
+     "error": null,
+     "defocus_nm": -6.982676365499583
+    },
+    {
+     "seed": 104,
+     "ok": true,
+     "seconds": 11.2,
+     "error": null,
+     "defocus_nm": -0.2505522963081471
+    }
+   ]
+  }
+ }
+}

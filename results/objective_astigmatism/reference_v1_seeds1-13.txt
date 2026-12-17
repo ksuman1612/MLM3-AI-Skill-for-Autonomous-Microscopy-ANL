@@ -1,0 +1,17 @@
+# reference/objective_astigmatism_handmade_v1.py, same start as prepare_objective_astigmatism, true values from twin.metrics
+# tolerance_nm=4.0 (first try), seeds 1-6
+1 start 89.3 -> end 0.85 nm df -258->-258 7.1 s verified True, measured [87.9, 0.6]
+2 start 239.5 -> end 2.10 nm df -275->-275 6.4 s verified True, measured [236.7, 2.8]
+3 start 271.3 -> end 1.60 nm df 55->55 8.1 s verified True, measured [270.5, 11.8, 1.6]
+4 start 167.6 -> end 0.87 nm df -113->-113 7.8 s verified True, measured [167.5, 6.1, 1.0]
+5 start 143.7 -> end 4.31 nm df 2->2 5.9 s verified True, measured [141.2, 3.9]
+6 start 170.9 -> end 0.61 nm df 109->109 7.2 s verified True, measured [172.0, 6.9, 1.3]
+# tolerance_nm=2.5 (final), seeds 5, 7-13
+5 start 143.7 -> end 0.42 nm df 2->2 6.9 s verified True, measured [141.1, 3.5, 0.4]
+7 start 49.0 -> end 0.50 nm df -13->-13 6.3 s verified True, measured [50.2, 0.4]
+8 start 121.9 -> end 1.86 nm df -278->-278 6.2 s verified True, measured [121.7, 1.8]
+9 start 110.0 -> end 0.46 nm df -153->-153 7.1 s verified True, measured [108.1, 5.4, 1.0]
+10 start 217.9 -> end 0.49 nm df 55->55 7.1 s verified True, measured [218.0, 5.3, 0.8]
+11 start 228.0 -> end 1.23 nm df 274->274 8.0 s verified True, measured [227.0, 1.2]
+12 start 262.0 -> end 2.84 nm df 221->221 6.9 s verified True, measured [257.2, 2.2]
+13 start 142.8 -> end 1.42 nm df 169->169 6.8 s verified True, measured [142.8, 1.9]

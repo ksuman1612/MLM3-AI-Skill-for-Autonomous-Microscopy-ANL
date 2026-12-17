@@ -1,0 +1,57 @@
+SrTiO3_ion_milled  (+3.0, +0.0) um: mean 11573 contrast 0.0222 (shot noise 0.0222) vacuum 0.6 s
+SrTiO3_ion_milled  (-3.0, +0.0) um: mean 11574 contrast 0.0222 (shot noise 0.0222) vacuum 0.4 s
+SrTiO3_ion_milled  (+0.0, +3.0) um: mean 11574 contrast 0.0222 (shot noise 0.0222) vacuum 0.6 s
+SrTiO3_ion_milled  (+0.0, -3.0) um: mean 11576 contrast 0.0222 (shot noise 0.0222) vacuum 0.5 s
+SrTiO3_ion_milled  (+6.0, +0.0) um: mean 11576 contrast 0.0222 (shot noise 0.0222) vacuum 0.5 s
+SrTiO3_ion_milled  (-6.0, +0.0) um: mean 11575 contrast 0.0222 (shot noise 0.0222) vacuum 0.5 s
+SrTiO3_ion_milled  (+0.0, +6.0) um: mean 11576 contrast 0.0222 (shot noise 0.0222) vacuum 0.5 s
+SrTiO3_ion_milled  (+0.0, -6.0) um: mean 11574 contrast 0.0222 (shot noise 0.0222) vacuum 0.4 s
+SrTiO3_ion_milled  (+10.0, +0.0) um: mean 11575 contrast 0.0222 (shot noise 0.0222) vacuum 0.5 s
+SrTiO3_ion_milled  (-10.0, +0.0) um: mean 11573 contrast 0.0222 (shot noise 0.0222) vacuum 0.4 s
+SrTiO3_ion_milled  (+0.0, +10.0) um: mean 11515 contrast 0.0223 (shot noise 0.0222) vacuum 7.8 s
+SrTiO3_ion_milled  (+0.0, -10.0) um: mean 11574 contrast 0.0222 (shot noise 0.0222) vacuum 1.9 s
+SrTiO3_ion_milled  (+15.0, +0.0) um: mean 11494 contrast 0.0224 (shot noise 0.0223) vacuum 7.3 s
+SrTiO3_ion_milled  (-15.0, +0.0) um: mean 11370 contrast 0.0224 (shot noise 0.0224) vacuum 7.5 s
+SrTiO3_ion_milled  (+0.0, +15.0) um: mean 11577 contrast 0.0237 (shot noise 0.0222) vacuum 15.6 s
+SrTiO3_ion_milled  (+0.0, -15.0) um: mean 11132 contrast 0.0240 (shot noise 0.0226) vacuum 17.3 s
+SrTiO3_ion_milled  (+22.0, +0.0) um: mean 11144 contrast 0.0227 (shot noise 0.0226) vacuum 8.4 s
+SrTiO3_ion_milled  (-22.0, +0.0) um: mean 11184 contrast 0.0226 (shot noise 0.0226) vacuum 6.8 s
+SrTiO3_ion_milled  (+0.0, +22.0) um: mean 11051 contrast 0.0228 (shot noise 0.0227) vacuum 11.1 s
+SrTiO3_ion_milled  (+0.0, -22.0) um: mean 11252 contrast 0.0237 (shot noise 0.0225) vacuum 11.9 s
+SrTiO3_ion_milled  (+32.0, +0.0) um: mean 19646 contrast 0.4736 (shot noise 0.0170) MATERIAL 58.3 s
+SrTiO3_ion_milled  (-32.0, +0.0) um: mean 11050 contrast 0.0227 (shot noise 0.0227) vacuum 12.3 s
+SrTiO3_ion_milled  (+0.0, +32.0) um: mean 11022 contrast 0.0228 (shot noise 0.0227) vacuum 8.3 s
+SrTiO3_ion_milled  (+0.0, -32.0) um: mean 11025 contrast 0.0227 (shot noise 0.0227) vacuum 7.8 s
+  v02 started at (+32.0, +0.0): 854 -> 854 nm FAIL, self-check False, 62.0 s
+Si3N4_ceramic_IGF  (+3.0, +0.0) um: mean 11573 contrast 0.0222 (shot noise 0.0222) vacuum 1.2 s
+Si3N4_ceramic_IGF  (-3.0, +0.0) um: mean 11572 contrast 0.0222 (shot noise 0.0222) vacuum 0.8 s
+Si3N4_ceramic_IGF  (+0.0, +3.0) um: mean 11572 contrast 0.0222 (shot noise 0.0222) vacuum 0.5 s
+Si3N4_ceramic_IGF  (+0.0, -3.0) um: mean 11571 contrast 0.0222 (shot noise 0.0222) vacuum 0.3 s
+Si3N4_ceramic_IGF  (+6.0, +0.0) um: mean 11572 contrast 0.0222 (shot noise 0.0222) vacuum 0.4 s
+Si3N4_ceramic_IGF  (-6.0, +0.0) um: mean 11571 contrast 0.0223 (shot noise 0.0222) vacuum 0.4 s
+Si3N4_ceramic_IGF  (+0.0, +6.0) um: mean 11571 contrast 0.0223 (shot noise 0.0222) vacuum 0.3 s
+Si3N4_ceramic_IGF  (+0.0, -6.0) um: mean 11573 contrast 0.0222 (shot noise 0.0222) vacuum 0.4 s
+Si3N4_ceramic_IGF  (+10.0, +0.0) um: mean 11531 contrast 0.0775 (shot noise 0.0222) MATERIAL 9.0 s
+Si3N4_ceramic_IGF  (-10.0, +0.0) um: mean 11425 contrast 0.1007 (shot noise 0.0223) MATERIAL 8.3 s
+Si3N4_ceramic_IGF  (+0.0, +10.0) um: mean 11579 contrast 0.0222 (shot noise 0.0222) vacuum 0.8 s
+Si3N4_ceramic_IGF  (+0.0, -10.0) um: mean 11445 contrast 0.0934 (shot noise 0.0223) MATERIAL 8.1 s
+  v02 started at (+10.0, +0.0): 854 -> 854 nm FAIL, self-check False, 35.9 s
+  v02 started at (-10.0, +0.0): 866 -> -40 nm ok, self-check False, 122.1 s
+steel_P_segregation  (+3.0, +0.0) um: mean 11564 contrast 0.0222 (shot noise 0.0222) vacuum 1.1 s
+steel_P_segregation  (-3.0, +0.0) um: mean 11564 contrast 0.0222 (shot noise 0.0222) vacuum 0.4 s
+steel_P_segregation  (+0.0, +3.0) um: mean 11563 contrast 0.0222 (shot noise 0.0222) vacuum 0.4 s
+steel_P_segregation  (+0.0, -3.0) um: mean 11562 contrast 0.0222 (shot noise 0.0222) vacuum 0.3 s
+steel_P_segregation  (+6.0, +0.0) um: mean 11563 contrast 0.0222 (shot noise 0.0222) vacuum 0.3 s
+steel_P_segregation  (-6.0, +0.0) um: mean 11564 contrast 0.0222 (shot noise 0.0222) vacuum 0.3 s
+steel_P_segregation  (+0.0, +6.0) um: mean 11563 contrast 0.0223 (shot noise 0.0222) vacuum 0.4 s
+steel_P_segregation  (+0.0, -6.0) um: mean 11565 contrast 0.0222 (shot noise 0.0222) vacuum 0.3 s
+steel_P_segregation  (+10.0, +0.0) um: mean 11564 contrast 0.0223 (shot noise 0.0222) vacuum 0.3 s
+steel_P_segregation  (-10.0, +0.0) um: mean 11564 contrast 0.0223 (shot noise 0.0222) vacuum 0.3 s
+steel_P_segregation  (+0.0, +10.0) um: mean 11563 contrast 0.0222 (shot noise 0.0222) vacuum 0.4 s
+steel_P_segregation  (+0.0, -10.0) um: mean 11550 contrast 0.0226 (shot noise 0.0222) vacuum 4.1 s
+steel_P_segregation  (+15.0, +0.0) um: mean 11564 contrast 0.0222 (shot noise 0.0222) vacuum 1.2 s
+steel_P_segregation  (-15.0, +0.0) um: mean 11368 contrast 0.0380 (shot noise 0.0224) MATERIAL 5.0 s
+steel_P_segregation  (+0.0, +15.0) um: mean 10975 contrast 0.1096 (shot noise 0.0228) MATERIAL 5.4 s
+steel_P_segregation  (+0.0, -15.0) um: mean 11277 contrast 0.0542 (shot noise 0.0225) MATERIAL 4.6 s
+  v02 started at (-15.0, +0.0): 854 -> 854 nm FAIL, self-check False, 36.7 s
+  v02 started at (+0.0, +15.0): 866 -> 866 nm FAIL, self-check False, 37.5 s
