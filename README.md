@@ -30,6 +30,7 @@ pixi run python -m factory.loop center_c2_aperture --calls 5   # builds a skill,
 | `center_c2_aperture` | | open |
 | `find_particles` | | open |
 | `raster_count` | | open |
+| `objective_astigmatism` (extra, not in the official bench) | Sukriti | task, start/check and hand-made reference in place ([results](results/objective_astigmatism/README.md)), factory run pending |
 
 ## Autofocus results
 

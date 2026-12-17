@@ -1,0 +1,34 @@
+name: objective_astigmatism
+instrument: TEM
+goal: >-
+  Correct the two-fold astigmatism of the objective lens with the objective stigmator in TEM imaging. The start is 200 kx
+  on gold particles on holey carbon, within 300 nm of focus, with 36 to 360 nm of two-fold astigmatism in a random
+  direction; the stigmator setting without astigmatism is unknown. Leave focus and magnification as they were.
+success: "true two-fold astigmatism (objStig_nm) < 5 nm"
+parameters: {}
+trace_metrics: [objStig_nm, defocus_nm]   # ground truth shown to the factory after a run, never available to the skill
+time_limit_s: 120
+# Not an official bench task: factory/evaluate.py has its own prepare and check (CUSTOM). A human-and-Claude session
+# tested the hand-made reference on seeds 1-13 (train 1-5 included); validation 21-35, exam 501-540 and check 100-104
+# are untouched.
+seeds: {train: [1, 5], validation: [21, 35], exam: [501, 540]}   # inclusive; the exam is never fed back to the LLM
+notes: |
+  Facts measured on this twin (Titan profile, 300 kV, Cs 1.3 mm):
+  - At 200 kx and below the image hardly shows astigmatism. From about 125 kx frames carry the contrast transfer
+    function, and a defocused view of the amorphous carbon film shows Thon rings in its power spectrum.
+  - At 410 kx, 512 px, 0.5 s and about 800 nm underfocus, the rings are clear and a 512 px frame takes about 1 s.
+  - The objective stigmator is calibrated: about 6000-7000 nm of astigmatism per unit, response matrix not diagonal,
+    and the image frame turns with magnification, so measure the response at run time rather than assume it.
+  - The view can be on a hole in the film (vacuum: no rings) or on a gold particle; move the stage a micrometre or two
+    to find film.
+
+  Working principle:
+  Two-fold astigmatism makes the Thon rings elliptical: the defocus read along direction theta of the power spectrum is
+  df(theta) = df0 + a cos 2theta + b sin 2theta, and (a, b) is the astigmatism vector (its length is the astigmatism
+  in nm). Fit the defocus in angular sectors from the ring positions, fit that curve, measure how (a, b) moves for
+  two small stigmator steps, then solve for the setting that zeroes it and verify with one more measurement.
+
+  Ways it fails:
+  - Ring positions lock onto the wrong ring in a sector: reject outlier sectors before fitting.
+  - Too little underfocus gives too few rings; too much makes the rings finer than the pixel. The lens reading is not
+    the true defocus: read df0 from the fit and correct the lens if it is far from the intended underfocus.

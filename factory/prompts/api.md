@@ -14,3 +14,7 @@ from autoscript_tem_microscope_client.structures import StagePosition, Point
 - high tension: m.optics.acceleration_voltage.value (V).
 - illumination: m.optics.intensity (C2 lens, 0 to 1); m.optics.deflectors.beam_shift = Point(x, y) (m);
   m.optics.stigmators.condenser_stigmator = Point(x, y); m.optics.aperture_mechanisms.C2.position = Point(x, y).
+- objective stigmator: m.optics.stigmators.objective_stigmator (Point(x, y), read and write). Calibrated units: about
+  6000 to 7000 nm of two-fold astigmatism per unit, with a response matrix that is not diagonal; steps of 0.01 are large.
+- From about 125 kx frames are computed as exit wave x contrast transfer function: about 1 s per 512 px frame at 410 kx,
+  7 to 15 s from 660 kx.

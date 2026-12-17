@@ -67,6 +67,10 @@ Tested on an Apple Silicon Mac. Linux is in `pixi.toml` but untested.
 - Score with the GUI closed: the same run took 70 s with it and 29 s without.
 - Atoms appear from about 660 kx, and images then take 7 to 45 s (organizers' README). The autofocus skill passes 3/3 at 660 kx and at 1050 kx.
 
+- **`objective_astigmatism`** is our own task, not in the official bench, so `pixi run bench` cannot score it:
+  `factory/evaluate.py` holds its start and check (`CUSTOM`). Thon rings appear from about 125 kx; at 200 kx and below the
+  image hardly shows astigmatism. The objective stigmator is calibrated at about 6000-7000 nm per unit.
+
 ## How the loop decides
 train seeds (1-5) -> validation seeds (21-35) -> stress cases, if the task file has them -> exam seeds, once, for the best version.
 The LLM sees a stage's results only when the skill reaches it. The loop stops when everything passes, after `--calls` calls, or

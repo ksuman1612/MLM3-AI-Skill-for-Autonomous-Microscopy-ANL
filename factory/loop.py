@@ -93,6 +93,8 @@ class Factory:
         base = "# Task\n%s\n\n%s\n# Score\nsuccess rate / (1 + mean run time / 300 s), on seeds you have not seen.\n" % (
             yaml.safe_dump({k: t[k] for k in ("name", "goal", "success", "parameters", "time_limit_s")}, sort_keys=False, width=110),
             (PROMPTS / "api.md").read_text())
+        if "notes" in t:                             # task-specific knowledge, written by people; the factory code stays generic
+            base += "\n# Notes on this task\n" + t["notes"]
         while len(self.ledger["llm_calls"]) < self.calls:
             code = start or self.ask(base + (feedback or "\nWrite the first version."))
             v, start = "v%02d" % len(self.ledger["llm_calls"]), None   # v00: a given skill, tested before the LLM sees it
