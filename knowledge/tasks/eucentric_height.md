@@ -8,6 +8,9 @@
 - The size of the shift gives no sign. For the sign, take one more picture after a small +Y step at the same tilt: the sign of the dot product of
   the two shift vectors is the sign of dz. Use only the direction of the step, never its size. (JB)
 - The tilt has backlash: a reversing move loses a few hundredths of a degree. Read the tilt back after every move and compute with that. (JB)
+- Tilt backlash is lost only when the tilt reverses direction. Two tilts approached from the same side lose nothing between them. (JB)
+- Near the eucentric height the specimen is also near focus, and an in-focus image has almost no contrast, so image shifts are hard to measure
+  there. Changing the objective defocus does not move the picture under stage tilt. (JB)
 - A Z move also walks the view sideways, about 64 nm per um. (JB, unconfirmed under the rules of 17 Dec 2026)
 - A shift larger than half the picture wraps around and reads as a small shift with a sharp peak. Work out the largest shift you can trust from
   the pixel size and the tilt; if the error may be larger, measure at a lower magnification, never a higher one. (JB)

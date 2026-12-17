@@ -1,0 +1,52 @@
+{
+ "score": 0.09870585654748848,
+ "tasks": {
+  "eucentric_height": {
+   "score": 0.4935292827374424,
+   "success_rate": 0.6,
+   "mean_seconds": 64.72,
+   "runs": [
+    {
+     "seed": 1,
+     "ok": false,
+     "seconds": 84.6,
+     "error": null,
+     "start_um": 63.53708462454108,
+     "end_um": 25.13474412862573
+    },
+    {
+     "seed": 2,
+     "ok": false,
+     "seconds": 71.6,
+     "error": null,
+     "start_um": -38.130895952746386,
+     "end_um": -17.199533682538366
+    },
+    {
+     "seed": 3,
+     "ok": true,
+     "seconds": 74.7,
+     "error": null,
+     "start_um": 32.79963476514613,
+     "end_um": -0.082270223794076
+    },
+    {
+     "seed": 4,
+     "ok": true,
+     "seconds": 44.7,
+     "error": null,
+     "start_um": -67.38495045821884,
+     "end_um": -0.033645361862355117
+    },
+    {
+     "seed": 5,
+     "ok": true,
+     "seconds": 48.0,
+     "error": null,
+     "start_um": 13.807948965378827,
+     "end_um": -0.11430282399720326
+    }
+   ]
+  }
+ }
+}

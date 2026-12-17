@@ -10,3 +10,5 @@ time_limit_s: 180
 # Own production seeds (Justin): a hand-made skill was tested with ground truth on seeds 31-40, 101-112 and 201-210, so this task
 # uses 601-640 as exam and 700-704 as its own check instead of 501-540 and the organizers' 100-104.
 seeds: {train: [1, 5], validation: [21, 35], exam: [601, 640], check: [700, 704]}   # inclusive; exam and check never reach the LLM
+# Stress (Justin): tilt backlash doubled (0.05-0.25 deg) and off, and height errors pushed 120-150 um further. Shown to the LLM when they fail.
+stress: {backlash: ["0.05,0.25", "0"], z_offset_um: [-120, 150], seeds: [6, 8]}
