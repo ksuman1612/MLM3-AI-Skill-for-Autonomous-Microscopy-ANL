@@ -5,7 +5,7 @@ measured right after prepare, and rescores the same output in the frame the skil
 organisers' bench of 17 Dec 2026 their check grades in that frame itself and no task sets answer_frame, so the true
 view equals their verdict; the start-state record and the time flags remain.
 
-    ../.venv/bin/python -m factory bench <skills_folder> --first-seed 320 --seeds 10 [--tasks ...] [--fresh-twin]
+    pixi run python -m factory bench <skills_folder> --first-seed 320 --seeds 10 [--tasks ...] [--fresh-twin]
 
 Writes <folder>/result.json (the organisers' file, unchanged) and <folder>/bench_report.json: per task the
 organisers' verdict and the true-view verdict, mean and worst run time, runs over 300 s, and both total scores.
@@ -22,7 +22,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import ROOT
+from . import DEFAULT_PORT, ROOT, twin_port
 from .evaluations import EVAL, hidden_stage_offset
 
 SLOW_S = 300.0
@@ -42,7 +42,7 @@ def start_twin(port, logfile):
         raise SystemExit("a twin already answers on port %d; stop it first or run without --fresh-twin" % port)
     d = Path(os.environ.get("EDMORE", ROOT / "EDMORE")) / "vendor" / "talos-twin"
     p = subprocess.Popen([sys.executable, "-m", "tem_twin3", "--headless", "--no-browser", "--engine", "python"],
-                         cwd=str(d), stdout=open(logfile, "w"), stderr=subprocess.STDOUT, start_new_session=True)
+                         cwd=str(d), stdout=open(logfile, "w", encoding="utf-8"), stderr=subprocess.STDOUT, start_new_session=True)
     for _ in range(120):
         if p.poll() is not None:
             raise SystemExit("the twin exited at start; see %s" % logfile)
@@ -87,7 +87,7 @@ def run(folder, seeds, tasks, port):
         r = skills.evaluate(folder, seeds, tasks, port)
     finally:
         skills.prepare, skills.check = orig_prepare, orig_check
-    Path(folder, "result.json").write_text(json.dumps(r, indent=1, default=float))
+    Path(folder, "result.json").write_text(json.dumps(r, indent=1, default=float), encoding="utf-8")
     return r, rescored, starts
 
 
@@ -136,7 +136,8 @@ def main(argv=None):
     ap.add_argument("--first-seed", type=int, required=True, help="use seeds never used in development")
     ap.add_argument("--seeds", type=int, default=5)
     ap.add_argument("--tasks", nargs="*", default=None, help="default: all tasks, in the organisers' order")
-    ap.add_argument("--port", type=int, default=7524)
+    ap.add_argument("--port", type=int, default=twin_port(),
+                    help="twin port (default %d, or FACTORY_TWIN_PORT)" % DEFAULT_PORT)
     ap.add_argument("--fresh-twin", action="store_true")
     a = ap.parse_args(argv)
     folder = Path(a.folder).resolve()
@@ -151,7 +152,7 @@ def main(argv=None):
             except subprocess.TimeoutExpired:
                 twin.kill()
     rep = dict(seeds=[a.first_seed, a.first_seed + a.seeds - 1], fresh_twin=a.fresh_twin, **report(r, rescored, starts))
-    (folder / "bench_report.json").write_text(json.dumps(rep, indent=1, default=float))
+    (folder / "bench_report.json").write_text(json.dumps(rep, indent=1, default=float), encoding="utf-8")
     print("\nscore (organisers' check) %.3f   score (true view) %.3f" % (rep["score_organisers"], rep["score_true_view"]))
     for k, v in rep["tasks"].items():
         print("  %-20s organisers %-6s true view %-6s mean %5s s  worst %5s s" % (

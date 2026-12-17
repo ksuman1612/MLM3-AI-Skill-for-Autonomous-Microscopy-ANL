@@ -1,7 +1,7 @@
 """Lessons: general knowledge from repeated failures, proposed for the primer. Separate from the development loop.
 
-    ../.venv/bin/python -m factory.lessons collect                    # logs -> lessons/records.jsonl (no LLM)
-    ../.venv/bin/python -m factory.lessons propose [--min-support 3]  # records -> lessons/proposals.md (2 LLM calls)
+    pixi run python -m factory.lessons collect                    # logs -> lessons/records.jsonl (no LLM)
+    pixi run python -m factory.lessons propose [--min-support 3]  # records -> lessons/proposals.md (2 LLM calls)
 
 Why it is built this way (operator, 2026-12-17): the LLM should learn from several failures why something was wrong,
 and keep the principle as general knowledge, not the cases.
@@ -37,7 +37,7 @@ MAX_WORDS = 35
 
 def _log(event, **kw):
     LESSONS.mkdir(exist_ok=True)
-    with open(LESSONS / "log.jsonl", "a") as f:
+    with open(LESSONS / "log.jsonl", "a", encoding="utf-8") as f:
         f.write(json.dumps(dict(event=event, time=time.strftime("%Y-%m-%d %H:%M:%S"), **kw), default=str) + "\n")
 
 
@@ -54,7 +54,7 @@ def collect(runs_dir=None):
     runs_dir = Path(runs_dir or SF / "factory_runs")
     recs = []
     for f in sorted(runs_dir.glob("**/log.jsonl")):
-        events = [json.loads(l) for l in f.read_text().splitlines() if l.strip()]
+        events = [json.loads(l) for l in f.read_text(encoding="utf-8").splitlines() if l.strip()]
         start = next((e for e in events if e.get("event") == "start"), None)
         if not start:
             continue
@@ -85,7 +85,7 @@ def collect(runs_dir=None):
     for i, r in enumerate(recs, 1):
         r["id"] = "r%03d" % i
     LESSONS.mkdir(exist_ok=True)
-    RECORDS.write_text("".join(json.dumps(r) + "\n" for r in recs))
+    RECORDS.write_text("".join(json.dumps(r) + "\n" for r in recs), encoding="utf-8")
     kinds = {k: sum(r["kind"] == k for r in recs) for k in ("dev_failure", "reviewer_finding")}
     _log("collect", records=len(recs), **kinds, tasks=sorted({r["task"] for r in recs}),
          versions=sorted({str(r["version"]) for r in recs}))
@@ -103,7 +103,7 @@ def records_md(recs):
 
 def _json_file(path):
     try:
-        v = json.loads(Path(path).read_text())
+        v = json.loads(Path(path).read_text(encoding="utf-8"))
         return v if isinstance(v, list) else None
     except (OSError, ValueError):
         return None
@@ -132,17 +132,17 @@ def code_check(p, by_id, min_support):
 
 
 def propose(min_support=3, model="claude-opus-5-5", gate_model="claude-sonnet-5-5", primer="prompts/tem_primer_v5.md"):
-    recs = [json.loads(l) for l in RECORDS.read_text().splitlines() if l.strip()]
+    recs = [json.loads(l) for l in RECORDS.read_text(encoding="utf-8").splitlines() if l.strip()]
     by_id = {r["id"]: r for r in recs}
     work = LESSONS / ("work_" + time.strftime("%Y%m%d-%H%M%S"))
-    primer_text = (HERE / primer).read_text()
+    primer_text = (HERE / primer).read_text(encoding="utf-8")
     calls = []
 
     def ask(name, files, system, model_, what):
         ws = work / name
         ws.mkdir(parents=True)
         for fn, text in files.items():
-            (ws / fn).write_text(text)
+            (ws / fn).write_text(text, encoding="utf-8")
         r = llm.call(what, ws, system, model_, timeout_s=1800, transcript=work / (name + "_transcript.jsonl"))
         rec = {k: r.get(k) for k in ("ok", "model", "turns", "seconds", "tokens_in", "tokens_in_cached", "tokens_out",
                                      "cost_usd", "timed_out")}
@@ -152,7 +152,7 @@ def propose(min_support=3, model="claude-opus-5-5", gate_model="claude-sonnet-5-
 
     sysp = work / "generalise_system.md"
     work.mkdir(parents=True)
-    sysp.write_text((HERE / "prompts" / "lessons_generalise.md").read_text().replace("{MIN_SUPPORT}", str(min_support)))
+    sysp.write_text((HERE / "prompts" / "lessons_generalise.md").read_text(encoding="utf-8").replace("{MIN_SUPPORT}", str(min_support)), encoding="utf-8")
     ws = ask("generalise", {"RECORDS.md": records_md(recs), "PRIMER.md": primer_text}, sysp, model,
              "Do what the system prompt says with RECORDS.md and PRIMER.md.")
     proposals = _json_file(ws / "PROPOSALS.json") or []
@@ -192,8 +192,8 @@ def propose(min_support=3, model="claude-opus-5-5", gate_model="claude-sonnet-5-
         lines.append("- %s: %s, %s turns, %s tokens in (%s cached), %s tokens out, %s USD, %s s" % (
             c["step"], c["model"], c["turns"], c["tokens_in"], c["tokens_in_cached"], c["tokens_out"], c["cost_usd"],
             c["seconds"]))
-    (LESSONS / "proposals.md").write_text("\n".join(lines) + "\n")
-    (work / "proposals.json").write_text(json.dumps(proposals, indent=1))
+    (LESSONS / "proposals.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (work / "proposals.json").write_text(json.dumps(proposals, indent=1), encoding="utf-8")
     _log("propose", records=len(recs), proposed=len(proposals), passed_code=len(cands), kept=len(kept), work=str(work))
     return proposals, kept, calls
 

@@ -56,7 +56,7 @@ def audit(task, skill_path, model, res=None, log=None, keep_dir=None):
         if keep_dir:
             Path(keep_dir).mkdir(parents=True, exist_ok=True)
             n = len(list(Path(keep_dir).glob("audit_*_prompt.md"))) + 1
-            (Path(keep_dir) / ("audit_%02d_prompt.md" % n)).write_text(prompt)
+            (Path(keep_dir) / ("audit_%02d_prompt.md" % n)).write_text(prompt, encoding="utf-8")
         tr = (Path(keep_dir) / ("audit_%02d_transcript.jsonl" % n)) if keep_dir else None
         tot = dict(turns=0, seconds=0.0, tokens_in=0, tokens_out=0, cost_usd=0.0)
         for ask in range(2):          # no parsable verdict: ask once more; still none -> "none" (never accepted)
@@ -84,8 +84,8 @@ def notes_gate(old, new, model, keep_dir=None, log=None, task=None):
     Returns (kept text or None when the reply had no notes block, call record)."""
     with tempfile.TemporaryDirectory() as tmp:
         ws = Path(tmp)
-        (ws / "OLD.md").write_text(old or "(none)\n")
-        (ws / "NEW.md").write_text(new)
+        (ws / "OLD.md").write_text(old or "(none)\n", encoding="utf-8")
+        (ws / "NEW.md").write_text(new, encoding="utf-8")
         tr = (Path(keep_dir) / "notes_gate_transcript.jsonl") if keep_dir else None
         r = llm.call("Check NEW.md against OLD.md as the system prompt says.", ws, HERE / "prompts" / "notes_gate.md",
                      model, timeout_s=600, read_only=True, transcript=tr)

@@ -55,7 +55,7 @@ DUMMY = dict(TASK="t", ROW="r", PARAMS="p", RETURNS="x", EXTRA="e", RESULTS="res
 def load_config(path):
     path = Path(path)
     path = path if path.is_absolute() else HERE / path
-    cfg = json.loads(path.read_text())
+    cfg = json.loads(path.read_text(encoding="utf-8"))
     cfg["_path"] = str(path.relative_to(HERE))
     return cfg
 
@@ -76,7 +76,7 @@ def make_version(parent, name):
         shutil.copy(src, d / "prompts" / src.name)
         cfg[k] = "versions/%s/prompts/%s" % (name, src.name)
     cfg["version"], cfg["parent"] = name, parent["version"]
-    (d / "config.json").write_text(json.dumps(cfg, indent=2))
+    (d / "config.json").write_text(json.dumps(cfg, indent=2), encoding="utf-8")
     return d
 
 
@@ -97,7 +97,7 @@ def leaks(old_text, new_text):
 def check_proposal(parent, d):
     """Exactly one legal change? Returns (problems, description of the change)."""
     try:
-        new = json.loads((d / "config.json").read_text())
+        new = json.loads((d / "config.json").read_text(encoding="utf-8"))
     except Exception as e:
         return ["config.json is not valid JSON: %s" % e], ""
     old = {k: v for k, v in parent.items() if not k.startswith("_")}
@@ -118,7 +118,7 @@ def check_proposal(parent, d):
         if new.get(k) != "versions/%s/prompts/%s" % (d.name, Path(parent[k]).name):
             probs.append("prompt path %s may not change" % k)
             continue
-        a, b = (HERE / parent[k]).read_text(), (d / "prompts" / Path(parent[k]).name).read_text()
+        a, b = (HERE / parent[k]).read_text(encoding="utf-8"), (d / "prompts" / Path(parent[k]).name).read_text(encoding="utf-8")
         if a == b:
             continue
         changes.append("edited %s" % Path(parent[k]).name)
@@ -144,7 +144,7 @@ def check_proposal(parent, d):
 # ---------------------------------------------------------------- evaluation
 def old_heldout_success(run_dir, cfg):
     """For summaries written before heldout_success existed: held-out passes of the accepted attempt."""
-    ev = [json.loads(l) for l in (run_dir / "log.jsonl").read_text().splitlines()]
+    ev = [json.loads(l) for l in (run_dir / "log.jsonl").read_text(encoding="utf-8").splitlines()]
     acc = [i for i, e in enumerate(ev) if e["event"] == "accept"]
     if not acc:
         return 0.0
@@ -153,7 +153,7 @@ def old_heldout_success(run_dir, cfg):
 
 
 def load_summary(run_dir, cfg):
-    s = json.loads((run_dir / "summary.json").read_text())
+    s = json.loads((run_dir / "summary.json").read_text(encoding="utf-8"))
     if "heldout_success" not in s:
         s["heldout_success"] = old_heldout_success(run_dir, cfg) if s["status"] == "accepted" else 0.0
     s["run_dir"] = str(run_dir)
@@ -164,7 +164,7 @@ def standalone_runs(version, task):
     """Earlier `factory run` folders of this version and task (most recent first), for --reuse."""
     out = []
     for d in sorted((SF / "factory_runs").glob("*_%s_%s" % (version, task)), reverse=True):
-        if (d / "summary.json").exists() and json.loads((d / "summary.json").read_text()).get("task") == task:
+        if (d / "summary.json").exists() and json.loads((d / "summary.json").read_text(encoding="utf-8")).get("task") == task:
             out.append(d)
     return out
 
@@ -198,7 +198,7 @@ def evaluate_version(cfg, opt_dir, olog, tasks, reps, reuse=False, seed_skills=N
                 runs.append(dict(s, rep=rep, reused_from=str(src)))
                 continue
             run_dir.mkdir(parents=True, exist_ok=True)
-            (run_dir / "config.json").write_text(json.dumps(cfg, indent=1))
+            (run_dir / "config.json").write_text(json.dumps(cfg, indent=1), encoding="utf-8")
             log = Log(run_dir / "log.jsonl")
             log("start", name=task, version=cfg["version"], rep=rep, outer_loop=str(opt_dir.name))
             olog("develop", version=cfg["version"], task=task, rep=rep)
@@ -264,7 +264,7 @@ def evidence(cfg, runs, tried, opt_dir):
            % (HERE / "versions", HERE, HERE), "",
            "Best version so far: %s. Its runs (development tasks, each developed from scratch):" % cfg["version"]]
     for r in runs:
-        ev = [json.loads(l) for l in (Path(r["run_dir"]) / "log.jsonl").read_text().splitlines()]
+        ev = [json.loads(l) for l in (Path(r["run_dir"]) / "log.jsonl").read_text(encoding="utf-8").splitlines()]
         acc = next((i for i, e in enumerate(ev) if e["event"] == "accept"), len(ev))
         tw = lambda es: sum(e.get("twin_seconds") or 0 for e in es if e["event"] == "twin_run" and e["phase"] != "final")
         dev_s, tune_s = tw(ev[:acc]), tw(ev[acc:])
@@ -307,7 +307,7 @@ def propose(best, best_runs, tried, olog, cost, opt_dir):
     name = next_version_name()
     d = make_version(best, name)
     prompt = evidence(best, best_runs, tried, opt_dir)
-    (d / "proposal_prompt.md").write_text(prompt)
+    (d / "proposal_prompt.md").write_text(prompt, encoding="utf-8")
     r = llm.call(prompt, d, HERE / "prompts" / "optimizer.md", best["model"], timeout_s=3600,
                  transcript=d / "proposal_transcript.jsonl", extra_tools=("Glob", "Grep"))
     for k in ("tokens_in", "tokens_out", "seconds"):
@@ -316,7 +316,7 @@ def propose(best, best_runs, tried, olog, cost, opt_dir):
     cost["cost_usd"] += r.get("cost_usd") or 0
     olog("proposal_call", version=name, **r)
     probs, change = check_proposal(best, d)
-    why = (d / "CHANGE.md").read_text().strip() if (d / "CHANGE.md").exists() else r["reply"]
+    why = (d / "CHANGE.md").read_text(encoding="utf-8").strip() if (d / "CHANGE.md").exists() else r["reply"]
     olog("proposal", version=name, change=change, problems=probs, why=why)
     return d, change, why, probs
 
@@ -327,13 +327,13 @@ def main(a):
     opt_dir.mkdir(parents=True, exist_ok=True)
     olog = Log(opt_dir / "outer.jsonl")
     rounds_file = opt_dir / "rounds.json"
-    rec = json.loads(rounds_file.read_text()) if rounds_file.exists() else []
+    rec = json.loads(rounds_file.read_text(encoding="utf-8")) if rounds_file.exists() else []
     if (opt_dir / "finalized.json").exists():
         print("%s is finalized (the best version was confirmed on the untouched tasks); start a new search instead."
               % opt_dir)
         return
     evo = opt_dir / "evolution.jsonl"
-    evo_done = {json.loads(l)["version"] for l in evo.read_text().splitlines()} if evo.exists() else set()
+    evo_done = {json.loads(l)["version"] for l in evo.read_text(encoding="utf-8").splitlines()} if evo.exists() else set()
 
     def record(row, runs, parent_t):
         """One row per version in evolution.jsonl: what changed, what was predicted, what was measured."""
@@ -347,7 +347,7 @@ def main(a):
                  runs=[{k: r.get(k) for k in ("task", "rep", "status", "attempts", "llm_calls", "turns",
                                               "twin_seconds_dev", "tool_twin_runs", "heldout_success", "run_dir")}
                        for r in runs or []])
-        with open(evo, "a") as f:
+        with open(evo, "a", encoding="utf-8") as f:
             f.write(json.dumps(e, default=str) + "\n")
     olog("start_outer", base=a.base, candidates=a.candidates, reps=a.reps, patience=a.patience, resumed=bool(a.resume))
     cost = dict(calls=0, tokens_in=0, tokens_out=0, seconds=0.0, cost_usd=0.0)
@@ -376,7 +376,7 @@ def main(a):
             cand_path, proposer = str((d / "config.json").relative_to(HERE)), "llm"
         if rnd > len(rec):
             rec.append(dict(round=rnd, config=cand_path, proposer=proposer, change=change, why=why, problems=probs))
-            rounds_file.write_text(json.dumps(rec, indent=1))
+            rounds_file.write_text(json.dumps(rec, indent=1), encoding="utf-8")
         cand = load_config(cand_path)
         if probs:
             tried.append(dict(version=cand["version"], proposer=proposer, change=change or "invalid",
@@ -412,8 +412,8 @@ def main(a):
     if not a.no_confirm:
         seed = opt_dir / best["version"] / "rep1" / "skills"
         confirm, _ = evaluate_version(best, opt_dir / "_confirm", olog, CONFIRM_TASKS, 1, seed_skills=seed)
-    all_runs = [json.loads(l) for l in (opt_dir / "outer.jsonl").read_text().splitlines()]
-    twin_total = sum(json.loads((Path(p).parent / "summary.json").read_text()).get("twin_seconds_dev", 0)
+    all_runs = [json.loads(l) for l in (opt_dir / "outer.jsonl").read_text(encoding="utf-8").splitlines()]
+    twin_total = sum(json.loads((Path(p).parent / "summary.json").read_text(encoding="utf-8")).get("twin_seconds_dev", 0)
                      for p in opt_dir.glob("v*/*/*/log.jsonl") if (Path(p).parent / "summary.json").exists())
     result = dict(best=best["version"], best_config=best["_path"], best_score=best_score, rounds=rnd,
                   versions=table, confirm=[{k: r.get(k) for k in ("task", "status", "attempts", "llm_calls",
@@ -422,12 +422,12 @@ def main(a):
                   outer_cost=dict(proposal_calls=cost["calls"], **{k: cost[k] for k in cost if k != "calls"},
                                   twin_minutes_all_runs_in_this_folder=round(twin_total / 60, 1)),
                   outer_events=len(all_runs))
-    (opt_dir / "optimize.json").write_text(json.dumps(result, indent=1, default=str))
+    (opt_dir / "optimize.json").write_text(json.dumps(result, indent=1, default=str), encoding="utf-8")
     if confirm:
-        (opt_dir / "finalized.json").write_text(json.dumps(dict(best=best["version"], time=time.ctime()), indent=1))
+        (opt_dir / "finalized.json").write_text(json.dumps(dict(best=best["version"], time=time.ctime()), indent=1), encoding="utf-8")
     cols = ["version", "parent", "proposer", "change", "gate", "kept", "score", "accepted", "runs", "heldout",
             "calls_per_skill", "loops_per_skill", "twin_min_per_skill", "tokens", "cost_usd"]
-    with open(opt_dir / "versions.csv", "w", newline="") as f:
+    with open(opt_dir / "versions.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         w.writeheader()
         for row in table:

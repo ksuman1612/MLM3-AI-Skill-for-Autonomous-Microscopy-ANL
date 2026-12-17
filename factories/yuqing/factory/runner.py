@@ -6,22 +6,65 @@ the bench's own prepare / run / check from mlm3.skills, plus ground-truth diagno
 from __future__ import annotations
 
 import argparse
+import atexit
 import base64
 import os
 import importlib.util
 import json
 import math
 import numpy as np
+import subprocess
 import sys
+import tempfile
 import time
 import traceback
 from pathlib import Path
 
-from . import ROOT  # noqa: F401  (puts the repository on sys.path, sets EDMORE)
+from . import DEFAULT_PORT, ROOT, twin_port  # noqa: F401  (ROOT puts mlm3 on sys.path, sets EDMORE)
 from .proxy import Proxy, Recorder
 from .tasks import TASKS
 from . import evaluations as ev_mod
 from .evaluations import EVAL
+
+
+def pid_alive(pid):
+    if os.name == "nt":
+        out = subprocess.run(["tasklist", "/FI", "PID eq %d" % pid, "/NH"], capture_output=True, text=True).stdout
+        return str(pid) in out
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    return True
+
+
+def twin_lock(port, poll_s=1.0):
+    """One twin client at a time: two runs at once corrupt each other's state. The lock is a file created
+    exclusively under the system temp folder (no fcntl, so Windows works too) holding this process's pid, removed
+    when the process exits. A lock whose pid no longer runs is from a crashed run and is taken over, which is what
+    flock used to do for free. The wait is not counted in the run's time."""
+    path = Path(os.environ.get("FACTORY_TWIN_LOCK")
+                or Path(tempfile.gettempdir()) / ("factory_twin_%d.lock" % port))
+    while True:
+        try:
+            fd = os.open(str(path), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        except FileExistsError:
+            try:
+                holder = int(path.read_text(encoding="utf-8").strip() or -1)
+            except (OSError, ValueError):
+                holder = -1
+            if holder == -1 or not pid_alive(holder):
+                sys.stderr.write("taking over the twin lock %s of pid %d, which no longer runs\n" % (path, holder))
+                path.unlink(missing_ok=True)
+            else:
+                time.sleep(poll_s)
+            continue
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(str(os.getpid()))
+        atexit.register(path.unlink, missing_ok=True)
+        return path
 
 
 def load(path):
@@ -107,7 +150,9 @@ def main(argv=None):
     ap.add_argument("--params", default="{}", help="JSON overrides of the skill's own defaults (tuning)")
     ap.add_argument("--save", default=None, help="save frames + per-frame truth to this .npz")
     ap.add_argument("--no-check", action="store_true", help="probe: run the file, report, do not score")
-    ap.add_argument("--port", type=int, default=7524)
+    ap.add_argument("--port", type=int, default=twin_port(),
+                    help="twin port (default %d, or FACTORY_TWIN_PORT; `factory run --port` sets it for a whole run)"
+                         % DEFAULT_PORT)
     ap.add_argument("--vary-state", action="store_true",
                     help="before the start, redraw the hidden column (seeded) and put the specimen a seeded 0-20 um "
                          "off eucentric height, so a skill is not tested on one inherited column state only")
@@ -119,11 +164,7 @@ def main(argv=None):
                     help="with --vary-state: the specimen is put a seeded uniform(-L, L) um off eucentric height")
     a = ap.parse_args(argv)
 
-    # one twin client at a time: two runs at once corrupt each other's state. Held until this process exits
-    # (also when it is killed); the wait is not counted in the run's time.
-    import fcntl
-    lock = open(os.environ.get("FACTORY_TWIN_LOCK", "/tmp/factory_twin_%d.lock" % a.port), "w")
-    fcntl.flock(lock, fcntl.LOCK_EX)
+    twin_lock(a.port)
 
     from autoscript_tem_microscope_client.structures import StagePosition
     from mlm3 import skills

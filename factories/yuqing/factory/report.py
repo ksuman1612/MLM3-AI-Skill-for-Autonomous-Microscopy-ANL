@@ -30,7 +30,7 @@ def transcript_cost(path, model="opus-5-5"):
     """Lower-bound cost of one LLM call from its transcript (usage of every assistant message that arrived)."""
     from .llm import OUT_TOKENS_PER_CHAR, PRICE_PER_MTOK
     per, chars = {}, 0
-    for l in Path(path).read_text(errors="replace").splitlines():
+    for l in Path(path).read_text(errors="replace", encoding="utf-8").splitlines():
         try:
             e = json.loads(l)
         except Exception:
@@ -57,7 +57,7 @@ def recount(run):
     calls. Cost of a timed-out call is a lower bound (marked cost_estimated in its log line)."""
     ev, dropped = events(run), []
     if (run / "log.interrupted.jsonl").exists():
-        dropped = [json.loads(l) for l in (run / "log.interrupted.jsonl").read_text().splitlines() if l.strip()]
+        dropped = [json.loads(l) for l in (run / "log.interrupted.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
     allev = ev + dropped
     calls = [e for e in allev if e["event"] == "llm_call"]
     aud = [e for e in allev if e["event"] == "audit"]
@@ -88,7 +88,7 @@ def recount(run):
 
 
 def events(run):
-    return [json.loads(l) for l in (run / "log.jsonl").read_text().splitlines()]
+    return [json.loads(l) for l in (run / "log.jsonl").read_text(encoding="utf-8").splitlines()]
 
 
 def style(ax):
@@ -182,11 +182,11 @@ def main():
         run = sp.parent
         if not (run / "log.jsonl").exists():
             continue
-        s = json.loads(sp.read_text())
+        s = json.loads(sp.read_text(encoding="utf-8"))
         if not isinstance(s, dict):      # baseline runs: a list of phase rows
             continue
         s["recount"] = recount(run)       # regenerated from the logs on every report
-        sp.write_text(json.dumps(s, indent=1, default=float))
+        sp.write_text(json.dumps(s, indent=1, default=float), encoding="utf-8")
         s.update(s["recount"])
         ev = events(run)
         progress_plot(run, ev, s["task"])

@@ -89,7 +89,8 @@ python -m factory run --task all --config configs/v4_1.json                 # al
 python -m factory run --task all --config configs/v4_1.json --deliver       # also copy accepted skills to skills/
 ```
 
-Needs the twin running (port 7524) and `EDMORE` set. Wrap long runs in `caffeinate -dims`.
+Needs the twin running (port 7524, or another one with `--port`) and `mlm3` plus `EDMORE` reachable; in this
+repository `pixi run` sets both. On a Mac, wrap long runs in `caffeinate -dims` if you have it.
 
 ## Known limits
 

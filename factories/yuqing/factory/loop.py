@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ast
 import json
+import os
 import pprint
 import shutil
 import subprocess
@@ -13,7 +14,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import HERE, SF
+from . import HERE, SF, twin_port
 from . import audit as audit_mod, llm, static_check
 from .tasks import BENCH_NOTES, TASKS, error_fraction, quality
 
@@ -45,7 +46,7 @@ def vary_z_um(task, cfg):
     the fixed vary_z_um."""
     src = cfg.get("vary_from_bench")
     if src:
-        rng = json.loads((SF / src).read_text()).get("start_ranges", {}).get(task, {}).get("eucentricZ_um")
+        rng = json.loads((SF / src).read_text(encoding="utf-8")).get("start_ranges", {}).get(task, {}).get("eucentricZ_um")
         if rng:
             return max(abs(rng[0]), abs(rng[1]), float(cfg.get("vary_z_min_um", 5.0)))
     return float(cfg.get("vary_z_um", 20.0))
@@ -152,14 +153,14 @@ def tunables(src):
 
 
 def write_defaults(path, new):
-    src = Path(path).read_text()
+    src = Path(path).read_text(encoding="utf-8")
     node, skill = tunables(src)
     for k, v in new.items():
         skill["parameters"][k]["default"] = v
     lines = src.splitlines()
     text = "SKILL = " + pprint.pformat(skill, width=110, sort_dicts=False)
     lines[node.lineno - 1:node.end_lineno] = text.splitlines()
-    Path(path).write_text("\n".join(lines) + "\n")
+    Path(path).write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def heldout_rate(res, cfg):
@@ -178,7 +179,7 @@ def tune(task, path, base_res, cfg, log):
       tune_heldout  "every": each trial runs dev + held-out seeds; "final_only": trials run dev seeds only (stopping
                     at the first failure) and the final combination is confirmed once on the held-out seeds.
     """
-    _, skill = tunables(Path(path).read_text())
+    _, skill = tunables(Path(path).read_text(encoding="utf-8"))
     specs = {k: v for k, v in skill["parameters"].items() if v.get("faster") in ("lower", "higher")}
     start = cur = {k: v["default"] for k, v in specs.items()}
     measure, heldout = cfg.get("tune_measure", "seconds"), cfg.get("tune_heldout", "every")
@@ -257,7 +258,7 @@ STATUS = "STATUS.md"
 
 def read_status(ws):
     f = ws / STATUS
-    return f.read_text()[:3000] if f.exists() else ""
+    return f.read_text(encoding="utf-8")[:3000] if f.exists() else ""
 
 
 def blocked_claim(ws, text):
@@ -271,9 +272,19 @@ def blocked_claim(ws, text):
 
 
 NOTES = "INSTRUMENT_NOTES.md"
-WORKBENCH_NOTE = ("You have a workbench: `../tool` runs your own probe scripts and your skill on the twin "
+# The workbench command, as the LLM types it from its workspace folder. cmd.exe runs no extension-less file, so on
+# Windows the wrapper is a .cmd and every `../tool` in the prompts and in the permission pattern becomes `../tool.cmd`.
+TOOL = "tool.cmd" if os.name == "nt" else "tool"
+TOOL_CMD = "../" + TOOL
+WORKBENCH_NOTE = ("You have a workbench: `%s` runs your own probe scripts and your skill on the twin "
                   "(development seeds only) and analysis scripts offline; see the system prompt. Measured facts about "
-                  "the instrument from earlier tasks are in %s; read it first. " % NOTES)
+                  "the instrument from earlier tasks are in %s; read it first. " % (TOOL_CMD, NOTES))
+
+
+def workbench_prompt(cfg):
+    """The workbench part of the system prompt, with the command named as the LLM must type it on this machine.
+    On POSIX the substitution changes nothing."""
+    return (HERE / cfg["workbench_prompt"]).read_text(encoding="utf-8").replace("../tool", TOOL_CMD)
 
 
 def knowledge_dir(cfg, skills_dir):
@@ -286,13 +297,12 @@ def knowledge_dir(cfg, skills_dir):
 def setup_workbench(task, cfg, run_dir, ws, skills_dir, resume=False):
     """The LLM's workbench: the tool wrapper (outside the workspace, so the LLM cannot change it), the shared
     instrument notes the factory has written on earlier tasks, and a twin-time budget for this task."""
-    import os
     kd = knowledge_dir(cfg, skills_dir)
     src = kd / NOTES
     if not (resume and (ws / NOTES).exists()):            # on resume keep the notes the LLM wrote
-      (ws / NOTES).write_text(src.read_text() if src.exists() else
+      (ws / NOTES).write_text(src.read_text(encoding="utf-8") if src.exists() else
                             "# Instrument notes\n\nNo notes yet. Add facts you measured about the instrument (not "
-                            "about one task's answer), each with the numbers and how you measured them.\n")
+                            "about one task's answer), each with the numbers and how you measured them.\n", encoding="utf-8")
     (ws / "data").mkdir(exist_ok=True)
     if cfg.get("primer"):                                 # general TEM knowledge, reviewed by the operator
         shutil.copy(HERE / cfg["primer"], ws / "TEM_PRIMER.md")
@@ -302,10 +312,15 @@ def setup_workbench(task, cfg, run_dir, ws, skills_dir, resume=False):
            "FACTORY_RUN_TIMEOUT_S": str(cfg["run_timeout_s"]), "FACTORY_VARY_STATE": "1" if cfg.get("vary_state") else "",
            "FACTORY_VARY_Z_UM": str(vary_z_um(task, cfg)),
            "EDMORE": os.environ.get("EDMORE", "")}
-    w = run_dir / "tool"
-    w.write_text("#!/bin/sh\ncd %s || exit 1\n%s exec %s -m factory.tool \"$@\"\n" % (
-        SF, " ".join("%s='%s'" % kv for kv in env.items()), sys.executable))
-    w.chmod(0o755)
+    env["FACTORY_TWIN_PORT"] = str(twin_port())
+    w = run_dir / TOOL
+    if os.name == "nt":
+        w.write_text("@echo off\r\ncd /d \"%s\" || exit /b 1\r\n%s\"%s\" -m factory.tool %%*\r\n" % (
+            SF, "".join('set "%s=%s"\r\n' % kv for kv in env.items()), sys.executable), encoding="utf-8")
+    else:
+        w.write_text("#!/bin/sh\ncd %s || exit 1\n%s exec %s -m factory.tool \"$@\"\n" % (
+            SF, " ".join("%s='%s'" % kv for kv in env.items()), sys.executable), encoding="utf-8")
+        w.chmod(0o755)
 
 
 def develop(task, cfg, run_dir, log, skills_dir=None, resume=None):
@@ -329,13 +344,13 @@ def develop(task, cfg, run_dir, log, skills_dir=None, resume=None):
         extra += WORKBENCH_NOTE
     if siblings:
         extra += "Accepted sibling skills in this folder you may call: %s." % ", ".join(siblings)
-    example = (SF / "example_skills" / "tem_autofocus.py").read_text().strip()
+    example = (SF / "example_skills" / "tem_autofocus.py").read_text(encoding="utf-8").strip()
     sysp = run_dir / "system_prompt.md"
-    sysp.write_text((HERE / cfg["system_prompt"]).read_text().replace("{EXAMPLE_SKILL}", example)
-                    + ((HERE / cfg["workbench_prompt"]).read_text() if cfg.get("workbench") else ""))
+    sysp.write_text((HERE / cfg["system_prompt"]).read_text(encoding="utf-8").replace("{EXAMPLE_SKILL}", example)
+                    + (workbench_prompt(cfg) if cfg.get("workbench") else ""), encoding="utf-8")
     row = T["row"] + ((" Operator-approved: " + T["approved"]) if T.get("approved") else "") + (
         ("\n\nBench rules for every task (from the README): " + BENCH_NOTES) if cfg.get("bench_notes") else "")
-    fill = lambda tpl, **kw: (HERE / tpl).read_text().format(TASK=task, ROW=row, PARAMS=T["params"],
+    fill = lambda tpl, **kw: (HERE / tpl).read_text(encoding="utf-8").format(TASK=task, ROW=row, PARAMS=T["params"],
                                                               RETURNS=T["returns"], EXTRA=extra, **kw)
     totals = dict(llm_calls=0, turns=0, tokens_in=0, tokens_out=0, cost_usd=0.0, llm_seconds=0.0)
     last_call = {}
@@ -343,11 +358,11 @@ def develop(task, cfg, run_dir, log, skills_dir=None, resume=None):
 
     def ask(prompt, kind):
         n = totals["llm_calls"] + 1
-        (run_dir / ("prompt_%02d_%s.md" % (n, kind))).write_text(prompt)
+        (run_dir / ("prompt_%02d_%s.md" % (n, kind))).write_text(prompt, encoding="utf-8")
         limit = int(cfg.get("llm_timeout_s", 1500))
-        (run_dir / "session.json").write_text(json.dumps({"start": time.time(), "limit_s": limit}))
+        (run_dir / "session.json").write_text(json.dumps({"start": time.time(), "limit_s": limit}), encoding="utf-8")
         r = llm.call(prompt, ws, sysp, cfg["model"], timeout_s=int(cfg.get("llm_timeout_s", 1500)),
-                     bash_allow=("Bash(../tool:*)",) if cfg.get("workbench") else (),
+                     bash_allow=("Bash(%s:*)" % TOOL_CMD,) if cfg.get("workbench") else (),
                      transcript=run_dir / ("transcript_%02d_%s.jsonl" % (n, kind)))
         totals["llm_calls"] += 1
         for k_tot, k in (("turns", "turns"), ("tokens_in", "tokens_in"), ("tokens_out", "tokens_out"),
@@ -385,8 +400,8 @@ def develop(task, cfg, run_dir, log, skills_dir=None, resume=None):
                         "\nYour STATUS.md says BLOCKED, but names no saved measurement (data/NAME.npz) that shows it, "
                         "so the factory does not accept it. Measure it, or keep working on the task.")
         cut = bool(last_call.get("timed_out"))
-        src = skill.read_text() if skill.exists() else ""
-        (run_dir / "attempts" / ("%02d_%s.py" % (attempt, task))).write_text(src)
+        src = skill.read_text(encoding="utf-8") if skill.exists() else ""
+        (run_dir / "attempts" / ("%02d_%s.py" % (attempt, task))).write_text(src, encoding="utf-8")
         probs = static_check.check(src, task) if src else ["the file %s.py was not written" % task]
         if probs:
             log("static_fail", task=task, attempt=attempt, problems=probs)
@@ -438,7 +453,7 @@ def develop(task, cfg, run_dir, log, skills_dir=None, resume=None):
                         # it passes the bench: keep it for the operator to decide, never deliver it, stop paying for
                         # repairs (v4 C2 spent 232 turns / $10 after such a rejection)
                         cand = run_dir / ("candidate_%s.py" % task)
-                        cand.write_text(src)
+                        cand.write_text(src, encoding="utf-8")
                         log("candidate", task=task, attempt=attempt, file=cand.name, findings=a["findings"])
                         status = "candidate: passes the bench, rejected by the reviewer (operator to decide)"
                         best, best_src, best_key = res, src, progress_key(level, res)
@@ -469,7 +484,7 @@ def develop(task, cfg, run_dir, log, skills_dir=None, resume=None):
             history.append("attempt %d [%s]: %s%s" % (attempt, what, outcome,
                                                      "" if better else "; worse than the best, reverted"))
         if not better and best_src is not None:      # repair the best version, not the worse one
-            skill.write_text(best_src)
+            skill.write_text(best_src, encoding="utf-8")
             evidence = describe(task, best, cfg) if best else evidence
         sig = failure_signature(probs, res)
         log("attempt", task=task, attempt=attempt, level=level, key=key, best_key=best_key, stall=stall,
@@ -486,7 +501,7 @@ def develop(task, cfg, run_dir, log, skills_dir=None, resume=None):
         reply = ask(fill(cfg["repair_prompt"], RESULTS=evidence, HISTORY=hist), "repair")["reply"]
     tuned, final = None, None
     if best_src is not None:
-        skill.write_text(best_src)
+        skill.write_text(best_src, encoding="utf-8")
     if status == "accepted":
         if cfg["tune"]:
             tuned, t = tune(task, skill, best, cfg, log)
@@ -497,8 +512,8 @@ def develop(task, cfg, run_dir, log, skills_dir=None, resume=None):
         # what this task taught about the instrument; with notes_gate also from a task that failed, filtered first
         notes_dir = knowledge_dir(cfg, skills_dir)
         notes_dir.mkdir(parents=True, exist_ok=True)
-        old = (notes_dir / NOTES).read_text() if (notes_dir / NOTES).exists() else ""
-        new = (ws / NOTES).read_text()
+        old = (notes_dir / NOTES).read_text(encoding="utf-8") if (notes_dir / NOTES).exists() else ""
+        new = (ws / NOTES).read_text(encoding="utf-8")
         if new.strip() != old.strip():
             if cfg.get("notes_gate"):
                 kept, rec = audit_mod.notes_gate(old, new, cfg["audit_model"], keep_dir=run_dir, log=log, task=task)
@@ -506,7 +521,7 @@ def develop(task, cfg, run_dir, log, skills_dir=None, resume=None):
                 audits["audit_tokens"] += (rec["tokens_in"] or 0) + (rec["tokens_out"] or 0)
                 audits["audit_cost_usd"] += rec["cost_usd"] or 0
                 if kept:
-                    (notes_dir / NOTES).write_text(kept)
+                    (notes_dir / NOTES).write_text(kept, encoding="utf-8")
             else:
                 shutil.copy(ws / NOTES, notes_dir / NOTES)
     if status == "accepted":
@@ -514,7 +529,7 @@ def develop(task, cfg, run_dir, log, skills_dir=None, resume=None):
             final = [run_seed(task, skill, s, cfg, log, phase="final") for s in cfg["final_seeds"]]
     twin = 0.0
     frames = tool_runs = 0
-    for l in (run_dir / "log.jsonl").read_text().splitlines():
+    for l in (run_dir / "log.jsonl").read_text(encoding="utf-8").splitlines():
         e = json.loads(l)
         if (e["event"] == "twin_run" and e["phase"] != "final") or e["event"] == "tool_twin_run":
             twin += e.get("twin_seconds") or 0
@@ -551,6 +566,6 @@ def develop(task, cfg, run_dir, log, skills_dir=None, resume=None):
     if totals.get("llm_timeouts"):
         flags.append("%d LLM call(s) stopped at the time limit (cost estimated, lower bound)" % totals["llm_timeouts"])
     summary["flags"] = flags
-    (run_dir / "summary.json").write_text(json.dumps(summary, indent=1, default=float))
+    (run_dir / "summary.json").write_text(json.dumps(summary, indent=1, default=float), encoding="utf-8")
     log("summary", **summary)
     return summary

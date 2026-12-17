@@ -5,6 +5,7 @@ many times each tool was used. With `transcript`, the whole session (every messa
 kept in that file, also when the call times out, so the outer loop can see where turns and tokens went."""
 from __future__ import annotations
 
+import contextlib
 import json
 import os
 import re
@@ -31,6 +32,28 @@ PRICE_PER_MTOK = {
 # (a cut-off 253-turn call showed 1011 output tokens for 222k characters), so a cut-off call's output is estimated
 # from its content with this ratio: still a lower bound.
 OUT_TOKENS_PER_CHAR = 0.53
+
+
+def stop_tree(p):
+    """Stop the LLM call and everything it started, so no twin run of its keeps using the twin after the call ended.
+    Same pattern as this repository's factory/twin.py: Windows has no process groups, so taskkill /T ends the tree;
+    elsewhere the call runs in its own session and the group gets SIGTERM, then SIGKILL."""
+    if os.name == "nt":
+        subprocess.run(["taskkill", "/F", "/T", "/PID", str(p.pid)], capture_output=True)
+        with contextlib.suppress(subprocess.TimeoutExpired):
+            p.wait(timeout=15)
+        return
+    for sig in (signal.SIGTERM, getattr(signal, "SIGKILL", signal.SIGTERM)):
+        try:
+            os.killpg(p.pid, sig)
+        except (ProcessLookupError, PermissionError):
+            break
+        try:
+            p.wait(timeout=10)
+            if sig == signal.SIGTERM:
+                time.sleep(1)          # let children of the group exit too before the SIGKILL sweep
+        except subprocess.TimeoutExpired:
+            pass
 
 
 class LLMUnavailable(RuntimeError):
@@ -62,7 +85,7 @@ def call(prompt: str, workdir, system_prompt_file, model: str, timeout_s: int = 
     t0 = time.monotonic()           # on macOS this does not advance while the computer sleeps (same clock as timeout)
     w0 = time.time()                # wall clock, includes sleep
     d, timed_out = {}, False
-    with open(out, "w") as f:
+    with open(out, "w", encoding="utf-8") as f:
         # own process group: on timeout the whole group is stopped, including twin runs the LLM started through
         # the tool, so none keeps using the twin after the call has ended
         p = subprocess.Popen(cmd, stdin=subprocess.PIPE, cwd=str(workdir), stdout=f, stderr=subprocess.DEVNULL,
@@ -72,19 +95,9 @@ def call(prompt: str, workdir, system_prompt_file, model: str, timeout_s: int = 
         except subprocess.TimeoutExpired:
             timed_out = True
         finally:
-            for sig in (signal.SIGTERM, signal.SIGKILL):
-                try:
-                    os.killpg(p.pid, sig)
-                except (ProcessLookupError, PermissionError):
-                    break
-                try:
-                    p.wait(timeout=10)
-                    if sig == signal.SIGTERM:
-                        time.sleep(1)          # let children of the group exit too before the SIGKILL sweep
-                except subprocess.TimeoutExpired:
-                    pass
+            stop_tree(p)
     tools, turns_seen, per_msg, chars = {}, 0, {}, 0
-    for line in out.read_text(errors="replace").splitlines():
+    for line in out.read_text(errors="replace", encoding="utf-8").splitlines():
         try:
             e = json.loads(line)
         except json.JSONDecodeError:

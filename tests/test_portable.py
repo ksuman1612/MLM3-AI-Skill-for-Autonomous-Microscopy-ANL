@@ -7,10 +7,11 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DIRS = ["factory", "evaluation", "skills", "reference", "tests"]      # recursive, so factory/modes/ too
+DIRS = ["factory", "factories", "evaluation", "skills", "reference", "tests"]   # recursive, so factory/modes/ too
 POSIX_MODULES = {"fcntl", "resource", "pwd", "grp", "termios"}
 POSIX_ATTRS = {"alarm": "signal.alarm", "SIGALRM": "SIGALRM", "fork": "os.fork", "setsid": "os.setsid"}
-KILLPG_OK = {"factory/twin.py"}                     # there killpg sits behind an `os.name == "nt"` branch
+KILLPG_OK = {"factory/twin.py",                     # there killpg sits behind an `os.name == "nt"` branch
+             "factories/yuqing/factory/llm.py"}     # same branch, same taskkill fallback
 MAC_ONLY = "caff" + "einate"                        # split so this file does not flag itself
 FIXED_PATH = re.compile(r"^(/tmp/|/Users/|/home/|[A-Za-z]:[\\/])")
 # Findings another lane is fixing right now, as "path:line: what". Remove an entry once it is fixed.

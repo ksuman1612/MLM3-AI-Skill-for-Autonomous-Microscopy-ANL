@@ -44,14 +44,14 @@ Truth is for developing and checking your method only; the skill itself can neve
 
 
 def state():
-    s = json.loads(STATE.read_text()) if STATE.exists() else {}
+    s = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
     s.setdefault("twin_s_used", 0.0); s.setdefault("runs", 0)
     s.setdefault("twin_s_limit", float(os.environ.get("FACTORY_TOOL_BUDGET_S", "3600")))
     return s
 
 
 def log(event, **kw):
-    with (RUN_DIR / "log.jsonl").open("a") as f:
+    with (RUN_DIR / "log.jsonl").open("a", encoding="utf-8") as f:
         f.write(json.dumps(dict(event=event, time=time.strftime("%Y-%m-%d %H:%M:%S"), **kw), default=float) + "\n")
 
 
@@ -83,7 +83,7 @@ def twin_run(file, seed, params, save, check):
     path = ws() / file
     if not path.exists():
         return "no such file: %s" % file
-    src = path.read_text()
+    src = path.read_text(encoding="utf-8")
     probs = static_check.check(src, task) if check else static_check.check_probe(src)
     if probs:
         return "the file did not pass the factory's checks (no twin run):\n" + "\n".join("- " + p for p in probs)
@@ -106,7 +106,7 @@ def twin_run(file, seed, params, save, check):
         r = {"error": "killed after %.0f s (run time limit or budget)" % limit}
     used = round(time.time() - t0, 1)
     s["twin_s_used"] += used; s["runs"] += 1
-    STATE.write_text(json.dumps(s))
+    STATE.write_text(json.dumps(s), encoding="utf-8")
     log("tool_twin_run", task=task, kind="test" if check else "probe", file=file, seed=seed, params=params,
         ok=r.get("ok"), seconds=r.get("seconds"), twin_seconds=used, frames=r.get("frames"), moves=r.get("moves"),
         details=r.get("details"), error=r.get("error"))
@@ -160,7 +160,7 @@ def offline(file, args):
     local = [p.stem for p in ws().glob("*.py")]
     probs = []
     for p in ws().glob("*.py"):      # every local module the script could import
-        src = p.read_text()
+        src = p.read_text(encoding="utf-8")
         if p.stem in TASKS and p != path:       # skill files: the skill rules (they may import the microscope client)
             probs += ["%s: %s" % (p.name, q) for q in static_check.check(src, p.stem)]
         else:
@@ -187,7 +187,7 @@ def session_footer():
     f = RUN_DIR / "session.json"
     if not f.exists():
         return ""
-    s = json.loads(f.read_text())
+    s = json.loads(f.read_text(encoding="utf-8"))
     used, lim = (time.time() - s["start"]) / 60, s["limit_s"] / 60
     out = "[session time: %.0f of %.0f min used]" % (used, lim)
     if lim - used < 10:
