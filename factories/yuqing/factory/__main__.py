@@ -95,7 +95,18 @@ def main(argv=None):
     o.add_argument("--no-confirm", action="store_true")
     o.add_argument("--resume", default=None)
     sub.add_parser("bench", help="the organisers' bench on a skills folder, with true-view rescoring (see bench.py)")
+    sc = sub.add_parser("strict-check", help="this repository's strict skill rules (factory/checker.py) on a skill "
+                                             "file; the loop runs the same check and reports it in the summary")
+    sc.add_argument("--skill", required=True)
     a = ap.parse_args(argv)
+    if a.cmd == "strict-check":
+        from . import strict_gate
+        src = (SF / a.skill).resolve().read_text(encoding="utf-8")
+        v = strict_gate.verdict(src)
+        print("strict_checker: ok" if v == "ok" else "strict_checker: %d violation(s)" % len(v))
+        for line in ([] if v == "ok" else v):
+            print("  - " + line)
+        return
     if a.cmd == "report":
         from . import report
         report.main()

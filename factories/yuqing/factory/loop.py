@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np
 
 from . import HERE, SF, twin_port
-from . import audit as audit_mod, llm, static_check
+from . import audit as audit_mod, llm, static_check, strict_gate
 from .tasks import BENCH_NOTES, TASKS, error_fraction, quality
 
 
@@ -565,6 +565,11 @@ def develop(task, cfg, run_dir, log, skills_dir=None, resume=None):
             flags.append("%s: organisers' check %s vs factory %d/%d" % (name, o, sum(r["ok"] for r in rs), len(rs)))
     if totals.get("llm_timeouts"):
         flags.append("%d LLM call(s) stopped at the time limit (cost estimated, lower bound)" % totals["llm_timeouts"])
+    # the repository's strict rules on top of this factory's own static check: reported, never blocking
+    summary["strict_checker"] = (strict_gate.verdict(skill.read_text(encoding="utf-8")) if best_src is not None
+                                 else "not run: no skill was written")
+    if summary["strict_checker"] != "ok":
+        flags.append("strict checker: %s" % summary["strict_checker"])
     summary["flags"] = flags
     (run_dir / "summary.json").write_text(json.dumps(summary, indent=1, default=float), encoding="utf-8")
     log("summary", **summary)
