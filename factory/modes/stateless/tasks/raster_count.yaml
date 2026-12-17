@@ -1,0 +1,47 @@
+# Task spec read by the factory. The whole file (except seeds/budgets) is given to the LLM, so write it as you would
+# brief a colleague. Ground truth is used only by the evaluator (mlm3.skills.check), never inside a skill.
+task: raster_count
+instrument: TEM
+description: >
+  Image a given region of the specimen on the TEM twin (AutoScript, TemMicroscopeClient, port 7524) in tiles,
+  stitch them, and count the gold particles in the region.
+
+start_state: >
+  Set by mlm3.skills.prepare(m, "raster_count", seed): specimen Au_on_holey_carbon (gold particles on an amorphous
+  carbon film with holes), magnification ~20 kx, stage at a seeded x, y (z = 0, no tilt), beam controls at the twin
+  defaults, the seed's column misalignment at level "slight". In this task the stage moves exactly (no backlash, no
+  move-scale error): the stage readout stays true while you tile.
+
+params:
+  region_nm: "[x0, y0, x1, y1]: the region in specimen coordinates (nm), about 2 x 2 um"
+
+success: >
+  Return {"count": n}: the number of gold particles inside region_nm. Specimen coordinates = stage readout +
+  position in the image. The check needs abs(n - true count) <= 15 % of the true count.
+
+returns: >
+  {"count": n} plus diagnostics (tiles imaged, particles per tile, duplicates removed, the pixel size and
+  image-to-stage orientation you used).
+
+hints: |
+  - Pixel size: image metadata (r.metadata.binary_result.pixel_size.x, m). The field of view is about 3 um at
+    20 kx; particles may need a higher magnification to be counted reliably.
+  - The camera axes need not match the stage axes (rotation, sign). Measure the mapping at run time from the
+    image shift of a small known stage move instead of assuming it.
+  - Tile with overlap and count each particle once: convert detections to specimen coordinates, keep only those
+    inside region_nm, and merge detections closer than a particle size.
+  - Holes in the film and touching particles bias a count: check thresholds on the image statistics, and split
+    touching particles where you can. Frames cost time (score = success / (1 + mean_time/300 s)).
+
+forbidden_calls: []
+
+# ---- development aids (factory side only; the skill never sees these)
+progress_key: relative_error
+
+# ---- factory settings for this task (override factory/config.py defaults)
+train_seeds: [1, 2, 3]
+val_seeds: [51, 52, 53]
+test_seeds: [100, 101, 102, 103, 104]
+target_rate: 1.0
+seed_timeout_s: 900
+max_iterations: 8

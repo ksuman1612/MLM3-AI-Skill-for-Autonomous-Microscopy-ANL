@@ -1,0 +1,24 @@
+CHECK gate: PASS
+CHECK seed_guard: PASS
+[evaluate] fresh twin on port 7561, train seeds [1, 2, 3]
+    seed    1  ok       1.5 s  {"start": 0.34131281919078893, "end": 0.0001670639389484101}
+    seed    2  ok       1.6 s  {"start": 0.2856180927087553, "end": 0.0020084274273078724}
+    seed    3  ok       1.2 s  {"start": 0.32492420430295177, "end": 0.0009963851467781595}
+CHECK evaluate: PASS
+[twin] starting a fresh twin on port 7561 -> <repo>/runs/stateless/center_c2_aperture/20261217-175536/twin.log
+[factory] center_c2_aperture  run 20261217-175536  llm=claude-opus-5-5 via stub (no API call)  -> <repo>/runs/stateless/center_c2_aperture/20261217-175536
+[v001] LLM draft ...
+[v001] train seeds [1, 2, 3]
+    seed    1  ok       1.3 s  {"start": 0.34131281919078893, "end": 0.00020265257794047987}
+    seed    2  ok       1.3 s  {"start": 0.2856180927087552, "end": 0.002080272382522621}
+    seed    3  ok       1.2 s  {"start": 0.3249242043029516, "end": 0.0009761327753950572}
+[v001] train passed; holdout seeds [51, 52, 53]
+    seed   51  ok       1.2 s  {"start": 0.31500701990211405, "end": 0.0017626369594701363}
+    seed   52  ok       1.3 s  {"start": 0.3196858268068173, "end": 0.0006506311147729422}
+    seed   53  ok       1.4 s  {"start": 0.23413094972027462, "end": 0.001041545408843037}
+[v001] passed every seed, score 0.9957; asking for a higher score
+[v002] LLM repair ...
+[v002] rejected before the twin (static_fail): ['factory/checker.py: line 6: getattr is not allowed']
+[lessons] updated: ['<temporary folder>']
+[factory] success (score stopped improving)  iterations=2  LLM calls=3  twin time=0.3 min  best=v001
+CHECK loop: PASS

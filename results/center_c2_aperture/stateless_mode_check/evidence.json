@@ -1,0 +1,123 @@
+{
+ "checked": "2026-12-17 17:55:24",
+ "task": "center_c2_aperture",
+ "port": 7561,
+ "skill": "suman_c2.py",
+ "note": "no LLM call was made: the loop ran with a stub client",
+ "gate": {
+  "her_check_on_getattr_file": [],
+  "gate_on_getattr_file": [
+   "factory/checker.py: line 6: getattr is not allowed"
+  ],
+  "gate_on_her_delivered_skill": []
+ },
+ "seed_guard": {
+  "organizers' check 100-104": "tasks/center_c2_aperture.yaml: train or validation seeds are held out: {\"organizers' check\": [100, 101], 'check': [100, 101]}",
+  "exam": "tasks/center_c2_aperture.yaml: train or validation seeds are held out: {'exam': [501, 502]}",
+  "comparison 900-909": "tasks/center_c2_aperture.yaml: train or validation seeds are held out: {'comparison': [900, 901]}",
+  "her own seeds are accepted": "yes"
+ },
+ "evaluate": {
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "tested": [
+   1,
+   2,
+   3
+  ],
+  "n_ok": 3,
+  "success_rate": 1.0,
+  "mean_seconds": 1.4,
+  "score": 0.9952449408382175,
+  "twin_calls": 39,
+  "bench_error": false,
+  "per_seed": [
+   {
+    "seed": 1,
+    "ok": true,
+    "seconds": 1.5,
+    "details": {
+     "start": 0.34131281919078893,
+     "end": 0.0001670639389484101
+    }
+   },
+   {
+    "seed": 2,
+    "ok": true,
+    "seconds": 1.6,
+    "details": {
+     "start": 0.2856180927087553,
+     "end": 0.0020084274273078724
+    }
+   },
+   {
+    "seed": 3,
+    "ok": true,
+    "seconds": 1.2,
+    "details": {
+     "start": 0.32492420430295177,
+     "end": 0.0009963851467781595
+    }
+   }
+  ]
+ },
+ "loop": {
+  "status": "success (score stopped improving)",
+  "iterations": 2,
+  "best_version": 1,
+  "llm_calls": 3,
+  "llm_route": "claude-opus-5-5 via stub (no API call)",
+  "stub_tags": [
+   "draft",
+   "repair",
+   "distill"
+  ],
+  "versions": [
+   {
+    "version": 1,
+    "status": "tested",
+    "problems": null,
+    "train": 3,
+    "holdout": 3,
+    "score": 0.9957
+   },
+   {
+    "version": 2,
+    "status": "static_fail",
+    "problems": [
+     "factory/checker.py: line 6: getattr is not allowed"
+    ],
+    "train": null,
+    "holdout": null,
+    "score": null
+   }
+  ],
+  "delivered": "<repo>/runs/stateless/delivered/center_c2_aperture.py",
+  "delivered_score": 0.9957,
+  "twin_port_free_before": true,
+  "twin_port_free_after": true,
+  "run_folder": "runs/stateless/center_c2_aperture/20261217-175536",
+  "files_written": [
+   "best.py",
+   "distill_prompt.md",
+   "distill_response.md",
+   "llm_calls.jsonl",
+   "run.json",
+   "summary.md",
+   "system_prompt.md",
+   "twin.log",
+   "v001",
+   "v002"
+  ],
+  "seed_ledger_lines": 6
+ },
+ "results": {
+  "gate": true,
+  "seed_guard": true,
+  "evaluate": true,
+  "loop": true
+ }
+}

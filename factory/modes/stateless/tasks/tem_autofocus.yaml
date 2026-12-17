@@ -1,0 +1,51 @@
+# Task spec read by the factory. The whole file (except seeds/budgets) is given to the LLM, so write it as you would
+# brief a colleague. Ground truth is used only by the evaluator (mlm3.skills.check), never inside a skill.
+task: tem_autofocus
+instrument: TEM
+description: >
+  Bring the objective lens of the TEM twin (AutoScript, TemMicroscopeClient, port 7524) to focus: true defocus zero,
+  in TEM imaging.
+
+start_state: >
+  Set by mlm3.skills.prepare(m, "tem_autofocus", seed): specimen Au_on_holey_carbon (gold particles on an amorphous
+  carbon film with holes), magnification ~200 kx, stage at a seeded x, y (z = 0, no tilt), beam controls at the twin
+  defaults, the seed's column misalignment at level "slight". The true defocus is 0.5-3 um, either sign. The defocus
+  readback (optics.focusing.tem.defocus) reads 0 at the start: its zero says nothing about where true focus is, so
+  use it for relative steps only.
+
+params: {}            # run(microscope) gets no task parameters
+
+success: >
+  After run() returns, the twin's hidden metric defocus_nm (true defocus) must satisfy abs(defocus_nm) < 50.
+  The skill never sees this metric.
+
+returns: >
+  A dict; include diagnostics you measured yourself (e.g. the defocus estimates, how many frames, the final
+  defocus readback, and whether you consider the result verified).
+
+hints: |
+  - The image of a thin amorphous film carries the contrast transfer function: its FFT (power spectrum) shows
+    Thon rings whose spacing depends on |defocus|; near focus the rings move out and the image contrast of the film
+    is at a minimum. Gold particles give strong amplitude contrast in every focus and can dominate a plain
+    contrast measure.
+  - One image gives |defocus| at best, not its sign: compare at least two lens settings a known step apart.
+  - The view can be on a hole in the film (vacuum): its image is pure shot noise (no rings). Detect that before
+    measuring, and handle it (e.g. move the stage a little) instead of fitting noise.
+  - Frames cost time (score = success / (1 + mean_time/300 s)).
+
+# Calls that the delivered skill must not use (checked statically before any twin time is spent).
+forbidden_calls: [run_autofocus, run_auto_focus]
+
+# ---- development aids (factory side only; the skill never sees these)
+truth_watch:
+  metric: defocus_nm
+  after_set: [focusing.tem.defocus]
+progress_key: "abs:defocus_nm"   # check() detail that ranks failing versions: size of the final defocus
+
+# ---- factory settings for this task (override factory/config.py defaults)
+train_seeds: [1, 2, 3]
+val_seeds: [51, 52, 53]
+test_seeds: [100, 101, 102, 103, 104]
+target_rate: 1.0
+seed_timeout_s: 600
+max_iterations: 8

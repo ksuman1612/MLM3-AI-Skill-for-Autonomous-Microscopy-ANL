@@ -4,6 +4,8 @@ Goal: five microscope skills made by one factory. Deadline: 17 December 2026, 23
 
 ## Words
 - **Factory**: `factory/`, the tool. An LLM writes, tests and repairs skills with it.
+- **Mode**: another loop inside the same command, `python -m factory.loop <task> --mode <name>`. `single` (the
+  default) is `factory/loop.py`; `stateless` is Suman Kumari's loop, see `factory/modes/stateless/README.md`.
 - **Instructions**: `factory/prompts/`, what the LLM is told. `system.md` has the rules, `api.md` the microscope commands.
 - **Settings**: `factory/config.py`, all of them, with their defaults. `settings:` in a task file or an option on the command line overrides them.
 - **Knowledge base**: `knowledge/`, lessons from earlier runs, given to the LLM with every task.
