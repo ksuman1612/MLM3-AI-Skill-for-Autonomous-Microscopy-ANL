@@ -26,6 +26,18 @@ DEFAULTS = {
     "learn": False,                   # one more LLM call at the end, which proposes new lessons (never applied by itself)
 }
 
+HELD_OUT = {"organizers' check": [100, 104], "organizers' second check": [110, 114], "comparison": [900, 909]}   # never train on these
+
+
+def check_seeds(task, seeds):
+    """Stop when a seed the LLM may see (train, validation) is also held out: exam, the task's own `check`, or HELD_OUT
+    (after Justin's guard, branch eucentric-height)."""
+    seen = {s for k in ("train", "validation") for s in range(seeds[k][0], seeds[k][1] + 1)}
+    held = {**HELD_OUT, "exam": seeds["exam"], **({"check": seeds["check"]} if "check" in seeds else {})}
+    clash = {k: both for k, (a, b) in held.items() if (both := sorted(seen & set(range(a, b + 1))))}
+    if clash:
+        raise ValueError("tasks/%s.yaml: train or validation seeds are held out: %s" % (task, clash))
+
 
 def load_task(task, overrides=None):
     """(task description, settings)"""
@@ -37,4 +49,5 @@ def load_task(task, overrides=None):
     unknown = (set(own) | set(given)) - set(DEFAULTS)
     if unknown:
         raise ValueError("unknown settings %s; known: %s" % (sorted(unknown), sorted(DEFAULTS)))
+    check_seeds(task, spec["seeds"])
     return spec, {**DEFAULTS, **own, **given}

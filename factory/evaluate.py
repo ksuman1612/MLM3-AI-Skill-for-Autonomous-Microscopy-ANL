@@ -117,36 +117,45 @@ def run(path, task, seeds, port, limit, names):
         trace, camera = [], type(m.acquisition)                       # instances are read-only, so hook the class
         acquire = getattr(camera, "_factory_original", None) or camera.acquire_camera_image
         camera._factory_original = acquire
+        harness = [0.0]                                               # seconds of the factory's own readings, not the skill's time
 
-        def spy(self, *a, trace=trace, m=m, acquire=acquire, **k):
+        def spy(self, *a, trace=trace, m=m, acquire=acquire, harness=harness, **k):
             r = acquire(self, *a, **k)
+            t0 = time.time()
             q, im, p = skills.metrics(m), np.asarray(r.data, float), m.specimen.stage.position
             trace.append(dict({n: None if q.get(n) is None else round(q[n], 3) for n in names}, size=im.shape[0],
                               lens_nm=round(m.optics.focusing.tem.defocus * 1e9), stage_xy_um=[round(p.x * 1e6, 2), round(p.y * 1e6, 2)], mean=round(im.mean(), 1), contrast=round(im.std() / max(im.mean(), 1e-9), 4)))
             if task in ("find_particles", "raster_count"):            # the stage reading hides an error of every move
                 c = json.loads(skills._cfg(m).get_value("twin.mtruth"))["last"]["centre_nm"]
                 trace[-1]["true_view_centre_minus_stage_reading_nm"] = [round(c[0] - p.x * 1e9), round(c[1] - p.y * 1e9)]
+            harness[0] += time.time() - t0
             return r
 
         camera.acquire_camera_image = spy
         start = {n: skills.metrics(m).get(n) for n in names}
-        out, err, t = {}, None, time.time()
-        timer = threading.Timer(limit, _thread.interrupt_main)       # the time limit; signal.alarm does not exist on Windows
-        timer.start()
+        out, err, t, done = {}, None, time.time(), threading.Event()
+
+        def watchdog(t=t, harness=harness, done=done):               # the time limit, harness time excluded; signal.alarm does not exist on Windows
+            while not done.wait(0.1):
+                if time.time() - t - harness[0] > limit:
+                    return _thread.interrupt_main()
+
+        threading.Thread(target=watchdog, daemon=True).start()
         try:
             out = mod.run(m, **params)
-        except KeyboardInterrupt:                                    # raised by the timer
+        except KeyboardInterrupt:                                    # raised by the watchdog
             err = "TooSlow: time limit reached\n" + traceback.format_exc(limit=-3)
         except Exception:
             err = traceback.format_exc(limit=-3)
         finally:
-            timer.cancel()
-        dt = time.time() - t
+            done.set()
+        dt = time.time() - t - harness[0]                            # after Tugba Isik's raster count factory
         if err and "TooSlow" in err:
             m = skills.connect(port)
         ok, det = check(m, skills, task, params, truth, out if isinstance(out, dict) else {})
         runs.append({"seed": "%s on %s" % (seed, case["specimen"]) if stress else seed, "ok": bool(ok), "seconds": round(dt, 2), "params": params, "start": start, "check": det,
-                     "returned": out, "error": err, "images": trace})
+                     "returned": out, "error": err, "images": trace,
+                     "harness_seconds": round(harness[0], 2)})
         try:
             runs[-1]["particles"] = particle_truth(skills, task, params, truth, out)
         except Exception as e:                                       # malformed output of a skill must not stop the evaluation

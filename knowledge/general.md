@@ -1,6 +1,6 @@
 # General lessons
 
-Sources: S = Suman's C2 factory, T = Tugba's raster count work, J = our own factory runs. Measured on the twin. True positions were used
+Sources: S = Suman's C2 factory, T = Tugba's raster count work, JB = Justin's eucentric height work, J = our own factory runs. Measured on the twin. True positions were used
 only in development.
 
 ## Time and pictures
