@@ -1,0 +1,53 @@
+# Task spec read by the factory. The whole file (except seeds/budgets) is given to the LLM, so write it as you would
+# brief a colleague. Ground truth is used only by the evaluator (mlm3.skills.check), never inside a skill.
+task: eucentric_height
+instrument: TEM
+description: >
+  Set the stage Z of the TEM twin (AutoScript, TemMicroscopeClient, port 7524) so that the specimen is at the
+  eucentric height: the height at which tilting the stage does not move the image.
+
+start_state: >
+  Set by mlm3.skills.prepare(m, "eucentric_height", seed): specimen Au_on_holey_carbon, magnification ~100 kx,
+  stage at a seeded x, y with z = 0 and no tilt, beam controls at the twin defaults, the seed's column misalignment
+  at level "slight", and a hidden eucentric-height error of several um (the organisers give 5-15 um), either sign.
+
+params: {}            # run(microscope) gets no task parameters
+
+success: >
+  After run() returns, the twin's hidden metric eucentricZ_um (remaining height error) must satisfy
+  abs(eucentricZ_um) < 0.5. The skill never sees this metric.
+
+returns: >
+  A dict; include diagnostics you measured yourself (e.g. the measured height errors, tilts actually reached,
+  Z moves made, and whether a re-measurement agreed).
+
+hints: |
+  - Working principle: tilting the stage by alpha moves the image of a specimen at height error dz sideways by
+    about dz * sin(alpha). Images at two tilts a1, a2 shift by dz * (sin a2 - sin a1); phase correlation measures the
+    shift and the pixel size (image metadata) turns it into dz. The size of the shift gives |dz|; for the sign,
+    relate the tilt shift to the image shift of a small known stage move, or measure again after a trial Z step.
+  - The stage has backlash: a commanded tilt or move is not reached exactly. Read the position back after every
+    move and compute with the real values.
+  - A shift larger than about half the frame wraps round and reads as a small, confident shift. Work out the
+    largest trustworthy shift from the pixel size and the tilt; if the error may be larger, measure at a lower
+    magnification (wider field) first.
+  - A weak or empty view (a hole in the film) gives no clean correlation: judge the correlation peak before
+    trusting a reading. If the beam does not light the field, spread it (optics.intensity) first.
+  - Return the tilt to 0 at the end. Frames and stage moves cost time (score = success / (1 + mean_time/300 s)).
+
+forbidden_calls: [run_eucentric_height, run_auto_eucentric, auto_eucentric]
+
+# ---- development aids (factory side only; the skill never sees these)
+truth_watch:
+  metric: eucentricZ_um
+  after_set: [stage.absolute_move, stage.relative_move]
+progress_key: "abs:end_um"
+
+# ---- factory settings for this task (override factory/config.py defaults)
+train_seeds: [1, 2, 3]
+val_seeds: [51, 52, 53]
+# 101-112 and 201-210 were seen in a teammate's hand-made session, so the test seeds avoid them
+test_seeds: [700, 701, 702, 703, 704]
+target_rate: 1.0
+seed_timeout_s: 600
+max_iterations: 8

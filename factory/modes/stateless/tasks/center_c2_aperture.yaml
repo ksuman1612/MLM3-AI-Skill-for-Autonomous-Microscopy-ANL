@@ -1,0 +1,60 @@
+# Task spec read by the factory. The whole file (except seeds/budgets) is given to the LLM, so write it as you would
+# brief a colleague. Ground truth is used only by the evaluator (mlm3.skills.check), never inside a skill.
+task: center_c2_aperture
+instrument: TEM
+description: >
+  Centre the C2 condenser aperture on the beam axis of the TEM twin (AutoScript, TemMicroscopeClient, port 7524).
+
+start_state: >
+  Set by mlm3.skills.prepare(m, "center_c2_aperture", seed): specimen Au_on_holey_carbon, magnification ~20 kx,
+  stage at a seeded x, y (z = 0, no tilt), beam controls (intensity, spot size, beam shift, image shift, beam tilt)
+  at the twin defaults, the seed's column misalignment at level "slight", and the C2 aperture off centre by the seed's
+  full draw. The beam runs on the C2 lens axis, so the aperture position at which the beam centre does not move when
+  the intensity (C2 excitation) changes is the centred one.
+
+params: {}            # run(microscope) gets no task parameters
+
+success: >
+  After run() returns, the twin's hidden metric c2Aperture (distance of the C2 aperture from its centred position)
+  must be < 0.01. The skill never sees this metric.
+
+returns: >
+  A dict; include diagnostics you measured yourself (e.g. final beam-centre shift between spread and converged beam,
+  number of iterations, final C2 aperture position).
+
+hints: |
+  - The classical procedure: converge the beam (small spot) and centre it on the screen with beam shift; spread the
+    beam (change optics.intensity) and centre the spread disc with the C2 aperture position; repeat until the
+    beam centre stays put while the intensity changes ("the beam breathes concentrically").
+  - Measure the lit-disc centroid on a camera frame (threshold at a fraction of the high percentile, take the mean
+    pixel position; check that a beam is visible at all).
+  - The C2 aperture position is a Point in metres; a probe step of about 2e-6 m gives a clear response. Build a 2x2
+    Jacobian (centroid shift per aperture step) at run time from two probe steps instead of assuming its sign,
+    scale or rotation: they differ between seeds and instruments.
+  - A spread disc partly outside the field or clipped by the aperture gives a biased centroid; keep the spread
+    beam inside the field and limit each correction step. Keep the best position seen and go back to it if a step
+    makes things worse.
+  - Frames cost time (score = success / (1 + mean_time/300 s)): use small frames (256-512 px) and short exposures.
+
+# Calls that the delivered skill must not use (checked statically before any twin time is spent).
+# The vendor auto function would solve the task without a procedure of our own.
+forbidden_calls: [run_aperture_centering, run_beam_centering]
+
+# ---- development aids (factory side only; the skill never sees these)
+# Ground-truth trajectory: after every write to a watched control, the worker reads the hidden metric and the
+# repair prompt shows how it moved (train seeds only; never for holdout or test seeds).
+truth_watch:
+  metric: c2Aperture
+  after_set: [aperture_mechanisms.C2.position]
+progress_key: end      # check() detail that ranks failing versions (lower = closer to success)
+
+# ---- factory settings for this task (override factory/config.py defaults)
+train_seeds: [1, 2, 3]        # development seeds; the LLM sees per-seed feedback for these
+val_seeds: [51, 52, 53]       # holdout seeds; checked only once train passes (against overfitting)
+test_seeds: [100, 101, 102, 103, 104]   # final check of the delivered skill only (python -m factory eval)
+# train, val and test must not overlap; factory/seeds.py enforces it and logs every use in runs/<task>/seed_ledger.jsonl
+target_rate: 1.0              # required success rate on train and val
+# speed: no fixed time budget; once a version passes, the factory optimises the score until it stops improving
+# (optimize_score, score_min_gain, score_patience in factory/config.py)
+seed_timeout_s: 600           # hard timeout per seed (skill run), in the worker
+max_iterations: 8

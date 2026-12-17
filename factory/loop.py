@@ -237,6 +237,10 @@ class Factory:
 
 
 if __name__ == "__main__":
+    from .modes import run_mode, split_mode
+    mode, cmdline = split_mode(sys.argv[1:])
+    if mode != "single":
+        sys.exit(run_mode(mode, cmdline))
     ap = argparse.ArgumentParser(description="Let an LLM build one skill on the twin.")
     ap.add_argument("task")
     for name, value in DEFAULTS.items():                             # every setting of config.py is also an option here
@@ -246,6 +250,7 @@ if __name__ == "__main__":
             ap.add_argument("--" + name.replace("_", "-"), type=type(value) if value is not None else str, help="default: %s" % value)
     ap.add_argument("--prompts", default=PROMPTS, help="folder with system.md and api.md")
     ap.add_argument("--start", help="skill file to improve instead of starting from nothing")
-    a = ap.parse_args()
+    ap.add_argument("--mode", default="single", help="single (this loop) or another loop in factory/modes/")
+    a = ap.parse_args(cmdline)
     f = Factory(a.task, {k: getattr(a, k) for k in DEFAULTS}, a.prompts)
     f.build(Path(a.start).read_text(encoding="utf-8") if a.start else None)
