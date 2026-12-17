@@ -2,7 +2,7 @@
 import sys,json,time,importlib.util,numpy as np
 from factory import twin,checker
 from mlm3 import skills
-P="runs/scratch/fp/find_particles.py"; print("rule check:",checker.check(open(P).read()) or "ok"); sp=importlib.util.spec_from_file_location("fp",P); F=importlib.util.module_from_spec(sp); sp.loader.exec_module(F)
+P="runs/scratch/fp/find_particles.py"; print("rule check:",checker.check(open(P, encoding="utf-8").read()) or "ok"); sp=importlib.util.spec_from_file_location("fp",P); F=importlib.util.module_from_spec(sp); sp.loader.exec_module(F)
 A=sys.argv[1:]; port=int(A[0]); OUT=[]
 with twin.fresh(port,"runs/p%d.log"%port):
     m=skills.connect(port); cfg=skills._cfg(m)
