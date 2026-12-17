@@ -1,0 +1,386 @@
+HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm
+pixel 0.6087 nm, frame (512, 512)
+frame 1 r=+5000 nm: |df|=7742 nm rho=0.92 rho2=0.08 low/high=2.74 t=0.6s
+single: E+=7742 nm -> r*=-2776 nm (bias -33.6 nm)
+done (single): final rel -2776 nm, readback -2.776e-06 m, frames 1, 0.8 s
+tem_autofocus        seed 900  ok    0.8 s  {"defocus_nm": -1.248201964679694}
+HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm
+pixel 0.6087 nm, frame (512, 512)
+frame 1 r=+5000 nm: |df|=3597 nm rho=0.91 rho2=0.46 low/high=1.45 t=0.5s
+single: E+=3597 nm -> r*=+1370 nm (bias -33.6 nm)
+done (single): final rel +1370 nm, readback 1.370e-06 m, frames 1, 0.7 s
+tem_autofocus        seed 901  ok    0.7 s  {"defocus_nm": -4.168594406189607}
+HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm
+pixel 0.6087 nm, frame (512, 512)
+frame 1 r=+5000 nm: |df|=7500 nm rho=0.78 rho2=0.15 low/high=9.50 t=0.5s
+single: E+=7500 nm -> r*=-2533 nm (bias -33.6 nm)
+done (single): final rel -2533 nm, readback -2.533e-06 m, frames 1, 0.7 s
+tem_autofocus        seed 902  ok    0.7 s  {"defocus_nm": -36.94982069049526}
+HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm
+pixel 0.6087 nm, frame (512, 512)
+frame 1 r=+5000 nm: |df|=3022 nm rho=0.92 rho2=0.53 low/high=1.48 t=0.5s
+single: E+=3022 nm -> r*=+1945 nm (bias -33.6 nm)
+done (single): final rel +1945 nm, readback 1.945e-06 m, frames 1, 0.7 s
+tem_autofocus        seed 903  ok    0.7 s  {"defocus_nm": -7.817560387719943}
+HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm
+pixel 0.6087 nm, frame (512, 512)
+frame 1 r=+5000 nm: |df|=3255 nm rho=0.94 rho2=0.55 low/high=0.45 t=0.5s
+single: E+=3255 nm -> r*=+1711 nm (bias -33.6 nm)
+done (single): final rel +1711 nm, readback 1.711e-06 m, frames 1, 0.7 s
+tem_autofocus        seed 904  ok    0.7 s  {"defocus_nm": -5.843286683053329}
+HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm
+pixel 0.6087 nm, frame (512, 512)
+frame 1 r=+5000 nm: |df|=6102 nm rho=0.92 rho2=0.09 low/high=1.52 t=0.5s
+single: E+=6102 nm -> r*=-1136 nm (bias -33.6 nm)
+done (single): final rel -1136 nm, readback -1.136e-06 m, frames 1, 0.7 s
+tem_autofocus        seed 905  ok    0.7 s  {"defocus_nm": -3.852151370221268}
+HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm
+pixel 0.6087 nm, frame (512, 512)
+frame 1 r=+5000 nm: |df|=3337 nm rho=0.94 rho2=0.54 low/high=0.85 t=0.5s
+single: E+=3337 nm -> r*=+1630 nm (bias -33.6 nm)
+done (single): final rel +1630 nm, readback 1.630e-06 m, frames 1, 0.7 s
+tem_autofocus        seed 906  ok    0.7 s  {"defocus_nm": -2.793425682739312}
+HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm
+pixel 0.6087 nm, frame (512, 512)
+frame 1 r=+5000 nm: |df|=6882 nm rho=0.93 rho2=0.04 low/high=3.13 t=0.5s
+single: E+=6882 nm -> r*=-1916 nm (bias -33.6 nm)
+done (single): final rel -1916 nm, readback -1.916e-06 m, frames 1, 0.7 s
+tem_autofocus        seed 907  ok    0.7 s  {"defocus_nm": 0.7722326881122951}
+HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm
+pixel 0.6087 nm, frame (512, 512)
+frame 1 r=+5000 nm: |df|=2167 nm rho=0.95 rho2=0.76 low/high=0.53 t=0.4s
+single: E+=2167 nm -> r*=+2799 nm (bias -33.6 nm)
+done (single): final rel +2799 nm, readback 2.799e-06 m, frames 1, 0.6 s
+tem_autofocus        seed 908  ok    0.6 s  {"defocus_nm": -9.462260331135454}
+HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm
+pixel 0.6087 nm, frame (512, 512)
+frame 1 r=+5000 nm: |df|=6496 nm rho=0.93 rho2=0.05 low/high=5.28 t=0.5s
+single: E+=6496 nm -> r*=-1530 nm (bias -33.6 nm)
+done (single): final rel -1530 nm, readback -1.530e-06 m, frames 1, 0.7 s
+tem_autofocus        seed 909  ok    0.7 s  {"defocus_nm": -4.073871782504875}
+start: z=0.000um a=0.000deg int=0.4571
+illum: dark_frac=0.000 intensity=0.4571
+pix=1.195nm field=0.612um tilt=0.467deg
+pair: a_lo=0.0000 a_hi=0.4675deg shift=(-6.72,67.05)px psr=214.3
+pair1: z=0.000um |dz|=9.871um cos(dir,ref)=1.000 signed h0=-9.871um psr=214.3
+moved z -> 9.871um a=0.0000deg (one_shot=True)
+done: z=9.871um frames=2 time=1.7s
+eucentric_height     seed 900  ok    1.7 s  {"start_um": -9.859861316462048, "end_um": 0.011158488742923467}
+start: z=0.000um a=0.000deg int=0.4571
+illum: dark_frac=0.000 intensity=0.4571
+pix=1.195nm field=0.612um tilt=0.467deg
+pair: a_lo=0.0000 a_hi=0.4675deg shift=(-3.80,37.19)px psr=272.4
+pair1: z=0.000um |dz|=5.476um cos(dir,ref)=1.000 signed h0=-5.476um psr=272.4
+moved z -> 5.476um a=0.0000deg (one_shot=True)
+done: z=5.476um frames=2 time=1.7s
+eucentric_height     seed 901  ok    1.7 s  {"start_um": -5.417529082274996, "end_um": 0.058614160616402344}
+start: z=0.000um a=0.000deg int=0.4571
+illum: dark_frac=0.000 intensity=0.4571
+pix=1.195nm field=0.612um tilt=0.467deg
+pair: a_lo=0.0000 a_hi=0.4675deg shift=(-8.75,86.50)px psr=102.2
+pair1: z=0.000um |dz|=12.736um cos(dir,ref)=1.000 signed h0=-12.736um psr=102.2
+moved z -> 12.736um a=0.0000deg (one_shot=True)
+done: z=12.736um frames=2 time=1.7s
+eucentric_height     seed 902  ok    1.7 s  {"start_um": -12.727780618518592, "end_um": 0.008306813542228397}
+start: z=0.000um a=0.000deg int=0.4571
+illum: dark_frac=0.000 intensity=0.4571
+pix=1.195nm field=0.612um tilt=0.467deg
+pair: a_lo=0.0000 a_hi=0.4675deg shift=(7.06,-67.32)px psr=172.8
+pair1: z=0.000um |dz|=9.916um cos(dir,ref)=1.000 signed h0=+9.916um psr=172.8
+moved z -> -9.916um a=0.0000deg (one_shot=True)
+done: z=-9.916um frames=2 time=1.7s
+eucentric_height     seed 903  ok    1.7 s  {"start_um": 9.910883315373212, "end_um": -0.005028286171363305}
+start: z=0.000um a=0.000deg int=0.4571
+illum: dark_frac=0.000 intensity=0.4571
+pix=1.195nm field=0.612um tilt=0.467deg
+pair: a_lo=0.0000 a_hi=0.4675deg shift=(-6.71,63.77)px psr=217.5
+pair1: z=0.000um |dz|=9.393um cos(dir,ref)=1.000 signed h0=-9.393um psr=217.5
+moved z -> 9.393um a=0.0000deg (one_shot=True)
+done: z=9.393um frames=2 time=1.6s
+eucentric_height     seed 904  ok    1.6 s  {"start_um": -9.355342009733432, "end_um": 0.037516326202371886}
+start: z=0.000um a=0.000deg int=0.4571
+illum: dark_frac=0.000 intensity=0.4571
+pix=1.195nm field=0.612um tilt=0.467deg
+pair: a_lo=0.0000 a_hi=0.4675deg shift=(-5.34,52.15)px psr=231.8
+pair1: z=0.000um |dz|=7.679um cos(dir,ref)=1.000 signed h0=-7.679um psr=231.8
+moved z -> 7.679um a=0.0000deg (one_shot=True)
+done: z=7.679um frames=2 time=1.8s
+eucentric_height     seed 905  ok    1.8 s  {"start_um": -7.672948222397827, "end_um": 0.006136200862100871}
+start: z=0.000um a=0.000deg int=0.4571
+illum: dark_frac=0.020 intensity=0.4571
+pix=1.195nm field=0.612um tilt=0.467deg
+pair: a_lo=0.0000 a_hi=0.4675deg shift=(8.96,-84.76)px psr=134.9
+pair1: z=0.000um |dz|=12.485um cos(dir,ref)=1.000 signed h0=+12.485um psr=134.9
+moved z -> -12.485um a=0.0000deg (one_shot=True)
+done: z=-12.485um frames=2 time=1.7s
+eucentric_height     seed 906  ok    1.7 s  {"start_um": 12.498972330568359, "end_um": 0.01374572561759102}
+start: z=0.000um a=0.000deg int=0.4571
+illum: dark_frac=0.000 intensity=0.4571
+pix=1.195nm field=0.612um tilt=0.467deg
+pair: a_lo=0.0000 a_hi=0.4675deg shift=(-7.93,77.96)px psr=193.2
+pair1: z=0.000um |dz|=11.479um cos(dir,ref)=1.000 signed h0=-11.479um psr=193.2
+moved z -> 11.479um a=0.0000deg (one_shot=True)
+done: z=11.479um frames=2 time=1.7s
+eucentric_height     seed 907  ok    1.7 s  {"start_um": -11.496366809145549, "end_um": -0.017327932507138044}
+start: z=0.000um a=0.000deg int=0.4571
+illum: dark_frac=0.000 intensity=0.4571
+pix=1.195nm field=0.612um tilt=0.467deg
+pair: a_lo=0.0000 a_hi=0.4675deg shift=(-3.90,37.34)px psr=292.3
+pair1: z=0.000um |dz|=5.500um cos(dir,ref)=1.000 signed h0=-5.500um psr=292.3
+moved z -> 5.500um a=0.0000deg (one_shot=True)
+done: z=5.500um frames=2 time=1.7s
+eucentric_height     seed 908  ok    1.7 s  {"start_um": -5.459449025639333, "end_um": 0.04074311101040884}
+start: z=0.000um a=0.000deg int=0.4571
+illum: dark_frac=0.000 intensity=0.4571
+pix=1.195nm field=0.612um tilt=0.467deg
+pair: a_lo=0.0000 a_hi=0.4675deg shift=(-4.34,42.60)px psr=221.4
+pair1: z=0.000um |dz|=6.272um cos(dir,ref)=1.000 signed h0=-6.272um psr=221.4
+moved z -> 6.272um a=0.0000deg (one_shot=True)
+done: z=6.272um frames=2 time=1.5s
+eucentric_height     seed 909  ok    1.5 s  {"start_um": -6.24705198223237, "end_um": 0.02487307899333402}
+center_c2_aperture   no skill
+find_particles       no skill/Users/frimpsjoe/Documents/05_Code/MLM3-Challenge-TEMSkill-ANL/runs/compare/existing3/suman/raster_count.py:166: FutureWarning: `RegionProperties.minor_axis_length` is deprecated starting in version 0.26 and will be removed in version 2.0. Use `RegionProperties.axis_minor_length` instead. 
+  if rp.area > 12 and rp.minor_axis_length < 0.35 * d_px and rp.major_axis_length > 2.5 * d_px:
+/Users/frimpsjoe/Documents/05_Code/MLM3-Challenge-TEMSkill-ANL/runs/compare/existing3/suman/raster_count.py:186: FutureWarning: `RegionProperties.weighted_centroid` is deprecated starting in version 0.26 and will be removed in version 2.0. Use `RegionProperties.centroid_weighted` instead. 
+  wc = rp.weighted_centroid
+
+region nm x[630,2630] y[-2350,-350]  start stage nm (-1979,-1822) mag 20000
+tiling magnification 77000.0 (target 80000)
+exposure 0.5000s: vmax 242614.0 p50 173604.0 p99 180076.0 p1 164186.4 sat 0.0000 lit 1.00 t 0.7s
+ref @(1630,-1350): px 1.513 nm, lit 1.00 rv 256px, blobs 35, d_px 3.656366395715726, P 0.01486629881994395, sig 0.00153
+d 3.7px (5.5 nm), closing 13px, P 0.01297911836892471, sig 0.00164, disc centre [255. 255.], rv 256px, ref: blobs 35 split+20 v2 90 area_med 28.0 r_med 2.23606797749979
+cal step (155,-0) nm -> shift (-10.24,-102.13) px, z 10.8, ratio 2.31, ok, t 0.5s
+cal step (0,155) nm -> shift (-102.38,9.08) px, z 17.9, ratio 1.91, ok, t 0.5s
+  A scale 1.508 nm/px (meta 1.513), aniso 1.012, resid 0.00px, ok
+mapping measured: A=[[0.1333, 1.5034], [1.4998, -0.1504]] rot 84.9 deg det -1
+grid 3x3 cells 667x667 nm, plan margin 0px, disc offset [-1.6 -1.3] nm
+tile (0,0): blobs 27 owned 24 (split 25, v2 24) lines 0 area_med 44.0 P 0.09893565954764096 sig 0.00154 t 0.5s elapsed 3.8s
+tile (1,0): blobs 30 owned 23 (split 25, v2 25) lines 0 area_med 39.5 P 0.10757533027576893 sig 0.00152 t 0.5s elapsed 4.7s
+tile (2,0): blobs 49 owned 42 (split 42, v2 43) lines 0 area_med 41.0 P 0.11481445685403002 sig 0.00157 t 0.5s elapsed 5.4s
+tile (2,1): blobs 47 owned 33 (split 33, v2 35) lines 0 area_med 48.0 P 0.08846067391676754 sig 0.00156 t 0.5s elapsed 6.2s
+tile (1,1): blobs 22 owned 16 (split 16, v2 16) lines 0 area_med 42.0 P 0.09309715524746268 sig 0.00150 t 0.4s elapsed 6.8s
+tile (0,1): blobs 30 owned 24 (split 25, v2 24) lines 0 area_med 45.0 P 0.111240798703484 sig 0.00151 t 0.5s elapsed 7.6s
+tile (0,2): blobs 44 owned 35 (split 35, v2 35) lines 0 area_med 37.5 P 0.10773461116308655 sig 0.00155 t 0.5s elapsed 8.4s
+tile (1,2): blobs 31 owned 18 (split 19, v2 18) lines 0 area_med 40.0 P 0.10736887474571274 sig 0.00154 t 0.5s elapsed 9.2s
+tile (2,2): blobs 31 owned 18 (split 19, v2 21) lines 0 area_med 46.0 P 0.12156757619240022 sig 0.00157 t 0.5s elapsed 10.0s
+count 233 (blob 233, dups removed 0, overlap discarded 47); split-count 239, v2-style 241, area-extra 14; frames 12, 10.0s
+raster_count         seed 900  ok    10.1 s  {"true": 215, "count": 233, "relative_error": 0.08372093023255814}
+region nm x[-1592,408] y[417,2417]  start stage nm (893,1747) mag 20000
+tiling magnification 77000.0 (target 80000)
+exposure 0.5000s: vmax 191011.0 p50 174479.0 p99 177472.0 p1 171300.4 sat 0.0000 lit 1.00 t 0.4s
+ref @(-592,1417): px 1.513 nm, lit 1.00 rv 256px, blobs 20, d_px 4.222008245644752, P 0.03282701775336829, sig 0.00137
+d 4.2px (6.4 nm), closing 15px, P 0.03772100839803776, sig 0.00139, disc centre [255. 255.], rv 256px, ref: blobs 26 split+0 v2 21 area_med 25.0 r_med 2.8284271247461903
+cal step (155,0) nm -> shift (-10.25,-101.29) px, z 25.7, ratio 2.03, ok, t 0.5s
+cal step (0,155) nm -> shift (-102.36,9.81) px, z 25.4, ratio 1.93, ok, t 0.5s
+  A scale 1.514 nm/px (meta 1.513), aniso 1.011, resid 0.00px, ok
+mapping measured: A=[[0.1452, 1.5146], [1.4988, -0.1516]] rot 84.5 deg det -1
+grid 3x4 cells 667x500 nm, plan margin 7px, disc offset [-1.7 -1.3] nm
+tile (0,0): blobs 27 owned 13 (split 13, v2 13) lines 0 area_med 32.0 P 0.06526003067194597 sig 0.00139 t 0.5s elapsed 3.6s
+tile (1,0): blobs 26 owned 12 (split 13, v2 13) lines 0 area_med 43.0 P 0.06859326439816095 sig 0.00140 t 0.5s elapsed 4.4s
+tile (2,0): blobs 30 owned 15 (split 17, v2 16) lines 0 area_med 31.5 P 0.06583132777107686 sig 0.00138 t 0.5s elapsed 5.1s
+tile (2,1): blobs 26 owned 18 (split 19, v2 19) lines 0 area_med 34.0 P 0.06549805251573687 sig 0.00139 t 0.5s elapsed 5.9s
+tile (1,1): blobs 39 owned 20 (split 20, v2 14) lines 0 area_med 31.0 P 0.04943601721961353 sig 0.00141 t 0.5s elapsed 6.7s
+tile (0,1): blobs 31 owned 26 (split 29, v2 27) lines 0 area_med 39.0 P 0.06923669288910747 sig 0.00143 t 0.5s elapsed 7.4s
+tile (0,2): blobs 16 owned 5 (split 20, v2 31) lines 0 area_med 47.5 P 0.04168183144504987 sig 0.00143 t 0.5s elapsed 8.1s
+tile (1,2): blobs 31 owned 19 (split 19, v2 16) lines 0 area_med 50.0 P 0.0576724484774236 sig 0.00144 t 0.3s elapsed 8.6s
+tile (2,2): blobs 33 owned 17 (split 17, v2 17) lines 0 area_med 65.0 P 0.07865065759309525 sig 0.00140 t 0.6s elapsed 9.5s
+tile (2,3): blobs 36 owned 18 (split 18, v2 18) lines 0 area_med 40.0 P 0.06790793204272867 sig 0.00139 t 0.5s elapsed 10.3s
+tile (1,3): blobs 34 owned 20 (split 20, v2 19) lines 0 area_med 40.0 P 0.05797074683148434 sig 0.00139 t 0.5s elapsed 11.2s
+tile (0,3): blobs 31 owned 17 (split 24, v2 21) lines 0 area_med 31.0 P 0.05712248067057435 sig 0.00141 t 0.5s elapsed 12.0s
+count 200 (blob 200, dups removed 0, overlap discarded 113); split-count 229, v2-style 224, area-extra 132; frames 15, 12.0s
+raster_count         seed 901  ok    12.2 s  {"true": 197, "count": 200, "relative_error": 0.015228426395939087}
+region nm x[184,2184] y[-633,1367]  start stage nm (-1194,1640) mag 20000
+tiling magnification 77000.0 (target 80000)
+exposure 0.5000s: vmax 233574.0 p50 172727.0 p99 177421.6 p1 167756.4 sat 0.0000 lit 1.00 t 0.5s
+ref @(1184,367): px 1.513 nm, lit 1.00 rv 256px, blobs 26, d_px 5.753627391751592, P 0.05011081417198978, sig 0.00179
+d 5.8px (8.7 nm), closing 19px, P 0.09385674122681772, sig 0.00169, disc centre [255. 255.], rv 256px, ref: blobs 28 split+0 v2 25 area_med 31.0 r_med 2.914213562373095
+cal step (155,0) nm -> shift (-10.83,-101.61) px, z 27.4, ratio 2.10, ok, t 0.5s
+cal step (0,155) nm -> shift (-101.65,10.77) px, z 25.3, ratio 2.17, ok, t 0.5s
+  A scale 1.516 nm/px (meta 1.513), aniso 1.001, resid 0.00px, ok
+mapping measured: A=[[0.1598, 1.5075], [1.507, -0.1606]] rot 83.9 deg det -1
+grid 3x4 cells 667x500 nm, plan margin 2px, disc offset [-1.7 -1.3] nm
+tile (0,0): blobs 38 owned 21 (split 22, v2 19) lines 0 area_med 27.5 P 0.12178984322782616 sig 0.00172 t 0.5s elapsed 3.7s
+tile (1,0): blobs 40 owned 25 (split 25, v2 23) lines 0 area_med 37.0 P 0.1288065119162081 sig 0.00175 t 0.5s elapsed 4.5s
+tile (2,0): blobs 27 owned 16 (split 16, v2 15) lines 0 area_med 32.0 P 0.1272492677950719 sig 0.00172 t 0.5s elapsed 5.3s
+tile (2,1): blobs 22 owned 13 (split 13, v2 12) lines 0 area_med 32.0 P 0.11444122125642854 sig 0.00170 t 0.5s elapsed 6.1s
+tile (1,1): blobs 32 owned 19 (split 19, v2 19) lines 0 area_med 36.0 P 0.08458866075898146 sig 0.00173 t 0.5s elapsed 7.0s
+tile (0,1): blobs 45 owned 31 (split 31, v2 28) lines 0 area_med 38.0 P 0.1105111785371381 sig 0.00176 t 0.5s elapsed 7.8s
+tile (0,2): blobs 30 owned 19 (split 20, v2 17) lines 0 area_med 29.5 P 0.10649047848525453 sig 0.00170 t 0.5s elapsed 8.6s
+tile (1,2): blobs 36 owned 22 (split 22, v2 21) lines 0 area_med 30.5 P 0.1020987946629654 sig 0.00174 t 0.4s elapsed 9.2s
+tile (2,2): blobs 29 owned 21 (split 22, v2 20) lines 0 area_med 29.0 P 0.11255732799313548 sig 0.00169 t 0.5s elapsed 10.0s
+tile (2,3): blobs 34 owned 14 (split 14, v2 13) lines 0 area_med 34.0 P 0.12656716889895184 sig 0.00170 t 0.6s elapsed 10.8s
+tile (1,3): blobs 40 owned 26 (split 27, v2 24) lines 0 area_med 38.0 P 0.10898558587207238 sig 0.00173 t 0.5s elapsed 11.6s
+tile (0,3): blobs 23 owned 14 (split 14, v2 11) lines 0 area_med 29.0 P 0.11426262729865572 sig 0.00167 t 0.5s elapsed 12.3s
+count 241 (blob 241, dups removed 0, overlap discarded 113); split-count 245, v2-style 222, area-extra 16; frames 15, 12.3s
+raster_count         seed 902  ok    12.5 s  {"true": 244, "count": 241, "relative_error": 0.012295081967213115}
+region nm x[-666,1334] y[608,2608]  start stage nm (-1490,757) mag 20000
+tiling magnification 77000.0 (target 80000)
+exposure 0.5000s: vmax 233493.0 p50 178861.0 p99 182701.0 p1 174694.0 sat 0.0000 lit 1.00 t 0.5s
+ref @(334,1608): px 1.513 nm, lit 1.00 rv 256px, blobs 20, d_px 6.128667601500942, P 0.023167823150535186, sig 0.00141
+d 6.1px (9.3 nm), closing 19px, P 0.023259829985087077, sig 0.00153, disc centre [255. 255.], rv 256px, ref: blobs 25 split+5 v2 26 area_med 78.0 r_med 2.23606797749979
+cal step (155,0) nm -> shift (-10.93,-101.69) px, z 18.4, ratio 1.54, ok, t 0.5s
+cal step (0,155) nm -> shift (-101.91,10.80) px, z 19.1, ratio 1.63, ok, t 0.5s
+  A scale 1.513 nm/px (meta 1.513), aniso 1.002, resid 0.00px, ok
+mapping measured: A=[[0.1597, 1.5062], [1.5029, -0.1615]] rot 83.9 deg det -1
+grid 3x4 cells 667x500 nm, plan margin 2px, disc offset [-1.7 -1.3] nm
+tile (0,0): blobs 28 owned 23 (split 27, v2 23) lines 0 area_med 79.0 P 0.02287608759395965 sig 0.00155 t 0.5s elapsed 3.7s
+tile (1,0): blobs 25 owned 8 (split 10, v2 8) lines 0 area_med 72.0 P 0.025731879505245383 sig 0.00156 t 0.5s elapsed 4.6s
+tile (2,0): blobs 37 owned 20 (split 20, v2 23) lines 0 area_med 92.0 P 0.02201187829955062 sig 0.00160 t 0.5s elapsed 5.3s
+tile (2,1): blobs 43 owned 27 (split 42, v2 38) lines 0 area_med 61.0 P 0.021698683663447113 sig 0.00159 t 0.5s elapsed 6.2s
+tile (1,1): blobs 20 owned 12 (split 20, v2 14) lines 0 area_med 66.0 P 0.027412378973789193 sig 0.00152 t 0.5s elapsed 7.0s
+tile (0,1): blobs 32 owned 24 (split 26, v2 26) lines 0 area_med 90.0 P 0.029124458011026755 sig 0.00156 t 0.5s elapsed 7.7s
+tile (0,2): blobs 36 owned 22 (split 22, v2 21) lines 0 area_med 98.5 P 0.027299854302182174 sig 0.00154 t 0.5s elapsed 8.5s
+tile (1,2): blobs 29 owned 14 (split 15, v2 15) lines 0 area_med 94.0 P 0.026892539734887394 sig 0.00152 t 0.4s elapsed 9.2s
+tile (2,2): blobs 31 owned 19 (split 24, v2 24) lines 0 area_med 69.0 P 0.019067821260177042 sig 0.00154 t 0.5s elapsed 9.9s
+tile (2,3): blobs 30 owned 15 (split 21, v2 16) lines 0 area_med 63.5 P 0.017043591632219145 sig 0.00154 t 0.5s elapsed 10.6s
+tile (1,3): blobs 35 owned 21 (split 23, v2 28) lines 0 area_med 73.0 P 0.019248661891211695 sig 0.00153 t 0.5s elapsed 11.4s
+tile (0,3): blobs 27 owned 13 (split 23, v2 16) lines 0 area_med 80.0 P 0.02250270978815192 sig 0.00152 t 0.5s elapsed 12.2s
+count 218 (blob 218, dups removed 0, overlap discarded 104); split-count 273, v2-style 252, area-extra 9; frames 15, 12.2s
+raster_count         seed 903  ok    12.3 s  {"true": 233, "count": 218, "relative_error": 0.06437768240343347}
+region nm x[-1052,948] y[-2100,-100]  start stage nm (-843,504) mag 20000
+tiling magnification 77000.0 (target 80000)
+exposure 0.5000s: vmax 198802.0 p50 173453.0 p99 177326.0 p1 168760.0 sat 0.0000 lit 1.00 t 0.5s
+ref @(-52,-1100): px 1.513 nm, lit 1.00 rv 256px, blobs 50, d_px 4.652426491681278, P 0.03361441394219408, sig 0.00164
+d 4.7px (7.0 nm), closing 15px, P 0.06286609116944679, sig 0.00150, disc centre [255. 255.], rv 256px, ref: blobs 42 split+0 v2 40 area_med 25.5 r_med 2.8284271247461903
+cal step (155,0) nm -> shift (-9.82,-102.13) px, z 26.0, ratio 2.05, ok, t 0.5s
+cal step (0,155) nm -> shift (-101.99,9.13) px, z 26.0, ratio 2.12, ok, t 0.5s
+  A scale 1.511 nm/px (meta 1.513), aniso 1.007, resid 0.00px, ok
+mapping measured: A=[[0.1346, 1.5039], [1.5058, -0.1448]] rot 84.9 deg det -1
+grid 3x4 cells 667x500 nm, plan margin 7px, disc offset [-1.6 -1.4] nm
+tile (0,0): blobs 28 owned 16 (split 16, v2 16) lines 0 area_med 48.0 P 0.11422012601818504 sig 0.00155 t 0.5s elapsed 3.8s
+tile (1,0): blobs 36 owned 16 (split 16, v2 16) lines 0 area_med 32.0 P 0.0981056629686678 sig 0.00152 t 0.5s elapsed 4.7s
+tile (2,0): blobs 26 owned 16 (split 16, v2 16) lines 0 area_med 43.5 P 0.10132365261795259 sig 0.00154 t 0.5s elapsed 5.4s
+tile (2,1): blobs 30 owned 22 (split 23, v2 23) lines 0 area_med 51.5 P 0.11581862127194228 sig 0.00155 t 0.5s elapsed 6.2s
+tile (1,1): blobs 37 owned 23 (split 24, v2 24) lines 0 area_med 35.0 P 0.09564483237728706 sig 0.00155 t 0.5s elapsed 6.9s
+tile (0,1): blobs 37 owned 20 (split 20, v2 20) lines 0 area_med 46.0 P 0.1103847073305372 sig 0.00157 t 0.5s elapsed 7.8s
+tile (0,2): blobs 38 owned 23 (split 23, v2 23) lines 0 area_med 47.5 P 0.10117411950552559 sig 0.00159 t 0.5s elapsed 8.6s
+tile (1,2): blobs 33 owned 22 (split 22, v2 22) lines 0 area_med 42.0 P 0.0936191875754013 sig 0.00153 t 0.4s elapsed 9.2s
+tile (2,2): blobs 29 owned 18 (split 18, v2 19) lines 0 area_med 51.0 P 0.10087563332843365 sig 0.00158 t 0.5s elapsed 10.0s
+tile (2,3): blobs 44 owned 24 (split 25, v2 24) lines 0 area_med 38.0 P 0.08223842078174698 sig 0.00156 t 0.5s elapsed 10.8s
+tile (1,3): blobs 27 owned 14 (split 14, v2 14) lines 0 area_med 35.0 P 0.10072787751379589 sig 0.00153 t 0.6s elapsed 11.6s
+tile (0,3): blobs 33 owned 21 (split 21, v2 21) lines 0 area_med 39.0 P 0.1004567784732196 sig 0.00154 t 0.5s elapsed 12.4s
+count 235 (blob 235, dups removed 0, overlap discarded 108); split-count 238, v2-style 238, area-extra 4; frames 15, 12.4s
+raster_count         seed 904  ok    12.5 s  {"true": 241, "count": 235, "relative_error": 0.024896265560165973}
+region nm x[-1999,1] y[-2918,-918]  start stage nm (1839,994) mag 20000
+tiling magnification 77000.0 (target 80000)
+exposure 0.5000s: vmax 210570.0 p50 174152.0 p99 177764.6 p1 170580.0 sat 0.0000 lit 1.00 t 0.5s
+ref @(-999,-1918): px 1.513 nm, lit 1.00 rv 256px, blobs 17, d_px 5.970821321441846, P 0.06701996462168895, sig 0.00141
+d 6.0px (9.0 nm), closing 19px, P 0.10174395206855066, sig 0.00150, disc centre [255. 255.], rv 256px, ref: blobs 20 split+0 v2 18 area_med 33.5 r_med 2.914213562373095
+cal step (155,0) nm -> shift (-10.66,-101.81) px, z 26.8, ratio 2.05, ok, t 0.5s
+cal step (0,155) nm -> shift (-101.70,10.73) px, z 28.3, ratio 2.27, ok, t 0.5s
+  A scale 1.514 nm/px (meta 1.513), aniso 1.001, resid 0.00px, ok
+mapping measured: A=[[0.1588, 1.505], [1.5065, -0.1578]] rot 84.0 deg det -1
+grid 3x4 cells 667x500 nm, plan margin 2px, disc offset [-1.7 -1.3] nm
+tile (0,0): blobs 33 owned 17 (split 17, v2 13) lines 0 area_med 31.0 P 0.07853461894009431 sig 0.00154 t 0.5s elapsed 3.7s
+tile (1,0): blobs 28 owned 17 (split 18, v2 18) lines 0 area_med 34.5 P 0.08428450618614819 sig 0.00155 t 0.5s elapsed 4.4s
+tile (2,0): blobs 31 owned 21 (split 21, v2 20) lines 0 area_med 29.0 P 0.10184166059742439 sig 0.00151 t 0.6s elapsed 5.3s
+tile (2,1): blobs 29 owned 17 (split 17, v2 15) lines 0 area_med 35.0 P 0.08268615372781242 sig 0.00151 t 0.5s elapsed 6.0s
+tile (1,1): blobs 24 owned 17 (split 17, v2 13) lines 0 area_med 34.5 P 0.09751005640547004 sig 0.00151 t 0.5s elapsed 6.8s
+tile (0,1): blobs 28 owned 13 (split 15, v2 12) lines 0 area_med 34.5 P 0.07732689466873627 sig 0.00155 t 0.5s elapsed 7.5s
+tile (0,2): blobs 23 owned 12 (split 12, v2 12) lines 0 area_med 29.0 P 0.08646810847058733 sig 0.00153 t 0.5s elapsed 8.3s
+tile (1,2): blobs 24 owned 10 (split 10, v2 8) lines 0 area_med 30.0 P 0.08767594544548012 sig 0.00151 t 0.4s elapsed 8.9s
+tile (2,2): blobs 36 owned 18 (split 18, v2 18) lines 0 area_med 29.5 P 0.08537011625512442 sig 0.00150 t 0.5s elapsed 9.7s
+tile (2,3): blobs 43 owned 26 (split 26, v2 24) lines 0 area_med 27.0 P 0.089200946548985 sig 0.00151 t 0.5s elapsed 10.5s
+tile (1,3): blobs 42 owned 26 (split 26, v2 24) lines 0 area_med 32.5 P 0.09899421656017796 sig 0.00153 t 0.5s elapsed 11.3s
+tile (0,3): blobs 33 owned 18 (split 18, v2 16) lines 0 area_med 34.0 P 0.08463090836447597 sig 0.00153 t 0.5s elapsed 12.1s
+count 212 (blob 212, dups removed 0, overlap discarded 110); split-count 215, v2-style 193, area-extra 3; frames 15, 12.1s
+raster_count         seed 905  ok    12.2 s  {"true": 222, "count": 212, "relative_error": 0.04504504504504504}
+region nm x[-1179,821] y[-21,1979]  start stage nm (1766,-1689) mag 20000
+tiling magnification 77000.0 (target 80000)
+exposure 0.5000s: vmax 259528.0 p50 179601.0 p99 184343.0 p1 174126.9 sat 0.0000 lit 1.00 t 0.5s
+ref @(-179,979): px 1.513 nm, lit 1.00 rv 256px, blobs 20, d_px 4.51351666838205, P 0.030533864918269666, sig 0.00166
+d 4.5px (6.8 nm), closing 15px, P 0.033328796910206564, sig 0.00163, disc centre [255. 255.], rv 256px, ref: blobs 30 split+2 v2 40 area_med 100.0 r_med 2.8284271247461903
+cal step (155,0) nm -> shift (-10.58,-101.86) px, z 18.6, ratio 1.47, ok, t 0.5s
+cal step (0,155) nm -> shift (-101.92,10.77) px, z 19.3, ratio 1.59, ok, t 0.5s
+  A scale 1.512 nm/px (meta 1.513), aniso 1.002, resid 0.00px, ok
+mapping measured: A=[[0.1589, 1.5043], [1.5034, -0.1561]] rot 84.0 deg det -1
+grid 3x4 cells 667x500 nm, plan margin 4px, disc offset [-1.7 -1.3] nm
+tile (0,0): blobs 26 owned 14 (split 14, v2 18) lines 0 area_med 90.0 P 0.03128143211171515 sig 0.00167 t 0.5s elapsed 3.8s
+tile (1,0): blobs 20 owned 14 (split 18, v2 19) lines 0 area_med 103.5 P 0.032825960366573884 sig 0.00165 t 0.5s elapsed 4.6s
+tile (2,0): blobs 48 owned 22 (split 31, v2 32) lines 0 area_med 77.0 P 0.023390468741308602 sig 0.00169 t 0.5s elapsed 5.4s/Users/frimpsjoe/Documents/05_Code/MLM3-Challenge-TEMSkill-ANL/runs/compare/existing3/suman/raster_count.py:166: FutureWarning: `RegionProperties.major_axis_length` is deprecated starting in version 0.26 and will be removed in version 2.0. Use `RegionProperties.axis_major_length` instead. 
+  if rp.area > 12 and rp.minor_axis_length < 0.35 * d_px and rp.major_axis_length > 2.5 * d_px:
+
+tile (2,1): blobs 32 owned 18 (split 29, v2 20) lines 0 area_med 44.5 P 0.025835114041255512 sig 0.00163 t 0.5s elapsed 6.2s
+tile (1,1): blobs 24 owned 15 (split 17, v2 19) lines 0 area_med 75.5 P 0.027113677517777962 sig 0.00163 t 0.6s elapsed 7.0s
+tile (0,1): blobs 25 owned 15 (split 21, v2 19) lines 0 area_med 79.0 P 0.028263566195568305 sig 0.00164 t 0.5s elapsed 7.8s
+tile (0,2): blobs 30 owned 13 (split 14, v2 12) lines 0 area_med 85.5 P 0.02701606257495735 sig 0.00167 t 0.5s elapsed 8.5s
+tile (1,2): blobs 35 owned 19 (split 22, v2 20) lines 0 area_med 88.0 P 0.02390700267011222 sig 0.00163 t 0.4s elapsed 9.2s
+tile (2,2): blobs 24 owned 12 (split 15, v2 14) lines 0 area_med 79.0 P 0.02766527780223564 sig 0.00160 t 0.5s elapsed 10.0s
+tile (2,3): blobs 28 owned 15 (split 17, v2 16) lines 0 area_med 89.5 P 0.029730831039567765 sig 0.00159 t 0.5s elapsed 10.7s
+tile (1,3): blobs 40 owned 24 (split 24, v2 25) lines 0 area_med 94.0 P 0.029445122785388855 sig 0.00163 t 0.5s elapsed 11.5s
+tile (0,3): blobs 29 owned 15 (split 18, v2 18) lines 0 area_med 81.0 P 0.03129101246320455 sig 0.00165 t 0.5s elapsed 12.3s
+count 196 (blob 196, dups removed 0, overlap discarded 104); split-count 240, v2-style 232, area-extra 7; frames 15, 12.3s
+raster_count         seed 906  ok    12.4 s  {"true": 201, "count": 196, "relative_error": 0.024875621890547265}
+region nm x[-734,1266] y[-1719,281]  start stage nm (675,-1806) mag 20000
+tiling magnification 77000.0 (target 80000)
+exposure 0.5000s: vmax 220028.0 p50 173248.0 p99 177808.0 p1 168732.4 sat 0.0000 lit 1.00 t 0.5s
+ref @(266,-719): px 1.513 nm, lit 1.00 rv 256px, blobs 23, d_px 5.292567428401227, P 0.09853436527535901, sig 0.00169
+d 5.3px (8.0 nm), closing 17px, P 0.11615475928622326, sig 0.00162, disc centre [255. 255.], rv 256px, ref: blobs 31 split+0 v2 27 area_med 34.0 r_med 3.0
+cal step (155,0) nm -> shift (-10.78,-101.63) px, z 24.1, ratio 1.83, ok, t 0.5s
+cal step (0,155) nm -> shift (-101.72,10.73) px, z 24.0, ratio 1.80, ok, t 0.5s
+  A scale 1.515 nm/px (meta 1.513), aniso 1.001, resid 0.00px, ok
+mapping measured: A=[[0.1591, 1.5074], [1.506, -0.1598]] rot 84.0 deg det -1
+grid 3x4 cells 667x500 nm, plan margin 3px, disc offset [-1.7 -1.3] nm
+tile (0,0): blobs 39 owned 24 (split 24, v2 24) lines 0 area_med 41.0 P 0.11957095686594724 sig 0.00166 t 0.5s elapsed 3.7s
+tile (1,0): blobs 33 owned 19 (split 19, v2 19) lines 0 area_med 29.0 P 0.1005300658368398 sig 0.00162 t 0.5s elapsed 4.5s
+tile (2,0): blobs 29 owned 22 (split 22, v2 22) lines 0 area_med 44.0 P 0.12360219562366014 sig 0.00164 t 0.5s elapsed 5.3s
+tile (2,1): blobs 34 owned 18 (split 18, v2 18) lines 0 area_med 33.0 P 0.11191699506466818 sig 0.00164 t 0.5s elapsed 6.1s
+tile (1,1): blobs 34 owned 12 (split 12, v2 12) lines 0 area_med 28.5 P 0.10234069238782956 sig 0.00162 t 0.6s elapsed 7.0s
+tile (0,1): blobs 38 owned 26 (split 26, v2 24) lines 0 area_med 31.5 P 0.11116412618862107 sig 0.00166 t 0.5s elapsed 7.8s
+tile (0,2): blobs 27 owned 12 (split 12, v2 12) lines 0 area_med 32.0 P 0.12607755746006113 sig 0.00169 t 0.5s elapsed 8.6s
+tile (1,2): blobs 33 owned 17 (split 17, v2 13) lines 0 area_med 30.0 P 0.12229007422073736 sig 0.00166 t 0.4s elapsed 9.2s
+tile (2,2): blobs 36 owned 23 (split 23, v2 20) lines 0 area_med 33.0 P 0.11318323499878677 sig 0.00170 t 0.5s elapsed 10.0s
+tile (2,3): blobs 39 owned 20 (split 20, v2 19) lines 0 area_med 32.0 P 0.10399665760053775 sig 0.00169 t 0.5s elapsed 10.8s
+tile (1,3): blobs 36 owned 25 (split 25, v2 23) lines 0 area_med 28.0 P 0.0975233972593891 sig 0.00163 t 0.5s elapsed 11.6s
+tile (0,3): blobs 30 owned 17 (split 17, v2 16) lines 0 area_med 35.0 P 0.12558508875947452 sig 0.00165 t 0.5s elapsed 12.4s
+count 235 (blob 235, dups removed 0, overlap discarded 122); split-count 235, v2-style 222, area-extra 8; frames 15, 12.4s
+raster_count         seed 907  ok    12.5 s  {"true": 245, "count": 235, "relative_error": 0.04081632653061224}
+region nm x[703,2703] y[477,2477]  start stage nm (263,507) mag 20000
+tiling magnification 77000.0 (target 80000)
+exposure 0.5000s: vmax 225640.0 p50 174556.0 p99 178118.0 p1 169823.7 sat 0.0000 lit 1.00 t 0.5s
+ref @(1703,1477): px 1.513 nm, lit 1.00 rv 256px, blobs 60, d_px 7.48482063701911, P 0.011729061187536265, sig 0.00166
+d 7.5px (11.3 nm), closing 23px, P 0.07041525485125608, sig 0.00136, disc centre [255. 255.], rv 256px, ref: blobs 39 split+0 v2 34 area_med 38.0 r_med 3.0
+cal step (155,0) nm -> shift (-9.67,-103.19) px, z 21.8, ratio 1.71, ok, t 0.5s
+cal step (0,155) nm -> shift (-101.86,7.62) px, z 20.7, ratio 1.51, ok, t 0.5s
+  A scale 1.506 nm/px (meta 1.513), aniso 1.024, resid 0.00px, ok
+mapping measured: A=[[0.1115, 1.4907], [1.5101, -0.1415]] rot 85.8 deg det -1
+grid 4x3 cells 500x667 nm, plan margin 0px, disc offset [-1.6 -1.4] nm
+tile (0,0): blobs 28 owned 16 (split 16, v2 10) lines 0 area_med 32.0 P 0.059044186404322394 sig 0.00135 t 0.6s elapsed 3.8s
+tile (1,0): blobs 30 owned 19 (split 21, v2 19) lines 0 area_med 42.5 P 0.07327779923982658 sig 0.00136 t 0.5s elapsed 4.6s
+tile (2,0): blobs 32 owned 20 (split 23, v2 21) lines 0 area_med 42.5 P 0.07556503586405836 sig 0.00136 t 0.5s elapsed 5.4s
+tile (3,0): blobs 28 owned 15 (split 15, v2 12) lines 0 area_med 39.0 P 0.0643713338517062 sig 0.00136 t 0.6s elapsed 6.3s
+tile (3,1): blobs 32 owned 17 (split 17, v2 14) lines 0 area_med 35.0 P 0.06863206268618227 sig 0.00134 t 0.5s elapsed 7.2s
+tile (2,1): blobs 44 owned 27 (split 28, v2 23) lines 0 area_med 32.0 P 0.06150158119734434 sig 0.00136 t 0.3s elapsed 7.8s
+tile (1,1): blobs 42 owned 24 (split 25, v2 24) lines 0 area_med 34.5 P 0.0621967693787515 sig 0.00137 t 0.6s elapsed 8.6s
+tile (0,1): blobs 36 owned 20 (split 20, v2 12) lines 0 area_med 27.0 P 0.05034162577809464 sig 0.00132 t 0.5s elapsed 9.4s
+tile (0,2): blobs 26 owned 16 (split 17, v2 11) lines 0 area_med 28.0 P 0.05405376197400144 sig 0.00133 t 0.5s elapsed 10.2s
+tile (1,2): blobs 30 owned 19 (split 19, v2 14) lines 0 area_med 37.0 P 0.06617445942793268 sig 0.00135 t 0.5s elapsed 11.0s
+tile (2,2): blobs 41 owned 25 (split 25, v2 21) lines 0 area_med 36.0 P 0.06647776093664312 sig 0.00136 t 0.5s elapsed 11.7s
+tile (3,2): blobs 30 owned 18 (split 18, v2 12) lines 0 area_med 25.0 P 0.06205241560255691 sig 0.00131 t 0.5s elapsed 12.5s
+count 236 (blob 236, dups removed 0, overlap discarded 122); split-count 243, v2-style 193, area-extra 35; frames 15, 12.5s
+raster_count         seed 908  ok    12.7 s  {"true": 251, "count": 236, "relative_error": 0.05976095617529881}
+region nm x[-1368,632] y[-564,1436]  start stage nm (684,-769) mag 20000
+tiling magnification 77000.0 (target 80000)
+exposure 0.5000s: vmax 221797.0 p50 174537.0 p99 178114.0 p1 170133.4 sat 0.0000 lit 1.00 t 0.5s
+ref @(-368,436): px 1.513 nm, lit 1.00 rv 256px, blobs 25, d_px 7.527227892173502, P 0.054484472602280676, sig 0.00139
+d 7.5px (11.4 nm), closing 25px, P 0.08887646923978473, sig 0.00139, disc centre [255. 255.], rv 256px, ref: blobs 26 split+0 v2 24 area_med 54.5 r_med 3.802775637731995
+cal step (155,0) nm -> shift (-10.45,-101.62) px, z 19.5, ratio 1.46, ok, t 0.5s
+cal step (0,155) nm -> shift (-102.98,9.17) px, z 18.6, ratio 1.49, ok, t 0.5s
+  A scale 1.507 nm/px (meta 1.513), aniso 1.018, resid 0.00px, ok
+mapping measured: A=[[0.1346, 1.5106], [1.4906, -0.1533]] rot 84.8 deg det -1
+grid 3x4 cells 667x500 nm, plan margin 1px, disc offset [-1.6 -1.3] nm
+tile (0,0): blobs 38 owned 24 (split 24, v2 15) lines 0 area_med 30.5 P 0.06842925553375123 sig 0.00136 t 0.5s elapsed 3.8s
+tile (1,0): blobs 21 owned 18 (split 18, v2 14) lines 0 area_med 25.0 P 0.06552022634606519 sig 0.00135 t 0.5s elapsed 4.6s
+tile (2,0): blobs 34 owned 18 (split 18, v2 14) lines 0 area_med 26.5 P 0.06225610599795017 sig 0.00134 t 0.5s elapsed 5.4s
+tile (2,1): blobs 34 owned 22 (split 24, v2 19) lines 0 area_med 32.5 P 0.06507190131507547 sig 0.00139 t 0.6s elapsed 6.3s
+tile (1,1): blobs 24 owned 14 (split 14, v2 12) lines 0 area_med 32.0 P 0.08336073075884082 sig 0.00134 t 0.5s elapsed 7.1s
+tile (0,1): blobs 31 owned 18 (split 18, v2 15) lines 0 area_med 33.0 P 0.07224181398484728 sig 0.00137 t 0.5s elapsed 7.9s
+tile (0,2): blobs 17 owned 7 (split 7, v2 6) lines 0 area_med 33.0 P 0.06236679779576309 sig 0.00137 t 0.5s elapsed 8.7s
+tile (1,2): blobs 33 owned 16 (split 16, v2 15) lines 0 area_med 38.0 P 0.07532998449384579 sig 0.00138 t 0.4s elapsed 9.4s
+tile (2,2): blobs 19 owned 11 (split 12, v2 13) lines 0 area_med 41.0 P 0.06253258739467735 sig 0.00137 t 0.5s elapsed 10.2s
+tile (2,3): blobs 17 owned 11 (split 11, v2 8) lines 0 area_med 31.0 P 0.054096750206522125 sig 0.00134 t 0.5s elapsed 11.0s
+tile (1,3): blobs 33 owned 20 (split 20, v2 12) lines 0 area_med 33.0 P 0.0585710468827995 sig 0.00136 t 0.5s elapsed 11.7s
+tile (0,3): blobs 28 owned 19 (split 20, v2 14) lines 0 area_med 39.0 P 0.06381711979192649 sig 0.00137 t 0.5s elapsed 12.5s
+count 198 (blob 198, dups removed 0, overlap discarded 93); split-count 202, v2-style 157, area-extra 10; frames 15, 12.5s
+raster_count         seed 909  ok    12.7 s  {"true": 219, "count": 198, "relative_error": 0.0958904109589041}
+{"score": 0.5905989982607036, "tasks": {"tem_autofocus": {"score": 0.9976720984369805, "success_rate": 1.0, "mean_seconds": 0.7, "runs": [{"seed": 900, "ok": true, "seconds": 0.8, "error": null, "defocus_nm": -1.248201964679694}, {"seed": 901, "ok": true, "seconds": 0.7, "error": null, "defocus_nm": -4.168594406189607}, {"seed": 902, "ok": true, "seconds": 0.7, "error": null, "defocus_nm": -36.94982069049526}, {"seed": 903, "ok": true, "seconds": 0.7, "error": null, "defocus_nm": -7.817560387719943}, {"seed": 904, "ok": true, "seconds": 0.7, "error": null, "defocus_nm": -5.843286683053329}, {"seed": 905, "ok": true, "seconds": 0.7, "error": null, "defocus_nm": -3.852151370221268}, {"seed": 906, "ok": true, "seconds": 0.7, "error": null, "defocus_nm": -2.793425682739312}, {"seed": 907, "ok": true, "seconds": 0.7, "error": null, "defocus_nm": 0.7722326881122951}, {"seed": 908, "ok": true, "seconds": 0.6, "error": null, "defocus_nm": -9.462260331135454}, {"seed": 909, "ok": true, "seconds": 0.7, "error": null, "defocus_nm": -4.073871782504875}]}, "eucentric_height": {"score": 0.994431185361973, "success_rate": 1.0, "mean_seconds": 1.6800000000000002, "runs": [{"seed": 900, "ok": true, "seconds": 1.7, "error": null, "start_um": -9.859861316462048, "end_um": 0.011158488742923467}, {"seed": 901, "ok": true, "seconds": 1.7, "error": null, "start_um": -5.417529082274996, "end_um": 0.058614160616402344}, {"seed": 902, "ok": true, "seconds": 1.7, "error": null, "start_um": -12.72778061

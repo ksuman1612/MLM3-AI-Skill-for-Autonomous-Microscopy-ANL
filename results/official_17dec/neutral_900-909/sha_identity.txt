@@ -1,0 +1,23 @@
+# sha256 of every scored candidate against the file in git
+
+| sha256 (12) | scored copy in runs/compare | git ref |
+|---|---|---|
+| f1096598624d | runs/compare/existing/suman/center_c2_aperture.py | see below |
+| c00d2fc40a6d | runs/compare/existing3/suman/eucentric_height.py | see below |
+| 65e14d3d8853 | runs/compare/existing3/suman/tem_autofocus.py | see below |
+| 5afd81dc490f | runs/compare/existing3/yuqing/raster_count.py | see below |
+| 33ab3bb040a2 | runs/compare/existing3/yuqing/find_particles.py | see below |
+
+git refs:
+  f1096598624d  origin/skill-factory-c2-aperture:skill_factory/skills/center_c2_aperture.py
+  c00d2fc40a6d  origin/skill-factory-c2-aperture:skill_factory/skills/eucentric_height.py
+  65e14d3d8853  origin/skill-factory-c2-aperture:skill_factory/skills/tem_autofocus.py
+  5afd81dc490f  origin/skill-factory-particles:skill_factory/skills/raster_count.py
+  33ab3bb040a2  origin/skill-factory-particles:skill_factory/skills/find_particles.py
+
+previous hand-in (ours), as scored in runs/compare/existing*/joseph:
+  1ed5f5dd8ce8  runs/compare/existing/joseph/center_c2_aperture.py
+  213c7e98fc15  runs/compare/existing3/joseph/eucentric_height.py
+  eed738a45348  runs/compare/existing3/joseph/tem_autofocus.py
+  9e8eb7cc4c10  runs/compare/existing3/joseph/raster_count.py
+  0e651312496f  runs/compare/existing3/joseph/find_particles.py

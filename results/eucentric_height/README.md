@@ -12,3 +12,28 @@ Goal: bring the specimen to the height where tilting does not move the picture. 
 **Method.** Centre and spread the beam, take pictures at +-0.5, then +-4, then +-12 degrees, measure the shift, and correct Z after each pair. The skill learns the direction of Z from its first move.
 
 **Open point.** The 40/40 exam was run before the hand edit. After it, the skill passed both official-order checks (10/10).
+
+## Hand-in file (17 Dec, evening)
+
+`skills/eucentric_height.py` is **Suman's**, from his factory on branch `skill-factory-c2-aperture`, commit `4db5a70`,
+path `skill_factory/skills/eucentric_height.py`. sha256 `c00d2fc40a6d...`, the same bytes that were scored
+(`../official_17dec/neutral_900-909/sha_identity.txt`).
+
+Neutral seeds 900-909:
+
+| File | Passed | Mean time | Score | Raw file |
+|---|---|---|---|---|
+| Suman's (now the hand-in) | 10/10 | 1.68 s | 0.9944 | [`neutral_900-909/suman/existing3/result_900-909.json`](../official_17dec/neutral_900-909/suman/existing3/result_900-909.json) |
+| Suman's, second run | 10/10 | 1.82 s | 0.9940 | [`neutral_900-909/suman/existing2/result_900-909.json`](../official_17dec/neutral_900-909/suman/existing2/result_900-909.json) |
+| Ours (previous hand-in) | 10/10 | 9.02 s | 0.9708 | [`neutral_900-909/joseph/existing3/result_900-909.json`](../official_17dec/neutral_900-909/joseph/existing3/result_900-909.json) |
+| Ours, second run | 10/10 | 8.51 s | 0.9724 | [`neutral_900-909/joseph/existing2/result_900-909.json`](../official_17dec/neutral_900-909/joseph/existing2/result_900-909.json) |
+
+Justin's v6 also passed 10/10, at 2.38 s, score 0.9921
+([`neutral_900-909/justin_v6/existing2/result_900-909.json`](../official_17dec/neutral_900-909/justin_v6/existing2/result_900-909.json));
+his v7 passed 10/10 at 5.56 s, score 0.9818
+([`neutral_900-909/justin_v7/existing2/result_900-909.json`](../official_17dec/neutral_900-909/justin_v7/existing2/result_900-909.json)).
+Suman's is still the fastest of the three.
+
+**Hand edits: none.** The file passes `factory/checker.py` unchanged.
+
+Our previous hand-in is kept at `previous_handin/eucentric_height.py`.

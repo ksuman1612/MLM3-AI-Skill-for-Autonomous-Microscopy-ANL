@@ -1,0 +1,24 @@
+tem_autofocus        seed 900  ok    16.0 s  {"defocus_nm": 23.996873133090578}
+tem_autofocus        seed 901  ok    18.0 s  {"defocus_nm": 24.4731739968598}
+tem_autofocus        seed 902  ok    15.4 s  {"defocus_nm": -29.258382834739503}
+tem_autofocus        seed 903  ok    17.9 s  {"defocus_nm": 30.188094583896902}
+tem_autofocus        seed 904  ok    22.0 s  {"defocus_nm": 22.394828448072378}
+tem_autofocus        seed 905  ok    16.3 s  {"defocus_nm": 20.81598332831849}
+tem_autofocus        seed 906  ok    16.1 s  {"defocus_nm": 22.557958589529115}
+tem_autofocus        seed 907  ok    21.0 s  {"defocus_nm": 17.7830766690313}
+tem_autofocus        seed 908  ok    18.8 s  {"defocus_nm": 21.797228063977535}
+tem_autofocus        seed 909  ok    17.4 s  {"defocus_nm": 23.762409933150053}
+eucentric_height     seed 900  ok    8.2 s  {"start_um": -9.859861316462048, "end_um": 0.002680144972801557}
+eucentric_height     seed 901  ok    8.2 s  {"start_um": -5.417529082274996, "end_um": -0.003715449868249898}
+eucentric_height     seed 902  ok    8.1 s  {"start_um": -12.727780618518592, "end_um": -0.00864848498542159}
+eucentric_height     seed 903  ok    6.2 s  {"start_um": 9.910883315373212, "end_um": 0.006936013948301678}
+eucentric_height     seed 904  ok    7.9 s  {"start_um": -9.355342009733432, "end_um": -0.010179137501800994}
+eucentric_height     seed 905  ok    8.0 s  {"start_um": -7.672948222397827, "end_um": 0.0026015768922036386}
+eucentric_height     seed 906  ok    6.5 s  {"start_um": 12.498972330568359, "end_um": -0.009213486739261256}
+eucentric_height     seed 907  ok    6.4 s  {"start_um": -11.496366809145549, "end_um": 0.007655087718656972}
+eucentric_height     seed 908  ok    8.0 s  {"start_um": -5.459449025639333, "end_um": -0.0011955626048880674}
+eucentric_height     seed 909  ok    8.1 s  {"start_um": -6.24705198223237, "end_um": -0.0006432885131584243}
+center_c2_aperture   no skill
+find_particles       no skill
+raster_count         no skill
+{"score": 0.3838284203438722, "tasks": {"tem_autofocus": {"score": 0.9437226713643083, "success_rate": 1.0, "mean_seconds": 17.89, "runs": [{"seed": 900, "ok": true, "seconds": 16.0, "error": null, "defocus_nm": 23.996873133090578}, {"seed": 901, "ok": true, "seconds": 18.0, "error": null, "defocus_nm": 24.4731739968598}, {"seed": 902, "ok": true, "seconds": 15.4, "error": null, "defocus_nm": -29.258382834739503}, {"seed": 903, "ok": true, "seconds": 17.9, "error": null, "defocus_nm": 30.188094583896902}, {"seed": 904, "ok": true, "seconds": 22.0, "error": null, "defocus_nm": 22.394828448072378}, {"seed": 905, "ok": true, "seconds": 16.3, "error": null, "defocus_nm": 20.81598332831849}, {"seed": 906, "ok": true, "seconds": 16.1, "error": null, "defocus_nm": 22.557958589529115}, {"seed": 907, "ok": true, "seconds": 21.0, "error": null, "defocus_nm": 17.7830766690313}, {"seed": 908, "ok": true, "seconds": 18.8, "error": null, "defocus_nm": 21.797228063977535}, {"seed": 909, "ok": true, "seconds": 17.4, "error": null, "defocus_nm": 23.762409933150053}]}, "eucentric_height": {"score": 0.9754194303550527, "success_rate": 1.0, "mean_seconds": 7.56, "runs": [{"seed": 900, "ok": true, "seconds": 8.2, "error": null, "start_um": -9.859861316462048, "end_um": 0.002680144972801557}, {"seed": 901, "ok": true, "seconds": 8.2, "error": null, "start_um": -5.417529082274996, "end_um": -0.003715449868249898}, {"seed": 902, "ok": true, "seconds": 8.1, "error": null, "start_um": -12.727780618518

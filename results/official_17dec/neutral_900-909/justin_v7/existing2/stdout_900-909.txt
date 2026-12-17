@@ -1,0 +1,15 @@
+tem_autofocus        no skill
+eucentric_height     seed 900  ok    5.3 s  {"start_um": -9.859861316462048, "end_um": -0.09464145925984013}
+eucentric_height     seed 901  ok    4.9 s  {"start_um": -5.417529082274996, "end_um": -0.019769048472004336}
+eucentric_height     seed 902  ok    5.1 s  {"start_um": -12.727780618518592, "end_um": -0.013732276413028544}
+eucentric_height     seed 903  ok    4.6 s  {"start_um": 9.910883315373212, "end_um": -0.0761537043954359}
+eucentric_height     seed 904  ok    4.6 s  {"start_um": -9.355342009733432, "end_um": 0.03315514796161345}
+eucentric_height     seed 905  ok    4.8 s  {"start_um": -7.672948222397827, "end_um": 0.05697249009956895}
+eucentric_height     seed 906  ok    4.9 s  {"start_um": 12.498972330568359, "end_um": 0.11188982399747438}
+eucentric_height     seed 907  ok    4.8 s  {"start_um": -11.496366809145549, "end_um": 0.08790610953504618}
+eucentric_height     seed 908  ok    11.5 s  {"start_um": -5.459449025639333, "end_um": -0.013623392715976124}
+eucentric_height     seed 909  ok    5.1 s  {"start_um": -6.24705198223237, "end_um": 0.04235540982260133}
+center_c2_aperture   no skill
+find_particles       no skill
+raster_count         no skill
+{"score": 0.19636078020683337, "tasks": {"tem_autofocus": {"score": 0.0, "note": "no skill"}, "eucentric_height": {"score": 0.9818039010341668, "success_rate": 1.0, "mean_seconds": 5.5600000000000005, "runs": [{"seed": 900, "ok": true, "seconds": 5.3, "error": null, "start_um": -9.859861316462048, "end_um": -0.09464145925984013}, {"seed": 901, "ok": true, "seconds": 4.9, "error": null, "start_um": -5.417529082274996, "end_um": -0.019769048472004336}, {"seed": 902, "ok": true, "seconds": 5.1, "error": null, "start_um": -12.727780618518592, "end_um": -0.013732276413028544}, {"seed": 903, "ok": true, "seconds": 4.6, "error": null, "start_um": 9.910883315373212, "end_um": -0.0761537043954359}, {"seed": 904, "ok": true, "seconds": 4.6, "error": null, "start_um": -9.355342009733432, "end_um": 0.03315514796161345}, {"seed": 905, "ok": true, "seconds": 4.8, "error": null, "start_um": -7.672948222397827, "end_um": 0.05697249009956895}, {"seed": 906, "ok": true, "seconds": 4.9, "error": null, "start_um": 12.498972330568359, "end_um": 0.11188982399747438}, {"seed": 907, "ok": true, "seconds": 4.8, "error": null, "start_um": -11.496366809145549, "end_um": 0.08790610953504618}, {"seed": 908, "ok": true, "seconds": 11.5, "error": null, "start_um": -5.459449025639333, "end_um": -0.013623392715976124}, {"seed": 909, "ok": true, "seconds": 5.1, "error": null, "start_um": -6.24705198223237, "end_um": 0.04235540982260133}]}, "center_c2_aperture": {"score": 0.0, "note": "no skill"}, "find_partic

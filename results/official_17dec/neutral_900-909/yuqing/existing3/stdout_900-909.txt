@@ -1,0 +1,24 @@
+tem_autofocus        no skill
+eucentric_height     no skill
+center_c2_aperture   no skill
+find_particles       seed 900  ok    19.6 s  {"true": 313, "found": 315, "matched": 279, "f1": 0.8885350318471337}
+find_particles       seed 901  ok    20.0 s  {"true": 204, "found": 188, "matched": 175, "f1": 0.8928571428571428}
+find_particles       seed 902  ok    20.8 s  {"true": 212, "found": 199, "matched": 183, "f1": 0.8905109489051095}
+find_particles       seed 903  ok    19.5 s  {"true": 307, "found": 260, "matched": 251, "f1": 0.8853615520282188}
+find_particles       seed 904  ok    19.3 s  {"true": 154, "found": 144, "matched": 135, "f1": 0.9060402684563759}
+find_particles       seed 905  ok    19.7 s  {"true": 426, "found": 414, "matched": 402, "f1": 0.9571428571428571}
+find_particles       seed 906  ok    20.1 s  {"true": 50, "found": 38, "matched": 35, "f1": 0.7954545454545453}
+find_particles       seed 907  ok    20.0 s  {"true": 310, "found": 305, "matched": 271, "f1": 0.8813008130081301}
+find_particles       seed 908  ok    19.6 s  {"true": 195, "found": 185, "matched": 167, "f1": 0.8789473684210527}
+find_particles       seed 909  ok    19.6 s  {"true": 210, "found": 192, "matched": 179, "f1": 0.890547263681592}
+raster_count         seed 900  ok    7.5 s  {"true": 215, "count": 215, "relative_error": 0.0}
+raster_count         seed 901  ok    5.9 s  {"true": 197, "count": 195, "relative_error": 0.01015228426395939}
+raster_count         seed 902  ok    6.5 s  {"true": 244, "count": 242, "relative_error": 0.00819672131147541}
+raster_count         seed 903  ok    6.5 s  {"true": 233, "count": 234, "relative_error": 0.004291845493562232}
+raster_count         seed 904  ok    5.9 s  {"true": 241, "count": 238, "relative_error": 0.012448132780082987}
+raster_count         seed 905  ok    7.1 s  {"true": 222, "count": 223, "relative_error": 0.0045045045045045045}
+raster_count         seed 906  ok    7.3 s  {"true": 201, "count": 201, "relative_error": 0.0}
+raster_count         seed 907  ok    7.5 s  {"true": 245, "count": 245, "relative_error": 0.0}
+raster_count         seed 908  ok    6.2 s  {"true": 251, "count": 251, "relative_error": 0.0}
+raster_count         seed 909  ok    6.2 s  {"true": 219, "count": 219, "relative_error": 0.0}
+{"score": 0.38326195542319885, "tasks": {"tem_autofocus": {"score": 0.0, "note": "no skill"}, "eucentric_height": {"score": 0.0, "note": "no skill"}, "center_c2_aperture": {"score": 0.0, "note": "no skill"}, "find_particles": {"score": 0.9380276405478081, "success_rate": 1.0, "mean_seconds": 19.82, "runs": [{"seed": 900, "ok": true, "seconds": 19.6, "error": null, "true": 313, "found": 315, "matched": 279, "f1": 0.8885350318471337}, {"seed": 901, "ok": true, "seconds": 20.0, "error": null, "true": 204, "found": 188, "matched": 175, "f1": 0.8928571428571428}, {"seed": 902, "ok": true, "seconds": 20.8, "error": null, "true": 212, "found": 199, "matched": 183, "f1": 0.8905109489051095}, {"seed": 903, "ok": true, "seconds": 19.5, "error": null, "true": 307, "found": 260, "matched": 251, "f1": 0.8853615520282188}, {"seed": 904, "ok": true, "seconds": 19.3, "error": null, "true": 154, "found": 144, "matched": 135, "f1": 0.9060402684563759}, {"seed": 905, "ok": true, "seconds": 19.7, "error": null, "true": 426, "found": 414, "matched": 402, "f1": 0.9571428571428571}, {"seed": 906, "ok": true, "seconds": 20.1, "error": null, "true": 50, "found": 38, "matched": 35, "f1": 0.7954545454545453}, {"seed": 907, "ok": true, "seconds": 20.0, "error": null, "true": 310, "found": 305, "matched": 271, "f1": 0.8813008130081301}, {"seed": 908, "ok": true, "seconds": 19.6, "error": null, "true": 195, "found": 185, "matched": 167, "f1": 0.8789473684210527}, {"seed": 909, "ok": true, "seconds": 19.6,
