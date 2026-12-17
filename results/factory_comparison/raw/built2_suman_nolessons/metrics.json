@@ -1,0 +1,71 @@
+{
+ "factory": "Suman Kumari skill_factory (origin/skill-factory-c2-aperture), --no-lessons control",
+ "commit": "7647f71",
+ "task": "eucentric_height",
+ "model": "claude-opus-5-5 (effort high, adaptive thinking, Anthropic API own key)",
+ "llm_calls": 3,
+ "extra_calls": {
+  "distill_lessons": 0
+ },
+ "tokens_in": 16694,
+ "tokens_out": 48614,
+ "tokens_cached": {
+  "cache_read": 5442,
+  "cache_write": 2721
+ },
+ "cost_usd": null,
+ "cost_usd_estimated": {
+  "note": "ESTIMATE, her logs record no cost",
+  "total": 1.0537,
+  "price_per_token_usd": {
+   "input": 4e-06,
+   "output": 2e-05,
+   "cache_read": 2e-07,
+   "cache_write": 5e-06
+  },
+  "source": "claude-api skill model table (cached 2026-11-03) Opus 5.5 $4/$20 per MTok, cache read $0.20; prompt-caching.md:144 5-min write 1.25x"
+ },
+ "twin_seconds": 77.5,
+ "twin_calls": 368,
+ "wall_seconds": 513.1,
+ "wall_seconds_process": 515,
+ "versions_written": 3,
+ "per_version": {
+  "v001": "train 0/3 (fail fast at seed 1: start 14.80 um, end -1.95 um)",
+  "v002": "train 3/3, holdout 3/3, score 0.982, mean 5.5 s",
+  "v003": "train 1/3 (fail fast at seed 2: start -6.08 um, end -12.14 um, sign flipped)"
+ },
+ "train_pass": "3/3 (v002, delivered)",
+ "holdout_pass": "3/3 (v002)",
+ "stop_reason": "success (score stopped improving): v003 failed a seed after v002 passed; score_patience 1",
+ "delivered_version": "v002",
+ "seeds_used": {
+  "train": [
+   1,
+   2,
+   3
+  ],
+  "holdout_val": [
+   51,
+   52,
+   53
+  ],
+  "test": "none run"
+ },
+ "setup_fixes": [
+  "fresh extract lane_b3 from 7647f71",
+  "reused lane_b/_deps; pixi run env PYTHONPATH=... (pixi.toml:8)",
+  "own twin 7526/8526, TEM_TWIN_WAVE_CACHE=1; --port 7526 --max-iterations 5 --no-lessons"
+ ],
+ "no_lessons_effect": "loop.py:28 replaces the whole lessons block (knowledge/general.md, knowledge/tasks/<task>.md and the built-in fallback) with '(lessons disabled for this run)'; loop.py:394 skips the distill call; run.json lessons_at_start='disabled'",
+ "prompt_check": "system_prompt.md:107 '(lessons disabled for this run)'; 0 matches for 0.103 / 0.995 / '30 um' tilt rule / lessons phrases in system_prompt.md and v001-v003 prompt.md",
+ "remaining_hints": "tasks/eucentric_height.yaml:24-37 (tilt-pair principle dz*sin(a), phase correlation, sign via known stage move or trial Z step, backlash read-back, wrap-around/lower mag, weak-view check, spread beam, tilt back to 0); truth_watch eucentricZ_um after stage moves (yaml:41-44) gives the LLM the ground-truth trajectory on train seeds",
+ "checker": "eucentric_height.py ['line 134: getattr is not allowed'] (exit 1); her own static_check passed it",
+ "sources": {
+  "llm_calls,tokens": "run/llm_calls.jsonl",
+  "twin/wall/status/diagnoses": "run/run.json",
+  "table": "run/summary.md",
+  "console": "run/factory_stdout.log",
+  "wall_seconds_process": "date stamps around the command"
+ }
+}

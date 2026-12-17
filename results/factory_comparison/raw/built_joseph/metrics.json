@@ -1,0 +1,41 @@
+{
+  "factory": "joseph factory/ (tag handin-fallback)",
+  "commit": "9e3cd1c5c8a1e7d246b3e57e5ebfd48f464b8b70",
+  "model": "claude-opus-5-5",
+  "llm_calls": 1,
+  "tokens_in": 3916,
+  "tokens_out": 6197,
+  "tokens_cached": null,
+  "cost_usd": 0.15526,
+  "twin_seconds": 200.77,
+  "wall_seconds": 255,
+  "versions_written": 1,
+  "train_pass": 1.0,
+  "validation_pass": 1.0,
+  "exam_pass": 1.0,
+  "stop_reason": "v01 passes everything (train 5/5, validation 15/15); loop stops when all stages pass",
+  "setup_fixes": [],
+  "checker": "center_c2_aperture.py ok",
+  "notes": {
+    "tokens_in": "factory/llm.py sums input_tokens + cache_creation_input_tokens + cache_read_input_tokens into one number; cached tokens are not logged separately, hence tokens_cached null",
+    "cost_usd": "ledger field list_price_usd (list-price estimate; run used the subscription login)",
+    "exam": "factory ran its own exam seeds 501-540 once on the chosen version, per its own rule (loop.py:209); score 0.9923, mean 2.33 s",
+    "scores": "train score 0.9925, validation score 0.9923"
+  },
+  "sources": {
+    "commit": "git rev-parse handin-fallback",
+    "model": "run/ledger.json llm_calls[0].models",
+    "llm_calls": "run/ledger.json llm_calls (length)",
+    "tokens_in": "run/ledger.json llm_calls[0].input_tokens",
+    "tokens_out": "run/ledger.json llm_calls[0].output_tokens",
+    "cost_usd": "run/ledger.json llm_calls[0].list_price_usd",
+    "twin_seconds": "run/ledger.json twin_seconds",
+    "wall_seconds": "runs/compare/lane_a/start_epoch (1797542621) and end_epoch (1797542876), written around the loop command",
+    "versions_written": "run/ledger.json versions (length)",
+    "train_pass": "run/v01/v01_train.json rate (5 runs)",
+    "validation_pass": "run/v01/v01_validation.json rate (15 runs)",
+    "exam_pass": "run/v01/v01_exam.json rate (40 runs); run/ledger.json exam",
+    "stop_reason": "runs/compare/lane_a/loop.log ('v01 passes everything')",
+    "checker": "output of python3 factory/checker.py center_c2_aperture.py in this folder"
+  }
+}

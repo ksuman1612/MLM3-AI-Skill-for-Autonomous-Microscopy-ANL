@@ -1,0 +1,42 @@
+{
+  "factory": "joseph factory/ (tag handin-fallback), --no-knowledge control",
+  "commit": "9e3cd1c5c8a1e7d246b3e57e5ebfd48f464b8b70",
+  "model": "claude-opus-5-5",
+  "llm_calls": 3,
+  "tokens_in": 39035,
+  "tokens_out": 16311,
+  "tokens_cached": null,
+  "cost_usd": 0.6235234,
+  "twin_seconds": 272.47,
+  "wall_seconds": 417,
+  "versions_written": 2,
+  "experiments_written": 1,
+  "train_pass": 1.0,
+  "validation_pass": 1.0,
+  "exam_pass": 1.0,
+  "stop_reason": "v03 passes everything (train 5/5, validation 15/15)",
+  "setup_fixes": [],
+  "checker": "center_c2_aperture.py ok",
+  "notes": {
+    "per_version": "e01 experiment (call 1); v02 train 0/5 (call 2); v03 train 5/5, validation 15/15, exam 40/40 (call 3)",
+    "tokens_in": "sum over 3 calls of ledger input_tokens, which factory/llm.py already sums from input + cache_creation + cache_read; cached not separable",
+    "cost_usd": "sum of ledger list_price_usd (0.0710478 + 0.2611878 + 0.2912878); list-price estimate, subscription login used",
+    "knowledge_off": "ledger settings.knowledge = false; call01-03_prompt.md contain 0 matches for '-0.00659', 'Lessons from earlier runs', 'Suman', '0.4723'",
+    "exam": "factory ran its own exam seeds 501-540 on the chosen version (loop.py:209); score 0.9918, mean 2.48 s"
+  },
+  "sources": {
+    "model": "run/ledger.json llm_calls[*].models",
+    "llm_calls": "run/ledger.json llm_calls (length 3)",
+    "tokens_in": "run/ledger.json llm_calls[*].input_tokens (2430, 15570, 21035)",
+    "tokens_out": "run/ledger.json llm_calls[*].output_tokens (2830, 7081, 6400)",
+    "cost_usd": "run/ledger.json llm_calls[*].list_price_usd",
+    "twin_seconds": "run/ledger.json twin_seconds",
+    "wall_seconds": "runs/compare/lane_a/nk_start_epoch (1797542957) and nk_end_epoch (1797543374)",
+    "versions_written": "run/ledger.json versions (v02, v03); experiments (e01)",
+    "train_pass": "run/v03/v03_train.json rate (5 runs); v02: run/v02/v02_train.json rate 0.0",
+    "validation_pass": "run/v03/v03_validation.json rate (15 runs)",
+    "exam_pass": "run/v03/v03_exam.json rate (40 runs); run/ledger.json exam",
+    "stop_reason": "run/loop_stdout.log",
+    "checker": "python3 factory/checker.py center_c2_aperture.py in this folder"
+  }
+}

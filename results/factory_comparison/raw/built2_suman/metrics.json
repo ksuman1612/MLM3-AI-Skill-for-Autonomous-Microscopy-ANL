@@ -1,0 +1,74 @@
+{
+ "factory": "Suman Kumari skill_factory (origin/skill-factory-c2-aperture)",
+ "commit": "7647f71",
+ "task": "eucentric_height",
+ "model": "claude-opus-5-5 (effort high, adaptive thinking, Anthropic API own key)",
+ "llm_calls": 2,
+ "extra_calls": {
+  "distill_lessons": 1
+ },
+ "tokens_in": 17350,
+ "tokens_out": 20413,
+ "tokens_cached": {
+  "cache_read": 11406,
+  "cache_write": 5703
+ },
+ "tokens_skill_calls_only": {
+  "input": 7498,
+  "output": 16986,
+  "cache_read": 5703,
+  "cache_write": 5703
+ },
+ "cost_usd": null,
+ "cost_usd_estimated": {
+  "note": "ESTIMATE, her logs record no cost",
+  "total": 0.5085,
+  "skill_calls": 0.3994,
+  "distill_call": 0.1091,
+  "price_per_token_usd": {
+   "input": 4e-06,
+   "output": 2e-05,
+   "cache_read": 2e-07,
+   "cache_write": 5e-06
+  },
+  "source": "claude-api skill model table (cached 2026-11-03): Opus 5.5 $4/$20 per MTok, cache read $0.20/MTok; shared/prompt-caching.md:144 5-min cache write 1.25x input; her llm.py uses default ephemeral cache_control"
+ },
+ "twin_seconds": 55.4,
+ "twin_calls": 132,
+ "wall_seconds": 217.0,
+ "wall_seconds_process": 219,
+ "versions_written": 2,
+ "train_pass": "3/3 (v002, delivered); v001 also 3/3",
+ "holdout_pass": "3/3 (v002); v001 also 3/3",
+ "stop_reason": "success (score stopped improving): v002 score 0.9937 vs v001 0.9930, gain < score_min_gain 0.005",
+ "delivered_version": "v002 (deliver() prepends a one-line header)",
+ "seeds_used": {
+  "train": [
+   1,
+   2,
+   3
+  ],
+  "holdout_val": [
+   51,
+   52,
+   53
+  ],
+  "test": "none run"
+ },
+ "setup_fixes": [
+  "reused runs/compare/lane_b/_deps (anthropic 2.22.0, uv --target)",
+  "pixi.toml:8 PYTHONPATH override -> launched as `pixi run env PYTHONPATH=<_deps>:<external/MLM3_Challenges> python -m factory run --task eucentric_height --port 7526 --max-iterations 5`",
+  "own headless twin on 7526/8526 (TEM_TWIN_WAVE_CACHE=1 this time); her --port option (factory/__main__.py)",
+  "no quarantine needed: prompts read only tasks/*.yaml, factory/prompts, example_skills/tem_autofocus.py (loop.py:54) and knowledge/general.md + knowledge/tasks/<task>.md (knowledge.py:27-33); no read of skills/ or runs/"
+ ],
+ "checker": "eucentric_height.py ok (exit 0)",
+ "lessons_handed": "knowledge/tasks/eucentric_height.md:4-16 gives the full procedure: 2-frame tilt pair at start mag, tilt sin a = 0.4*field/30um clamped 0.2-3 deg (:8), |dz| = shift*pix/(sin a - sin a0) (:11), sign from measured shift direction (0.103,-0.995) (:12-13), one absolute_move z0-h0 (:15), fallbacks/thresholds PSR<40 etc (:17-19), failed approaches (:20-27)",
+ "sources": {
+  "llm_calls,tokens": "run/llm_calls.jsonl",
+  "twin_seconds,wall_seconds,stop_reason,versions,seeds": "run/run.json",
+  "table": "run/summary.md",
+  "console": "run/factory_stdout.log",
+  "per-seed": "run/v00N/train|val/seedN.json",
+  "wall_seconds_process": "date stamps around the factory command"
+ }
+}

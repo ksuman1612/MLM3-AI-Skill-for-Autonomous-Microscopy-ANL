@@ -1,0 +1,48 @@
+# Task spec read by the factory. The whole file (except seeds/budgets) is given to the LLM, so write it as you would
+# brief a colleague. Ground truth is used only by the evaluator (mlm3.skills.check), never inside a skill.
+# Written for the factory comparison by an agent (not by the factory's author), from the organisers' README and
+# mlm3.skills.prepare/check; kept free of method advice on purpose.
+task: find_particles
+instrument: TEM
+description: >
+  Find the particles of a requested size and shape near the start position on the TEM twin (AutoScript,
+  TemMicroscopeClient, port 7524) and return their positions.
+
+start_state: >
+  Set by mlm3.skills.prepare(m, "find_particles", seed): specimen MgO_Au_ZnO_powder, magnification ~20 kx,
+  stage at a seeded x, y (z = 0, no tilt), beam controls at the twin defaults, the seed's column misalignment at
+  level "slight". Stage x/y moves are exact in this task.
+
+params:
+  size_nm: "[min, max] equivalent diameter of the particles to report, in nm (seeded)"
+  aspect: "[min, max] aspect ratio (length / width) of the particles to report (seeded; round particles or needles)"
+
+success: >
+  The checker takes every true particle within 3 um of the start view centre whose equivalent diameter lies in
+  size_nm and whose aspect ratio lies in aspect. A returned position matches a true particle if it lies within
+  0.5 x that particle's equivalent diameter + 5 nm of it (each true particle matched at most once). Precision =
+  matched / returned, recall = matched / true; success if F1 >= 0.6. The skill never sees the true particles.
+
+returns: >
+  A dict with "positions_nm": [[x, y], ...], in nm, in the frame the skill can observe: the stage position readout
+  plus the position in the image. Include diagnostics you measured yourself (e.g. number of frames, candidates
+  found and kept).
+
+hints: |
+  - Frames and stage moves cost time (score = success / (1 + mean_time/300 s)).
+
+# Calls that the delivered skill must not use (checked statically before any twin time is spent).
+forbidden_calls: []
+
+# ---- development aids (factory side only; the skill never sees these)
+# No truth_watch: mlm3.skills.metrics exposes no hidden metric for this task; the result is graded from the returned
+# positions only.
+progress_key: "1-:f1"   # check() detail that ranks failing versions: shortfall 1 - F1
+
+# ---- factory settings for this task (override factory/config.py defaults)
+train_seeds: [1, 2, 3]
+val_seeds: [51, 52, 53]
+test_seeds: []          # no test evaluation in this run
+target_rate: 1.0
+seed_timeout_s: 600
+max_iterations: 8

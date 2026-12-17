@@ -1,0 +1,108 @@
+{
+ "score": 0.19397387818440454,
+ "tasks": {
+  "tem_autofocus": {
+   "score": 0.0,
+   "note": "no skill"
+  },
+  "eucentric_height": {
+   "score": 0.0,
+   "note": "no skill"
+  },
+  "center_c2_aperture": {
+   "score": 0.9698693909220226,
+   "success_rate": 1.0,
+   "mean_seconds": 9.32,
+   "runs": [
+    {
+     "seed": 900,
+     "ok": true,
+     "seconds": 11.0,
+     "error": null,
+     "start": 0.34686358977807685,
+     "end": 0.0006647340383114819
+    },
+    {
+     "seed": 901,
+     "ok": true,
+     "seconds": 10.6,
+     "error": null,
+     "start": 0.3646278752363286,
+     "end": 0.0007066030995461366
+    },
+    {
+     "seed": 902,
+     "ok": true,
+     "seconds": 8.6,
+     "error": null,
+     "start": 0.34692198419710624,
+     "end": 0.000510519094287832
+    },
+    {
+     "seed": 903,
+     "ok": true,
+     "seconds": 8.5,
+     "error": null,
+     "start": 0.43966354827163745,
+     "end": 0.0007928062767090362
+    },
+    {
+     "seed": 904,
+     "ok": true,
+     "seconds": 10.2,
+     "error": null,
+     "start": 0.3061365145654417,
+     "end": 0.0005947739806686163
+    },
+    {
+     "seed": 905,
+     "ok": true,
+     "seconds": 8.7,
+     "error": null,
+     "start": 0.345863361589145,
+     "end": 0.0012231733501415762
+    },
+    {
+     "seed": 906,
+     "ok": true,
+     "seconds": 8.7,
+     "error": null,
+     "start": 0.3219797659548931,
+     "end": 7.6455681006514e-06
+    },
+    {
+     "seed": 907,
+     "ok": true,
+     "seconds": 9.1,
+     "error": null,
+     "start": 0.4303851553658023,
+     "end": 0.0008365222514098569
+    },
+    {
+     "seed": 908,
+     "ok": true,
+     "seconds": 9.0,
+     "error": null,
+     "start": 0.2953442796925083,
+     "end": 0.0009961247389461878
+    },
+    {
+     "seed": 909,
+     "ok": true,
+     "seconds": 8.8,
+     "error": null,
+     "start": 0.2333886637561954,
+     "end": 0.00033014063098414577
+    }
+   ]
+  },
+  "find_particles": {
+   "score": 0.0,
+   "note": "no skill"
+  },
+  "raster_count": {
+   "score": 0.0,
+   "note": "no skill"
+  }
+ }
+}
