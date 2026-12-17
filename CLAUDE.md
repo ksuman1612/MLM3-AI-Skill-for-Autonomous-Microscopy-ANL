@@ -5,6 +5,8 @@ Goal: five microscope skills made by one factory. Deadline: 17 December 2026, 23
 ## Words
 - **Factory**: `factory/`, the tool. An LLM writes, tests and repairs skills with it.
 - **Instructions**: `factory/prompts/`, what the LLM is told. `system.md` has the rules, `api.md` the microscope commands.
+- **Settings**: `factory/config.py`, all of them, with their defaults. `settings:` in a task file or an option on the command line overrides them.
+- **Knowledge base**: `knowledge/`, lessons from earlier runs, given to the LLM with every task.
 - **Skill**: one Python file with `SKILL = {...}` and `run(microscope, **params) -> dict`. It never calls an LLM. This is not a
   Claude Code skill (`SKILL.md`).
 
@@ -29,7 +31,7 @@ the factory finds them by itself. Keep it that way: no `signal.alarm`, no fixed 
    measures something on two train starts before it writes the skill.
 6. Read `runs/factory/<run>/callNN_reply.md` (the diagnosis) and `ledger.json` (scores, LLM calls, twin time).
 7. If the LLM is stuck, improve the instructions or the evidence, not the skill by hand. A hand-made skill goes to `reference/`.
-   Add only general lessons to `system.md`, never the answer for one sample. Every run keeps a copy of its prompts and their ID.
+   Lessons go to `knowledge/` (read its README), never the answer for one sample. Every run keeps a copy of its prompts and their ID.
    `pixi run python -m factory.prompt_eval` compares prompt versions over the logged runs; with a task and `--prompts A B` it makes new
    runs, which cost LLM calls.
 8. Copy the chosen skill to `skills/<task>.py`, and the prompts, replies, `ledger.json` and exam files to `results/<task>/`.
@@ -68,6 +70,8 @@ the factory finds them by itself. Keep it that way: no `signal.alarm`, no fixed 
 - **`center_c2_aperture`**: `C2.position` moves the aperture, and the image shows the beam off centre and stretched. The
   built-in `run_aperture_centering` answered "Good" without passing, so verify independently.
 - **Particles are invisible in focus at 20 kx.** They show at 50 kx with about 1 um defocus.
+- **`objective_astigmatism`** is an extra task by Sukriti, not in the official bench, so `pixi run bench` cannot score it:
+  `factory/evaluate.py` holds its start and check (`CUSTOM`). Thon rings appear from about 125 kx.
 - **An empty view is common** (holes in the film). Its image is pure shot noise: contrast (std / mean) falls as
   1 / sqrt(mean). Test for that before measuring anything. At 512 px and 0.2 s an empty view has contrast 0.022. On SrTiO3, Si3N4 and
   steel the start view is empty and the material is 10 to 32 um away.

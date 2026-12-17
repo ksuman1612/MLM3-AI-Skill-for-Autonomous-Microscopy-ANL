@@ -18,10 +18,9 @@ from pathlib import Path
 
 import yaml
 
-from . import checker, llm, twin
+from . import checker, knowledge, llm, twin
+from .config import DEFAULTS, PROMPTS, ROOT, load_task
 
-ROOT = Path(__file__).resolve().parents[1]
-PROMPTS = Path(__file__).parent / "prompts"
 EXPERIMENT_SEEDS = [1, 2]                                            # train seeds only
 
 
@@ -62,15 +61,17 @@ def closeness(res, key):
 
 
 class Factory:
-    def __init__(self, task, calls, model, port, experiments=0, prompts=PROMPTS, exam=True):
-        self.task = yaml.safe_load((ROOT / "tasks" / (task + ".yaml")).read_text(encoding="utf-8"))
-        self.calls, self.model, self.port = calls, model, port
+    def __init__(self, task, overrides=None, prompts=PROMPTS, exam=True):
+        """overrides: settings of config.DEFAULTS that differ for this run"""
+        self.task, self.set = load_task(task, overrides)
+        self.calls, self.model, self.port, self.experiments = (self.set[k] for k in ("calls", "model", "port", "experiments"))
         self.dir = ROOT / "runs" / "factory" / (time.strftime("%Y%m%d-%H%M%S-") + task)
         self.dir.mkdir(parents=True)
-        self.ledger = {"task": task, "model": model, "llm_calls": [], "twin_seconds": 0.0, "versions": []}
-        self.experiments, self.prompts, self.exam = experiments, Path(prompts), exam
+        self.ledger = {"task": task, "model": self.model, "settings": self.set, "llm_calls": [], "twin_seconds": 0.0, "versions": []}
+        self.prompts, self.exam = Path(prompts), exam
+        self.lessons = knowledge.section(task) if self.set["knowledge"] else ""
         self.system = (self.prompts / "system.md").read_text(encoding="utf-8")
-        texts = [(self.prompts / n).read_text(encoding="utf-8") for n in ("system.md", "api.md")]
+        texts = [(self.prompts / n).read_text(encoding="utf-8") for n in ("system.md", "api.md")] + [self.lessons]
         self.ledger["prompts"] = {"id": hashlib.sha1("\0".join(texts).encode()).hexdigest()[:8], "folder": self.prompts.name}
         self.ledger["experiments"] = []
         shutil.copytree(self.prompts, self.dir / "prompts", ignore=shutil.ignore_patterns(".*"))   # which prompt made which skill
@@ -85,7 +86,7 @@ class Factory:
     def ask(self, prompt):
         n = len(self.ledger["llm_calls"]) + 1
         (self.dir / ("call%02d_prompt.md" % n)).write_text(prompt, encoding="utf-8")
-        r = llm.claude(self.system, prompt, self.model)
+        r = llm.claude(self.system, prompt, self.model, self.set["effort"])
         (self.dir / ("call%02d_reply.md" % n)).write_text(r["text"], encoding="utf-8")
         self.ledger["llm_calls"].append({k: v for k, v in r.items() if k != "text"})
         self.save()
@@ -131,12 +132,28 @@ class Factory:
         self.say("  %s on %s: pass %.2f, %.1f s, score %.3f" % (path.parent.name, label, res["rate"], res["mean_seconds"], res["score"]))
         return res
 
+    def learn(self, best):
+        """Ask for new lessons. They are saved in the run folder; a person reads them before they go into knowledge/."""
+        history = "%s\n\nBest version (%s):\n```python\n%s\n```\n%s" % (
+            json.dumps(self.ledger["versions"], default=str), best[1].parent.name, best[2], best[3][:6000])
+        n = len(self.ledger["llm_calls"]) + 1
+        self.ask(knowledge.question(self.task["name"], history))
+        reply = (self.dir / ("call%02d_reply.md" % n)).read_text(encoding="utf-8")
+        for name, text in knowledge.proposals(reply).items():
+            (self.dir / ("proposed_lessons_%s.md" % name)).write_text(text, encoding="utf-8")
+        self.say("  proposed lessons saved in %s" % self.dir)
+
     def build(self, start=None):
         t, best, feedback, stale, notes = self.task, None, None, 0, ""
         base = "# Task\n%s\n\n%s\n# Score\nsuccess rate / (1 + mean run time / 300 s), on seeds you have not seen.\n" % (
             yaml.safe_dump({k: t[k] for k in ("name", "goal", "success", "parameters", "time_limit_s", "starting_settings") if k in t}, sort_keys=False, width=110),
-            (self.prompts / "api.md").read_text(encoding="utf-8"))
+            (self.prompts / "api.md").read_text(encoding="utf-8")) + self.lessons
+        if "notes" in t:                                           # what people know about this task
+            base += "\n# Notes on this task\n" + t["notes"]
         while len(self.ledger["llm_calls"]) < self.calls:
+            if self.ledger["twin_seconds"] > 60 * self.set["max_twin_minutes"]:
+                self.say("  twin time used up, stopping")
+                break
             if start:
                 code = start
             else:
@@ -175,15 +192,20 @@ class Factory:
             if rec.get("stress_rate" if "stress" in t else "validation_rate") == 1:
                 self.say("  %s passes everything" % v)
                 break
-            if stale >= 3:
-                self.say("  no improvement in 3 versions, stopping")
+            if stale >= self.set["patience"]:
+                self.say("  no improvement in %d versions, stopping" % stale)
                 break
             feedback = "\n# Your latest version (%s)\n```python\n%s\n```\n\n# Evidence\n%s\n" % (v, code, report)
             if best[1] != path:
                 feedback += "\n# Best version so far (%s), better than the latest\n```python\n%s\n```\n%s\n" % (
                     best[1].parent.name, best[2], best[3][:3000])
             feedback += "\nFind the cause of the failures in the evidence, then write the repaired complete file."
+        if best is None:
+            self.save()
+            return self.say("no version was tested")
         self.ledger["chosen"] = best[1].parent.name
+        if self.set["learn"]:                                      # before the exam, so nothing of the exam can enter a lesson
+            self.learn(best)
         if best[0][0] >= 1 and self.exam:                          # an exam of a skill that fails its train seeds tells nothing
             exam = self.test(best[1], span(t["seeds"]["exam"]), "exam")
             self.ledger["exam"] = {k: exam[k] for k in ("rate", "mean_seconds", "score")}
@@ -200,12 +222,13 @@ class Factory:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="Let an LLM build one skill on the twin.")
     ap.add_argument("task")
-    ap.add_argument("--calls", type=int, default=10, help="most LLM calls allowed")
-    ap.add_argument("--model", default="opus")
-    ap.add_argument("--port", type=int, default=7530)
-    ap.add_argument("--experiments", type=int, default=2, help="most calls the LLM may spend on experiments of its own")
+    for name, value in DEFAULTS.items():                             # every setting of config.py is also an option here
+        if isinstance(value, bool):
+            ap.add_argument("--" + name, action=argparse.BooleanOptionalAction, default=None, help="default: %s" % value)
+        else:
+            ap.add_argument("--" + name.replace("_", "-"), type=type(value) if value is not None else str, help="default: %s" % value)
     ap.add_argument("--prompts", default=PROMPTS, help="folder with system.md and api.md")
     ap.add_argument("--start", help="skill file to improve instead of starting from nothing")
     a = ap.parse_args()
-    f = Factory(a.task, a.calls, a.model, a.port, a.experiments, a.prompts)
+    f = Factory(a.task, {k: getattr(a, k) for k in DEFAULTS}, a.prompts)
     f.build(Path(a.start).read_text(encoding="utf-8") if a.start else None)

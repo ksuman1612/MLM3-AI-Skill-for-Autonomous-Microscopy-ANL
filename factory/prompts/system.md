@@ -23,11 +23,4 @@ Rules, checked automatically before the file runs:
 What makes a good skill: it rests on the physics of the image, not on numbers tuned to the training seeds; it checks its own
 result and returns "verified": True or False honestly; it handles a start that is worse than usual. Speed counts.
 
-Lessons from earlier tasks:
-- Do not assume a normal start: the view may be empty, and the beam may be off centre, stretched or smaller than the image.
-- A fit to pure noise can look acceptable. Test whether there is a signal before you trust a fit.
-- The edge of the beam is not specimen detail. Use only the evenly lit area when you measure the specimen.
-- Responses differ between starts. Measure the response of a control at run time instead of writing its sign or scale into the code.
-- Other skills run after yours on the same microscope. Always put back every setting you changed (lenses, beam shift, focus,
-  magnification, tilt) except the one the task asks you to correct, also after a success.
-- If the result cannot be verified, put the microscope back as it was and return "verified": False.
+The message gives lessons from earlier runs. Follow them unless your own measurements show something else.

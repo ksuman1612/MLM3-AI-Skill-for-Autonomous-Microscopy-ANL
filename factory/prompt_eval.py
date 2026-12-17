@@ -42,13 +42,14 @@ if __name__ == "__main__":
     ap.add_argument("--experiments", type=int, default=0)
     ap.add_argument("--model", default="opus")
     ap.add_argument("--port", type=int, default=7530)
+    ap.add_argument("--knowledge", action=argparse.BooleanOptionalAction, default=True, help="with or without the knowledge base")
     a = ap.parse_args()
     if a.task:
         print("at most %d LLM calls" % (len(a.prompts) * a.repeats * a.calls), flush=True)
         ledgers = []
         for _ in range(a.repeats):
             for p in a.prompts:
-                f = loop.Factory(a.task, a.calls, a.model, a.port, a.experiments, p, exam=False)
+                f = loop.Factory(a.task, dict(calls=a.calls, model=a.model, port=a.port, experiments=a.experiments, knowledge=a.knowledge), p, exam=False)
                 f.build()
                 ledgers.append(f.ledger)
     else:

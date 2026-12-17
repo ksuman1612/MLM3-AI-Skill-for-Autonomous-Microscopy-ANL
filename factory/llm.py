@@ -7,7 +7,7 @@ import tempfile
 import time
 
 
-def claude(system: str, prompt: str, model: str = "opus") -> dict:
+def claude(system: str, prompt: str, model: str = "opus", effort: str | None = None) -> dict:
     """One isolated call of the Claude Code CLI: no tools, no settings, no project files, run in an empty folder."""
     t, exe = time.time(), shutil.which("claude")                      # which() also finds claude.cmd on Windows
     if not exe:
@@ -19,7 +19,7 @@ def claude(system: str, prompt: str, model: str = "opus") -> dict:
             with open(file, "w", encoding="utf-8") as f:
                 f.write(system)
             say = ["--system-prompt-file", file]
-        p = subprocess.run([exe, "-p", "--model", model, *say, "--tools", "", "--setting-sources", "",
+        p = subprocess.run([exe, "-p", "--model", model, *(["--effort", effort] if effort else []), *say, "--tools", "", "--setting-sources", "",
                             "--strict-mcp-config", "--disable-slash-commands", "--no-session-persistence",
                             "--output-format", "json"], input=prompt, capture_output=True, text=True, encoding="utf-8", cwd=empty, timeout=1200)
     if p.returncode:

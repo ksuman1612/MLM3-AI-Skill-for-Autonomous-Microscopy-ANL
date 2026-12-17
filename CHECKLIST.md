@@ -12,7 +12,7 @@
 - [x] Summary table `results/SUMMARY.md`: calls, tokens, cost, twin time, success for all five
 - [ ] Find out where and how to hand in, and who presses the button (the organizers' README does not say)
 - [x] Commit and push to `skill-factory`
-- [ ] Merge everyone's work into one branch
+- [ ] Merge everyone's work into one branch (not into `main` until Joseph says so)
 - [ ] Check that the jury can open the repository
 - [ ] Hand in
 
@@ -34,11 +34,11 @@
 - [ ] Starting settings for find particles were found by hand with the true answers, then given to Claude
 - [ ] Find particles was developed with the stage error taken out of the score, before that became the official rule
 - [ ] Much of the rise from 0.744 to 0.974 comes from the organizers' change, not from us
-- [ ] We have not shown that better prompts or experiments help; no comparison was run
+- [ ] We have not shown that better prompts, experiments or the knowledge base help; no comparison was run. The knowledge base and `config.py` came after the five skills
 
 ## 5 Only if there is time
+- [ ] Let the factory build a skill for Sukriti's astigmatism task (new Claude calls, needs Joseph's OK). Task and check are in our branch
 - [ ] Compare the old and the new prompts (new Claude calls, needs Joseph's OK)
-- [ ] Add the lessons of 16 December to the prompt
 - [ ] Bayesian estimate and tuning: name it as future work in the write-up
 
 ## Done today
@@ -47,3 +47,4 @@
 - [x] Mac-only parts removed (tested on one Mac only)
 - [x] Picture gallery: `results/gallery/`
 - [x] Scoreboard of all tests: `results/scoreboard/`
+- [x] One settings file (`factory/config.py`) and a knowledge base (`knowledge/`), after Suman's and Tugba's factories

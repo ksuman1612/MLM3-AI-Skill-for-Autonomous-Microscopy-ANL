@@ -19,6 +19,8 @@ what we must tell the jury, and where the evidence is. Last update: 16 Dec 2026,
 - Pictures of every skill and start: `results/gallery/README.md`, made by `evaluation/gallery.py`.
 - The code no longer needs a Mac: `setup.ps1` for Windows, a timer instead of `signal.alarm`, `taskkill` on Windows (from Tugba's
   branch), lock file for four systems. Tested on one Mac only.
+- `factory/config.py` (settings) and `knowledge/` (lessons) adopted from Suman's and Tugba's factories, after the five skills were made. Tested with a
+  stand-in for Claude, not yet with a real call.
 - Open risk: find particles passes with F1 as low as 0.61 (limit 0.60).
 
 ## 1 Status

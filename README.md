@@ -36,6 +36,9 @@ Official scorer with the rules of 17 December 2026 ([all runs](results/official_
 | `raster_count` | 10/10 | 11.8 s | 0.962 | [details](results/raster_count/README.md) |
 | **Total** | 45/45 | | **0.973** | 26 LLM calls, $11.83 list price, 234 min of twin time |
 
+**New, sixth task:** `objective_astigmatism` by Sukriti, not scored by the organizers. Task, start, check and a hand-made reference are in
+place ([results](results/objective_astigmatism/README.md)); no factory run yet.
+
 With Suman's C2 skill in place of ours, the whole set passed 50/50 in complete runs, total 0.974. **Which skill of each task we hand in is
 still open.** See the [checklist](CHECKLIST.md), the [scoreboard of every test](results/scoreboard/README.md), [pictures of every
 skill](results/gallery/README.md) and the [project notes](NOTES.md).

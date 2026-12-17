@@ -1,4 +1,5 @@
-"""Run one skill on seeds with the official prepare / check, recording every image with its ground truth as evidence."""
+"""Run one skill on seeds with the official prepare / check, recording every image with its ground truth as evidence.
+Tasks that the official bench does not have (CUSTOM) bring their own prepare / check, written the same way."""
 import _thread
 import importlib.util
 import json
@@ -32,6 +33,41 @@ def prepare_stress(m, skills, case):
             raise RuntimeError("no hole found for seed %d" % seed)
     lens.defocus = lens.defocus + (float(rng.uniform(500, 3000) * rng.choice([-1, 1])) - true()) * 1e-9
     return {}, {}
+
+
+PERFECT = dict(f=0, ap=0, tau=0, bs=0, z0=0, cax=0, gun=0, creep=0, settleV=0, walk=0, therm=dict(amp=0, tau=180), hyst=0,
+               htDrift=0, gunDrift=0)                         # the twin's "perfect" column, as a custom misalignment level
+
+
+def prepare_objective_astigmatism(m, skills, seed):
+    """Two-fold objective astigmatism of 36 to 360 nm (seeded size and direction), everything else aligned. The stigmator
+    setting with no astigmatism is hidden and differs per seed, so returning the stigmator to a fixed reading cannot pass.
+    The true defocus starts within +-300 nm of focus, at 200 kx, on Au on holey carbon (amorphous film in most views)."""
+    import json
+    cfg = skills._cfg(m)
+    skills._base(m, "Au_on_holey_carbon", seed, 200_000)
+    cfg.get_value("twin.randomize=%d" % seed)                       # seeds the direction and base size (18-45 nm)
+    rng = np.random.default_rng([seed, 1717])
+    cfg.get_value("twin.state=" + json.dumps({"level": "custom", "mis": dict(PERFECT, os=float(rng.uniform(2, 8)))}))
+    lens = m.optics.focusing.tem
+    lens.defocus = lens.defocus + (float(rng.uniform(-300, 300)) - skills.metrics(m)["defocus_nm"]) * 1e-9
+    return {}, {"start_nm": skills.metrics(m)["objStig_nm"]}
+
+
+def check_objective_astigmatism(m, skills, params, truth, result):
+    e = skills.metrics(m)["objStig_nm"]
+    return e < 5.0, {"start_nm": truth["start_nm"], "end_nm": e}
+
+
+CUSTOM = {"objective_astigmatism": (prepare_objective_astigmatism, check_objective_astigmatism)}
+
+
+def prepare(m, skills, task, seed):
+    return CUSTOM[task][0](m, skills, seed) if task in CUSTOM else skills.prepare(m, task, seed)
+
+
+def check(m, skills, task, params, truth, result):
+    return CUSTOM[task][1](m, skills, params, truth, result) if task in CUSTOM else skills.check(m, task, params, truth, result)
 
 
 def particle_truth(skills, task, params, truth, out, n=14):
@@ -77,7 +113,7 @@ def run(path, task, seeds, port, limit, names):
         seed = case["seed"] if stress else case
         if stress and hasattr(type(m.acquisition), "_factory_original"):
             type(m.acquisition).acquire_camera_image = type(m.acquisition)._factory_original
-        params, truth = prepare_stress(m, skills, case) if stress else skills.prepare(m, task, seed)
+        params, truth = prepare_stress(m, skills, case) if stress else prepare(m, skills, task, seed)
         trace, camera = [], type(m.acquisition)                       # instances are read-only, so hook the class
         acquire = getattr(camera, "_factory_original", None) or camera.acquire_camera_image
         camera._factory_original = acquire
@@ -108,7 +144,7 @@ def run(path, task, seeds, port, limit, names):
         dt = time.time() - t
         if err and "TooSlow" in err:
             m = skills.connect(port)
-        ok, det = skills.check(m, task, params, truth, out if isinstance(out, dict) else {})
+        ok, det = check(m, skills, task, params, truth, out if isinstance(out, dict) else {})
         runs.append({"seed": "%s on %s" % (seed, case["specimen"]) if stress else seed, "ok": bool(ok), "seconds": round(dt, 2), "params": params, "start": start, "check": det,
                      "returned": out, "error": err, "images": trace})
         try:
