@@ -25,23 +25,46 @@ pixi run python -m factory.loop center_c2_aperture --calls 5   # builds a skill,
 
 ## Status
 
-Official scorer with the rules of 17 December 2026 ([all runs](results/official_17dec/README.md)):
+Six people built **three factories** independently and merged them on 17 December. The frame of this repository is `factory/`: one
+command, one strict rule checker, one set of task files, one seed split. The other two loops come in as modes and as separate folders,
+because a measured comparison showed that none of them wins every task.
+
+### The three loops, measured
+
+Each factory built the same task from scratch, and the skill it produced was scored with the organizers' own scorer on seeds 900-909,
+which no factory had seen. One run per factory per task ([the whole comparison](docs/factory_comparison/index.html),
+[raw files](results/factory_comparison/raw)):
+
+| Task | Suman's loop | Joseph's loop | Yuqing's loop |
+|---|---|---|---|
+| `center_c2_aperture` (easy) | **0.995**, 2 calls | 0.993, 1 call | 0.963, 3 sessions |
+| `eucentric_height` (medium) | **0.993**, 2 calls | 0.750 (8/10), 5 calls | 0.980, 3 sessions |
+| `find_particles` (hard) | no working skill | 12/15 validation, 34/40 own exam | 3/5 held out, stopped at the time box |
+
+The cheap stateless loop is the best where a task yields in a couple of calls, and it stalls completely where it does not. The agentic
+loop never collapsed on a task and costs 3 to 20 times more. The single-reply loop sits between them. Nobody's loop solved
+`find_particles` from scratch today.
+
+### Skills we hand in
+
+Picked per task from the same neutral test, not per factory. The table below is the state before the final run of the evening; the
+numbers of the files actually handed in land in [results/official_17dec/final](results/official_17dec/final) and are listed in
+[CHECKLIST.md](CHECKLIST.md).
 
 | Skill | Passed | Mean time | Score | Notes |
 |---|---|---|---|---|
 | `tem_autofocus` | 10/10 | 8.0 s | 0.974 | [details](results/tem_autofocus/README.md) |
 | `eucentric_height` | 10/10 | 8.2 s | 0.973 | two lines edited by hand, [details](results/eucentric_height/README.md) |
 | `center_c2_aperture` | 5/5 | 3.2 s | 0.989 | two numbers changed by hand after the rule change, [details](results/center_c2_aperture/README.md) |
-| `find_particles` | 10/10 | 11.2 s | 0.964 | thin margin: lowest F1 0.61, limit 0.60, [details](results/find_particles/README.md) |
+| `find_particles` | 10/10 | 11.2 s | 0.964 | thin margin, and it fails seed 906 of the neutral set, [details](results/find_particles/README.md) |
 | `raster_count` | 10/10 | 11.8 s | 0.962 | [details](results/raster_count/README.md) |
 | **Total** | 45/45 | | **0.973** | 26 LLM calls, $11.83 list price, 234 min of twin time |
 
 **New, sixth task:** `objective_astigmatism` by Sukriti, not scored by the organizers. Task, start, check and a hand-made reference are in
 place ([results](results/objective_astigmatism/README.md)); no factory run yet.
 
-With Suman's C2 skill in place of ours, the whole set passed 50/50 in complete runs, total 0.974. **Which skill of each task we hand in is
-still open.** See the [checklist](CHECKLIST.md), the [scoreboard of every test](results/scoreboard/README.md), [pictures of every
-skill](results/gallery/README.md) and the [project notes](NOTES.md).
+See the [checklist](CHECKLIST.md), the [one-page write-up](docs/WRITEUP.md), the [scoreboard of every test](results/scoreboard/README.md),
+[pictures of every skill](results/gallery/README.md) and the [project notes](NOTES.md).
 
 ## Autofocus results
 
