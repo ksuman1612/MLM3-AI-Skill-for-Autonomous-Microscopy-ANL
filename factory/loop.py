@@ -29,7 +29,11 @@ def span(pair):
 
 
 def stress_cases(spec):
-    return [{"seed": s, "specimen": n} for n in spec["specimens"] for s in span(spec["seeds"])]
+    """Each case is one seed with one change: another specimen, another tilt backlash, or a larger height error (Justin)."""
+    seeds = span(spec["seeds"])
+    return ([{"seed": s, "specimen": n} for n in spec.get("specimens", []) for s in seeds] +
+            [{"seed": s, "backlash": str(b)} for b in spec.get("backlash", []) for s in seeds] +
+            [{"seed": s, "z_offset_um": z} for z in spec.get("z_offset_um", []) for s in seeds])
 
 
 def evidence(res, failures=3, passes=1, chars=700):
@@ -119,16 +123,29 @@ class Factory:
             name, code, found)
 
     def test(self, path, seeds, label):
-        out, t = path.parent / ("%s_%s.json" % (path.parent.name, label)), time.time()
-        with twin.fresh(self.port, self.dir / "twin.log"):
-            arg = dict(path=str(path), task=self.task["name"], seeds=seeds, port=self.port, limit=self.task["time_limit_s"],
-                       names=self.task["trace_metrics"], out=str(out))
-            p = subprocess.run([sys.executable, "-m", "factory.evaluate", json.dumps(arg)], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace",
-                               timeout=len(seeds) * (self.task["time_limit_s"] + 60) + 120)
-        self.ledger["twin_seconds"] += time.time() - t
-        if p.returncode:
-            raise RuntimeError("evaluation harness failed: " + p.stderr[-1500:])
-        res = json.loads(out.read_text(encoding="utf-8"))
+        out = path.parent / ("%s_%s.json" % (path.parent.name, label))
+        groups = {}                                  # one fresh twin per tilt-backlash setting: it lives in the twin's environment
+        for c in seeds:
+            groups.setdefault(c.get("backlash") if isinstance(c, dict) else None, []).append(c)
+        parts = []
+        for backlash, cases in groups.items():
+            part, t = out if len(groups) == 1 else out.with_name("%s_backlash-%s.json" % (out.stem, backlash or "default")), time.time()
+            with twin.fresh(self.port, self.dir / "twin.log", backlash and {"TEM_TWIN_TILT_BACKLASH": backlash}):
+                arg = dict(path=str(path), task=self.task["name"], seeds=cases, port=self.port, limit=self.task["time_limit_s"],
+                           names=self.task["trace_metrics"], out=str(part))
+                p = subprocess.run([sys.executable, "-m", "factory.evaluate", json.dumps(arg)], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                                   timeout=len(cases) * (self.task["time_limit_s"] + 60) + 120)
+            self.ledger["twin_seconds"] += time.time() - t
+            if p.returncode:
+                raise RuntimeError("evaluation harness failed: " + p.stderr[-1500:])
+            parts.append(json.loads(part.read_text(encoding="utf-8")))
+        res = parts[0]
+        if len(parts) > 1:
+            runs = [r for x in parts for r in x["runs"]]
+            rate, sec = sum(r["ok"] for r in runs) / len(runs), sum(r["seconds"] for r in runs) / len(runs)
+            res = {"rate": rate, "mean_seconds": sec, "score": rate / (1 + sec / 300), "runs": runs,
+                   "load_error": next((x["load_error"] for x in parts if x["load_error"]), None)}
+            out.write_text(json.dumps(res, indent=1, default=str), encoding="utf-8")
         self.say("  %s on %s: pass %.2f, %.1f s, score %.3f" % (path.parent.name, label, res["rate"], res["mean_seconds"], res["score"]))
         return res
 
@@ -182,8 +199,8 @@ class Factory:
                     if val["rate"] == 1 and "stress" in t:
                         st = self.test(path, stress_cases(t["stress"]), "stress")
                         rec["stress"], rec["stress_rate"], rank = st["score"], st["rate"], (2.0, st["score"])
-                        report = ("All official seeds pass (score %.3f). ## Stress cases: other specimens, and views that start on a "
-                                  "hole\n" % val["score"]) + evidence(st, failures=4)
+                        report = ("All official seeds pass (score %.3f). ## Stress cases: starts harder than the official seeds "
+                                  "(each case names what was changed)\n" % val["score"]) + evidence(st, failures=4)
             self.save()
             if best is None or rank > best[0]:
                 best, stale = (rank, path, code, report), 0

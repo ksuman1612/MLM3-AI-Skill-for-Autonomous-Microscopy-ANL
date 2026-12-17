@@ -85,5 +85,6 @@ the factory finds them by itself. Keep it that way: no `signal.alarm`, no fixed 
 ## How the loop decides
 train seeds (1-5) -> validation seeds (21-35) -> stress cases, if the task file has them -> exam seeds, once, for the best version.
 The LLM sees a stage's results only when the skill reaches it. The loop stops when everything passes, after `--calls` calls, or
-after three versions without improvement. `stress` cases are implemented only for `tem_autofocus` (`prepare_stress` in
-`factory/evaluate.py`).
+after three versions without improvement. A task's `stress` cases can change the specimen (`specimens`, autofocus), the
+tilt backlash (`backlash`, one fresh twin per setting) or the height error (`z_offset_um`, eucentric height); see
+`prepare_stress` in `factory/evaluate.py`.
