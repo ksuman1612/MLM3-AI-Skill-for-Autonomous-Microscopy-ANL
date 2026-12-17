@@ -76,8 +76,31 @@ Twin time is spent once, while building. Using the finished C2 skill takes about
 - **Result:** exam 40/40, 8.7 s per start, score 0.972.
 - **Limits:** the distance is a fixed number taken from the twin's true values. A real microscope needs its own calibration.
 
-### Still open
-Eucentric height, particle finding and raster counting. A missing skill scores 0. With two skills of five, the challenge score is about 0.38.
+### Skills 3 to 5: eucentric height, particle finding, raster counting, done
+- **Eucentric height:** put the sample at the height where tilting does not shift the view. The skill tilts, measures how far the image
+  moves and corrects the stage height.
+- **Particle finding:** report where the particles of a given size and shape are. This is the hardest of the five and the only one with a
+  thin margin: the score needs an F1 of 0.60, and our skill sits near it.
+- **Raster counting:** tile a region with images, stitch them and count the particles once each.
+
+### Three factories, not one
+Six people worked in parallel, and three of us built a **different factory**, not a different skill:
+
+| Loop | How it asks the AI | What it is good at |
+|---|---|---|
+| Single reply (`factory/`, Joseph) | one message, one answer, then test and repair | cheapest; got furthest on the hard task |
+| Stateless with a speed phase (Suman) | each call starts fresh; after the first pass it keeps asking for a faster skill | best and cheapest where a task yields in a couple of calls |
+| Agentic workbench (Yuqing) | one AI session that may run its own measurements on the twin within a time budget | never collapsed on a task, and costs 3 to 20 times more |
+
+On 17 December we let all three build the same task from scratch and scored the products on starts none of them had seen. No loop won
+everywhere: the stateless loop was best on the two easier tasks and produced nothing at all on particle finding, where the single-reply
+loop got furthest and the agentic loop ran out of its time budget. The full comparison, with what each run cost, is in
+[docs/factory_comparison/index.html](docs/factory_comparison/index.html), and the plain summary is in
+[docs/WRITEUP.md](docs/WRITEUP.md).
+
+So this repository keeps **one frame**: one command, one rule checker, one set of task files, one seed split. The other loops sit inside
+it as modes and as separate folders, and each skill we hand in is the one that scored best on the neutral test, whichever factory made
+it.
 
 ### What it cost
 
@@ -85,6 +108,9 @@ Eucentric height, particle finding and raster counting. A missing skill scores 0
 |---|---|---|---|
 | Autofocus | 6 | $2.68 | 85 min |
 | C2 aperture | 5 | $1.90 | 19 min |
+| All five together, first time round | 26 | $11.83 | 234 min |
+
+The comparison of the three loops cost about $12 more, and is reported separately because it built skills we do not hand in.
 
 ## What we learned about the factory
 
@@ -92,6 +118,11 @@ Eucentric height, particle finding and raster counting. A missing skill scores 0
 - **Repair works when the evidence shows the cause.** When it did not (SrTiO3), more calls only made the code longer.
 - **Experiments let the AI measure instead of guess.** We have used them on one task and have not compared with and without them.
 - **Our own loop had a mistake.** Among failed versions with equal scores it kept the first, not the closest. It is fixed.
+- **Asking for a faster skill after the first pass pays off.** The loop that does this produced the fastest skills of all three, and
+  speed is what the score rewards once everything passes.
+- **A cheap loop can stall completely.** On particle finding, eight versions of the cheapest loop never passed even the first start.
+- **One run each is not proof.** The comparison ranks the loops on these tasks, on one machine, on one day. It does not settle which
+  design is better in general.
 
 ## Where to find things
 
