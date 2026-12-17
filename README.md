@@ -39,7 +39,7 @@ which no factory had seen. One run per factory per task ([the whole comparison](
 |---|---|---|---|
 | `center_c2_aperture` (easy) | **0.995**, 2 calls | 0.993, 1 call | 0.963, 3 sessions |
 | `eucentric_height` (medium) | **0.993**, 2 calls | 0.750 (8/10), 5 calls | 0.980, 3 sessions |
-| `find_particles` (hard) | no working skill | 12/15 validation, 34/40 own exam | 3/5 held out, stopped at the time box |
+| `find_particles` (hard) | no working skill | 12/15 validation, 17/20 own exam | 3/5 held out, stopped at the time box |
 
 The cheap stateless loop is the best where a task yields in a couple of calls, and it stalls completely where it does not. The agentic
 loop never collapsed on a task and costs 3 to 20 times more. The single-reply loop sits between them. Nobody's loop solved
