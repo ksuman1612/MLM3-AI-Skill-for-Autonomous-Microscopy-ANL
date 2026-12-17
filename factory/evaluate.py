@@ -15,8 +15,16 @@ import numpy as np
 warnings.filterwarnings("ignore")
 
 
-def prepare_stress(m, skills, case):
-    """Autofocus outside the official start: another specimen, or a view parked on a hole in the film."""
+def prepare_stress(m, skills, case, task):
+    """A start harder than the official one. Autofocus: another specimen, or a view parked on a hole in the film. Without a
+    specimen: the task's own start, with the height error pushed by z_offset_um (tilt backlash is set on the twin itself)."""
+    if "specimen" not in case:
+        params, truth = prepare(m, skills, task, case["seed"])
+        if case.get("z_offset_um"):
+            from autoscript_tem_microscope_client.structures import StagePosition
+            m.specimen.stage.absolute_move(StagePosition(z=m.specimen.stage.position.z + case["z_offset_um"] * 1e-6))
+            truth["start_um"] = skills.metrics(m)["eucentricZ_um"]
+        return params, truth
     seed, name = case["seed"], case["specimen"]
     rng = skills._base(m, "Au_on_holey_carbon" if name == "hole" else name, seed, 200_000)
     lens, true = m.optics.focusing.tem, lambda: skills.metrics(m)["defocus_nm"]
@@ -107,13 +115,13 @@ def run(path, task, seeds, port, limit, names):
         spec.loader.exec_module(mod)
     except Exception:
         load_error = traceback.format_exc(limit=-2)
-    for case in seeds if not load_error else []:                     # a case is an official seed, or {seed, specimen} for stress
+    for case in seeds if not load_error else []:                     # a case is an official seed, or a dict for stress
         m = skills.connect(port)
         stress = isinstance(case, dict)
         seed = case["seed"] if stress else case
         if stress and hasattr(type(m.acquisition), "_factory_original"):
             type(m.acquisition).acquire_camera_image = type(m.acquisition)._factory_original
-        params, truth = prepare_stress(m, skills, case) if stress else prepare(m, skills, task, seed)
+        params, truth = prepare_stress(m, skills, case, task) if stress else prepare(m, skills, task, seed)
         trace, camera = [], type(m.acquisition)                       # instances are read-only, so hook the class
         acquire = getattr(camera, "_factory_original", None) or camera.acquire_camera_image
         camera._factory_original = acquire
@@ -153,7 +161,9 @@ def run(path, task, seeds, port, limit, names):
         if err and "TooSlow" in err:
             m = skills.connect(port)
         ok, det = check(m, skills, task, params, truth, out if isinstance(out, dict) else {})
-        runs.append({"seed": "%s on %s" % (seed, case["specimen"]) if stress else seed, "ok": bool(ok), "seconds": round(dt, 2), "params": params, "start": start, "check": det,
+        label = (seed if not stress else "%s on %s" % (seed, case["specimen"]) if "specimen" in case else
+                 "%s, %s" % (seed, ", ".join("%s %s" % kv for kv in case.items() if kv[0] != "seed")))
+        runs.append({"seed": label, "ok": bool(ok), "seconds": round(dt, 2), "params": params, "start": start, "check": det,
                      "returned": out, "error": err, "images": trace,
                      "harness_seconds": round(harness[0], 2)})
         try:

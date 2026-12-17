@@ -11,7 +11,8 @@ from mlm3 import edmore
 
 
 @contextlib.contextmanager
-def fresh(port, log_path):
+def fresh(port, log_path, env=None):
+    """env: extra environment for the twin, e.g. {"TEM_TWIN_TILT_BACKLASH": "0.05,0.25"} for a stress case (Justin)."""
     for p in (port, port + 1000):
         with socket.socket() as s:
             if s.connect_ex(("127.0.0.1", p)) == 0:
@@ -19,7 +20,7 @@ def fresh(port, log_path):
     with open(log_path, "w", encoding="utf-8") as log:
         proc = subprocess.Popen([sys.executable, "-m", "tem_twin3", "--headless", "--port", str(port), "--link-port",
                                  str(port + 1000), "--no-workbench"], cwd=edmore.root() / "vendor/talos-twin", stdout=log,
-                                stderr=subprocess.STDOUT, start_new_session=True)
+                                stderr=subprocess.STDOUT, start_new_session=True, env=dict(os.environ, **(env or {})))
     try:
         t = time.time()
         while "Twin ready" not in open(log_path, encoding="utf-8", errors="replace").read():

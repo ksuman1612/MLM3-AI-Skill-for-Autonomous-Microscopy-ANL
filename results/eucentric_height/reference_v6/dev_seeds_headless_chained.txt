@@ -1,0 +1,124 @@
+
+=== seed 1: ok, 10.1 s, start 63.44 um, end -0.09 um
+returned z_corrected_um 63.54, ok True
+log (mag, reading um, clean, min quality, wrap limit um):
+   (20000, 63.536, True, 184.8, 169)
+Z moves (commanded um, true error after): [(-63.54, -0.09)]
+
+=== seed 2: ok, 9.9 s, start -63.36 um, end 0.20 um
+returned z_corrected_um -63.55, ok True
+log (mag, reading um, clean, min quality, wrap limit um):
+   (20000, -63.555, True, 213.7, 175)
+Z moves (commanded um, true error after): [(63.55, 0.2)]
+
+=== seed 3: ok, 11.5 s, start 50.20 um, end 0.13 um
+returned z_corrected_um 50.06, ok True
+log (mag, reading um, clean, min quality, wrap limit um):
+   (20000, 50.061, True, 208.3, 171)
+Z moves (commanded um, true error after): [(-50.06, 0.13)]
+
+=== seed 4: ok, 14.2 s, start -67.17 um, end 0.02 um
+returned z_corrected_um -67.19, ok True
+log (mag, reading um, clean, min quality, wrap limit um):
+   (20000, -67.187, True, 190.5, 169)
+Z moves (commanded um, true error after): [(67.19, 0.02)]
+
+=== seed 5: ok, 10.4 s, start 13.86 um, end -0.21 um
+returned z_corrected_um 14.07, ok True
+log (mag, reading um, clean, min quality, wrap limit um):
+   (20000, 14.066, True, 145.8, 180)
+Z moves (commanded um, true error after): [(-14.07, -0.21)]
+
+=== seed 21: ok, 10.8 s, start 59.97 um, end -0.03 um
+returned z_corrected_um 60.00, ok True
+log (mag, reading um, clean, min quality, wrap limit um):
+   (20000, 59.998, True, 167.0, 181)
+Z moves (commanded um, true error after): [(-60.0, -0.03)]
+
+=== seed 22: ok, 10.3 s, start -53.82 um, end 0.01 um
+returned z_corrected_um -53.83, ok True
+log (mag, reading um, clean, min quality, wrap limit um):
+   (20000, -53.825, True, 219.1, 164)
+Z moves (commanded um, true error after): [(53.83, 0.01)]
+
+=== seed 23: ok, 39.4 s, start 0.24 um, end 0.02 um
+returned z_corrected_um 0.21, ok True
+log (mag, reading um, clean, min quality, wrap limit um):
+   (20000, -3.234, False, 7.3, 165)
+   (5000, -21.12, False, 7.1, 513)
+   (100000, 0.215, True, 15.5, 8)
+Z moves (commanded um, true error after): [(-0.21, 0.02)]
+
+=== seed 24: ok, 12.5 s, start -23.20 um, end 0.25 um
+returned z_corrected_um -23.45, ok True
+log (mag, reading um, clean, min quality, wrap limit um):
+   (20000, -23.452, True, 161.4, 164)
+Z moves (commanded um, true error after): [(23.45, 0.25)]
+
+=== seed 25: ok, 11.8 s, start 61.27 um, end -0.00 um
+returned z_corrected_um 61.27, ok True
+log (mag, reading um, clean, min quality, wrap limit um):
+   (20000, 61.274, True, 163.3, 164)
+Z moves (commanded um, true error after): [(-61.27, -0.0)]
+
+=== seed 26: ok, 11.9 s, start -63.20 um, end 0.12 um
+returned z_corrected_um -63.31, ok True
+log (mag, reading um, clean, min quality, wrap limit um):
+   (20000, -63.312, True, 166.4, 182)
+Z moves (commanded um, true error after): [(63.31, 0.12)]
+
+=== seed 27: ok, 13.7 s, start 71.35 um, end -0.14 um
+returned z_corrected_um 71.48, ok True
+log (mag, reading um, clean, min quality, wrap limit um):
+   (20000, 71.485, True, 193.9, 184)
+Z moves (commanded um, true error after): [(-71.48, -0.14)]
+
+=== seed 28: ok, 13.6 s, start -58.73 um, end 0.03 um
+returned z_corrected_um -58.77, ok True
+log (mag, reading um, clean, min quality, wrap limit um):
+   (20000, -58.767, True, 160.5, 175)
+Z moves (commanded um, true error after): [(58.77, 0.03)]
+
+=== seed 29: ok, 9.4 s, start 44.14 um, end -0.11 um
+returned z_corrected_um 44.25, ok True
+log (mag, reading um, clean, min quality, wrap limit um):
+   (20000, 44.248, True, 171.8, 169)
+Z moves (commanded um, true error after): [(-44.25, -0.11)]
+
+=== seed 30: ok, 11.1 s, start -42.26 um, end 0.02 um
+returned z_corrected_um -42.28, ok True
+log (mag, reading um, clean, min quality, wrap limit um):
+   (20000, -42.285, True, 136.5, 176)
+Z moves (commanded um, true error after): [(42.28, 0.02)]
+
+=== seed 31: ok, 15.3 s, start -8.81 um, end -0.12 um
+returned z_corrected_um -8.69, ok True
+log (mag, reading um, clean, min quality, wrap limit um):
+   (20000, -8.685, True, 116.4, 180)
+Z moves (commanded um, true error after): [(8.69, -0.12)]
+
+=== seed 32: ok, 13.5 s, start -6.10 um, end -0.04 um
+returned z_corrected_um -6.06, ok True
+log (mag, reading um, clean, min quality, wrap limit um):
+   (20000, -6.063, True, 135.8, 173)
+Z moves (commanded um, true error after): [(6.06, -0.04)]
+
+=== seed 33: ok, 13.4 s, start -3.03 um, end 0.06 um
+returned z_corrected_um -3.10, ok True
+log (mag, reading um, clean, min quality, wrap limit um):
+   (20000, -3.097, True, 83.5, 178)
+Z moves (commanded um, true error after): [(3.1, 0.06)]
+
+=== seed 34: ok, 13.8 s, start 68.30 um, end -0.15 um
+returned z_corrected_um 68.45, ok True
+log (mag, reading um, clean, min quality, wrap limit um):
+   (20000, 68.449, True, 197.5, 183)
+Z moves (commanded um, true error after): [(-68.45, -0.15)]
+
+=== seed 35: ok, 12.7 s, start -45.84 um, end 0.31 um
+returned z_corrected_um -46.15, ok True
+log (mag, reading um, clean, min quality, wrap limit um):
+   (20000, -46.149, True, 160.1, 175)
+Z moves (commanded um, true error after): [(46.15, 0.31)]
+
+[exited with code 0]

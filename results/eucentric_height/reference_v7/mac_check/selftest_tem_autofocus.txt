@@ -1,0 +1,8 @@
+rule checker: ok
+15:29:00   v00 on train: pass 1.00, 9.0 s, score 0.971
+pass rate 1.00, mean time 9.0 s, score 0.971
+seed 1: pass, 9.2 s, 6 images, check {"defocus_nm": -5.583097563894678}
+seed 2: pass, 9.0 s, 6 images, check {"defocus_nm": -9.567282399904476}
+seed 3: pass, 8.7 s, 6 images, check {"defocus_nm": -6.811848534619608}
+seed 4: pass, 9.1 s, 6 images, check {"defocus_nm": -7.312301562986502}
+seed 5: pass, 9.0 s, 6 images, check {"defocus_nm": -1.6758999310925795}
