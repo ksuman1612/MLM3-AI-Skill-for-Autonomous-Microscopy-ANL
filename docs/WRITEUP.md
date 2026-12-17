@@ -97,6 +97,7 @@ The set as it stands (`results/official_17dec/README.md`) scores 50/50 on 10 sta
 yet. To slot in: the final choice of the C2 skill, ours at 3.2 s and 0.989 with two numbers changed by hand
 (`results/official_17dec/our_corrected_c2_100-104.txt`) or Suman's at 1.3 s and 0.996; the final choice for raster count and for
 eucentric height, where teammates have alternatives; and the passes, times and scores of one run over exactly the files handed in.
+A faster hand-tuned set is a candidate as well. Its evidence is not yet under `results/`, so no number for it is printed here.
 
 Limits of this evidence. Every skill above was scored on 10 starts and the organizers grade on 3, and the `find_particles` margin is
 thin enough that one unlucky start would drop it. The set has been run on one Mac only. The C2 skill in `skills/` carries a
