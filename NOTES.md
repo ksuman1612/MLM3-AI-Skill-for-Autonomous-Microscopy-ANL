@@ -1,7 +1,7 @@
 # Project notes: MLM3 challenge 3.13, AI skill factory (Team ANL)
 
 Everything about this project in one place: the task, what we built, how each skill came about, every trick, what failed,
-what we must tell the jury, and where the evidence is. Last update: 16 Dec 2026, late morning.
+what we must tell the jury, and where the evidence is. Last update: 17 Dec 2026, evening.
 
 **Contents:** [1 Status](#1-status) · [2 The challenge](#2-the-challenge) · [3 The factory](#3-the-factory) · [4 Cost](#4-cost-of-the-factory-runs) ·
 [5 The five skills](#5-the-five-skills) · [6 Find particles in detail](#6-find-particles-in-detail) · [7 The twin](#7-what-we-learned-about-the-twin) ·
@@ -22,6 +22,41 @@ what we must tell the jury, and where the evidence is. Last update: 16 Dec 2026,
 - `factory/config.py` (settings) and `knowledge/` (lessons) adopted from Suman's and Tugba's factories, after the five skills were made. Tested with a
   stand-in for Claude, not yet with a real call.
 - Open risk: find particles passes with F1 as low as 0.61 (limit 0.60).
+
+### Evening of 17 December: the three factories merged and measured
+
+Three of us had built a **different factory**, not a different skill. Instead of arguing which to keep, every factory built the same
+task from scratch and the products were scored with the organizers' own scorer on seeds 900-909, which no factory had ever seen.
+
+| Task | Suman's loop | Joseph's loop | Yuqing's loop |
+|---|---|---|---|
+| `center_c2_aperture` | 0.995, 2 LLM calls, 32 s twin | 0.993, 1 call, 201 s twin | 0.963, 3 sessions, 562 s twin |
+| `eucentric_height` | 0.993, 2 calls, 55 s twin | **0.750 (8/10)**, 5 calls (budget used up), 1353 s twin | 0.980, 3 sessions, 288 s twin |
+| `find_particles` | no working skill (8 versions, best F1 0.45, limit 0.60) | 12/15 validation, 34/40 own exam, not reliable | not accepted: 3/5 held out, stopped at a 60 min time box |
+
+Reading: no loop wins everywhere. The stateless loop with its speed phase is the best and cheapest where a task yields in a couple of
+calls and it stalls completely where it does not; the agentic loop never collapsed and costs 3 to 20 times more; our single-reply loop
+sits between and got furthest on the hard task. **Nobody's factory solved find particles from scratch today.** One run per factory per
+task, one machine, several twins sharing the CPU, each factory with its own prompts and lessons: this ranks them on these tasks today,
+it does not settle which design is better. Everything is in `docs/factory_comparison/index.html` and `results/factory_comparison/raw/`.
+
+Consequences:
+- `factory/` stays the frame (strict checker, seed split, task files, portable twin handling). The other loops come in as modes and as
+  separate folders, and the write-up says that plainly instead of pretending there is one factory.
+- The skills are picked per task from the neutral test, whichever factory made them. On those seeds our own `find_particles` fails seed
+  906 at F1 0.58, so the thin margin noted above is now a measured failure, not only a risk.
+- Ported from the teammates' branches: Justin's seed-overlap guard, his v6 and v7 eucentric references and the backlash and height
+  stress cases (his claims re-checked on a Mac: v7 is 2 to 8 times more exact than v6 under stress, at about twice the run time, and
+  the backlash setting is properly reset afterwards); Tugba's fix that keeps the factory's own measuring time out of a skill's run time
+  and out of its time limit; Sukriti's custom start/check registry; the teammates' task lessons, minus the ones their own logs mark as
+  outdated.
+- `tests/test_portable.py` now fails the build on `fcntl`, `signal.alarm`, `/tmp`, `caffeinate`, home paths and text files opened
+  without `encoding="utf-8"`, so the repository cannot drift back to being macOS-only.
+- `main` carries the merged factory since 18:35 EST, pushed as a fast-forward; the previous five-skill set is the tag
+  `handin-fallback`.
+- Found while checking: `pixi run python evaluation/<script>.py` fails in a fresh clone because `PYTHONPATH` does not contain the
+  project root; use `python -m evaluation.<script>` until that is fixed.
+- Found while checking: challenge 3.13's own hand-in list does not ask for a video, and neither README says where to submit.
 
 ## 1 Status
 
