@@ -21,3 +21,13 @@ previous hand-in (ours), as scored in runs/compare/existing*/joseph:
   eed738a45348  runs/compare/existing3/joseph/tem_autofocus.py
   9e8eb7cc4c10  runs/compare/existing3/joseph/raster_count.py
   0e651312496f  runs/compare/existing3/joseph/find_particles.py
+
+# The five files actually handed in (sha256, first 12)
+  f1096598624d  skills/center_c2_aperture.py
+  c00d2fc40a6d  skills/eucentric_height.py
+  0ea641077fcb  skills/find_particles.py
+  5afd81dc490f  skills/raster_count.py
+  f3f45ca11317  skills/tem_autofocus.py
+
+tem_autofocus and find_particles differ from the scored candidate by the hand edits documented in
+results/tem_autofocus/README.md and results/find_particles/README.md. The other three are byte-identical.
