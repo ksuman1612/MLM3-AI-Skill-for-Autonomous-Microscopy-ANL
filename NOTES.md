@@ -32,7 +32,7 @@ task from scratch and the products were scored with the organizers' own scorer o
 |---|---|---|---|
 | `center_c2_aperture` | 0.995, 2 LLM calls, 32 s twin | 0.993, 1 call, 201 s twin | 0.963, 3 sessions, 562 s twin |
 | `eucentric_height` | 0.993, 2 calls, 55 s twin | **0.750 (8/10)**, 5 calls (budget used up), 1353 s twin | 0.980, 3 sessions, 288 s twin |
-| `find_particles` | no working skill (8 versions, best F1 0.45, limit 0.60) | 12/15 validation, 34/40 own exam, not reliable | not accepted: 3/5 held out, stopped at a 60 min time box |
+| `find_particles` | no working skill (8 versions, best F1 0.45, limit 0.60) | 12/15 validation, 17/20 own exam, not reliable | not accepted: 3/5 held out, stopped at a 60 min time box |
 
 Reading: no loop wins everywhere. The stateless loop with its speed phase is the best and cheapest where a task yields in a couple of
 calls and it stalls completely where it does not; the agentic loop never collapsed and costs 3 to 20 times more; our single-reply loop
