@@ -74,7 +74,7 @@ def write_run_summary(run_dir: Path):
              f"wall time {s.get('wall_seconds', 0) / 60:.1f} min, best version v{(s.get('best_version') or 0):03d}",
              f"- score of the best version (success rate / (1 + mean s / 300)): train {_fmt(best['train']) if best else '-'}, "
              f"holdout {_fmt(best.get('val')) if best else '-'} (holdout = development estimate of the unseen-seed "
-             "score; the real check is `python -m factory eval`)"]
+             "score; the real check is the organisers' bench on fresh seeds, `pixi run bench`)"]
     if s.get("operator_note"):
         lines.append(f"- operator note: {s['operator_note']}")
     lines += ["", "| version | train | holdout | train score | holdout score | mean final error | mean s | twin calls "
