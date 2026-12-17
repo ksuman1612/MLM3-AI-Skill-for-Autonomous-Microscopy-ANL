@@ -1,0 +1,43 @@
+{
+  "factory": "joseph factory/ (tag handin-fallback)",
+  "commit": "9e3cd1c5c8a1e7d246b3e57e5ebfd48f464b8b70",
+  "model": "claude-opus-5-5",
+  "llm_calls": 5,
+  "tokens_in": 85791,
+  "tokens_out": 35746,
+  "tokens_cached": null,
+  "cost_usd": 1.381271,
+  "twin_seconds": 1352.59,
+  "wall_seconds": 1690,
+  "versions_written": 3,
+  "experiments_written": 2,
+  "train_pass": 1.0,
+  "validation_pass": 0.8,
+  "exam_pass": 0.975,
+  "stop_reason": "LLM call budget used up (5/5); last version v05 failed 3/15 validation, so not everything passed; v05 chosen as best rank",
+  "setup_fixes": [],
+  "checker": "eucentric_height.py ok",
+  "notes": {
+    "per_version": "e01 experiment; v02 train 0/5; e03 experiment; v04 train 0/5; v05 train 5/5, validation 12/15, exam 39/40",
+    "failures": "validation seeds 26 (end 2.15 um), 28 (-0.58), 29 (0.51); exam seed 506 (0.52); all genuine height misses, no errors, no time-outs (19.9-22.1 s vs limit 180 s)",
+    "exam_seeds": "factory ran exam 501-540 from this tag's tasks/eucentric_height.yaml (later main says eucentric exam 601-640)",
+    "tokens_in": "sum of ledger input_tokens, which already includes cache creation + cache read; cached not separable",
+    "cost_usd": "sum of ledger list_price_usd; list-price estimate, subscription login used",
+    "scores": "train 0.9458, validation 0.7530, exam 0.9203"
+  },
+  "sources": {
+    "model": "run/ledger.json llm_calls[*].models",
+    "llm_calls": "run/ledger.json llm_calls (length 5)",
+    "tokens_in": "run/ledger.json llm_calls[*].input_tokens (sum)",
+    "tokens_out": "run/ledger.json llm_calls[*].output_tokens (sum)",
+    "cost_usd": "run/ledger.json llm_calls[*].list_price_usd (sum)",
+    "twin_seconds": "run/ledger.json twin_seconds",
+    "wall_seconds": "runs/compare/lane_a/eh_start_epoch (1797544370) and eh_end_epoch (1797546060)",
+    "versions_written": "run/ledger.json versions (v02, v04, v05); experiments (e01, e03)",
+    "train_pass": "run/v05/v05_train.json rate (5 runs)",
+    "validation_pass": "run/v05/v05_validation.json rate (15 runs)",
+    "exam_pass": "run/v05/v05_exam.json rate (40 runs); run/ledger.json exam",
+    "stop_reason": "run/loop_stdout.log (5 calls, no 'passes everything' line); factory/loop.py:153 loop condition",
+    "checker": "python3 factory/checker.py eucentric_height.py in this folder"
+  }
+}

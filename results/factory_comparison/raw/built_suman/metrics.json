@@ -1,0 +1,74 @@
+{
+ "factory": "Suman Kumari skill_factory (origin/skill-factory-c2-aperture)",
+ "commit": "6619bca",
+ "model": "claude-opus-5-5 (effort high, adaptive thinking, Anthropic API own key)",
+ "llm_calls": 2,
+ "extra_calls": {
+  "distill_lessons": 1
+ },
+ "tokens_in": 18038,
+ "tokens_out": 23586,
+ "tokens_cached": {
+  "cache_read": 11048,
+  "cache_write": 5524
+ },
+ "tokens_skill_calls_only": {
+  "input": 7952,
+  "output": 20436,
+  "cache_read": 5524,
+  "cache_write": 5524
+ },
+ "cost_usd": null,
+ "cost_usd_estimated": {
+  "note": "ESTIMATE, her logs record no cost",
+  "total": 0.5737,
+  "skill_calls": 0.4693,
+  "distill_call": 0.1044,
+  "price_per_token_usd": {
+   "input": 4e-06,
+   "output": 2e-05,
+   "cache_read": 2e-07,
+   "cache_write": 5e-06
+  },
+  "source": "claude-api skill model table (cached 2026-11-03): Opus 5.5 $4/$20 per MTok, cache read $0.20/MTok; prompt-caching.md: 5-min cache write = 1.25x input ($5/MTok); her llm.py:117 uses default ephemeral (5-min) cache_control"
+ },
+ "twin_seconds": 31.8,
+ "twin_calls": 156,
+ "wall_seconds": 218.1,
+ "wall_seconds_process": 219,
+ "versions_written": 2,
+ "train_pass": "3/3 (v002, delivered); v001 also 3/3",
+ "holdout_pass": "3/3 (v002); v001 also 3/3",
+ "stop_reason": "success (score stopped improving): v002 score 0.9960 vs v001 0.9954, gain < score_min_gain 0.005, score_patience 1",
+ "delivered_version": "v002 (best.py; deliver() prepends a one-line header comment)",
+ "seeds_used": {
+  "train": [
+   1,
+   2,
+   3
+  ],
+  "holdout_val": [
+   51,
+   52,
+   53
+  ],
+  "test": "none run"
+ },
+ "setup_fixes": [
+  "anthropic 2.22.0 (+deps) installed with uv --target into runs/compare/lane_b/_deps (pixi env lacks it); no change to her files",
+  "pixi.toml [activation.env] PYTHONPATH (pixi.toml:8) overrides an outer PYTHONPATH, so the factory was launched as `pixi run env PYTHONPATH=<_deps>:<external/MLM3_Challenges> python -m factory ...`",
+  "her factory needs a running twin (factory/loop.py:255) and defaults to port 7524 (factory/config.py:25, taken by a GUI twin): own headless twin started on 7526/8526 and selected with her own CLI option --port 7526 (factory/__main__.py:34)",
+  "budget: her CLI --max-iterations 5 (factory/__main__.py:31); one iteration = one skill LLM call (factory/loop.py:284-305); max_llm_calls default 12 left unchanged",
+  "her config.REPO assumes skill_factory sits inside MLM3_Challenges (factory/config.py:11); resolved via PYTHONPATH, evaluator.py:27 appends the inherited PYTHONPATH"
+ ],
+ "checker": "center_c2_aperture.py ok (exit 0)",
+ "sources": {
+  "llm_calls,tokens": "run/llm_calls.jsonl",
+  "twin_seconds,wall_seconds,stop_reason,versions": "run/run.json",
+  "summary table": "run/summary.md",
+  "console log": "run/factory_stdout.log",
+  "per-seed results": "run/v00N/train/seedN.json, run/v00N/val/seedN.json",
+  "cost_estimate_prices": "claude-api skill (bundled 2.1.351) SKILL.md model table + shared/prompt-caching.md:144",
+  "wall_seconds_process": "date stamps around the factory command"
+ }
+}

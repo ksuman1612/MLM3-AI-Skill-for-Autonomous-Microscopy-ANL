@@ -1,0 +1,108 @@
+{
+ "score": 0.14999062558590087,
+ "tasks": {
+  "tem_autofocus": {
+   "score": 0.0,
+   "note": "no skill"
+  },
+  "eucentric_height": {
+   "score": 0.7499531279295044,
+   "success_rate": 0.8,
+   "mean_seconds": 20.020000000000003,
+   "runs": [
+    {
+     "seed": 900,
+     "ok": false,
+     "seconds": 22.5,
+     "error": null,
+     "start_um": -9.859861316462048,
+     "end_um": 0.8177862194571421
+    },
+    {
+     "seed": 901,
+     "ok": false,
+     "seconds": 27.2,
+     "error": null,
+     "start_um": -5.417529082274996,
+     "end_um": 0.5673910626975909
+    },
+    {
+     "seed": 902,
+     "ok": true,
+     "seconds": 16.8,
+     "error": null,
+     "start_um": -12.727780618518592,
+     "end_um": -0.1433592888242714
+    },
+    {
+     "seed": 903,
+     "ok": true,
+     "seconds": 15.2,
+     "error": null,
+     "start_um": 9.910883315373212,
+     "end_um": -0.01605870416664068
+    },
+    {
+     "seed": 904,
+     "ok": true,
+     "seconds": 18.8,
+     "error": null,
+     "start_um": -9.355342009733432,
+     "end_um": 0.43526147821896544
+    },
+    {
+     "seed": 905,
+     "ok": true,
+     "seconds": 18.2,
+     "error": null,
+     "start_um": -7.672948222397827,
+     "end_um": 0.2927680013562215
+    },
+    {
+     "seed": 906,
+     "ok": true,
+     "seconds": 18.7,
+     "error": null,
+     "start_um": 12.498972330568359,
+     "end_um": 0.104817654459195
+    },
+    {
+     "seed": 907,
+     "ok": true,
+     "seconds": 22.0,
+     "error": null,
+     "start_um": -11.496366809145549,
+     "end_um": -0.05480609190269092
+    },
+    {
+     "seed": 908,
+     "ok": true,
+     "seconds": 22.9,
+     "error": null,
+     "start_um": -5.459449025639333,
+     "end_um": 0.09399551240896642
+    },
+    {
+     "seed": 909,
+     "ok": true,
+     "seconds": 17.9,
+     "error": null,
+     "start_um": -6.24705198223237,
+     "end_um": -0.06777296918350117
+    }
+   ]
+  },
+  "center_c2_aperture": {
+   "score": 0.0,
+   "note": "no skill"
+  },
+  "find_particles": {
+   "score": 0.0,
+   "note": "no skill"
+  },
+  "raster_count": {
+   "score": 0.0,
+   "note": "no skill"
+  }
+ }
+}

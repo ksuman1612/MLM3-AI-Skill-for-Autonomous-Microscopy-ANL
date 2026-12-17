@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Three skill factories</title>
+<meta name="claude:search" content="Side-by-side comparison of the three skill factories of Team ANL for the microscopy hackathon challenge 3.13: how each loop works, what each keeps as knowledge, and what each scored on the same unseen seeds. Flow diagrams, a stage-by-stage table and run-time bars.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: one reading column; three equal lanes (one per factory) wherever the factories are compared, stacking on phones. */
+:root{
+  --bg:#f7f8f8; --panel:#ffffff; --fg:#15201f; --muted:#5a6a68; --line:#d5dcdb;
+  --a:#0b6e6e; --a-soft:#e1f0ef;      /* Joseph */
+  --b:#9a4a12; --b-soft:#f6e9dc;      /* Suman */
+  --c:#4a4aa3; --c-soft:#e8e8f6;      /* Yuqing */
+  --good:#1e7a45; --warn:#9a6a00; --bad:#a8322a;
+  --display:"Space Grotesk","IBM Plex Sans",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#101615; --panel:#18201f; --fg:#e6eceb; --muted:#9aaaa8; --line:#2c3836;
+  --a:#5cc4c0; --a-soft:#14302f; --b:#e39a5c; --b-soft:#33241a; --c:#a3a3ee; --c-soft:#232340;
+  --good:#5fc98a; --warn:#e0b44a; --bad:#ef8279; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#101615; --panel:#18201f; --fg:#e6eceb; --muted:#9aaaa8; --line:#2c3836;
+  --a:#5cc4c0; --a-soft:#14302f; --b:#e39a5c; --b-soft:#33241a; --c:#a3a3ee; --c-soft:#232340;
+  --good:#5fc98a; --warn:#e0b44a; --bad:#ef8279; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--body);
+  padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:44px}
+h1,h2,h3{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:30px} h2{font-size:21px} h3{font-size:16px}
+p{margin:0;max-width:68ch} .muted{color:var(--muted)} code{font-family:var(--mono);font-size:.9em}
+section{display:flex;flex-direction:column;gap:16px}
+.lede{font-size:16px}
+.lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:820px){.lanes{grid-template-columns:1fr}}
+.lane{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.who{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.tag{font:500 12px/1 var(--mono);padding:5px 8px;border-radius:999px}
+.ta{background:var(--a-soft);color:var(--a)} .tb{background:var(--b-soft);color:var(--b)} .tc{background:var(--c-soft);color:var(--c)}
+.sub{font-size:13px;color:var(--muted)}
+/* flow */
+.flow{display:flex;flex-direction:column;align-items:stretch;gap:0}
+.step{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg);font-size:13.5px}
+.step b{font-weight:600} .step small{display:block;color:var(--muted);font-size:12.5px}
+.arrow{align-self:center;color:var(--muted);font:14px/1 var(--mono);padding:3px 0}
+.loop{border:1.5px dashed var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column}
+.loop>.cap{font:500 11.5px/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding-bottom:8px}
+.la .step.key{background:var(--a-soft)} .lb .step.key{background:var(--b-soft)} .lc .step.key{background:var(--c-soft)}
+/* tables */
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:720px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+thead th{font:500 12px/1.3 var(--mono);letter-spacing:.03em;text-transform:uppercase;color:var(--muted);background:var(--bg)}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td:first-child{font-weight:500;width:17%}
+.ok{color:var(--good)} .no{color:var(--bad)} .mid{color:var(--warn)}
+/* bars */
+.bars{display:grid;grid-template-columns:150px minmax(0,1fr) 110px;gap:6px 10px;align-items:center;font-size:13.5px}
+.bars .t{grid-column:1/-1;font:500 12px/1.3 var(--mono);letter-spacing:.03em;text-transform:uppercase;color:var(--muted);padding-top:10px}
+.track{height:14px;background:var(--line);border-radius:3px;overflow:hidden}
+.fill{height:100%;border-radius:3px}
+.fa{background:var(--a)} .fb{background:var(--b)} .fc{background:var(--c)} .fh{background:var(--muted)}
+.val{font-variant-numeric:tabular-nums;white-space:nowrap}
+.axis{grid-column:2;display:flex;justify-content:space-between;font:11.5px/1 var(--mono);color:var(--muted)}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:5px;max-width:72ch}
+footer{color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<main>
+
+<header style="display:flex;flex-direction:column;gap:10px">
+  <p class="sub" style="font-family:var(--mono)">Microscopy Hackathon 3 · challenge 3.13 · Team ANL · 17 December 2026</p>
+  <h1>Three skill factories, side by side</h1>
+  <p class="lede">A factory lets an LLM write a microscope skill, tests it on the digital twin of a TEM, and feeds the evidence back until the skill works. The team built three. This page shows how each one works, what each remembers between runs, and what each scored on the same ten starts that none of them had seen.</p>
+</header>
+
+<section>
+  <h2>How each loop works</h2>
+  <div class="lanes">
+
+    <div class="lane la">
+      <div class="who"><h3>Joseph</h3><span class="tag ta">factory/</span></div>
+      <p class="sub">One text reply per call. The factory does all the testing; the LLM never touches the twin.</p>
+      <div class="flow">
+        <div class="step"><b>Task file</b> <code>tasks/&lt;task&gt;.yaml</code><small>seeds, pass rule, which true values to show</small></div>
+        <div class="arrow">↓</div>
+        <div class="loop"><div class="cap">Repeat, at most 10 calls, stop after 3 without a new best</div>
+          <div class="step key"><b>LLM reply</b><small>prompt = rules + API list + task + lessons + evidence. Up to 2 calls may be experiments: code that measures something on two train starts</small></div>
+          <div class="arrow">↓</div>
+          <div class="step"><b>Rule checker</b><small>strict: no file, network, <code>getattr</code>, <code>twin.*</code></small></div>
+          <div class="arrow">↓</div>
+          <div class="step"><b>Fresh twin: 5 train seeds</b><small>then 15 validation seeds</small></div>
+          <div class="arrow">↓</div>
+          <div class="step"><b>Evidence back</b><small>failures first, per-image trace, true values on train seeds</small></div>
+        </div>
+        <div class="arrow">↓ passes train and validation</div>
+        <div class="step key"><b>Exam</b><small>40 seeds the LLM never sees, plus other specimens</small></div>
+        <div class="arrow">↓</div>
+        <div class="step"><b>skills/&lt;task&gt;.py</b> and <code>ledger.json</code></div>
+      </div>
+    </div>
+
+    <div class="lane lb">
+      <div class="who"><h3>Suman</h3><span class="tag tb">skill_factory/ · C2 branch</span></div>
+      <p class="sub">Stateless calls through the Anthropic SDK. After the first pass it keeps going for a higher score.</p>
+      <div class="flow">
+        <div class="step"><b>Task file</b> <code>tasks/&lt;task&gt;.yaml</code><small>seeds, truth watch, progress keys, forbidden calls</small></div>
+        <div class="arrow">↓</div>
+        <div class="step"><b>Seed ledger</b><small>refuses a seed used before in another role</small></div>
+        <div class="arrow">↓</div>
+        <div class="loop"><div class="cap">Repeat until it passes</div>
+          <div class="step key"><b>LLM call</b><small>system prompt (cached) = contract + API + task + lessons; repair prompt = history, best code, per-seed values, log tail, one frame</small></div>
+          <div class="arrow">↓</div>
+          <div class="step"><b>Static gate</b><small>import allow-list; looser than Joseph's</small></div>
+          <div class="arrow">↓</div>
+          <div class="step"><b>Train seeds 1–3, stop at first failure</b><small>each seed in its own process with a hard timeout</small></div>
+          <div class="arrow">↓</div>
+          <div class="step"><b>Held-out seeds 51–53</b><small>only the pass count goes back to the LLM</small></div>
+        </div>
+        <div class="arrow">↓ first full pass</div>
+        <div class="step key"><b>Score phase</b><small>asks for a faster skill until the gain is below 0.005</small></div>
+        <div class="arrow">↓</div>
+        <div class="step"><b>Lessons call</b><small>distils what the run taught into <code>knowledge/</code></small></div>
+        <div class="arrow">↓</div>
+        <div class="step"><b>skills/&lt;task&gt;.py</b> and <code>summary.md</code></div>
+      </div>
+    </div>
+
+    <div class="lane lc">
+      <div class="who"><h3>Yuqing</h3><span class="tag tc">skill_factory/ · particles branch</span></div>
+      <p class="sub">One long agent session with a workbench. The LLM runs its own tests on the twin before it hands anything in.</p>
+      <div class="flow">
+        <div class="step"><b>Task list</b> <code>factory/tasks.py</code> + <code>configs/v5.json</code></div>
+        <div class="arrow">↓</div>
+        <div class="loop"><div class="cap">Repeat, at most 8 attempts; stop on 3 stalls or the same failure twice</div>
+          <div class="step key"><b>Agent session</b><small>given: system prompt, example skill, TEM primer, instrument notes, the other tasks' skills</small></div>
+          <div class="arrow">↓</div>
+          <div class="step key"><b>Workbench</b> <code>tool probe | test | offline | budget</code><small>dev seeds only, 3600 s of twin time, saved frames with truth</small></div>
+          <div class="arrow">↓</div>
+          <div class="step"><b>Static check + runtime guard</b><small>a proxy blocks forbidden microscope settings while the skill runs</small></div>
+          <div class="arrow">↓</div>
+          <div class="step"><b>Dev seed 1, then dev 1–5</b><small>needs 5 of 5</small></div>
+          <div class="arrow">↓</div>
+          <div class="step"><b>Held-out 60–64, in bench order</b><small>needs 4 of 5; only the count goes back</small></div>
+          <div class="arrow">↓</div>
+          <div class="step"><b>Reviewer model</b><small>reads the skill: clean, suspect or cheat</small></div>
+        </div>
+        <div class="arrow">↓ accepted</div>
+        <div class="step"><b>Final seeds 110–114</b><small>reported only</small></div>
+        <div class="arrow">↓</div>
+        <div class="step"><b>skills/&lt;task&gt;.py</b> and <code>summary.json</code></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Stage by stage</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Stage</th><th>Joseph</th><th>Suman</th><th>Yuqing</th></tr></thead>
+    <tbody>
+    <tr><td>How the LLM is called</td><td><code>claude -p</code> CLI, no tools, one reply</td><td>Anthropic SDK, streaming, cached system prompt, 3 retries</td><td><code>claude -p --bare</code>, agent session, only the workbench tool allowed</td></tr>
+    <tr><td>Who tests on the twin</td><td>The factory only</td><td>The factory only</td><td>The LLM itself in the workbench, then the factory</td></tr>
+    <tr><td>Seeds per skill</td><td>5 train, 15 validation, 40 exam, plus other specimens</td><td>3 train, 3 held-out</td><td>5 dev, 5 held-out, 5 final</td></tr>
+    <tr><td>Twin for each test</td><td>Fresh twin started by the factory</td><td>One twin that must already be running</td><td>One twin that must already be running</td></tr>
+    <tr><td>Rule check of a skill</td><td class="ok">Strictest: rejects <code>getattr</code>, <code>importlib</code>, <code>pathlib</code>, file and array I/O</td><td class="mid">Import allow-list; <code>getattr</code> and <code>np.save</code> pass</td><td class="mid">Import allow-list, which includes <code>importlib</code> and <code>pathlib</code>; adds a runtime proxy and a reviewer model</td></tr>
+    <tr><td>After the first pass</td><td>Stops, runs the exam</td><td class="ok">Keeps asking for a faster skill</td><td>Stops at accepted</td></tr>
+    <tr><td>Stop rules</td><td>Call budget, patience of 3, twin minutes</td><td>Iteration budget, gain below 0.005</td><td>3 stalls, 8 attempts, same failure twice, a <code>BLOCKED:</code> claim, cost</td></tr>
+    <tr><td>Seed hygiene</td><td>Exam seeds never shown; overlap guard added today</td><td class="ok">Ledger enforces disjoint roles across runs</td><td>Held-out and final never shown; two primer lines came from a study of bench seed 305</td></tr>
+    <tr><td>What it logs</td><td>Calls, tokens, list-price cost, twin time, prompt hash</td><td>Calls, tokens with cache split, twin seconds and calls, thumbnails; no cost</td><td>Turns, tokens with cache split, cost, twin seconds, frames, stage moves</td></tr>
+    <tr><td>Tasks it has built</td><td>5 (two skills carry hand edits)</td><td>3: C2 aperture, autofocus, eucentric height</td><td>5</td></tr>
+    <tr><td>Runs on Windows</td><td>Written for it; self-test run on macOS only by me</td><td class="ok">Developed on Windows</td><td class="no">No: <code>fcntl</code> lock, <code>/tmp</code>, <code>os.killpg</code>, shell wrapper, <code>sysctl</code></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>What each factory remembers</h2>
+  <div class="lanes">
+    <div class="lane la">
+      <div class="who"><h3>Joseph</h3><span class="tag ta">knowledge/</span></div>
+      <ul>
+        <li><code>general.md</code> and one file per task, given to the LLM with every task.</li>
+        <li>Written by people. An optional extra call proposes lessons; nothing is added by itself.</li>
+        <li>Switch: <code>--no-knowledge</code>.</li>
+        <li>The C2 file holds the method, the beam intensities and a calibration number, taken from Suman's lessons.</li>
+      </ul>
+    </div>
+    <div class="lane lb">
+      <div class="who"><h3>Suman</h3><span class="tag tb">knowledge/</span></div>
+      <ul>
+        <li><code>general.md</code> and one file per task, part of the cached system prompt.</li>
+        <li>Rewritten by the factory itself: a distil call at the end of every run.</li>
+        <li>Each version is hashed and the file before the rewrite is kept.</li>
+        <li>Switch: <code>--no-lessons</code>.</li>
+      </ul>
+    </div>
+    <div class="lane lc">
+      <div class="who"><h3>Yuqing</h3><span class="tag tc">prompts/ · knowledge/ · lessons/</span></div>
+      <ul>
+        <li>TEM primer and task primers, reviewed by an operator.</li>
+        <li>Instrument notes written by the agent, let in only after a second model checks them.</li>
+        <li>Lessons pipeline: collected from runs, proposed only above a support threshold.</li>
+        <li>The other tasks' accepted skills are given as worked examples.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">
+    <h3>Measured once: does the knowledge help?</h3>
+    <p>Joseph's factory built the C2 aperture skill twice. With its knowledge file it needed 1 call and $0.16 at list price. Without it, 3 calls and $0.62: one experiment, one failed version (0 of 5, cause found: C2 lens hysteresis), one repaired version that passed 60 of 60. One run each, so this is an indication.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Skills on the same ten unseen starts</h2>
+  <p class="muted">Organizers' scorer, seeds 900–909, one twin, one skill after another. Every skill below passed 10 of 10, so the score differs only through run time. Bars show mean run time on one scale, 0 to 18 s. Several twins shared the machine, so differences under a second mean little.</p>
+  <div class="note">
+  <div class="bars">
+    <div class="t">C2 aperture</div>
+    <div>Suman</div><div class="track"><div class="fill fb" style="width:8.9%"></div></div><div class="val">1.6 s · 0.995</div>
+    <div>Joseph</div><div class="track"><div class="fill fa" style="width:19.6%"></div></div><div class="val">3.5 s · 0.988</div>
+    <div>Yuqing</div><div class="track"><div class="fill fc" style="width:51.8%"></div></div><div class="val">9.3 s · 0.970</div>
+    <div class="t">Autofocus</div>
+    <div>Suman</div><div class="track"><div class="fill fb" style="width:3.9%"></div></div><div class="val">0.7 s · 0.998</div>
+    <div>Joseph</div><div class="track"><div class="fill fa" style="width:46.7%"></div></div><div class="val">8.4 s · 0.973</div>
+    <div>Yuqing</div><div class="track"><div class="fill fc" style="width:99.4%"></div></div><div class="val">17.9 s · 0.944</div>
+    <div class="t">Eucentric height</div>
+    <div>Suman</div><div class="track"><div class="fill fb" style="width:10%"></div></div><div class="val">1.8 s · 0.994</div>
+    <div>Justin v6, by hand</div><div class="track"><div class="fill fh" style="width:13.3%"></div></div><div class="val">2.4 s · 0.992</div>
+    <div>Justin v7, by hand</div><div class="track"><div class="fill fh" style="width:31.1%"></div></div><div class="val">5.6 s · 0.982</div>
+    <div>Yuqing</div><div class="track"><div class="fill fc" style="width:42.2%"></div></div><div class="val">7.6 s · 0.975</div>
+    <div>Joseph</div><div class="track"><div class="fill fa" style="width:47.2%"></div></div><div class="val">8.5 s · 0.972</div>
+    <div class="axis"><span>0 s</span><span>9 s</span><span>18 s</span></div>
+  </div>
+  </div>
+  <ul>
+    <li>Two skills fail Joseph's strict rule checker: Suman's autofocus (one <code>getattr</code>) and Yuqing's eucentric height (loads a sibling file). The organizers' scorer does not apply those rules.</li>
+    <li>Justin's two are hand-made references, not factory output.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Each factory builds the C2 aperture skill from scratch</h2>
+  <p class="muted">Same task, same organizer versions, each factory as delivered with its own lessons. The built skill was then scored on seeds 900–909.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Factory</th><th class="r">Passed</th><th class="r">Skill time</th><th class="r">Score</th><th class="r">LLM calls</th><th class="r">Twin time</th><th class="r">Cost</th><th>Own test seeds</th><th>Fixes to start it here</th></tr></thead>
+    <tbody>
+    <tr><td>Suman</td><td class="r">10/10</td><td class="r">1.5 s</td><td class="r">0.995</td><td class="r">2 + 1 lessons</td><td class="r">32 s</td><td class="r">$0.57 est.</td><td>6</td><td>3, none in her code</td></tr>
+    <tr><td>Joseph</td><td class="r">10/10</td><td class="r">2.1 s</td><td class="r">0.993</td><td class="r">1</td><td class="r">201 s</td><td class="r">$0.16 list</td><td>60</td><td>0</td></tr>
+    <tr><td>Joseph, knowledge off</td><td class="r">10/10</td><td class="r">2.0 s</td><td class="r">0.993</td><td class="r">3</td><td class="r">272 s</td><td class="r">$0.62 list</td><td>60</td><td>0</td></tr>
+    <tr><td>Yuqing</td><td class="r">10/10</td><td class="r">11.6 s</td><td class="r">0.963</td><td class="r">3 sessions, 49 turns</td><td class="r">562 s</td><td class="r">$1.04 logged</td><td>15</td><td>2, one edit of a fixed port</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note">
+    <h3>How to read it</h3>
+    <ul>
+      <li>All three delivered a passing skill and none had a failed version reach the factory, so this task did not test repair. Only the run without knowledge did.</li>
+      <li>Suman's lead comes from her score phase. Yuqing's skill is slower because her loop stops at accepted.</li>
+      <li>The three cost figures are different kinds of number: an estimate from tokens, a list price for a subscription call, and a logged cost. Only the order is safe.</li>
+      <li>One task, one run per factory.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Each factory builds the eucentric height skill from scratch</h2>
+  <p class="muted">A harder task. Built skills scored on seeds 900–909. Suman's factory ran twice, with and without its lessons file, because that file already held the whole method.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Factory</th><th class="r">Passed</th><th class="r">Skill time</th><th class="r">Score</th><th class="r">LLM use</th><th class="r">Twin time</th><th class="r">Cost</th><th>Its own tests said</th><th>Strict checker</th></tr></thead>
+    <tbody>
+    <tr><td>Suman, lessons on</td><td class="r">10/10</td><td class="r">2.0 s</td><td class="r">0.993</td><td class="r">2 calls + 1 lessons</td><td class="r">55 s</td><td class="r">$0.51 est.</td><td>3/3 train, 3/3 held-out</td><td class="ok">ok</td></tr>
+    <tr><td>Yuqing</td><td class="r">10/10</td><td class="r">6.2 s</td><td class="r">0.980</td><td class="r">3 sessions, 36 turns</td><td class="r">288 s</td><td class="r">$1.03 logged</td><td>5/5 dev, 5/5 held-out, 5/5 final</td><td class="ok">ok</td></tr>
+    <tr><td>Suman, lessons off</td><td class="r">10/10</td><td class="r">6.4 s</td><td class="r">0.979</td><td class="r">3 calls</td><td class="r">78 s</td><td class="r">$1.05 est.</td><td>3/3 train, 3/3 held-out</td><td class="no">fails: <code>getattr</code></td></tr>
+    <tr><td>Joseph</td><td class="r no">8/10</td><td class="r">20.0 s</td><td class="r">0.750</td><td class="r">5 calls, 2 of them experiments</td><td class="r">1353 s</td><td class="r">$1.38 list</td><td>5/5 train, 12/15 validation, 39/40 exam</td><td class="ok">ok</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note">
+    <h3>What happened inside each run</h3>
+    <ul>
+      <li><b>Joseph.</b> The tilt method from the knowledge file failed 0 of 5: at 20 kx the image shifts were noise. A second version asked for a 14 s exposure; the camera allows 10 s. The third switched to a focus search and mostly worked. Then the budget of 5 calls ended. Its own validation result, 12 of 15, matched what the fresh seeds showed.</li>
+      <li><b>Suman, lessons on.</b> The lessons file gave the tilt-pair procedure, the tilt-angle rule and a measured direction constant. First draft passed.</li>
+      <li><b>Suman, lessons off.</b> First version 0 of 3: the height estimate was right, a refinement step made it worse. Second version fixed it. A third, a speed try, broke the skill (1 of 3) and the factory kept the second.</li>
+      <li><b>Yuqing.</b> Given only the principle, no numbers. The agent's first own trial ended 47.8 µm off, with the correction in the wrong direction. It measured the z-step calibration in the workbench and passed before handing in.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Each factory builds the find particles skill from scratch</h2>
+  <p class="muted">The hardest task. No factory built a fully passing skill inside its budget. The three did not start equal, so the row "what it was handed" matters as much as the result.</p>
+  <div class="scroll"><table>
+    <thead><tr><th></th><th>Joseph</th><th>Yuqing</th><th>Suman</th></tr></thead>
+    <tbody>
+    <tr><td>Outcome</td><td class="mid">Skill delivered, not fully passing</td><td class="mid">Not accepted; stopped at 60 min during its first repair</td><td class="no">No passing version</td></tr>
+    <tr><td>Its own tests, best version</td><td>5/5 train, 12/15 validation, 17/20 exam</td><td>5/5 dev, 3/5 held-out (needs 4 of 5)</td><td>F1 0.45 on the one seed tested (limit 0.60)</td></tr>
+    <tr><td>Seeds behind that verdict</td><td>40</td><td>10</td><td>1: her loop stops at the first failing seed</td></tr>
+    <tr><td>LLM use</td><td>8 calls, 2 of them experiments</td><td>2 sessions, 84 turns in the draft</td><td>8 calls + 1 lessons</td></tr>
+    <tr><td>Twin time</td><td>939 s</td><td>1757 s</td><td>250 s</td></tr>
+    <tr><td>Cost</td><td>$2.45 list</td><td>about $4.09, part estimated</td><td>$6.96 est.</td></tr>
+    <tr><td>What it was handed</td><td>The full hand-found recipe in the task file: 8300x, defocus −16 µm, detection steps, size formulas, image-to-stage rotation</td><td>Size classes in the task row, a particle primer without settings, two lines from a study of bench seed 305, and a sibling skill with a ready defocus method</td><td>Neutral task wording only, written for this test because her branch has no task file for it</td></tr>
+    <tr><td>Where it stuck</td><td>Large needles, 40–120 nm: broken outlines, biased size. Three versions in a row at 12 of 15</td><td>Starts with few particles (36 and 43)</td><td>Needles show as bright-fringe outlines; matches stayed at 90–120 of 212</td></tr>
+    <tr><td>Strict checker, best version</td><td class="ok">ok</td><td class="no">fails: loads a sibling file</td><td class="no">fails: <code>getattr</code></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Across the three tasks</h2>
+  <div class="lanes">
+    <div class="lane la">
+      <div class="who"><h3>Joseph</h3><span class="tag ta">most careful judge</span></div>
+      <ul>
+        <li>C2 aperture: passes, 0.993.</li>
+        <li>Eucentric height: fell short, 8 of 10.</li>
+        <li>Find particles: furthest, with the recipe.</li>
+        <li>Its validation numbers matched the fresh seeds every time. Its checker rejected skills the other two accepted.</li>
+        <li>Slowest to converge: each version costs a full test run and the model cannot try things itself.</li>
+      </ul>
+    </div>
+    <div class="lane lb">
+      <div class="who"><h3>Suman</h3><span class="tag tb">best when the principle is known</span></div>
+      <ul>
+        <li>C2 aperture: best, 0.995.</li>
+        <li>Eucentric height: best, 0.993; repaired by itself with lessons off.</li>
+        <li>Find particles: failed from a cold start.</li>
+        <li>Fewest calls and fastest skills, thanks to the score phase.</li>
+        <li>Its own static check passed three skills that the strict checker rejects.</li>
+      </ul>
+    </div>
+    <div class="lane lc">
+      <div class="who"><h3>Yuqing</h3><span class="tag tc">most independent</span></div>
+      <ul>
+        <li>C2 aperture: passes, 0.963, slow skill.</li>
+        <li>Eucentric height: passes, 0.980, from the principle alone.</li>
+        <li>Find particles: closest from a cold start, unfinished.</li>
+        <li>Finds its own errors inside one session.</li>
+        <li>Most twin time, slow skills, Unix-only code.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">
+    <h3>Limits of this comparison</h3>
+    <ul>
+      <li>One run per factory per task. A second run could come out differently.</li>
+      <li>Each factory ran as delivered, so each brought different amounts of prior knowledge about each task.</li>
+      <li>Costs are three kinds of number and are not directly comparable.</li>
+      <li>All runs shared one Mac with other twins, so wall times are rough.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p>Sources: code of <code>skill-factory</code> at tag handin-fallback (9e3cd1c), <code>origin/skill-factory-c2-aperture</code> (6619bca, 7647f71), <code>origin/skill-factory-particles</code> (5d82dd6); run files under <code>runs/compare/</code>. Organizer versions MLM3_Challenges e87da64 and EDMORE 4d8f5d6.</p>
+</footer>
+</main>
+</body>
+</html>
