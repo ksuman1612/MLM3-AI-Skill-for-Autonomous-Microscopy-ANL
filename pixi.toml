@@ -5,12 +5,12 @@ platforms = ["osx-arm64", "osx-64", "linux-64", "win-64"]
 
 [activation.env]
 EDMORE = "$PIXI_PROJECT_ROOT/external/EDMORE"
-PYTHONPATH = "$PIXI_PROJECT_ROOT/external/MLM3_Challenges"
+PYTHONPATH = "$PIXI_PROJECT_ROOT:$PIXI_PROJECT_ROOT/external/MLM3_Challenges"
 TEM_TWIN_WAVE_CACHE = "1"
 
 [target.win-64.activation.env]
 EDMORE = "%PIXI_PROJECT_ROOT%\\external\\EDMORE"
-PYTHONPATH = "%PIXI_PROJECT_ROOT%\\external\\MLM3_Challenges"
+PYTHONPATH = "%PIXI_PROJECT_ROOT%;%PIXI_PROJECT_ROOT%\\external\\MLM3_Challenges"
 TEM_TWIN_WAVE_CACHE = "1"
 PYTHONUTF8 = "1"
 
