@@ -1,0 +1,105 @@
+# One-page write-up: AI skill factory for autonomous microscopy
+
+Team ANL, Microscopy Hackathon 3, challenge 3.13. 17 December 2026.
+
+## How the factory works
+
+A task file (`tasks/<task>.yaml`) holds the goal, the pass rule and which seeds play which role. The factory sends the LLM one
+prompt: the rules, the microscope commands, the task, the lessons in `knowledge/`, and the evidence from earlier versions. The LLM
+answers with a complete skill, or with an experiment, a short piece of code that measures something on two train seeds.
+
+A static rule checker (`factory/checker.py`) reads the code before anything runs. It allows numpy, scipy, skimage, math and time,
+and refuses `eval`, `open`, `getattr`, `setattr`, file and network access and anything starting with `twin.`. It stopped three
+drafts in our own runs (`results/SUMMARY.md`). A fresh twin then runs the skill on train seeds 1 to 5, then on validation seeds 21
+to 35. The failures, a per-image trace and the true values of the train seeds go back to the LLM, which repairs the skill. The loop
+stops when every stage passes, when the call budget ends, or after three versions without a new best. The best version takes the
+exam once, 40 unseen seeds. The delivered skill is plain Python with `SKILL = {...}` and `run(microscope, **params)`, and calls no
+LLM.
+
+The LLM never sees the exam seeds, the organizers' check seeds, the stress-exam specimens, or any true value outside the train
+seeds, and `factory/config.py` refuses to start a run whose seeds overlap any of those. It gets no tools and no access to our files.
+
+Three loop styles came out of three factories built on their own and merged today. Joseph's sends one reply per call through
+`claude -p` and does every twin test itself. Suman's calls the Anthropic SDK statelessly on 3 train and 3 held-out seeds, then
+keeps asking for a faster skill until the score gain falls below 0.005. Yuqing's runs one agent session with a workbench tool and a
+twin-time budget of 3600 s, so the LLM tests its own drafts, and a reviewer model calls the result clean, suspect or a cheat. Side
+by side: `docs/factory_comparison/index.html`.
+
+## What was hard
+
+The scoring rules changed during the challenge. Under the rules before 17 December our five skills scored 0.744, the mean of 0.760
+on starts 100 to 104 and 0.729 on starts 110 to 114 (`results/official_100-104.json`, `results/official_110-114.json`). Under the new
+rules the same work scores 0.974 (`results/official_17dec/README.md`). Most of that rise is the organizers' change, not ours.
+
+A skill must measure its own start state, and constants that fit only our seeds are not allowed. This bit twice. Our C2 aperture
+skill carried an offset of about (4.85, 3.26) um taken from the twin's true values, and when the rule change removed the lens-axis
+offset it corrected for, it went to 0 of 5 (`results/official_17dec/before_c2_fix_100-104.txt`). The eucentric height skill left the
+C2 lens at 0.320 instead of 0.457, so the next skill in the official order failed. Only the full in-order run showed it.
+
+`find_particles` passes with little room. Over the official run its F1 ranged from 0.61 to 0.91 against a limit of 0.60, and in the
+gallery run start 103 failed at 0.597 (`results/official_17dec/README.md`, `results/gallery/README.md`).
+
+Eucentric height is where one loop ran out. Joseph's factory spent all 5 calls on two experiments, two versions that failed 0 of 5
+on train, and a fifth that passed train 5/5, validation 12/15 and its own exam 39/40. On neutral seeds it reached 8 of 10
+(`results/factory_comparison/raw/built2_joseph/`). Its own validation rate matched those seeds exactly. Its own exam did not.
+
+## What the numbers show
+
+Each factory built three skills from scratch, and the organizers' own scorer graded the products on seeds 900 to 909, which no
+factory had seen. Evidence for every row: `results/factory_comparison/raw/`.
+
+| C2 aperture | Passed | Skill time | Score | LLM use | Twin time | Cost |
+|---|---|---|---|---|---|---|
+| Suman | 10/10 | 1.5 s | 0.995 | 2 calls + 1 lessons | 32 s | $0.57 estimated |
+| Joseph | 10/10 | 2.1 s | 0.993 | 1 call | 201 s | $0.16 list price |
+| Joseph, knowledge off | 10/10 | 2.0 s | 0.993 | 3 calls | 272 s | $0.62 list price |
+| Yuqing | 10/10 | 11.6 s | 0.963 | 3 sessions, 49 turns | 562 s | $1.04 logged |
+
+| Eucentric height | Passed | Skill time | Score | LLM use | Twin time | Cost |
+|---|---|---|---|---|---|---|
+| Suman, lessons on | 10/10 | 2.0 s | 0.993 | 2 calls + 1 lessons | 55 s | $0.51 estimated |
+| Yuqing | 10/10 | 6.2 s | 0.980 | 3 sessions, 36 turns | 288 s | $1.02 logged |
+| Suman, lessons off | 10/10 | 6.4 s | 0.979 | 3 calls | 78 s | $1.05 estimated |
+| Joseph | 8/10 | 20.0 s | 0.750 | 5 calls, 2 experiments | 1353 s | $1.38 list price |
+
+| Find particles | Joseph | Yuqing | Suman |
+|---|---|---|---|
+| Outcome | delivered, not fully passing | not accepted, stopped at the 60-minute time box | no passing version |
+| Its own best result | 12/15 validation, 17/20 exam | 5/5 dev, 3/5 held-out, needs 4 of 5 | best F1 0.45 on seed 1, limit 0.60 |
+| Seeds behind that verdict | 40 | 10 | 1, the loop stops at the first failure |
+| LLM use | 8 calls, 2 experiments | 2 sessions, 84 turns in the draft | 8 calls + 1 lessons, 8 versions |
+| Twin time | 939 s | 1757 s | 250 s |
+| Cost | $2.45 list price | about $4.09, part estimated | $6.96 estimated |
+
+No loop wins everywhere. The cheap stateless loop is the best of the three where a task yields in a couple of calls, and it stalls
+completely where it does not. It never got past one seed on find particles. The agentic loop never collapsed and solved both easier
+tasks from the principle alone, at 3 to 20 times the money and twin time. The single-reply loop sits between, and its larger seed
+counts made it the most honest judge of its own work. On whether lessons help there is one measurement, the two C2 rows above.
+
+This comparison does not establish a ranking. One run per factory per task, on one machine with several twins sharing the CPU, so
+differences under a second mean nothing. The cost figures are three kinds of number, an estimate from tokens, a list price for a
+subscription call, and a logged cost, so only their order is safe. Each factory ran as delivered, with its own prompts and lessons.
+Joseph's find particles run was handed a hand-found recipe in the task file, Suman's had neutral task wording only.
+
+## What the jury should know about the delivered skills
+
+The set as it stands (`results/official_17dec/README.md`) scores 50/50 on 10 starts, total 0.974.
+
+| Skill | Passed | Mean time | Score | Made by | Hand work |
+|---|---|---|---|---|---|
+| `tem_autofocus` | 10/10 | 8.0 s | 0.974 | Joseph's factory, run 1 then run 2 repair | none |
+| `eucentric_height` | 10/10 | 8.2 s | 0.973 | Joseph's factory | 2 lines edited by hand |
+| `center_c2_aperture` | 10/10 | 1.3 s | 0.996 | Suman's factory | none in this copy |
+| `find_particles` | 10/10 | 11.2 s | 0.964 | Joseph's factory, run 2 v03 | start settings found by hand with the true answers |
+| `raster_count` | 10/10 | 11.8 s | 0.962 | Joseph's factory | none |
+
+**This table is to be filled from `results/official_17dec/final/` once the last official run lands.** That folder does not exist
+yet. To slot in: the final choice of the C2 skill, ours at 3.2 s and 0.989 with two numbers changed by hand
+(`results/official_17dec/our_corrected_c2_100-104.txt`) or Suman's at 1.3 s and 0.996; the final choice for raster count and for
+eucentric height, where teammates have alternatives; and the passes, times and scores of one run over exactly the files handed in.
+
+Limits of this evidence. Every skill above was scored on 10 starts and the organizers grade on 3, and the `find_particles` margin is
+thin enough that one unlucky start would drop it. The set has been run on one Mac only. The C2 skill in `skills/` carries a
+calibration constant taken from the twin's true values, so a real microscope needs its own. `find_particles` was developed with the
+hidden stage error removed from the score, before exact stage moves became the official rule. We have not shown that our prompts or
+our experiments help, because we ran no comparison over them.
