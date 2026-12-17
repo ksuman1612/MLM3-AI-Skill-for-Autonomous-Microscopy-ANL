@@ -8,9 +8,14 @@
 - [x] Factory code, prompts, model name and version
 - [x] Logs of our own development runs in `results/`
 - [ ] **One-page write-up**: how the factory works, what it found hard, what the numbers show
-- [ ] **Video, about 2 minutes**
+- [ ] **Video, about 2 minutes** — note: challenge 3.13's own hand-in list
+      (`external/MLM3_Challenges/skill_factory/README.md`, "What to hand in") does **not** ask for a video, and the organizers'
+      top-level README does not mention one either. It asks for the skills, the factory code and prompts with the model name, the
+      development logs with a summary table per task, and the one-page write-up. If the video comes from the hackathon's general
+      rules, keep it; otherwise it is optional and the time is better spent on the write-up
 - [x] Summary table `results/SUMMARY.md`: calls, tokens, cost, twin time, success for all five
-- [ ] Find out where and how to hand in, and who presses the button (the organizers' README does not say)
+- [ ] Find out where and how to hand in, and who presses the button. Checked on 17 Dec: neither the challenge README nor the
+      top-level README names a place, a channel or a deadline for the submission itself, only what to hand in. Ask the organizers
 - [x] Commit and push to `skill-factory`
 - [x] Merge everyone's work into one branch: `main` now carries the merged factory (pushed 17 Dec, 18:35 EST, no history lost; the
       previous set is the tag `handin-fallback`)
