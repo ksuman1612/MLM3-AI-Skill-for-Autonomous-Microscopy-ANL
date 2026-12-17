@@ -51,6 +51,8 @@ the factory finds them by itself. Keep it that way: no `signal.alarm`, no fixed 
 
 ## Rules
 - Never show exam seeds (501-540), check seeds (100-104) or `stress_exam` specimens to the LLM, and do not tune on them.
+  `factory/config.py` stops a run whose train or validation seeds overlap the exam, a task's own `check`, 100-104, 110-114 or
+  900-909. `eucentric_height` uses its own exam (601-640) and check (700-704) seeds.
 - A skill uses only image data and normal microscope readings. No `twin.*` calls, files, network or LLM. `factory/checker.py`
   enforces this. Do not weaken the checker to make a skill pass.
 - Report failures too. Every number in `README.md` or the summary needs a file in `results/`.

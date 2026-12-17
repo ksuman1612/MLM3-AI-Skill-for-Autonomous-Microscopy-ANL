@@ -7,4 +7,6 @@ parameters: {}
 trace_metrics: [eucentricZ_um, defocus_nm, beamShift]   # ground truth shown to the factory after a run, never available to the skill
 error: end_um   # key of the official check that measures the remaining error; breaks ties between versions
 time_limit_s: 180
-seeds: {train: [1, 5], validation: [21, 35], exam: [501, 540]}   # inclusive; the exam is never fed back to the LLM
+# Own production seeds (Justin): a hand-made skill was tested with ground truth on seeds 31-40, 101-112 and 201-210, so this task
+# uses 601-640 as exam and 700-704 as its own check instead of 501-540 and the organizers' 100-104.
+seeds: {train: [1, 5], validation: [21, 35], exam: [601, 640], check: [700, 704]}   # inclusive; exam and check never reach the LLM
