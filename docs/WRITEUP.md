@@ -112,7 +112,9 @@ starts no factory ever saw are 900-909.
 The merged factory was then run live on all five tasks (`results/live_build_17dec/README.md`). Suman's loop delivered four skills in 70 minutes;
 autofocus reached 8 of 9 of our stress cases and delivered nothing. On seeds 900-909 the new C2 and eucentric skills equal the ones
 above, the new raster count is faster but less exact (largest error 5.5 % against 1.5 %), and the new find particles fails one start.
-That run also exposed three bugs in our harness, now fixed. The fallback to Yuqing's loop has not completed a build.
+That run also exposed three bugs in our harness, now fixed. The fallback to Yuqing's loop
+first failed on two start-up faults; with both fixed it built a C2 skill in one session (10/10, 0.975 on seeds 900-909). The chain is now
+Suman's loop, then Yuqing's.
 
 Limits of this evidence. Each skill was scored on 10 neutral starts and 10 check starts, and the organizers grade on 3 they keep
 hidden. The `find_particles` skill has the most margin of any we had (lowest F1 0.80 on the neutral starts, limit 0.60) but is also

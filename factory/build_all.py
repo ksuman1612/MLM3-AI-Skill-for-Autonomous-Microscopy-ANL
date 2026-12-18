@@ -1,10 +1,11 @@
-"""One command builds all five skills: Suman's loop first, the other loops on failure, then the best candidate per task.
+"""One command builds all five skills: Suman's loop first, Yuqing's on failure, then the best candidate per task.
 
     pixi run python -m factory.build_all [--tasks all] [--escalate failure|always] [--no-build] [--select-seeds 900-909]
                                          [--port 7601] [--jobs 1] [--install] [--dry-run] [--llm cli|api]
 
 Build: per task, Suman's stateless loop (python -m factory <task>). If it does not deliver a skill that
-passes its train and holdout seeds, Yuqing's agentic loop (factories/yuqing), then Joseph's single loop (factory/loop.py).
+passes its train and holdout seeds, Yuqing's agentic loop (factories/yuqing). Joseph's loop is not in the chain:
+`python -m factory <task> --mode single` runs it by itself.
 Each product is a candidate. --no-build takes the skills already in the repository instead.
 Gate: factory/checker.py on every candidate. Select: the organizers' scorer on the selection seeds, a fresh twin per
 candidate; rank by success rate, then score, then mean time; on a full tie the earlier candidate (the incumbent) wins.
@@ -24,8 +25,8 @@ from .config import ROOT, SELECTION, check_selection
 
 TASKS = ["tem_autofocus", "eucentric_height", "center_c2_aperture", "find_particles", "raster_count"]
 # Escalation order. Evidence that no single loop wins everywhere: results/factory_comparison/raw/ (seeds 900-909) and
-# docs/factory_comparison/index.html. Stateless was best on three tasks, agentic on two, single never best but robust.
-ESCALATION = ["stateless", "agentic", "single"]
+# docs/factory_comparison/index.html. Stateless was best on three tasks, agentic on two, single on none, so single is left out.
+ESCALATION = ["stateless", "agentic"]
 YUQING = ROOT / "factories" / "yuqing"
 EXISTING = {"handin": "skills/{t}.py", "previous_handin": "results/{t}/previous_handin/{t}.py",   # --no-build, in tie order
             "yuqing_original": "factories/yuqing/skills/{t}.py", "stateless_delivered": "runs/stateless/delivered/{t}.py"}

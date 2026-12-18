@@ -1,0 +1,456 @@
+{
+ "sha256": {
+  "center_c2_aperture": "f1096598624d",
+  "eucentric_height": "c00d2fc40a6d",
+  "find_particles": "0ea641077fcb",
+  "raster_count": "5afd81dc490f",
+  "tem_autofocus": "f3f45ca11317"
+ },
+ "tasks": {
+  "tem_autofocus": [
+   {
+    "list": "stress",
+    "case": {
+     "seed": 1,
+     "specimen": "hole"
+    },
+    "ok": true,
+    "seconds": 2.62,
+    "check": {
+     "defocus_nm": -2.840040975039598
+    },
+    "error": ""
+   },
+   {
+    "list": "stress",
+    "case": {
+     "seed": 2,
+     "specimen": "hole"
+    },
+    "ok": true,
+    "seconds": 3.91,
+    "check": {
+     "defocus_nm": -25.719763202339433
+    },
+    "error": ""
+   },
+   {
+    "list": "stress",
+    "case": {
+     "seed": 3,
+     "specimen": "hole"
+    },
+    "ok": true,
+    "seconds": 2.61,
+    "check": {
+     "defocus_nm": -3.669792237870475
+    },
+    "error": ""
+   },
+   {
+    "list": "stress",
+    "case": {
+     "seed": 1,
+     "specimen": "MgO_cubes_on_lacey"
+    },
+    "ok": true,
+    "seconds": 6.66,
+    "check": {
+     "defocus_nm": -2.754672516747157
+    },
+    "error": ""
+   },
+   {
+    "list": "stress",
+    "case": {
+     "seed": 2,
+     "specimen": "MgO_cubes_on_lacey"
+    },
+    "ok": false,
+    "seconds": 6.73,
+    "check": {
+     "defocus_nm": -54.699016428313556
+    },
+    "error": ""
+   },
+   {
+    "list": "stress",
+    "case": {
+     "seed": 3,
+     "specimen": "MgO_cubes_on_lacey"
+    },
+    "ok": true,
+    "seconds": 5.25,
+    "check": {
+     "defocus_nm": -21.83604842751111
+    },
+    "error": ""
+   },
+   {
+    "list": "stress",
+    "case": {
+     "seed": 1,
+     "specimen": "SrTiO3_ion_milled"
+    },
+    "ok": false,
+    "seconds": 5.69,
+    "check": {
+     "defocus_nm": -3162.571583427757
+    },
+    "error": ""
+   },
+   {
+    "list": "stress",
+    "case": {
+     "seed": 2,
+     "specimen": "SrTiO3_ion_milled"
+    },
+    "ok": false,
+    "seconds": 5.5,
+    "check": {
+     "defocus_nm": -4817.750357560677
+    },
+    "error": ""
+   },
+   {
+    "list": "stress",
+    "case": {
+     "seed": 3,
+     "specimen": "SrTiO3_ion_milled"
+    },
+    "ok": false,
+    "seconds": 5.48,
+    "check": {
+     "defocus_nm": -1304.7626041311821
+    },
+    "error": ""
+   },
+   {
+    "list": "stress_exam",
+    "case": {
+     "seed": 1,
+     "specimen": "nanotubes_on_lacey"
+    },
+    "ok": true,
+    "seconds": 6.57,
+    "check": {
+     "defocus_nm": 24.153828794824715
+    },
+    "error": ""
+   },
+   {
+    "list": "stress_exam",
+    "case": {
+     "seed": 2,
+     "specimen": "nanotubes_on_lacey"
+    },
+    "ok": true,
+    "seconds": 6.44,
+    "check": {
+     "defocus_nm": -9.56266215984765
+    },
+    "error": ""
+   },
+   {
+    "list": "stress_exam",
+    "case": {
+     "seed": 3,
+     "specimen": "nanotubes_on_lacey"
+    },
+    "ok": false,
+    "seconds": 6.24,
+    "check": {
+     "defocus_nm": 4381.014974026581
+    },
+    "error": ""
+   },
+   {
+    "list": "stress_exam",
+    "case": {
+     "seed": 1,
+     "specimen": "Ag_nanoprisms"
+    },
+    "ok": true,
+    "seconds": 2.97,
+    "check": {
+     "defocus_nm": -21.008278904157315
+    },
+    "error": ""
+   },
+   {
+    "list": "stress_exam",
+    "case": {
+     "seed": 2,
+     "specimen": "Ag_nanoprisms"
+    },
+    "ok": true,
+    "seconds": 0.72,
+    "check": {
+     "defocus_nm": -49.81716631649408
+    },
+    "error": ""
+   },
+   {
+    "list": "stress_exam",
+    "case": {
+     "seed": 3,
+     "specimen": "Ag_nanoprisms"
+    },
+    "ok": true,
+    "seconds": 0.78,
+    "check": {
+     "defocus_nm": 16.65557024506335
+    },
+    "error": ""
+   },
+   {
+    "list": "stress_exam",
+    "case": {
+     "seed": 1,
+     "specimen": "metallic_glass"
+    },
+    "ok": true,
+    "seconds": 0.87,
+    "check": {
+     "defocus_nm": -3.4603299331460815
+    },
+    "error": ""
+   },
+   {
+    "list": "stress_exam",
+    "case": {
+     "seed": 2,
+     "specimen": "metallic_glass"
+    },
+    "ok": true,
+    "seconds": 0.76,
+    "check": {
+     "defocus_nm": -6.516360619769328
+    },
+    "error": ""
+   },
+   {
+    "list": "stress_exam",
+    "case": {
+     "seed": 3,
+     "specimen": "metallic_glass"
+    },
+    "ok": true,
+    "seconds": 0.81,
+    "check": {
+     "defocus_nm": 7.850372402448963
+    },
+    "error": ""
+   },
+   {
+    "list": "stress_exam",
+    "case": {
+     "seed": 1,
+     "specimen": "MgO_small_cubes"
+    },
+    "ok": true,
+    "seconds": 4.19,
+    "check": {
+     "defocus_nm": 7.621699783593943
+    },
+    "error": ""
+   },
+   {
+    "list": "stress_exam",
+    "case": {
+     "seed": 2,
+     "specimen": "MgO_small_cubes"
+    },
+    "ok": true,
+    "seconds": 2.56,
+    "check": {
+     "defocus_nm": -11.807657586210466
+    },
+    "error": ""
+   },
+   {
+    "list": "stress_exam",
+    "case": {
+     "seed": 3,
+     "specimen": "MgO_small_cubes"
+    },
+    "ok": true,
+    "seconds": 0.76,
+    "check": {
+     "defocus_nm": 1.656716660312411
+    },
+    "error": ""
+   }
+  ],
+  "eucentric_height": [
+   {
+    "list": "stress",
+    "case": {
+     "seed": 6,
+     "backlash": "0.05,0.25"
+    },
+    "ok": true,
+    "seconds": 1.8,
+    "check": {
+     "start_um": -7.029523295257241,
+     "end_um": 0.04721901119065741
+    },
+    "error": ""
+   },
+   {
+    "list": "stress",
+    "case": {
+     "seed": 7,
+     "backlash": "0.05,0.25"
+    },
+    "ok": true,
+    "seconds": 1.6,
+    "check": {
+     "start_um": -12.1752386899665,
+     "end_um": 0.04038853859939984
+    },
+    "error": ""
+   },
+   {
+    "list": "stress",
+    "case": {
+     "seed": 8,
+     "backlash": "0.05,0.25"
+    },
+    "ok": true,
+    "seconds": 1.63,
+    "check": {
+     "start_um": -5.545366840227508,
+     "end_um": 0.05421977807578138
+    },
+    "error": ""
+   },
+   {
+    "list": "stress",
+    "case": {
+     "seed": 6,
+     "backlash": "0"
+    },
+    "ok": true,
+    "seconds": 1.55,
+    "check": {
+     "start_um": -7.029523295257241,
+     "end_um": 0.0478002265843962
+    },
+    "error": ""
+   },
+   {
+    "list": "stress",
+    "case": {
+     "seed": 7,
+     "backlash": "0"
+    },
+    "ok": true,
+    "seconds": 1.35,
+    "check": {
+     "start_um": -12.1752386899665,
+     "end_um": 0.04153245969234476
+    },
+    "error": ""
+   },
+   {
+    "list": "stress",
+    "case": {
+     "seed": 8,
+     "backlash": "0"
+    },
+    "ok": true,
+    "seconds": 1.36,
+    "check": {
+     "start_um": -5.545366840227508,
+     "end_um": 0.05569759726323742
+    },
+    "error": ""
+   },
+   {
+    "list": "stress",
+    "case": {
+     "seed": 6,
+     "z_offset_um": -120
+    },
+    "ok": false,
+    "seconds": 8.32,
+    "check": {
+     "start_um": -127.02952329525722,
+     "end_um": -127.02952329525722
+    },
+    "error": "                 ^^^^^^^^^^^\n  File \"<repo>/skills/eucentric_height.py\", line 221, in good_pair\n    raise RuntimeError(\"no usable correlation after relocations\")\nRuntimeError: no usable correlation after relocations\n"
+   },
+   {
+    "list": "stress",
+    "case": {
+     "seed": 7,
+     "z_offset_um": -120
+    },
+    "ok": false,
+    "seconds": 8.49,
+    "check": {
+     "start_um": -132.17523868996648,
+     "end_um": -132.17523868996648
+    },
+    "error": "                 ^^^^^^^^^^^\n  File \"<repo>/skills/eucentric_height.py\", line 221, in good_pair\n    raise RuntimeError(\"no usable correlation after relocations\")\nRuntimeError: no usable correlation after relocations\n"
+   },
+   {
+    "list": "stress",
+    "case": {
+     "seed": 8,
+     "z_offset_um": -120
+    },
+    "ok": false,
+    "seconds": 8.55,
+    "check": {
+     "start_um": -125.54536684022749,
+     "end_um": -125.54536684022749
+    },
+    "error": "                 ^^^^^^^^^^^\n  File \"<repo>/skills/eucentric_height.py\", line 221, in good_pair\n    raise RuntimeError(\"no usable correlation after relocations\")\nRuntimeError: no usable correlation after relocations\n"
+   },
+   {
+    "list": "stress",
+    "case": {
+     "seed": 6,
+     "z_offset_um": 150
+    },
+    "ok": false,
+    "seconds": 8.2,
+    "check": {
+     "start_um": 142.97047670474277,
+     "end_um": 142.97047670474277
+    },
+    "error": "                 ^^^^^^^^^^^\n  File \"<repo>/skills/eucentric_height.py\", line 221, in good_pair\n    raise RuntimeError(\"no usable correlation after relocations\")\nRuntimeError: no usable correlation after relocations\n"
+   },
+   {
+    "list": "stress",
+    "case": {
+     "seed": 7,
+     "z_offset_um": 150
+    },
+    "ok": false,
+    "seconds": 8.25,
+    "check": {
+     "start_um": 137.8247613100335,
+     "end_um": 137.8247613100335
+    },
+    "error": "                 ^^^^^^^^^^^\n  File \"<repo>/skills/eucentric_height.py\", line 221, in good_pair\n    raise RuntimeError(\"no usable correlation after relocations\")\nRuntimeError: no usable correlation after relocations\n"
+   },
+   {
+    "list": "stress",
+    "case": {
+     "seed": 8,
+     "z_offset_um": 150
+    },
+    "ok": false,
+    "seconds": 8.57,
+    "check": {
+     "start_um": 144.4546331597725,
+     "end_um": 144.4546331597725
+    },
+    "error": "                 ^^^^^^^^^^^\n  File \"<repo>/skills/eucentric_height.py\", line 221, in good_pair\n    raise RuntimeError(\"no usable correlation after relocations\")\nRuntimeError: no usable correlation after relocations\n"
+   }
+  ]
+ }
+}

@@ -33,12 +33,13 @@ because a measured comparison showed that none of them wins every task.
 
 ```
 pixi run python -m factory all --llm cli          # Suman's loop on all five tasks, on the Claude Code subscription
-pixi run python -m factory.build_all --install    # same, plus fallback loops and automatic choice of the best skill
+pixi run python -m factory.build_all --install    # same, plus Yuqing's loop as fallback and automatic choice of the best skill
 ```
 
 1. **Build.** Suman's loop (`factory/modes/stateless/`) builds every task: write, strict rule check, train seeds, stress cases,
    held-out seeds, repair, then a speed phase once a version passes. If it delivers nothing that passes, the task goes to Yuqing's
-   agentic loop (`factories/yuqing/`), then to Joseph's single-reply loop (`factory/loop.py`). `--escalate always` runs all three.
+   agentic loop (`factories/yuqing/`). `--escalate always` runs both. Joseph's single-reply loop (`factory/loop.py`) is not in the chain;
+   `python -m factory <task> --mode single` runs it by itself.
 2. **Gate.** Every candidate goes through `factory/checker.py`; a file that breaks a rule is out.
 3. **Choose.** The organizers' scorer runs each candidate on a fresh twin on selection seeds 900-909, which no loop trains or
    validates on. Ranking: success rate, then score, then time; on a tie the current skill stays.
@@ -49,12 +50,15 @@ Details in [factory/BUILD_ALL.md](factory/BUILD_ALL.md). The choose step, run on
 (`--no-build`, [results/build_all/no_build_check](results/build_all/no_build_check)), picks the hand-in set below for all five tasks.
 **First live build, 17 December** ([results/live_build_17dec](results/live_build_17dec/README.md)): Suman's loop, on real Claude calls, delivered four of the five skills.
 Autofocus passed the ordinary starts but not all of our stress cases, so it delivered nothing. Three harness bugs turned up and were
-fixed on the way; eucentric height needed a second run because of one of them. Yuqing's loop has not yet completed a build from `build_all`.
+fixed on the way; eucentric height needed a second run because of one of them. Yuqing's loop, started from `build_all` on the aperture task, then
+delivered a skill in one session that passed the gate and scored 10/10 (0.975) on seeds 900-909.
+
+**Jury benchmark** ([results/jury_benchmark](results/jury_benchmark/README.md)): the hand-in set on ten seeds nothing had used before, and on harder starts.
 
 | Part | From |
 |---|---|
 | Loop, speed phase, lessons, run tracing | Suman |
-| Strict rule checker, fresh twin, task files, Windows support, single-reply fallback | Joseph |
+| Strict rule checker, fresh twin, task files, Windows support, single-reply loop | Joseph |
 | Seed guard, stress cases, eucentric reference | Justin |
 | Factory time kept out of the skill's time | Tugba |
 | Custom start/check registry, astigmatism task | Sukriti |

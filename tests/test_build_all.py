@@ -42,4 +42,4 @@ def test_escalation_commands():
     assert cwd == build_all.YUQING and argv[1:4] == ["-m", "factory", "run"] and "raster_count" in argv
     argv, _ = build_all.command("single", "raster_count", 7606)
     assert argv[1:] == ["-m", "factory", "raster_count", "--mode", "single", "--port", "7606"]
-    assert build_all.ESCALATION[0] == "stateless"
+    assert build_all.ESCALATION == ["stateless", "agentic"]

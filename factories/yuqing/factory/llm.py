@@ -71,7 +71,8 @@ def call(prompt: str, workdir, system_prompt_file, model: str, timeout_s: int = 
     banned = ([] if bash_allow else ["Bash"]) + ["WebFetch", "WebSearch", "Agent", "NotebookEdit"] + (["Write", "Edit"] if read_only else [])
     # FACTORY_CLAUDE_BARE=0: without --bare, for a Claude Code subscription login (bare mode accepts only an API key
     # or a cloud provider). The default is unchanged.
-    bare = [] if os.environ.get("FACTORY_CLAUDE_BARE") == "0" else ["--bare"]
+    bare = ([] if os.environ.get("FACTORY_CLAUDE_BARE", "1" if os.environ.get("ANTHROPIC_API_KEY") else "0") == "0"
+            else ["--bare"])                  # no key in the environment: use the subscription login
     cmd = [exe, "-p", *bare, "--output-format", "stream-json", "--verbose", "--model", model,
            "--system-prompt-file", str(system_prompt_file),
            "--allowedTools", *allowed, "--disallowedTools", *banned,

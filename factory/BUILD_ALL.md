@@ -4,7 +4,7 @@
 pixi run python -m factory.build_all                      # build all five, pick the best per task, report only
 pixi run python -m factory.build_all --install            # same, then copy the winners to skills/
 pixi run python -m factory.build_all --no-build           # no LLM: choose among the skills already in the repository
-pixi run python -m factory.build_all --escalate always    # run all three loops on every task, for comparison
+pixi run python -m factory.build_all --escalate always    # run both loops on every task, for comparison
 pixi run python -m factory.build_all --dry-run            # print the loop commands, run nothing
 ```
 
@@ -17,7 +17,7 @@ Options: `--tasks` (default all), `--select-seeds 900-909`, `--port 7601`, `--jo
    does not deliver a skill that passes its train and holdout seeds (exit code not 0, or no new
    `runs/stateless/delivered/<task>.py`), the task escalates to Yuqing Huang's agentic loop (`factories/yuqing`,
    `python -m factory run --task all --tasks <task> --config configs/v5.json`, on a fresh twin that build_all starts, since
-   her `run` starts none), then to Joseph Frimpong's single loop (`python -m factory <task> --mode single`). Each loop runs through its
+   her `run` starts none). Joseph Frimpong's single loop is not in the chain (`python -m factory <task> --mode single`). Each loop runs through its
    own command line and keeps its own logic. Each product is copied to
    `runs/build_all/<stamp>/<task>/candidates/<loop>.py`. A loop that fails or makes nothing is recorded, not fatal.
 2. **Gate.** `factory/checker.py` on every candidate. A rejected candidate is listed with the reason and never scored.
@@ -57,13 +57,15 @@ Proven:
   `results/build_all/stub_check/`. Suman's loop ran as a child process, delivered
   `runs/stateless/delivered/center_c2_aperture.py` with exit code 0, build_all collected it as a candidate, did not
   escalate, gated it and scored it (10/10 on 900-909).
-- **Escalation commands**: `--dry-run --escalate always` prints the three command lines
+- **Escalation commands**: `--dry-run --escalate always` printed the command lines of all three loops, when Joseph's was still in the chain
   (`results/build_all/dry_run_find_particles.txt`). Each was checked against its CLI's `--help`; the stateless one also
   with its own `--dry-run`.
 - `tests/test_build_all.py`: ranking, gate, seed roles and commands, offline.
 
 **Live build** with real LLM calls: `results/live_build_17dec/README.md`. Suman's loop delivered four of five tasks and Joseph's loop ran as the
-fallback. Not proven: a complete run of Yuqing's loop from build_all (it crashed at start; the cause is fixed, not re-run). The `--jobs 5` run scored five tasks
+fallback. Yuqing's loop then completed a build of
+`center_c2_aperture` from build_all (`results/live_build_17dec/agentic_center_c2_aperture/`); that run had Suman's loop switched off, so the handover itself
+ran live only in the first build, where her loop crashed at start. The `--jobs 5` run scored five tasks
 at the same time on one Mac, so its mean times are about twice those of a lone run (center_c2_aperture: 2.8 s there,
 1.4 s alone in the stub check); candidates of one task were scored one after another, so the ranking within a task is
 fair, but compare times across runs with care. The scorer runs 900-909 only; the stress cases of the task files (where

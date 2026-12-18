@@ -22,8 +22,11 @@ starts (train 3/3, held-out 3/3) and failed stress cases on other specimens.
 
 ## Fallback loops, started by build_all
 
-- **Yuqing's loop** crashed at start for `eucentric_height` and `tem_autofocus` (missing example file, fixed since). It has not
-  completed a build from `build_all`.
+- **Yuqing's loop** crashed at start for `eucentric_height` and `tem_autofocus` (missing example file, fixed since). A second try stopped
+  at once because her loop asked Claude for an API key; it now uses the Claude Code login when no key is set. The third try, on
+  `center_c2_aperture` alone with Suman's loop switched off, delivered a skill: 1 session of 39 turns, 13 workbench runs, 384 s twin time,
+  review "clean", $1.78 list price with the reviews, 10/10 and 0.975 on seeds 900-909. Files: `agentic_center_c2_aperture/`. With the
+  login instead of a key, the session also loads the Claude Code settings of the machine it runs on.
 - **Joseph's loop** ran for both: `eucentric_height` 3 calls, v03 chosen, exam 100 %, 0.987; `tem_autofocus` 9 calls, nothing
   chosen, 67 % of the stress cases.
 

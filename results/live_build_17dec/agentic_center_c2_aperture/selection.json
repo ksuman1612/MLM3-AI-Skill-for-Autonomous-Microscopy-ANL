@@ -1,0 +1,137 @@
+{
+ "seeds": [
+  900,
+  901,
+  902,
+  903,
+  904,
+  905,
+  906,
+  907,
+  908,
+  909
+ ],
+ "tasks": {
+  "center_c2_aperture": {
+   "build": [
+    {
+     "mode": "agentic",
+     "command": [
+      "python",
+      "-m",
+      "factory",
+      "run",
+      "--task",
+      "all",
+      "--tasks",
+      "center_c2_aperture",
+      "--config",
+      "configs/v5.json",
+      "--port",
+      "7740"
+     ],
+     "cwd": "factories/yuqing",
+     "exit_code": 0,
+     "product": "factories/yuqing/factory_runs/20261217-203838_v5_all/skills/center_c2_aperture.py"
+    }
+   ],
+   "candidates": [
+    {
+     "origin": "agentic",
+     "file": "runs/build_all/live_agentic_c2/center_c2_aperture/candidates/agentic.py",
+     "gate": [],
+     "result": {
+      "score": 0.9745322245322245,
+      "success_rate": 1.0,
+      "mean_seconds": 7.840000000000001,
+      "runs": [
+       {
+        "seed": 900,
+        "ok": true,
+        "seconds": 7.8,
+        "error": null,
+        "start": 0.34686358977807685,
+        "end": 0.0001174780378060163
+       },
+       {
+        "seed": 901,
+        "ok": true,
+        "seconds": 7.7,
+        "error": null,
+        "start": 0.3646278752363287,
+        "end": 2.8545039383393274e-05
+       },
+       {
+        "seed": 902,
+        "ok": true,
+        "seconds": 7.8,
+        "error": null,
+        "start": 0.3469219841971062,
+        "end": 6.521154994776404e-05
+       },
+       {
+        "seed": 903,
+        "ok": true,
+        "seconds": 7.8,
+        "error": null,
+        "start": 0.43966354827163745,
+        "end": 1.756385577541806e-05
+       },
+       {
+        "seed": 904,
+        "ok": true,
+        "seconds": 7.8,
+        "error": null,
+        "start": 0.3061365145654417,
+        "end": 2.6402922839279883e-05
+       },
+       {
+        "seed": 905,
+        "ok": true,
+        "seconds": 8.2,
+        "error": null,
+        "start": 0.34586336158914494,
+        "end": 3.3215429051223945e-05
+       },
+       {
+        "seed": 906,
+        "ok": true,
+        "seconds": 7.7,
+        "error": null,
+        "start": 0.3219797659548931,
+        "end": 2.648954097921888e-05
+       },
+       {
+        "seed": 907,
+        "ok": true,
+        "seconds": 7.8,
+        "error": null,
+        "start": 0.4303851553658026,
+        "end": 2.148632725718859e-05
+       },
+       {
+        "seed": 908,
+        "ok": true,
+        "seconds": 7.9,
+        "error": null,
+        "start": 0.2953442796925083,
+        "end": 1.527245829403555e-05
+       },
+       {
+        "seed": 909,
+        "ok": true,
+        "seconds": 7.9,
+        "error": null,
+        "start": 0.2333886637561954,
+        "end": 1.3751149755690526e-05
+       }
+      ]
+     }
+    }
+   ],
+   "winner": "agentic",
+   "winner_file": "runs/build_all/live_agentic_c2/center_c2_aperture/candidates/agentic.py",
+   "why": "the only candidate that passed the gate"
+  }
+ }
+}
