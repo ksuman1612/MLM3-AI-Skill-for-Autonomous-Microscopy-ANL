@@ -345,7 +345,11 @@ def develop(task, cfg, run_dir, log, skills_dir=None, resume=None):
         extra += WORKBENCH_NOTE
     if siblings:
         extra += "Accepted sibling skills in this folder you may call: %s." % ", ".join(siblings)
-    example = (SF / "example_skills" / "tem_autofocus.py").read_text(encoding="utf-8").strip()
+    ex = SF / "example_skills" / "tem_autofocus.py"            # her original layout; in this repo it is the organizers' copy
+    if not ex.exists():
+        import mlm3
+        ex = Path(mlm3.__file__).resolve().parents[1] / "skill_factory" / "example_skills" / "tem_autofocus.py"
+    example = ex.read_text(encoding="utf-8").strip()
     sysp = run_dir / "system_prompt.md"
     sysp.write_text((HERE / cfg["system_prompt"]).read_text(encoding="utf-8").replace("{EXAMPLE_SKILL}", example)
                     + (workbench_prompt(cfg) if cfg.get("workbench") else ""), encoding="utf-8")

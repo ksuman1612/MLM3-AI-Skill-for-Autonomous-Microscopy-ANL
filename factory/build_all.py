@@ -182,7 +182,7 @@ def main(argv=None):
                     help="failure: the next loop only when the previous one gave no passing skill; always: all three")
     ap.add_argument("--no-build", action="store_true", help="candidates are the skills already in the repository")
     ap.add_argument("--select-seeds", type=seed_span, default=seed_span("%d-%d" % tuple(SELECTION)), dest="seeds")
-    ap.add_argument("--port", type=int, default=7601, help="task i uses port + i when --jobs > 1")
+    ap.add_argument("--port", type=int, default=7601, help="task i uses port + 10*i when --jobs > 1 (each loop also uses port+1..+2 and +1000)")
     ap.add_argument("--jobs", type=int, default=1, help="tasks in parallel, each with its own twin port")
     ap.add_argument("--install", action="store_true", help="copy the winners to skills/ and the report to results/build_all/")
     ap.add_argument("--dry-run", action="store_true", help="print the loop commands, run nothing")
@@ -196,7 +196,7 @@ def main(argv=None):
     stamp_dir = Path(a.out).resolve() if a.out else ROOT / "runs" / "build_all" / time.strftime("%Y%m%d-%H%M%S")
     stamp_dir.mkdir(parents=True, exist_ok=True)
     with concurrent.futures.ThreadPoolExecutor(max(1, a.jobs)) as pool:
-        futs = {t: pool.submit(one_task, t, stamp_dir, a, a.port + (i % a.jobs if a.jobs > 1 else 0)) for i, t in enumerate(tasks)}
+        futs = {t: pool.submit(one_task, t, stamp_dir, a, a.port + 10 * (i % a.jobs if a.jobs > 1 else 0)) for i, t in enumerate(tasks)}
         sel = {t: f.result() for t, f in futs.items()}
     if a.dry_run:
         return 0

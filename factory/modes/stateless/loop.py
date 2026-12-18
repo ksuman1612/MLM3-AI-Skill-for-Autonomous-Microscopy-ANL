@@ -442,19 +442,25 @@ def stress_stage(skill: Path, cfg: dict, out: Path, log=print) -> dict:
     groups = {}
     for c in cases:
         groups.setdefault(c.get("backlash"), []).append(c)
-    runs = []
+    runs, skipped = [], []
     for i, (backlash, group) in enumerate(groups.items()):
         log(f"    stress: {len(group)} case(s)" + (f", tilt backlash {backlash} on a fresh twin" if backlash else ""))
+        def one_by_one(c):                       # one case at a time: a start the bench cannot set up skips only itself
+            for case in group:
+                for r in evaluator.evaluate(skill, c, [case], out, False, log, watch_truth=False)["runs"]:
+                    (skipped if r.get("bench_error") else runs).append(r)
         if backlash is None:
-            res = evaluator.evaluate(skill, cfg, group, out, False, log, watch_truth=False)
+            one_by_one(cfg)
         else:
             port = cfg["port"] + 2
             with twin.fresh(port, out.parent / f"twin_stress{i}.log", {"TEM_TWIN_TILT_BACKLASH": backlash}):
-                res = evaluator.evaluate(skill, {**cfg, "port": port}, group, out, False, log, watch_truth=False)
-        runs += res["runs"]
-        if res["bench_error"]:
-            break
-    agg = evaluator.aggregate(runs, cases)
+                one_by_one({**cfg, "port": port})
+    for r in skipped:                            # a bench error is not the skill's fault: record it, do not count it
+        log(f"    stress case {evaluator.label(r.get('case') or r['seed'])} skipped: the bench could not set it up")
+    kept = [r.get("case") or r["seed"] for r in runs]
+    agg = evaluator.aggregate(runs, kept)
+    agg["bench_error"] = bool(skipped) and not runs  # stop the run only if no stress case could be set up at all
+    agg["skipped"] = [evaluator.label(r.get("case") or r["seed"]) for r in skipped]
     agg["tested"] = [evaluator.label(r.get("case") or r["seed"]) for r in runs]
     return agg
 
