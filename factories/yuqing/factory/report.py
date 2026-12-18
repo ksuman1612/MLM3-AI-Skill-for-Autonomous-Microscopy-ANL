@@ -193,7 +193,7 @@ def main():
         check_plot(run, ev, s["task"])
         rows.append(dict({k: s.get(k) for k in COLS}, run=str(run.relative_to(SF / "factory_runs"))))
     out = SF / "factory_runs" / "summary.csv"
-    with out.open("w", newline="") as f:
+    with out.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=COLS)
         w.writeheader()
         w.writerows(rows)

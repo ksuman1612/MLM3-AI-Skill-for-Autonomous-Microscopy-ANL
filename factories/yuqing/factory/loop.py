@@ -25,7 +25,7 @@ class Log:
 
     def __call__(self, event, **kw):
         kw = dict(event=event, time=time.strftime("%Y-%m-%d %H:%M:%S"), **kw)
-        with self.path.open("a") as f:
+        with self.path.open("a", encoding="utf-8") as f:
             f.write(json.dumps(kw, default=float) + "\n")
         brief = {k: v for k, v in kw.items() if k not in ("reply", "trace", "result", "time")}
         print("[%s] %s" % (event, json.dumps(brief, default=float)[:300]), flush=True)

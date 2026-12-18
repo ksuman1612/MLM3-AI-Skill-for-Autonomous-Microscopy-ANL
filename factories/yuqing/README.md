@@ -43,7 +43,7 @@ pixi run python -m factory run --task all --config configs/v5.json [--deliver] [
 pixi run python -m factory run --task tem_autofocus --config configs/v5.json --port 7540
 pixi run python -m factory bench skills --first-seed 800 --seeds 10 --fresh-twin --port 7540
 pixi run python -m factory strict-check --skill skills/tem_autofocus.py
-pixi run python -m factory report
+pixi run python -m factory report                 # needs factory_runs/, which is only on her branch
 ```
 
 `run` needs a twin on the port and starts none itself; `bench --fresh-twin` starts and stops its own. The default
@@ -123,6 +123,10 @@ that date are superseded.
 from failure analysis, so every version comparison is one run per version, not a search result.
 
 **Cost accounting.** See above: lower bounds.
+
+**`factory report` cannot run on this branch.** It reads `factory_runs/`, which stays on her branch, and raises a
+bare `FileNotFoundError` for `factory_runs/summary.csv`. Fetch the runs first (`RUNS.md`) or read her
+`summary.csv` directly. Her code was left as it is.
 
 ## Not verified here
 
