@@ -43,7 +43,7 @@ def stop_tree(p):
         with contextlib.suppress(subprocess.TimeoutExpired):
             p.wait(timeout=15)
         return
-    for sig in (signal.SIGTERM, getattr(signal, "SIGKILL", signal.SIGTERM)):
+    for sig in (signal.SIGTERM, signal.SIGKILL):
         try:
             os.killpg(p.pid, sig)
         except (ProcessLookupError, PermissionError):

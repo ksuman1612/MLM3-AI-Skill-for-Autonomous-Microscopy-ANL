@@ -5,13 +5,13 @@ local branch `skill-factory`, organisers' main `e87da64`, EDMORE main `4d8f5d6`)
 `factory/`.
 
 ## Run it
-The code expects to sit inside `MLM3_Challenges/` (it imports `mlm3` from the parent folder and finds EDMORE at
-`MLM3_Challenges/EDMORE` or through the `EDMORE` environment variable). Copy `skill_factory/` there, then from
-`skill_factory/`:
+No longer as written below: see `README.md`, which this branch added. `mlm3` and EDMORE now come from the
+environment (pixi's activation sets `PYTHONPATH` and `EDMORE`), so the folder no longer has to sit inside
+`MLM3_Challenges/`, and `--port` chooses the twin port. From `factories/yuqing/`:
 
-    ../.venv/bin/python -m factory run --task all --config configs/v5.json     # twin on port 7524
-    ../.venv/bin/python -m factory bench skills --first-seed N --seeds K --fresh-twin
-    ../.venv/bin/python -m factory.lessons collect && ../.venv/bin/python -m factory.lessons propose
+    pixi run python -m factory run --task all --config configs/v5.json [--port 7540]
+    pixi run python -m factory bench skills --first-seed N --seeds K --fresh-twin [--port 7540]
+    pixi run python -m factory.lessons collect && pixi run python -m factory.lessons propose
 
 LLM calls are `claude -p --bare` (API key or cloud provider). With a Claude Code subscription login set
 `FACTORY_CLAUDE_BARE=0`. Developer model `claude-opus-5-5`, reviewer `claude-sonnet-5-5` (configs/*.json).
