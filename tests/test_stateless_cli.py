@@ -115,3 +115,42 @@ def test_entry_point_dry_run_plans_all_five(capsys):
 def test_entry_point_refuses_unknown_task():
     with pytest.raises(SystemExit):
         entry.main(["no_such_task", "--dry-run"])
+
+
+def _passed(v, stress_ok=None, n_stress=4):
+    run = {"seed": 1, "ok": True, "seconds": 10.0, "details": {}}
+    agg = lambda n_ok, n: {"runs": [run] * n, "n_ok": n_ok, "seeds": list(range(n)), "tested": list(range(n)),
+                           "complete": True, "mean_seconds": 10.0}
+    a = {"version": v, "status": "tested", "passed_train": True, "train": agg(3, 3), "val": agg(3, 3), "mean_seconds": 10.0}
+    if stress_ok is not None:
+        a["stress"] = agg(stress_ok, n_stress)
+        a["stress"]["runs"] = [{"seed": 6, "case": {"seed": 6, "backlash": "0.05,0.25"}, "ok": False, "seconds": 3.0,
+                                "details": {"end_um": 40.0}}]
+    return a
+
+
+def test_stress_cases_come_from_the_shared_task_files():
+    from factory.modes.stateless import config, seeds
+    assert config.load_task("eucentric_height")["stress"]["backlash"] == ["0.05,0.25", "0"]
+    assert config.load_task("tem_autofocus")["stress"]["specimens"][0] == "hole"
+    assert config.load_task("center_c2_aperture")["stress"] is None
+    assert "stress" not in config.task_brief(config.load_task("tem_autofocus"))        # the LLM never sees the list
+    assert "stress_exam" not in config.load_task("tem_autofocus")
+    cfg = config.load_task("eucentric_height")
+    seeds.check_held_out(cfg)
+    with pytest.raises(seeds.SeedLeak):
+        seeds.check_held_out({**cfg, "stress": {**cfg["stress"], "seeds": [600, 602]}})
+
+
+def test_a_failed_stress_case_blocks_the_score_and_is_shown():
+    from factory.modes.stateless import config, evaluator, loop
+    assert loop.version_score(_passed(1)) is not None                    # no stress stage: as before
+    assert loop.version_score(_passed(2, stress_ok=4)) is not None
+    assert loop.version_score(_passed(3, stress_ok=3)) is None
+    assert loop.rank(_passed(4, stress_ok=4)) > loop.rank(_passed(5, stress_ok=3))
+    failed = _passed(6, stress_ok=3)
+    text = loop._content_text(loop.repair_content(config.load_task("eucentric_height"), 7, [failed], failed, failed,
+                                                  "x = 1", "x = 1", Path(".")))
+    assert "stress cases (harder starts): 3/4" in text and '"backlash": "0.05,0.25"' in text
+    assert evaluator.label({"seed": 6, "backlash": "0.05,0.25"}) == "stress_6_backlash0.05-0.25"
+    assert evaluator.label(3) == "seed3"

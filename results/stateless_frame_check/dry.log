@@ -1,0 +1,10 @@
+tem_autofocus: train [1, 2, 3] holdout [51, 52, 53]  llm=cli claude-opus-5-5 effort high  fresh twin on port 7530  budget 8 versions, 12 LLM calls, 120 twin min  seed guard ok
+eucentric_height: train [1, 2, 3] holdout [51, 52, 53]  llm=cli claude-opus-5-5 effort high  fresh twin on port 7530  budget 8 versions, 12 LLM calls, 120 twin min  seed guard ok
+center_c2_aperture: train [1, 2, 3] holdout [51, 52, 53]  llm=cli claude-opus-5-5 effort high  fresh twin on port 7530  budget 8 versions, 12 LLM calls, 120 twin min  seed guard ok
+find_particles: train [1, 2, 3] holdout [21, 22, 23]  llm=cli claude-opus-5-5 effort high  fresh twin on port 7530  budget 8 versions, 12 LLM calls, 120 twin min  seed guard ok
+raster_count: train [1, 2, 3] holdout [51, 52, 53]  llm=cli claude-opus-5-5 effort high  fresh twin on port 7530  budget 8 versions, 12 LLM calls, 120 twin min  seed guard ok
+[all] tem_autofocus: exit 0
+[all] eucentric_height: exit 0
+[all] center_c2_aperture: exit 0
+[all] find_particles: exit 0
+[all] raster_count: exit 0

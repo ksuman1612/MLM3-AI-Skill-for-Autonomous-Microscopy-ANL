@@ -18,10 +18,23 @@ def worker_env() -> dict:
     return env
 
 
-def run_seed(skill: Path, cfg: dict, seed: int, out: Path, timeout_s: float, watch_truth: bool = True) -> dict:
+def label(seed) -> str:
+    """seed<N> for a seed, stress_<seed>_<change> for a stress case (a dict for factory.evaluate.prepare_stress)."""
+    if not isinstance(seed, dict):
+        return f"seed{seed}"
+    change = "_".join(f"{k}{v}" for k, v in seed.items() if k != "seed")
+    return f"stress_{seed['seed']}_" + "".join(c if c.isalnum() or c in "-._" else "-" for c in change)
+
+
+def run_seed(skill: Path, cfg: dict, seed, out: Path, timeout_s: float, watch_truth: bool = True) -> dict:
     env = worker_env()
+    case = seed if isinstance(seed, dict) else None
+    name = label(seed)
+    seed = case["seed"] if case else seed
     cmd = [config.PYTHON, "-m", "factory.modes.stateless.worker", "--skill", str(skill), "--task", cfg["task"], "--seed", str(seed),
-           "--out", str(out), "--port", str(cfg["port"])]
+           "--out", str(out), "--port", str(cfg["port"]), "--label", name]
+    if case:
+        cmd += ["--stress", json.dumps(case)]
     if watch_truth and cfg.get("truth_watch"):
         cmd += ["--watch", json.dumps(cfg["truth_watch"])]
     t0 = time.time()
@@ -31,9 +44,10 @@ def run_seed(skill: Path, cfg: dict, seed: int, out: Path, timeout_s: float, wat
                            timeout=timeout_s + PREPARE_ALLOWANCE_S)
         stderr = p.stderr[-2000:]
     except subprocess.TimeoutExpired:
-        return {"seed": seed, "ok": False, "seconds": timeout_s, "twin_seconds": round(time.time() - t0, 1),
+        return {"seed": seed, **({"case": case} if case else {}), "ok": False, "seconds": timeout_s,
+                "twin_seconds": round(time.time() - t0, 1),
                 "error": f"TIMEOUT: the skill ran longer than {timeout_s} s and was killed", "twin_calls": 0}
-    f = out / f"seed{seed}.json"
+    f = out / f"{name}.json"
     if not f.is_file():
         return {"seed": seed, "ok": False, "seconds": 0.0, "twin_seconds": round(time.time() - t0, 1),
                 "error": "worker crashed:\n" + stderr, "bench_error": True, "twin_calls": 0}
@@ -47,7 +61,7 @@ def evaluate(skill: Path, cfg: dict, seeds, out: Path, fail_fast: bool, log=prin
     for seed in seeds:
         r = run_seed(skill, cfg, seed, out, cfg["seed_timeout_s"], watch_truth)
         runs.append(r)
-        log(f"    seed {seed:4d}  {'ok  ' if r['ok'] else 'FAIL'}  {r.get('seconds', 0):6.1f} s  "
+        log(f"    {label(seed):>9}  {'ok  ' if r['ok'] else 'FAIL'}  {r.get('seconds', 0):6.1f} s  "
             f"{json.dumps(r.get('details', {}), default=str)[:120]}"
             + (f"  error: {r['error'].strip().splitlines()[-1][:100]}" if r.get("error") else ""))
         if r.get("bench_error"):

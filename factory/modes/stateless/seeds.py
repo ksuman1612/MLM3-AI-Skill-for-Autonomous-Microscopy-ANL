@@ -56,6 +56,9 @@ def check_held_out(cfg: dict):
         spans[role] = [got[0], got[-1]]
     try:
         config.shared_check_seeds(task, {**spans, "exam": exam})
+        if cfg.get("stress"):                             # stress cases are shown to the LLM when they fail
+            s = cfg["stress"]["seeds"]
+            config.shared_check_seeds(task, {"train": s, "validation": s, "check": spans["check"], "exam": exam})
     except ValueError as e:
         raise SeedLeak(str(e)) from e
 
