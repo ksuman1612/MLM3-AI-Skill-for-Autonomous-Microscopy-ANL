@@ -1,0 +1,249 @@
+=== first-seed 100 ===
+HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm
+pixel 0.6087 nm, frame (512, 512)
+frame 1 r=+5000 nm: |df|=3750 nm rho=0.91 rho2=0.45 low/high=5.29 t=0.7s
+single: E+=3750 nm -> r*=+1216 nm (bias -33.6 nm)
+done (single): final rel +1216 nm, readback 1.216e-06 m, frames 1, 0.9 s
+tem_autofocus        seed 100  ok    0.9 s  {"defocus_nm": -6.225977111946487}
+HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm
+pixel 0.6087 nm, frame (512, 512)
+frame 1 r=+5000 nm: |df|=2498 nm rho=0.91 rho2=0.65 low/high=1.31 t=0.5s
+single: E+=2498 nm -> r*=+2469 nm (bias -33.6 nm)
+done (single): final rel +2469 nm, readback 2.469e-06 m, frames 1, 0.7 s
+tem_autofocus        seed 101  ok    0.7 s  {"defocus_nm": 6.812626422182785}
+HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm
+pixel 0.6087 nm, frame (512, 512)
+frame 1 r=+5000 nm: |df|=2408 nm rho=0.92 rho2=0.67 low/high=1.12 t=0.5s
+single: E+=2408 nm -> r*=+2559 nm (bias -33.6 nm)
+done (single): final rel +2559 nm, readback 2.559e-06 m, frames 1, 0.7 s
+tem_autofocus        seed 102  ok    0.7 s  {"defocus_nm": -0.8336870938386312}
+HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm
+pixel 0.6087 nm, frame (512, 512)
+frame 1 r=+5000 nm: |df|=5939 nm rho=0.88 rho2=0.07 low/high=17.46 t=0.5s
+single: E+=5939 nm -> r*=-972 nm (bias -33.6 nm)
+done (single): final rel -972 nm, readback -9.724e-07 m, frames 1, 0.7 s
+tem_autofocus        seed 103  ok    0.7 s  {"defocus_nm": -17.32914520940965}
+HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm
+pixel 0.6087 nm, frame (512, 512)
+frame 1 r=+5000 nm: |df|=3947 nm rho=0.87 rho2=0.31 low/high=9.25 t=0.5s
+single: E+=3947 nm -> r*=+1019 nm (bias -33.6 nm)
+done (single): final rel +1019 nm, readback 1.019e-06 m, frames 1, 0.7 s
+tem_autofocus        seed 104  ok    0.7 s  {"defocus_nm": -14.727790134057123}
+start: z=0.000um a=0.000deg int=0.4571
+illum: dark_frac=0.015 intensity=0.4571
+pix=1.195nm field=0.612um tilt=0.467deg
+pair: a_lo=0.0000 a_hi=0.4675deg shift=(7.15,-67.29)px psr=192.3
+pair1: z=0.000um |dz|=9.912um cos(dir,ref)=1.000 signed h0=+9.912um psr=192.3
+moved z -> -9.912um a=0.0000deg (one_shot=True)
+done: z=-9.912um frames=2 time=1.8s
+eucentric_height     seed 100  ok    1.8 s  {"start_um": 9.924679435766302, "end_um": 0.01276112077085223}
+start: z=0.000um a=0.000deg int=0.4571
+illum: dark_frac=0.000 intensity=0.4571
+pix=1.195nm field=0.612um tilt=0.467deg
+pair: a_lo=0.0000 a_hi=0.4675deg shift=(4.01,-39.11)px psr=307.5
+pair1: z=0.000um |dz|=5.760um cos(dir,ref)=1.000 signed h0=+5.760um psr=307.5
+moved z -> -5.760um a=0.0000deg (one_shot=True)
+done: z=-5.760um frames=2 time=1.8s
+eucentric_height     seed 101  ok    1.8 s  {"start_um": 5.718892738432624, "end_um": -0.040693991905672355}
+start: z=0.000um a=0.000deg int=0.4571
+illum: dark_frac=0.000 intensity=0.4571
+pix=1.195nm field=0.612um tilt=0.467deg
+pair: a_lo=0.0000 a_hi=0.4675deg shift=(4.67,-44.39)px psr=202.6
+pair1: z=0.000um |dz|=6.539um cos(dir,ref)=1.000 signed h0=+6.539um psr=202.6
+moved z -> -6.539um a=0.0000deg (one_shot=True)
+done: z=-6.539um frames=2 time=1.6s
+eucentric_height     seed 102  ok    1.6 s  {"start_um": 6.52231060329359, "end_um": -0.016485921935108117}
+start: z=0.000um a=0.000deg int=0.4571
+illum: dark_frac=0.000 intensity=0.4571
+pix=1.195nm field=0.612um tilt=0.467deg
+pair: a_lo=0.0000 a_hi=0.4675deg shift=(-4.36,43.82)px psr=259.7
+pair1: z=0.000um |dz|=6.450um cos(dir,ref)=1.000 signed h0=-6.450um psr=259.7
+moved z -> 6.450um a=0.0000deg (one_shot=True)
+done: z=6.450um frames=2 time=1.7s
+eucentric_height     seed 103  ok    1.7 s  {"start_um": -6.417131621553563, "end_um": 0.03321116767281751}
+start: z=0.000um a=0.000deg int=0.4571
+illum: dark_frac=0.000 intensity=0.4571
+pix=1.195nm field=0.612um tilt=0.467deg
+pair: a_lo=0.0000 a_hi=0.4675deg shift=(3.87,-37.32)px psr=262.8
+pair1: z=0.000um |dz|=5.495um cos(dir,ref)=1.000 signed h0=+5.495um psr=262.8
+moved z -> -5.495um a=0.0000deg (one_shot=True)
+done: z=-5.495um frames=2 time=1.6s
+eucentric_height     seed 104  ok    1.6 s  {"start_um": 5.493814231851139, "end_um": -0.001615472510144933}
+start: I0=0.4571 C2=(12.326,-5.710)um mag=20000.0
+  [f0-s] I=0.4723 a=(12.326,-5.710)um -> ok c=(+0.0271,-0.0400) r=0.115 frac=0.010
+  [f0-l] I=0.4440 a=(12.326,-5.710)um -> ok c=(+0.0615,-0.0689) r=0.607 frac=0.289
+fast: D0=(+0.03441,-0.02893) |D0|=0.04495
+fast: step 6.821um < 8.0um -> one-shot step (+5.221,-4.389)um
+final C2=(17.547,-10.100)um moved (+5.221,-4.389)um mode=fast-oneshot
+frames=2 time=1.3s
+center_c2_aperture   seed 100  ok    1.3 s  {"start": 0.3423413100163454, "end": 0.0013779791941055635}
+start: I0=0.4571 C2=(17.547,-10.100)um mag=20000.0
+  [f0-s] I=0.4723 a=(17.547,-10.100)um -> ok c=(-0.0027,+0.0099) r=0.116 frac=0.011
+  [f0-l] I=0.4440 a=(17.547,-10.100)um -> ok c=(-0.0307,-0.0255) r=0.608 frac=0.290
+fast: D0=(-0.02801,-0.03542) |D0|=0.04516
+fast: step 6.852um < 8.0um -> one-shot step (-4.250,-5.376)um
+final C2=(13.298,-15.475)um moved (-4.250,-5.376)um mode=fast-oneshot
+frames=2 time=1.4s
+center_c2_aperture   seed 101  ok    1.4 s  {"start": 0.3443399111717009, "end": 0.0020483235461567608}
+start: I0=0.4571 C2=(13.298,-15.475)um mag=20000.0
+  [f0-s] I=0.4723 a=(13.298,-15.475)um -> ok c=(+0.0548,+0.0027) r=0.116 frac=0.010
+  [f0-l] I=0.4440 a=(13.298,-15.475)um -> ok c=(+0.1064,-0.0016) r=0.608 frac=0.290
+fast: D0=(+0.05166,-0.00431) |D0|=0.05184
+fast: step 7.866um < 8.0um -> one-shot step (+7.839,-0.654)um
+final C2=(21.137,-16.129)um moved (+7.839,-0.654)um mode=fast-oneshot
+frames=2 time=1.3s
+center_c2_aperture   seed 102  ok    1.3 s  {"start": 0.3938776316633447, "end": 0.0008389866110799709}
+start: I0=0.4571 C2=(21.137,-16.129)um mag=20000.0
+  [f0-s] I=0.4723 a=(21.137,-16.129)um -> ok c=(-0.0182,+0.0081) r=0.119 frac=0.011
+  [f0-l] I=0.4440 a=(21.137,-16.129)um -> ok c=(+0.0061,-0.0137) r=0.611 frac=0.294
+fast: D0=(+0.02431,-0.02183) |D0|=0.03268
+fast: step 4.958um < 8.0um -> one-shot step (+3.690,-3.313)um
+final C2=(24.826,-19.442)um moved (+3.690,-3.313)um mode=fast-oneshot
+frames=2 time=1.3s
+center_c2_aperture   seed 103  ok    1.3 s  {"start": 0.2506917457398958, "end": 0.0027691140270287976}
+start: I0=0.4571 C2=(24.826,-19.442)um mag=20000.0
+  [f0-s] I=0.4723 a=(24.826,-19.442)um -> ok c=(-0.0273,+0.0185) r=0.116 frac=0.011
+  [f0-l] I=0.4440 a=(24.826,-19.442)um -> ok c=(-0.0207,+0.0692) r=0.608 frac=0.290
+fast: D0=(+0.00659,+0.05073) |D0|=0.05116
+fast: step 7.763um < 8.0um -> one-shot step (+1.001,+7.699)um
+final C2=(25.827,-11.743)um moved (+1.001,+7.699)um mode=fast-oneshot
+frames=2 time=1.4s
+center_c2_aperture   seed 104  ok    1.4 s  {"start": 0.388291933047585, "end": 0.00031065880423757975}
+find_particles       seed 100  ok    23.3 s  {"true": 275, "found": 265, "matched": 238, "f1": 0.8814814814814814}
+find_particles       seed 101  ok    25.0 s  {"true": 194, "found": 183, "matched": 165, "f1": 0.8753315649867374}
+find_particles       seed 102  ok    28.7 s  {"true": 284, "found": 278, "matched": 238, "f1": 0.8469750889679715}
+find_particles       seed 103  ok    32.3 s  {"true": 39, "found": 31, "matched": 29, "f1": 0.8285714285714285}
+find_particles       seed 104  ok    25.9 s  {"true": 274, "found": 266, "matched": 240, "f1": 0.8888888888888888}
+raster_count         seed 100  ok    7.8 s  {"true": 233, "count": 232, "relative_error": 0.004291845493562232}
+raster_count         seed 101  ok    7.2 s  {"true": 242, "count": 242, "relative_error": 0.0}
+raster_count         seed 102  ok    6.8 s  {"true": 224, "count": 226, "relative_error": 0.008928571428571428}
+raster_count         seed 103  ok    6.7 s  {"true": 194, "count": 193, "relative_error": 0.005154639175257732}
+raster_count         seed 104  ok    7.4 s  {"true": 225, "count": 224, "relative_error": 0.0044444444444444444}
+{"score": 0.9762805853707363, "tasks": {"tem_autofocus": {"score": 0.997539402806411, "success_rate": 1.0, "mean_seconds": 0.74, "runs": [{"seed": 100, "ok": true, "seconds": 0.9, "error": null, "defocus_nm": -6.225977111946487}, {"seed": 101, "ok": true, "seconds": 0.7, "error": null, "defocus_nm": 6.812626422182785}, {"seed": 102, "ok": true, "seconds": 0.7, "error": null, "defocus_nm": -0.8336870938386312}, {"seed": 103, "ok": true, "seconds": 0.7, "error": null, "defocus_nm": -17.32914520940965}, {"seed": 104, "ok": true, "seconds": 0.7, "error": null, "defocus_nm": -14.727790134057123}]}, "eucentric_height": {"score": 0.9943652635067948, "success_rate": 1.0, "mean_seconds": 1.7, "runs": [{"seed": 100, "ok": true, "seconds": 1.8, "error": null, "start_um": 9.924679435766302, "end_um": 0.01276112077085223}, {"seed": 101, "ok": true, "seconds": 1.8, "error": null, "start_um": 5.718892738432624, "end_um": -0.040693991905672355}, {"seed": 102, "ok": true, "seconds": 1.6, "error": null, "start_um": 6.52231060329359, "end_um": -0.016485921935108117}, {"seed": 103, "ok": true, "seconds": 1.7, "error": null, "start_um": -6.417131621553563, "end_um": 0.03321116767281751}, {"seed": 104, "ok": true, "seconds": 1.6, "error": null, "start_um": 5.493814231851139, "end_um": -0.001615472510144933}]}, "center_c2_aperture": {"score": 0.9955531957257583, "success_rate": 1.0, "mean_seconds": 1.3399999999999999, "runs": [{"seed": 100, "ok": true, "seconds": 1.3, "error": null, "start": 0.3423
+=== first-seed 110 ===
+HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm
+pixel 0.6087 nm, frame (512, 512)
+frame 1 r=+5000 nm: |df|=7261 nm rho=0.90 rho2=0.05 low/high=8.89 t=0.6s
+single: E+=7261 nm -> r*=-2294 nm (bias -33.6 nm)
+done (single): final rel -2294 nm, readback -2.294e-06 m, frames 1, 0.8 s
+tem_autofocus        seed 110  ok    0.8 s  {"defocus_nm": -6.882864807161598}
+HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm
+pixel 0.6087 nm, frame (512, 512)
+frame 1 r=+5000 nm: |df|=3217 nm rho=0.94 rho2=0.56 low/high=2.06 t=0.5s
+single: E+=3217 nm -> r*=+1750 nm (bias -33.6 nm)
+done (single): final rel +1750 nm, readback 1.750e-06 m, frames 1, 0.7 s
+tem_autofocus        seed 111  ok    0.7 s  {"defocus_nm": -9.345732165392443}
+HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm
+pixel 0.6087 nm, frame (512, 512)
+frame 1 r=+5000 nm: |df|=7472 nm rho=0.92 rho2=0.12 low/high=18.38 t=0.5s
+single: E+=7472 nm -> r*=-2505 nm (bias -33.6 nm)
+done (single): final rel -2505 nm, readback -2.505e-06 m, frames 1, 0.7 s
+tem_autofocus        seed 112  ok    0.7 s  {"defocus_nm": -8.615401518730188}
+HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm
+pixel 0.6087 nm, frame (512, 512)
+frame 1 r=+5000 nm: |df|=4117 nm rho=0.92 rho2=0.36 low/high=4.42 t=0.5s
+single: E+=4117 nm -> r*=+849 nm (bias -33.6 nm)
+done (single): final rel +849 nm, readback 8.491e-07 m, frames 1, 0.7 s
+tem_autofocus        seed 113  ok    0.7 s  {"defocus_nm": -6.831681211086144}
+HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm
+pixel 0.6087 nm, frame (512, 512)
+frame 1 r=+5000 nm: |df|=3381 nm rho=0.91 rho2=0.49 low/high=1.86 t=0.5s
+single: E+=3381 nm -> r*=+1586 nm (bias -33.6 nm)
+done (single): final rel +1586 nm, readback 1.586e-06 m, frames 1, 0.7 s
+tem_autofocus        seed 114  ok    0.7 s  {"defocus_nm": 8.216619074217409}
+start: z=0.000um a=0.000deg int=0.4571
+illum: dark_frac=0.000 intensity=0.4571
+pix=1.195nm field=0.612um tilt=0.467deg
+pair: a_lo=0.0000 a_hi=0.4675deg shift=(-7.97,78.37)px psr=194.3
+pair1: z=0.000um |dz|=11.540um cos(dir,ref)=1.000 signed h0=-11.540um psr=194.3
+moved z -> 11.540um a=0.0000deg (one_shot=True)
+done: z=11.540um frames=2 time=1.8s
+eucentric_height     seed 110  ok    1.8 s  {"start_um": -11.555352467880585, "end_um": -0.015668504785738335}
+start: z=0.000um a=0.000deg int=0.4571
+illum: dark_frac=0.000 intensity=0.4571
+pix=1.195nm field=0.612um tilt=0.467deg
+pair: a_lo=0.0000 a_hi=0.4675deg shift=(6.75,-67.34)px psr=217.5
+pair1: z=0.000um |dz|=9.914um cos(dir,ref)=1.000 signed h0=+9.914um psr=217.5
+moved z -> -9.914um a=0.0000deg (one_shot=True)
+done: z=-9.914um frames=2 time=1.6s
+eucentric_height     seed 111  ok    1.6 s  {"start_um": 9.92498654325027, "end_um": 0.011372128799546743}
+start: z=0.000um a=0.000deg int=0.4571
+illum: dark_frac=0.000 intensity=0.4571
+pix=1.195nm field=0.612um tilt=0.467deg
+pair: a_lo=0.0000 a_hi=0.4675deg shift=(-9.80,98.38)px psr=249.9
+pair1: z=0.000um |dz|=14.482um cos(dir,ref)=1.000 signed h0=-14.482um psr=249.9
+moved z -> 14.482um a=0.0000deg (one_shot=True)
+done: z=14.482um frames=2 time=1.7s
+eucentric_height     seed 112  ok    1.7 s  {"start_um": -14.446021248819306, "end_um": 0.036132273510803614}
+start: z=0.000um a=0.000deg int=0.4571
+illum: dark_frac=0.001 intensity=0.4571
+pix=1.195nm field=0.612um tilt=0.467deg
+pair: a_lo=0.0000 a_hi=0.4675deg shift=(-8.75,84.78)px psr=136.9
+pair1: z=0.000um |dz|=12.485um cos(dir,ref)=1.000 signed h0=-12.485um psr=136.9
+moved z -> 12.485um a=0.0000deg (one_shot=True)
+done: z=12.485um frames=2 time=2.1s
+eucentric_height     seed 113  ok    2.1 s  {"start_um": -12.488111334736459, "end_um": -0.0031177199473582107}
+start: z=0.000um a=0.000deg int=0.4571
+illum: dark_frac=0.000 intensity=0.4571
+pix=1.195nm field=0.612um tilt=0.467deg
+pair: a_lo=0.0000 a_hi=0.4675deg shift=(-4.25,43.00)px psr=246.9
+pair1: z=0.000um |dz|=6.330um cos(dir,ref)=1.000 signed h0=-6.330um psr=246.9
+moved z -> 6.330um a=0.0000deg (one_shot=True)
+done: z=6.330um frames=2 time=1.8s
+eucentric_height     seed 114  ok    1.8 s  {"start_um": -6.290606784168631, "end_um": 0.039323258683664264}
+start: I0=0.4571 C2=(12.326,-5.710)um mag=20000.0
+  [f0-s] I=0.4723 a=(12.326,-5.710)um -> ok c=(-0.0063,+0.0189) r=0.121 frac=0.011
+  [f0-l] I=0.4440 a=(12.326,-5.710)um -> ok c=(-0.0040,-0.0350) r=0.613 frac=0.295
+fast: D0=(+0.00233,-0.05399) |D0|=0.05404
+fast: step 8.200um >= one-shot limit -> verified iterations
+fast it1: step (+0.354,-8.193)um
+  [f1-s] I=0.4723 a=(12.680,-13.903)um -> ok c=(-0.0069,+0.0309) r=0.121 frac=0.011
+  [f1-l] I=0.4440 a=(12.680,-13.903)um -> ok c=(-0.0068,+0.0308) r=0.613 frac=0.295
+  D=(+0.00005,-0.00011) |D|=0.00012
+fast: est residual 18.1nm -> final blind step (+7.1,-16.6)nm
+final C2=(12.687,-13.919)um moved (+0.361,-8.209)um mode=fast
+frames=4 time=2.5s
+center_c2_aperture   seed 110  ok    2.5 s  {"start": 0.4103079071245155, "end": 0.0008508133064210492}
+start: I0=0.4571 C2=(12.687,-13.919)um mag=20000.0
+  [f0-s] I=0.4723 a=(12.687,-13.919)um -> ok c=(-0.0129,+0.0368) r=0.115 frac=0.010
+  [f0-l] I=0.4440 a=(12.687,-13.919)um -> ok c=(-0.0445,+0.0408) r=0.607 frac=0.289
+fast: D0=(-0.03157,+0.00404) |D0|=0.03183
+fast: step 4.830um < 8.0um -> one-shot step (-4.791,+0.614)um
+final C2=(7.897,-13.306)um moved (-4.791,+0.614)um mode=fast-oneshot
+frames=2 time=1.3s
+center_c2_aperture   seed 111  ok    1.3 s  {"start": 0.24303572065895424, "end": 0.002042403373790025}
+start: I0=0.4571 C2=(7.897,-13.306)um mag=20000.0
+  [f0-s] I=0.4723 a=(7.897,-13.306)um -> ok c=(+0.0068,+0.0419) r=0.122 frac=0.012
+  [f0-l] I=0.4440 a=(7.897,-13.306)um -> ok c=(-0.0124,+0.0833) r=0.614 frac=0.296
+fast: D0=(-0.01925,+0.04143) |D0|=0.04568
+fast: step 6.932um < 8.0um -> one-shot step (-2.921,+6.286)um
+final C2=(4.976,-7.020)um moved (-2.921,+6.286)um mode=fast-oneshot
+frames=2 time=1.2s
+center_c2_aperture   seed 112  ok    1.2 s  {"start": 0.3467483162204735, "end": 0.000887024385080026}
+start: I0=0.4571 C2=(4.976,-7.020)um mag=20000.0
+  [f0-s] I=0.4723 a=(4.976,-7.020)um -> ok c=(-0.0010,+0.0437) r=0.121 frac=0.012
+  [f0-l] I=0.4440 a=(4.976,-7.020)um -> ok c=(-0.0246,+0.0799) r=0.613 frac=0.295
+fast: D0=(-0.02363,+0.03620) |D0|=0.04323
+fast: step 6.561um < 8.0um -> one-shot step (-3.586,+5.494)um
+final C2=(1.390,-1.526)um moved (-3.586,+5.494)um mode=fast-oneshot
+frames=2 time=1.2s
+center_c2_aperture   seed 113  ok    1.2 s  {"start": 0.32820217962376774, "end": 0.0006124404556655447}
+start: I0=0.4571 C2=(1.390,-1.526)um mag=20000.0
+  [f0-s] I=0.4723 a=(1.390,-1.526)um -> ok c=(+0.0308,-0.0113) r=0.119 frac=0.011
+  [f0-l] I=0.4440 a=(1.390,-1.526)um -> ok c=(+0.0540,-0.0585) r=0.611 frac=0.294
+fast: D0=(+0.02324,-0.04713) |D0|=0.05255
+fast: step 7.974um < 8.0um -> one-shot step (+3.527,-7.152)um
+final C2=(4.916,-8.678)um moved (+3.527,-7.152)um mode=fast-oneshot
+frames=2 time=1.3s
+center_c2_aperture   seed 114  ok    1.3 s  {"start": 0.4002108118729667, "end": 0.0015067660318071232}
+find_particles       seed 110  ok    20.7 s  {"true": 195, "found": 181, "matched": 171, "f1": 0.9095744680851064}
+find_particles       seed 111  ok    19.9 s  {"true": 34, "found": 26, "matched": 23, "f1": 0.7666666666666666}
+find_particles       seed 112  ok    19.8 s  {"true": 463, "found": 465, "matched": 445, "f1": 0.959051724137931}
+find_particles       seed 113  ok    19.5 s  {"true": 36, "found": 29, "matched": 25, "f1": 0.7692307692307692}
+find_particles       seed 114  ok    20.1 s  {"true": 222, "found": 203, "matched": 187, "f1": 0.88}
+raster_count         seed 110  ok    6.4 s  {"true": 241, "count": 241, "relative_error": 0.0}
+raster_count         seed 111  ok    6.6 s  {"true": 218, "count": 214, "relative_error": 0.01834862385321101}
+raster_count         seed 112  ok    7.2 s  {"true": 217, "count": 217, "relative_error": 0.0}
+raster_count         seed 113  ok    5.9 s  {"true": 240, "count": 238, "relative_error": 0.008333333333333333}
+raster_count         seed 114  ok    6.7 s  {"true": 211, "count": 213, "relative_error": 0.009478672985781991}
+{"score": 0.9805535319457725, "tasks": {"tem_autofocus": {"score": 0.9976057462090983, "success_rate": 1.0, "mean_seconds": 0.7200000000000001, "runs": [{"seed": 110, "ok": true, "seconds": 0.8, "error": null, "defocus_nm": -6.882864807161598}, {"seed": 111, "ok": true, "seconds": 0.7, "error": null, "defocus_nm": -9.345732165392443}, {"seed": 112, "ok": true, "seconds": 0.7, "error": null, "defocus_nm": -8.615401518730188}, {"seed": 113, "ok": true, "seconds": 0.7, "error": null, "defocus_nm": -6.831681211086144}, {"seed": 114, "ok": true, "seconds": 0.7, "error": null, "defocus_nm": 8.216619074217409}]}, "eucentric_height": {"score": 0.9940357852882704, "success_rate": 1.0, "mean_seconds": 1.8000000000000003, "runs": [{"seed": 110, "ok": true, "seconds": 1.8, "error": null, "start_um": -11.555352467880585, "end_um": -0.015668504785738335}, {"seed": 111, "ok": true, "seconds": 1.6, "error": null, "start_um": 9.92498654325027, "end_um": 0.011372128799546743}, {"seed": 112, "ok": true, "seconds": 1.7, "error": null, "start_um": -14.446021248819306, "end_um": 0.036132273510803614}, {"seed": 113, "ok": true, "seconds": 2.1, "error": null, "start_um": -12.488111334736459, "end_um": -0.0031177199473582107}, {"seed": 114, "ok": true, "seconds": 1.8, "error": null, "start_um": -6.290606784168631, "end_um": 0.039323258683664264}]}, "center_c2_aperture": {"score": 0.9950248756218907, "success_rate": 1.0, "mean_seconds": 1.5, "runs": [{"seed": 110, "ok": true, "seconds": 2.5, "error": 

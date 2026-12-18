@@ -1,0 +1,14 @@
+64,65c64,67
+<     for path in (("gun", "high_voltage"), ("optics", "high_tension"), ("gun", "high_tension"),
+<                  ("optics", "high_voltage")):
+---
+>     for path, read in ((("gun", "high_voltage"), lambda: m.gun.high_voltage),
+>                        (("optics", "high_tension"), lambda: m.optics.high_tension),
+>                        (("gun", "high_tension"), lambda: m.gun.high_tension),
+>                        (("optics", "high_voltage"), lambda: m.optics.high_voltage)):
+67,69c69
+<             o = m
+<             for p in path:
+<                 o = getattr(o, p)
+---
+>             o = read()

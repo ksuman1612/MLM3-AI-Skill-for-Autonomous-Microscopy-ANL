@@ -1,0 +1,223 @@
+{
+ "rate": 1.0,
+ "mean_seconds": 0.75,
+ "score": 0.9975062344139651,
+ "load_error": null,
+ "runs": [
+  {
+   "seed": 1,
+   "ok": true,
+   "seconds": 0.83,
+   "params": {},
+   "start": {
+    "defocus_nm": 854.3925331992818
+   },
+   "check": {
+    "defocus_nm": -4.393497338921091
+   },
+   "returned": {
+    "frames": 1,
+    "E_plus_nm": 5831.181879555344,
+    "rho_plus": 0.9292912000533968,
+    "rho2_plus": 0.07863516646190213,
+    "r_single_nm": -864.7818795553442,
+    "mode": "single",
+    "final_rel_readback_nm": -864.7818795553442,
+    "final_readback_m": -8.647818795553443e-07,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 0.9166810512542725
+   },
+   "error": null,
+   "images": [
+    {
+     "defocus_nm": 5860.385,
+     "size": 512,
+     "lens_nm": 5000,
+     "stage_xy_um": [
+      0.05,
+      1.8
+     ],
+     "mean": 12647.8,
+     "contrast": 0.1027
+    }
+   ],
+   "harness_seconds": 0.09,
+   "particles": null
+  },
+  {
+   "seed": 2,
+   "ok": true,
+   "seconds": 0.66,
+   "params": {},
+   "start": {
+    "defocus_nm": -2541.5663148850203
+   },
+   "check": {
+    "defocus_nm": -2.255369645083905
+   },
+   "returned": {
+    "frames": 1,
+    "E_plus_nm": 2433.0907603830187,
+    "rho_plus": 0.9310837857023059,
+    "rho2_plus": 0.6658879654527246,
+    "r_single_nm": 2533.309239616981,
+    "mode": "single",
+    "final_rel_readback_nm": 2533.309239616981,
+    "final_readback_m": 2.533309239616981e-06,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 0.7303378582000732
+   },
+   "error": null,
+   "images": [
+    {
+     "defocus_nm": 2464.429,
+     "size": 512,
+     "lens_nm": 5000,
+     "stage_xy_um": [
+      -0.95,
+      -0.81
+     ],
+     "mean": 11906.1,
+     "contrast": 0.0701
+    }
+   ],
+   "harness_seconds": 0.07,
+   "particles": null
+  },
+  {
+   "seed": 3,
+   "ok": true,
+   "seconds": 0.78,
+   "params": {},
+   "start": {
+    "defocus_nm": 2509.196145735321
+   },
+   "check": {
+    "defocus_nm": -2.6275364520830493
+   },
+   "returned": {
+    "frames": 1,
+    "E_plus_nm": 7478.228719410868,
+    "rho_plus": 0.8892689155308767,
+    "rho2_plus": 0.036839478849802106,
+    "r_single_nm": -2511.8287194108675,
+    "mode": "single",
+    "final_rel_readback_nm": -2511.8287194108675,
+    "final_readback_m": -2.5118287194108676e-06,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 0.8640639781951904
+   },
+   "error": null,
+   "images": [
+    {
+     "defocus_nm": 7509.196,
+     "size": 512,
+     "lens_nm": 5000,
+     "stage_xy_um": [
+      -1.66,
+      -1.05
+     ],
+     "mean": 13033.6,
+     "contrast": 0.1421
+    }
+   ],
+   "harness_seconds": 0.08,
+   "particles": null
+  },
+  {
+   "seed": 4,
+   "ok": true,
+   "seconds": 0.74,
+   "params": {},
+   "start": {
+    "defocus_nm": 2940.6089177395593
+   },
+   "check": {
+    "defocus_nm": 1.2731262034219828
+   },
+   "returned": {
+    "frames": 1,
+    "E_plus_nm": 7905.75491776047,
+    "rho_plus": 0.8964639566786149,
+    "rho2_plus": 0.036978090502712696,
+    "r_single_nm": -2939.3549177604705,
+    "mode": "single",
+    "final_rel_readback_nm": -2939.3549177604705,
+    "final_readback_m": -2.939354917760471e-06,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 0.8214020729064941
+   },
+   "error": null,
+   "images": [
+    {
+     "defocus_nm": 7940.62,
+     "size": 512,
+     "lens_nm": 5000,
+     "stage_xy_um": [
+      1.77,
+      0.05
+     ],
+     "mean": 13124.6,
+     "contrast": 0.0943
+    }
+   ],
+   "harness_seconds": 0.08,
+   "particles": null
+  },
+  {
+   "seed": 5,
+   "ok": true,
+   "seconds": 0.74,
+   "params": {},
+   "start": {
+    "defocus_nm": 1794.315560427952
+   },
+   "check": {
+    "defocus_nm": -5.772914167116453
+   },
+   "returned": {
+    "frames": 1,
+    "E_plus_nm": 6766.478001046125,
+    "rho_plus": 0.9253929739729867,
+    "rho2_plus": 0.07562901130635605,
+    "r_single_nm": -1800.078001046126,
+    "mode": "single",
+    "final_rel_readback_nm": -1800.078001046126,
+    "final_readback_m": -1.800078001046126e-06,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 0.8300948143005371
+   },
+   "error": null,
+   "images": [
+    {
+     "defocus_nm": 6794.308,
+     "size": 512,
+     "lens_nm": 5000,
+     "stage_xy_um": [
+      1.22,
+      1.23
+     ],
+     "mean": 12846.7,
+     "contrast": 0.1589
+    }
+   ],
+   "harness_seconds": 0.09,
+   "particles": null
+  }
+ ]
+}

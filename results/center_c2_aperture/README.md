@@ -24,3 +24,22 @@ on it.
 
 Organizers' check with their scorer, together with autofocus (seeds 100-104): **5/5, 8.7 s**
 ([file](official_check_seeds100-104_with_autofocus.json)). Setting the aperture to zero does not pass (0/5, *measured*).
+
+## Hand-in file (17 Dec, evening)
+
+`skills/center_c2_aperture.py` is **Suman's**, from his factory on branch `skill-factory-c2-aperture`, commit `4db5a70`,
+path `skill_factory/skills/center_c2_aperture.py`. sha256 `f1096598624d...`, the same bytes that were scored
+(`../official_17dec/neutral_900-909/sha_identity.txt`).
+
+Neutral seeds 900-909, scored with the organizers' scorer on seeds nobody developed against:
+
+| File | Passed | Mean time | Score | Raw file |
+|---|---|---|---|---|
+| Suman's (now the hand-in) | 10/10 | 1.61 s | 0.9947 | [`neutral_900-909/suman/existing/result_900-909.json`](../official_17dec/neutral_900-909/suman/existing/result_900-909.json) |
+| Ours (previous hand-in) | 10/10 | 3.53 s | 0.9884 | [`neutral_900-909/joseph/existing/result_900-909.json`](../official_17dec/neutral_900-909/joseph/existing/result_900-909.json) |
+
+Both are reliable; Suman's is 1.9 s faster per start, which is the whole difference in score.
+
+**Hand edits: none.** The file passes `factory/checker.py` unchanged.
+
+Our previous hand-in is kept at `previous_handin/center_c2_aperture.py`.

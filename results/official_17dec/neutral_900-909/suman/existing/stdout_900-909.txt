@@ -1,0 +1,95 @@
+tem_autofocus        no skill
+eucentric_height     no skill
+start: I0=0.4571 C2=(12.326,-5.710)um mag=20000.0
+  [f0-s] I=0.4723 a=(12.326,-5.710)um -> ok c=(-0.0285,-0.0401) r=0.120 frac=0.011
+  [f0-l] I=0.4440 a=(12.326,-5.710)um -> ok c=(-0.0694,-0.0597) r=0.612 frac=0.295
+fast: D0=(-0.04086,-0.01959) |D0|=0.04531
+fast: step 6.876um < 8.0um -> one-shot step (-6.200,-2.973)um
+final C2=(6.126,-8.684)um moved (-6.200,-2.973)um mode=fast-oneshot
+frames=2 time=1.7s
+center_c2_aperture   seed 900  ok    1.7 s  {"start": 0.34686358977807685, "end": 0.0030872962940383833}
+start: I0=0.4571 C2=(6.126,-8.684)um mag=20000.0
+  [f0-s] I=0.4723 a=(6.126,-8.684)um -> ok c=(-0.0042,+0.0209) r=0.119 frac=0.011
+  [f0-l] I=0.4440 a=(6.126,-8.684)um -> ok c=(-0.0361,-0.0151) r=0.611 frac=0.293
+fast: D0=(-0.03186,-0.03600) |D0|=0.04808
+fast: step 7.295um < 8.0um -> one-shot step (-4.835,-5.463)um
+final C2=(1.291,-14.147)um moved (-4.835,-5.463)um mode=fast-oneshot
+frames=2 time=1.2s
+center_c2_aperture   seed 901  ok    1.2 s  {"start": 0.3646278752363286, "end": 0.00017387235341831118}
+start: I0=0.4571 C2=(1.291,-14.147)um mag=20000.0
+  [f0-s] I=0.4723 a=(1.291,-14.147)um -> ok c=(+0.0225,+0.0296) r=0.121 frac=0.011
+  [f0-l] I=0.4440 a=(1.291,-14.147)um -> ok c=(-0.0090,+0.0623) r=0.613 frac=0.295
+fast: D0=(-0.03157,+0.03273) |D0|=0.04547
+fast: step 6.900um < 8.0um -> one-shot step (-4.791,+4.966)um
+final C2=(-3.500,-9.181)um moved (-4.791,+4.966)um mode=fast-oneshot
+frames=2 time=1.3s
+center_c2_aperture   seed 902  ok    1.3 s  {"start": 0.34692198419710624, "end": 0.0024932643077464323}
+start: I0=0.4571 C2=(-3.500,-9.181)um mag=20000.0
+  [f0-s] I=0.4723 a=(-3.500,-9.181)um -> ok c=(+0.0040,+0.0322) r=0.115 frac=0.010
+  [f0-l] I=0.4440 a=(-3.500,-9.181)um -> ok c=(-0.0150,+0.0868) r=0.607 frac=0.289
+fast: D0=(-0.01899,+0.05460) |D0|=0.05781
+fast: step 8.772um >= one-shot limit -> verified iterations
+fast it1: step (-2.882,+8.285)um
+  [f1-s] I=0.4723 a=(-6.382,-0.896)um -> ok c=(+0.0082,+0.0199) r=0.115 frac=0.010
+  [f1-l] I=0.4440 a=(-6.382,-0.896)um -> ok c=(+0.0081,+0.0202) r=0.607 frac=0.289
+  D=(-0.00013,+0.00029) |D|=0.00031
+fast: est residual 48.0nm -> final blind step (-19.6,+43.8)nm
+final C2=(-6.402,-0.852)um moved (-2.902,+8.328)um mode=fast
+frames=4 time=2.3s
+center_c2_aperture   seed 903  ok    2.3 s  {"start": 0.43966354827163745, "end": 0.0014097404516797546}
+start: I0=0.4571 C2=(-6.402,-0.852)um mag=20000.0
+  [f0-s] I=0.4723 a=(-6.402,-0.852)um -> ok c=(-0.0042,+0.0495) r=0.120 frac=0.011
+  [f0-l] I=0.4440 a=(-6.402,-0.852)um -> ok c=(-0.0392,+0.0694) r=0.612 frac=0.294
+fast: D0=(-0.03492,+0.01992) |D0|=0.04021
+fast: step 6.101um < 8.0um -> one-shot step (-5.299,+3.023)um
+final C2=(-11.701,2.171)um moved (-5.299,+3.023)um mode=fast-oneshot
+frames=2 time=1.4s
+center_c2_aperture   seed 904  ok    1.4 s  {"start": 0.3061365145654417, "end": 0.0011039604417170028}
+start: I0=0.4571 C2=(-11.701,2.171)um mag=20000.0
+  [f0-s] I=0.4723 a=(-11.701,2.171)um -> ok c=(+0.0182,+0.0172) r=0.120 frac=0.011
+  [f0-l] I=0.4440 a=(-11.701,2.171)um -> ok c=(-0.0050,+0.0565) r=0.612 frac=0.294
+fast: D0=(-0.02320,+0.03931) |D0|=0.04565
+fast: step 6.927um < 8.0um -> one-shot step (-3.521,+5.965)um
+final C2=(-15.222,8.136)um moved (-3.521,+5.965)um mode=fast-oneshot
+frames=2 time=1.3s
+center_c2_aperture   seed 905  ok    1.3 s  {"start": 0.345863361589145, "end": 0.0009545672454324989}
+start: I0=0.4571 C2=(-15.222,8.136)um mag=20000.0
+  [f0-s] I=0.4723 a=(-15.222,8.136)um -> ok c=(+0.0256,+0.0260) r=0.114 frac=0.010
+  [f0-l] I=0.4440 a=(-15.222,8.136)um -> ok c=(+0.0673,+0.0326) r=0.606 frac=0.288
+fast: D0=(+0.04169,+0.00657) |D0|=0.04221
+fast: step 6.404um < 8.0um -> one-shot step (+6.326,+0.997)um
+final C2=(-8.896,9.132)um moved (+6.326,+0.997)um mode=fast-oneshot
+frames=2 time=1.4s
+center_c2_aperture   seed 906  ok    1.4 s  {"start": 0.3219797659548931, "end": 0.0017913900989489993}
+start: I0=0.4571 C2=(-8.896,9.132)um mag=20000.0
+  [f0-s] I=0.4723 a=(-8.896,9.132)um -> ok c=(+0.0083,+0.0052) r=0.121 frac=0.011
+  [f0-l] I=0.4440 a=(-8.896,9.132)um -> ok c=(-0.0444,-0.0151) r=0.613 frac=0.295
+fast: D0=(-0.05273,-0.02026) |D0|=0.05649
+fast: step 8.572um >= one-shot limit -> verified iterations
+fast it1: step (-8.001,-3.075)um
+  [f1-s] I=0.4723 a=(-16.897,6.058)um -> ok c=(+0.0202,+0.0097) r=0.121 frac=0.011
+  [f1-l] I=0.4440 a=(-16.897,6.058)um -> ok c=(+0.0200,+0.0096) r=0.613 frac=0.295
+  D=(-0.00021,-0.00004) |D|=0.00021
+fast: est residual 32.2nm -> final blind step (-31.5,-6.7)nm
+final C2=(-16.929,6.051)um moved (-8.033,-3.081)um mode=fast
+frames=4 time=2.7s
+center_c2_aperture   seed 907  ok    2.7 s  {"start": 0.4303851553658024, "end": 0.0009880509147898353}
+start: I0=0.4571 C2=(-16.929,6.051)um mag=20000.0
+  [f0-s] I=0.4723 a=(-16.929,6.051)um -> ok c=(+0.0067,+0.0226) r=0.119 frac=0.011
+  [f0-l] I=0.4440 a=(-16.929,6.051)um -> ok c=(-0.0170,-0.0080) r=0.611 frac=0.293
+fast: D0=(-0.02365,-0.03067) |D0|=0.03873
+fast: step 5.878um < 8.0um -> one-shot step (-3.589,-4.654)um
+final C2=(-20.518,1.397)um moved (-3.589,-4.654)um mode=fast-oneshot
+frames=2 time=1.3s
+center_c2_aperture   seed 908  ok    1.3 s  {"start": 0.2953442796925083, "end": 0.00203295527824587}
+start: I0=0.4571 C2=(-20.518,1.397)um mag=20000.0
+  [f0-s] I=0.4723 a=(-20.518,1.397)um -> ok c=(-0.0343,+0.0049) r=0.119 frac=0.011
+  [f0-l] I=0.4440 a=(-20.518,1.397)um -> ok c=(-0.0041,+0.0010) r=0.611 frac=0.293
+fast: D0=(+0.03019,-0.00395) |D0|=0.03045
+fast: step 4.621um < 8.0um -> one-shot step (+4.581,-0.600)um
+final C2=(-15.936,0.797)um moved (+4.581,-0.600)um mode=fast-oneshot
+frames=2 time=1.5s
+center_c2_aperture   seed 909  ok    1.5 s  {"start": 0.2333886637561954, "end": 0.00268000070947416}
+find_particles       no skill
+raster_count         no skill
+{"score": 0.1989323961407115, "tasks": {"tem_autofocus": {"score": 0.0, "note": "no skill"}, "eucentric_height": {"score": 0.0, "note": "no skill"}, "center_c2_aperture": {"score": 0.9946619807035575, "success_rate": 1.0, "mean_seconds": 1.61, "runs": [{"seed": 900, "ok": true, "seconds": 1.7, "error": null, "start": 0.34686358977807685, "end": 0.0030872962940383833}, {"seed": 901, "ok": true, "seconds": 1.2, "error": null, "start": 0.3646278752363286, "end": 0.00017387235341831118}, {"seed": 902, "ok": true, "seconds": 1.3, "error": null, "start": 0.34692198419710624, "end": 0.0024932643077464323}, {"seed": 903, "ok": true, "seconds": 2.3, "error": null, "start": 0.43966354827163745, "end": 0.0014097404516797546}, {"seed": 904, "ok": true, "seconds": 1.4, "error": null, "start": 0.3061365145654417, "end": 0.0011039604417170028}, {"seed": 905, "ok": true, "seconds": 1.3, "error": null, "start": 0.345863361589145, "end": 0.0009545672454324989}, {"seed": 906, "ok": true, "seconds": 1.4, "error": null, "start": 0.3219797659548931, "end": 0.0017913900989489993}, {"seed": 907, "ok": true, "seconds": 2.7, "error": null, "start": 0.4303851553658024, "end": 0.0009880509147898353}, {"seed": 908, "ok": true, "seconds": 1.3, "error": null, "start": 0.2953442796925083, "end": 0.00203295527824587}, {"seed": 909, "ok": true, "seconds": 1.5, "error": null, "start": 0.2333886637561954, "end": 0.00268000070947416}]}, "find_particles": {"score": 0.0, "note": "no skill"}, "raster_count": {"scor
