@@ -311,7 +311,8 @@ def setup_workbench(task, cfg, run_dir, ws, skills_dir, resume=False):
            "FACTORY_TOOL_BUDGET_S": str(cfg.get("tool_twin_budget_s", 3600)),
            "FACTORY_RUN_TIMEOUT_S": str(cfg["run_timeout_s"]), "FACTORY_VARY_STATE": "1" if cfg.get("vary_state") else "",
            "FACTORY_VARY_Z_UM": str(vary_z_um(task, cfg)),
-           "EDMORE": os.environ.get("EDMORE", "")}
+           # EDMORE locates the twin, PYTHONPATH locates mlm3; both come from the environment the factory runs in
+           "EDMORE": os.environ.get("EDMORE", ""), "PYTHONPATH": os.environ.get("PYTHONPATH", "")}
     env["FACTORY_TWIN_PORT"] = str(twin_port())
     w = run_dir / TOOL
     if os.name == "nt":

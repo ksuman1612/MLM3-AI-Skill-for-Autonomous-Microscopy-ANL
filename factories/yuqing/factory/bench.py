@@ -22,7 +22,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import DEFAULT_PORT, ROOT, twin_port
+from . import DEFAULT_PORT, ROOT, llm, twin_port
 from .evaluations import EVAL, hidden_stage_offset
 
 SLOW_S = 300.0
@@ -41,7 +41,12 @@ def start_twin(port, logfile):
     if twin_up(port):
         raise SystemExit("a twin already answers on port %d; stop it first or run without --fresh-twin" % port)
     d = Path(os.environ.get("EDMORE", ROOT / "EDMORE")) / "vendor" / "talos-twin"
-    p = subprocess.Popen([sys.executable, "-m", "tem_twin3", "--headless", "--no-browser", "--engine", "python"],
+    # --port and --link-port: without them a twin started for --port 7541 would still listen on 7524 and the wait
+    # below would never end. port + 1000 for the link port is the convention this repository's factory/twin.py uses.
+    # --no-workbench: the workbench page always binds 8780, so without it a second twin on this machine refuses to
+    # start however the AutoScript port is set. The bench needs no page.
+    p = subprocess.Popen([sys.executable, "-m", "tem_twin3", "--headless", "--no-browser", "--no-workbench",
+                          "--engine", "python", "--port", str(port), "--link-port", str(port + 1000)],
                          cwd=str(d), stdout=open(logfile, "w", encoding="utf-8"), stderr=subprocess.STDOUT, start_new_session=True)
     for _ in range(120):
         if p.poll() is not None:
@@ -146,11 +151,7 @@ def main(argv=None):
         r, rescored, starts = run(str(folder), range(a.first_seed, a.first_seed + a.seeds), a.tasks, a.port)
     finally:
         if twin is not None:
-            twin.terminate()
-            try:
-                twin.wait(timeout=20)
-            except subprocess.TimeoutExpired:
-                twin.kill()
+            llm.stop_tree(twin)   # the twin runs in its own session: terminate() left its children behind
     rep = dict(seeds=[a.first_seed, a.first_seed + a.seeds - 1], fresh_twin=a.fresh_twin, **report(r, rescored, starts))
     (folder / "bench_report.json").write_text(json.dumps(rep, indent=1, default=float), encoding="utf-8")
     print("\nscore (organisers' check) %.3f   score (true view) %.3f" % (rep["score_organisers"], rep["score_true_view"]))
