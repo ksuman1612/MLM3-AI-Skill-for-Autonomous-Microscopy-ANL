@@ -7,12 +7,19 @@ Credentials come only from the user's own environment, never from files in this 
   - Optional, for a lab gateway that speaks the same API: ANTHROPIC_BASE_URL. Without a key, the Argonne Argo
     gateway is used with the login name as its credential (only when ANTHROPIC_BASE_URL contains "argoapi").
 A key is never sent to the Argo gateway: with ANTHROPIC_API_KEY set, an Argo base URL is ignored.
+
+ClaudeCLI is the second route: the Claude Code CLI (`claude -p`), on the user's own subscription login, called the
+way factory/llm.py calls it. Select it with `--llm cli`; it is the default when no key is set (see `resolve`).
 """
 from __future__ import annotations
 
 import base64
 import json
+import os
 import re
+import shutil
+import subprocess
+import tempfile
 import time
 from pathlib import Path
 
@@ -151,6 +158,93 @@ class ClaudeLLM(_Base):
         if msg.stop_reason == "max_tokens" and "```" not in text:
             raise LLMError("response hit max_tokens before any code")
         return text
+
+
+class ClaudeCLI(_Base):
+    """One isolated `claude -p` call per complete(): no settings, no MCP, no session. A prompt with images gets them
+    as PNG files in a fresh folder inside the run folder, named in the prompt text; that folder is the CLI's working
+    folder and the only place its single tool, Read, may read. A text-only prompt runs with no tools at all."""
+    TIMEOUT_S = 1200
+
+    def __init__(self, model: str, effort: str, max_tokens: int, log_path: Path):
+        super().__init__(log_path)
+        self.exe = shutil.which("claude")                       # which() also finds claude.cmd on Windows
+        if not self.exe:
+            raise LLMError("Claude Code is not installed or not on the PATH: https://claude.com/claude-code")
+        self.route = "Claude Code CLI (subscription login)"
+        self.model, self.effort, self.max_tokens = model, effort, max_tokens   # the CLI has no max-tokens option
+        self.list_price_usd = 0.0
+
+    def command(self, system_args: list, with_images: bool) -> list:
+        tools = ["--tools", "Read", "--allowedTools", "Read(./**)"] if with_images else ["--tools", ""]
+        return [self.exe, "-p", "--model", self.model, *(["--effort", self.effort] if self.effort else []), *system_args,
+                *tools, "--setting-sources", "", "--strict-mcp-config", "--disable-slash-commands",
+                "--no-session-persistence", "--output-format", "json"]
+
+    def _prompt(self, content: list, folder: Path) -> tuple[str, int]:
+        parts, n = [], 0
+        for b in content:
+            if b["type"] == "text":
+                parts.append(b["text"])
+                continue
+            n += 1
+            name = f"image{n}.png"
+            folder.mkdir(parents=True, exist_ok=True)
+            (folder / name).write_bytes(base64.standard_b64decode(b["source"]["data"]))
+            parts.append(f"[image {n}: the PNG file `{name}` in your working folder; open it with the Read tool]")
+        return "\n\n".join(parts), n
+
+    def complete(self, system: str, content: list, tag: str) -> str:
+        t0 = time.time()
+        folder = self.log_path.parent / "cli_inputs" / f"call{self.calls + self.failed_calls + 1:02d}_{tag}"
+        prompt, n_images = self._prompt(content, folder)
+        with tempfile.TemporaryDirectory() as empty, tempfile.TemporaryDirectory() as other:
+            system_args = ["--system-prompt", system]
+            if os.name == "nt":                                 # a Windows command line cannot carry many lines
+                file = os.path.join(other, "system.md")
+                with open(file, "w", encoding="utf-8") as f:
+                    f.write(system)
+                system_args = ["--system-prompt-file", file]
+            try:
+                p = subprocess.run(self.command(system_args, n_images > 0), input=prompt, capture_output=True,
+                                   text=True, encoding="utf-8", cwd=str(folder) if n_images else empty,
+                                   timeout=self.TIMEOUT_S)
+            except subprocess.TimeoutExpired as e:
+                self._record_failure(tag, time.time() - t0, f"timeout after {self.TIMEOUT_S} s")
+                raise LLMError(f"claude CLI timed out after {self.TIMEOUT_S} s") from e
+        if p.returncode:
+            self._record_failure(tag, time.time() - t0, (p.stderr or p.stdout)[-300:])
+            raise LLMError("claude CLI failed: " + (p.stderr or p.stdout)[-600:])
+        try:
+            r = json.loads(p.stdout)
+        except json.JSONDecodeError as e:
+            self._record_failure(tag, time.time() - t0, "reply was not JSON")
+            raise LLMError("claude CLI reply was not JSON: " + p.stdout[-300:]) from e
+        if r.get("is_error"):
+            self._record_failure(tag, time.time() - t0, str(r.get("result"))[:300])
+            raise LLMError("claude CLI error: " + str(r.get("result"))[:600])
+        u = r.get("usage") or {}
+        usage = {"input": u.get("input_tokens", 0), "output": u.get("output_tokens", 0),
+                 "cache_read": u.get("cache_read_input_tokens", 0), "cache_write": u.get("cache_creation_input_tokens", 0),
+                 "list_price_usd": r.get("total_cost_usd"), "images": n_images}
+        self.list_price_usd += r.get("total_cost_usd") or 0.0
+        self._record(tag, usage, time.time() - t0, r.get("stop_reason") or r.get("subtype"),
+                     ",".join(r.get("modelUsage") or {}) or self.model)
+        return r.get("result") or ""
+
+    def stats(self) -> dict:
+        return {**super().stats(), "list_price_usd": round(self.list_price_usd, 4)}
+
+
+def resolve(name: str | None) -> str:
+    """`api` or `cli` for `--llm api|cli|auto`. auto/unset: the API when a key or Argo gateway is set, else the CLI."""
+    if name in (None, "", "auto"):
+        _key_from_windows_user_env()
+        api = os.environ.get("ANTHROPIC_API_KEY") or "argoapi" in os.environ.get("ANTHROPIC_BASE_URL", "")
+        name = "api" if api else "cli"
+    if name not in ("api", "cli"):
+        raise ValueError(f"unknown LLM backend {name!r}: use api or cli")
+    return name
 
 
 def text_block(text: str) -> dict:

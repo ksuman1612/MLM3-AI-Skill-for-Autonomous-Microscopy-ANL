@@ -24,6 +24,7 @@ PYTHON = sys.executable
 
 DEFAULTS = {
     # LLM
+    "llm": "auto",                    # api (Anthropic SDK, needs a key) | cli (Claude Code login) | auto: api if a key is set
     "model": "claude-opus-5-5",
     "effort": "high",                 # low | medium | high | xhigh | max
     "max_tokens": 64000,

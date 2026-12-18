@@ -15,7 +15,7 @@ from pathlib import Path
 from factory import twin
 
 from . import config, evaluator, knowledge, report, seeds, static_check
-from .llm import ClaudeLLM, LLMError, extract_code, image_block, text_block
+from .llm import ClaudeCLI, ClaudeLLM, LLMError, extract_code, image_block, resolve, text_block
 
 
 # ------------------------------------------------------------------ prompts
@@ -276,7 +276,8 @@ def run_factory(cfg: dict, log=print) -> dict:
 
 def _develop(cfg: dict, run_dir: Path, run_id: str, log=print) -> dict:
     task = cfg["task"]
-    llm = ClaudeLLM(cfg["model"], cfg["effort"], cfg["max_tokens"], run_dir / "llm_calls.jsonl")
+    make = ClaudeLLM if resolve(cfg.get("llm")) == "api" else ClaudeCLI
+    llm = make(cfg["model"], cfg["effort"], cfg["max_tokens"], run_dir / "llm_calls.jsonl")
     state = {"task": task, "run_id": run_id, "llm": f"{cfg['model']} via {llm.route}",
              "effort": cfg["effort"], "config": {k: cfg[k] for k in config.DEFAULTS if k in cfg},
              "started": time.strftime("%Y-%m-%d %H:%M:%S"), "status": "running", "attempts": []}
