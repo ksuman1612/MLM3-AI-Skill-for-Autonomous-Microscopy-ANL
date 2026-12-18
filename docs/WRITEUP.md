@@ -4,6 +4,14 @@ Team ANL, Microscopy Hackathon 3, challenge 3.13. 17 December 2026.
 
 ## How the factory works
 
+![The factory: each job goes to the loop with the best record on it, every skill enters the same contest, and the five finished skills run without Claude](workflow/factory_visual.png)
+
+*The factory, and the five finished skills on three practice starts (1 to 3). The pictures show what a skill does; they are not test
+results. Autofocus: the rings around the gold particles disappear in focus. Eucentric height: a flat (red) and a tilted (blue-green)
+picture on top of each other, which agree when the height is right. C2 aperture: the beam centre at two intensities, which meet when
+the aperture is centred. Find particles: blue found, orange missed, yellow wrong. Raster count: blue marks every true particle. The
+last two show part of the picture, and their numbers are for the whole scan. Numbers: `results/gallery_workflow_figure/log.json`.*
+
 A task file (`tasks/<task>.yaml`) holds the goal, the pass rule and which seeds play which role. The factory sends the LLM one
 prompt: the rules, the microscope commands, the task, the lessons in `knowledge/`, and the evidence from earlier versions. The LLM
 answers with a complete skill, or with an experiment, a short piece of code that measures something on two train seeds.

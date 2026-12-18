@@ -1,0 +1,164 @@
+[
+ {
+  "task": "tem_autofocus",
+  "start": 1,
+  "passed": true,
+  "images": 1,
+  "check": {
+   "defocus_nm": 1.1083581200914587
+  }
+ },
+ {
+  "task": "tem_autofocus",
+  "start": 2,
+  "passed": true,
+  "images": 1,
+  "check": {
+   "defocus_nm": 2.5911689205555253
+  }
+ },
+ {
+  "task": "tem_autofocus",
+  "start": 3,
+  "passed": true,
+  "images": 1,
+  "check": {
+   "defocus_nm": -4.128812700552546
+  }
+ },
+ {
+  "task": "eucentric_height",
+  "start": 1,
+  "passed": true,
+  "images": 2,
+  "check": {
+   "start_um": 14.798747162218206,
+   "end_um": 0.030403815092663322
+  }
+ },
+ {
+  "task": "eucentric_height",
+  "start": 2,
+  "passed": true,
+  "images": 2,
+  "check": {
+   "start_um": -6.078914064634592,
+   "end_um": 0.058483248390638565
+  }
+ },
+ {
+  "task": "eucentric_height",
+  "start": 3,
+  "passed": true,
+  "images": 2,
+  "check": {
+   "start_um": 10.420811523101293,
+   "end_um": 0.01342089558522197
+  }
+ },
+ {
+  "task": "center_c2_aperture",
+  "start": 1,
+  "passed": true,
+  "images": 2,
+  "check": {
+   "start": 0.34131281919078893,
+   "end": 0.0002925442247742968
+  }
+ },
+ {
+  "task": "center_c2_aperture",
+  "start": 2,
+  "passed": true,
+  "images": 2,
+  "check": {
+   "start": 0.2856180927087553,
+   "end": 0.001920794455253894
+  }
+ },
+ {
+  "task": "center_c2_aperture",
+  "start": 3,
+  "passed": true,
+  "images": 2,
+  "check": {
+   "start": 0.3249242043029516,
+   "end": 0.0009853004716926998
+  }
+ },
+ {
+  "task": "find_particles",
+  "start": 1,
+  "passed": true,
+  "images": 26,
+  "check": {
+   "true": 212,
+   "found": 202,
+   "matched": 181,
+   "f1": 0.8743961352657006
+  },
+  "marks_on_particles": 2.38
+ },
+ {
+  "task": "find_particles",
+  "start": 2,
+  "passed": true,
+  "images": 26,
+  "check": {
+   "true": 437,
+   "found": 434,
+   "matched": 421,
+   "f1": 0.9667049368541906
+  },
+  "marks_on_particles": 2.38
+ },
+ {
+  "task": "find_particles",
+  "start": 3,
+  "passed": true,
+  "images": 26,
+  "check": {
+   "true": 237,
+   "found": 218,
+   "matched": 198,
+   "f1": 0.8703296703296702
+  },
+  "marks_on_particles": 2.41
+ },
+ {
+  "task": "raster_count",
+  "start": 1,
+  "passed": true,
+  "images": 11,
+  "check": {
+   "true": 222,
+   "count": 220,
+   "relative_error": 0.009009009009009009
+  },
+  "marks_on_particles": 3.98
+ },
+ {
+  "task": "raster_count",
+  "start": 2,
+  "passed": true,
+  "images": 12,
+  "check": {
+   "true": 210,
+   "count": 210,
+   "relative_error": 0.0
+  },
+  "marks_on_particles": 4.0
+ },
+ {
+  "task": "raster_count",
+  "start": 3,
+  "passed": true,
+  "images": 12,
+  "check": {
+   "true": 252,
+   "count": 253,
+   "relative_error": 0.003968253968253968
+  },
+  "marks_on_particles": 4.0
+ }
+]
