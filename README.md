@@ -29,16 +29,34 @@ Six people built **three factories** independently and merged them on 17 Decembe
 command, one strict rule checker, one set of task files, one seed split. The other two loops come in as modes and as separate folders,
 because a measured comparison showed that none of them wins every task.
 
-### Running each of the three loops
+### One factory: build all five and pick the best
 
-| Loop | Where | Start it | Needs |
-|---|---|---|---|
-| Single reply per call (Joseph) | `factory/` | `pixi run python -m factory.loop <task> --calls 5` | Claude Code CLI login |
-| Stateless, with a speed phase (Suman) | `factory/modes/stateless/` | `pixi run python -m factory.loop <task> --mode stateless` | `ANTHROPIC_API_KEY`; proven here with a stub LLM only, see its README |
-| Agentic workbench (Yuqing) | `factories/yuqing/` | see [factories/yuqing/README.md](factories/yuqing/README.md) | Claude Code CLI login; strict checker reports, does not block |
+```
+pixi run python -m factory all --llm cli          # Suman's loop on all five tasks, on the Claude Code subscription
+pixi run python -m factory.build_all --install    # same, plus fallback loops and automatic choice of the best skill
+```
 
-All three share the organizers' twin and scorer; the first two also share `factory/checker.py`, the fresh twin per run and the
-seed guard in `factory/config.py`.
+1. **Build.** Suman's loop (`factory/modes/stateless/`) builds every task: write, strict rule check, train seeds, stress cases,
+   held-out seeds, repair, then a speed phase once a version passes. If it delivers nothing that passes, the task goes to Yuqing's
+   agentic loop (`factories/yuqing/`), then to Joseph's single-reply loop (`factory/loop.py`). `--escalate always` runs all three.
+2. **Gate.** Every candidate goes through `factory/checker.py`; a file that breaks a rule is out.
+3. **Choose.** The organizers' scorer runs each candidate on a fresh twin on selection seeds 900-909, which no loop trains or
+   validates on. Ranking: success rate, then score, then time; on a tie the current skill stays.
+4. **Deliver.** `--install` copies the winners to `skills/` and writes `selection.md` with every candidate and why it won or lost.
+
+Shared by all loops: the strict checker, a fresh twin per run, the seed guard in `factory/config.py`, the organizers' scorer.
+Details in [factory/BUILD_ALL.md](factory/BUILD_ALL.md). The choose step, run on the candidates we have
+(`--no-build`, [results/build_all/no_build_check](results/build_all/no_build_check)), picks the hand-in set below for all five tasks.
+**Not yet run with a live LLM**: tonight every build step was proven with a stand-in for Claude on the real twin.
+
+| Part | From |
+|---|---|
+| Loop, speed phase, lessons, run tracing | Suman |
+| Strict rule checker, fresh twin, task files, Windows support, single-reply fallback | Joseph |
+| Seed guard, stress cases, eucentric reference | Justin |
+| Factory time kept out of the skill's time | Tugba |
+| Custom start/check registry, astigmatism task | Sukriti |
+| Agentic fallback, find particles and raster count skills | Yuqing |
 
 ### The three loops, measured
 
