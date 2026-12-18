@@ -29,6 +29,17 @@ Six people built **three factories** independently and merged them on 17 Decembe
 command, one strict rule checker, one set of task files, one seed split. The other two loops come in as modes and as separate folders,
 because a measured comparison showed that none of them wins every task.
 
+### Running each of the three loops
+
+| Loop | Where | Start it | Needs |
+|---|---|---|---|
+| Single reply per call (Joseph) | `factory/` | `pixi run python -m factory.loop <task> --calls 5` | Claude Code CLI login |
+| Stateless, with a speed phase (Suman) | `factory/modes/stateless/` | `pixi run python -m factory.loop <task> --mode stateless` | `ANTHROPIC_API_KEY`; proven here with a stub LLM only, see its README |
+| Agentic workbench (Yuqing) | `factories/yuqing/` | see [factories/yuqing/README.md](factories/yuqing/README.md) | Claude Code CLI login; strict checker reports, does not block |
+
+All three share the organizers' twin and scorer; the first two also share `factory/checker.py`, the fresh twin per run and the
+seed guard in `factory/config.py`.
+
 ### The three loops, measured
 
 Each factory built the same task from scratch, and the skill it produced was scored with the organizers' own scorer on seeds 900-909,
