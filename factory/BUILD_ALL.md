@@ -13,7 +13,9 @@ Options: `--tasks` (default all), `--select-seeds 900-909`, `--port 7601`, `--jo
 
 ## What it does
 
-1. **Build.** Suman Kumari's loop is the factory for every task: `python -m factory <task>`. When it
+1. **Build.** Each task starts with the loop that has the best record on it (`FIRST` in `factory/build_all.py`): `find_particles` with Yuqing's,
+   every other task, also a new one, with Suman Kumari's. If the first loop delivers nothing, the other one runs. The text below
+   describes the default order. Suman's: `python -m factory <task>`. When it
    does not deliver a skill that passes its train and holdout seeds (exit code not 0, or no new
    `runs/stateless/delivered/<task>.py`), the task escalates to Yuqing Huang's agentic loop (`factories/yuqing`,
    `python -m factory run --task all --tasks <task> --config configs/v5.json`, on a fresh twin that build_all starts, since
@@ -37,7 +39,12 @@ Options: `--tasks` (default all), `--select-seeds 900-909`, `--port 7601`, `--jo
 `check_seeds` still stops any loop whose train or validation seeds touch them, and `check_selection` stops build_all when a
 selection seed is also a task's train, validation, exam or check seed.
 
-## Why this escalation order
+## Why this order per task
+
+`find_particles` goes straight to Yuqing's loop: Suman's found no working skill in the comparison and passed 9 of 10 in the live build, while
+the hand-in from Yuqing's passes 10 of 10. Yuqing's loop is no certainty there: from scratch on 17 December it reached 3 of 5 held-out starts.
+`raster_count` stays with Suman's: live 0.987 against 0.979 for the hand-in from Yuqing's, though with a larger count error (5.5 % against
+1.5 %). The routing is checked by `tests/test_build_all.py` and a dry run, not by a live build.
 
 Measured on seeds 900-909 (`results/factory_comparison/raw/`, `docs/factory_comparison/index.html`): Suman's loop gave the
 best skill for `center_c2_aperture`, `eucentric_height` and `tem_autofocus`; Yuqing's for `find_particles` and

@@ -43,3 +43,10 @@ def test_escalation_commands():
     argv, _ = build_all.command("single", "raster_count", 7606)
     assert argv[1:] == ["-m", "factory", "raster_count", "--mode", "single", "--port", "7606"]
     assert build_all.ESCALATION == ["stateless", "agentic"]
+
+
+def test_each_task_starts_with_its_best_loop():
+    assert build_all.order("find_particles") == ["agentic", "stateless"]
+    assert build_all.order("tem_autofocus") == ["stateless", "agentic"]
+    assert build_all.order("a_new_task") == ["stateless", "agentic"]
+    assert set(build_all.FIRST) <= set(build_all.TASKS) and set(build_all.FIRST.values()) <= set(build_all.ESCALATION)

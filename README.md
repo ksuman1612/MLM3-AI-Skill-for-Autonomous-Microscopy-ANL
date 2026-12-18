@@ -33,12 +33,13 @@ because a measured comparison showed that none of them wins every task.
 
 ```
 pixi run python -m factory all --llm cli          # Suman's loop on all five tasks, on the Claude Code subscription
-pixi run python -m factory.build_all --install    # same, plus Yuqing's loop as fallback and automatic choice of the best skill
+pixi run python -m factory.build_all --install    # each task on its best loop, the other as fallback, best skill chosen
 ```
 
-1. **Build.** Suman's loop (`factory/modes/stateless/`) builds every task: write, strict rule check, train seeds, stress cases,
-   held-out seeds, repair, then a speed phase once a version passes. If it delivers nothing that passes, the task goes to Yuqing's
-   agentic loop (`factories/yuqing/`). `--escalate always` runs both. Joseph's single-reply loop (`factory/loop.py`) is not in the chain;
+1. **Build.** Each task goes straight to the loop with the best record on it: `find_particles` to Yuqing's, the other four, and any new
+   task, to Suman's (`FIRST` in `factory/build_all.py`). Suman's loop (`factory/modes/stateless/`) works like this: write, strict rule check, train seeds, stress cases,
+   held-out seeds, repair, then a speed phase once a version passes. Yuqing's
+   (`factories/yuqing/`) lets Claude experiment in one long session first. If the first loop delivers nothing that passes, the other one runs. `--escalate always` runs both. Joseph's single-reply loop (`factory/loop.py`) is not in the chain;
    `python -m factory <task> --mode single` runs it by itself.
 2. **Gate.** Every candidate goes through `factory/checker.py`; a file that breaks a rule is out.
 3. **Choose.** The organizers' scorer runs each candidate on a fresh twin on selection seeds 900-909, which no loop trains or
