@@ -57,17 +57,25 @@ def main(argv=None):
     ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--port", type=int, required=True)
+    ap.add_argument("--stress", help="JSON stress case for factory.evaluate.prepare_stress, e.g. {\"seed\": 1, \"specimen\": \"hole\"}")
+    ap.add_argument("--label", help="file name stem of the outputs; default seed<N>")
     ap.add_argument("--watch", help='JSON {"metric": ..., "after_set": [path suffixes]}: ground truth after writes')
     a = ap.parse_args(argv)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    rec = {"seed": a.seed, "ok": False, "error": None}
+    label = a.label or f"seed{a.seed}"
+    case = json.loads(a.stress) if a.stress else None
+    rec = {"seed": a.seed, "ok": False, "error": None, **({"case": case} if case else {})}
     t_start = time.time()
     try:
         from mlm3 import skills as bench
         m = bench.connect(a.port)
         t0 = time.time()
-        params, truth = bench.prepare(m, a.task, a.seed)
+        if case:                                            # a harder start (Justin's stress cases), same check
+            from factory.evaluate import prepare_stress
+            params, truth = prepare_stress(m, bench, case, a.task)
+        else:
+            params, truth = bench.prepare(m, a.task, a.seed)
         rec["prepare_seconds"] = round(time.time() - t0, 1)
         rec["params"] = _jsonable(params)
 
@@ -112,13 +120,13 @@ def main(argv=None):
         rec["check_seconds"] = round(time.time() - t2, 1)
         rec["ok"], rec["details"] = bool(ok), _jsonable(details)
         if tracer.first_frame is not None:
-            _thumb(tracer.first_frame, out / f"seed{a.seed}_first.png")
-            _thumb(tracer.last_frame, out / f"seed{a.seed}_last.png")
+            _thumb(tracer.first_frame, out / f"{label}_first.png")
+            _thumb(tracer.last_frame, out / f"{label}_last.png")
     except Exception:                                       # noqa: BLE001 - bench / twin failure
         rec["error"] = rec.get("error") or ("BENCH ERROR (not the skill): " + traceback.format_exc(limit=8))
         rec["bench_error"] = True
     rec["twin_seconds"] = round(time.time() - t_start, 1)
-    (out / f"seed{a.seed}.json").write_text(json.dumps(rec, indent=1), encoding="utf-8")
+    (out / f"{label}.json").write_text(json.dumps(rec, indent=1), encoding="utf-8")
 
 
 if __name__ == "__main__":

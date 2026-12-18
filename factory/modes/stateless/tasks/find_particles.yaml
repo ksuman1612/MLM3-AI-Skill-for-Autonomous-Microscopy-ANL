@@ -1,0 +1,56 @@
+# Task spec read by the factory. The whole file (except seeds/budgets) is given to the LLM, so write it as you would
+# brief a colleague. Ground truth is used only by the evaluator (mlm3.skills.check), never inside a skill.
+# Derived from the shared tasks/find_particles.yaml (seeds, time limit, F1 >= 0.6) and the general lessons in
+# knowledge/tasks/find_particles.md. Nothing here comes from seeds 100-114, 501-540 or 900-909.
+task: find_particles
+instrument: TEM
+description: >
+  Find every particle whose equivalent diameter lies in size_nm [min, max] and whose aspect ratio (length /
+  diameter) lies in aspect [min, max], within a 6 x 6 um box centred on the start position, on the TEM twin
+  (AutoScript, TemMicroscopeClient, port 7524). The specimen is a powder of MgO cubes, Au spheres and ZnO needles.
+
+start_state: >
+  Set by mlm3.skills.prepare(m, "find_particles", seed): specimen MgO_Au_ZnO_powder, magnification ~20 kx, stage
+  at a seeded x, y (z = 0, no tilt), beam controls at the twin defaults, the seed's column misalignment at level
+  "slight". In this task the stage moves exactly (no backlash, no move-scale error): the stage readout stays true.
+
+params:
+  size_nm: "[min, max]: equivalent diameter range in nm (min is 10, 20 or 40; max = 3 x min)"
+  aspect: "[min, max]: aspect ratio range, either round particles [1.0, 1.6] or needles [3.0, 50.0]"
+
+success: >
+  Return {"positions_nm": [[x, y], ...]}: the matching particles in specimen coordinates (nm), which are the
+  stage readout at the start plus the position in the image. The check needs F1 >= 0.6, a found position
+  matching a true particle when it lies within half a particle size + 5 nm.
+
+returns: >
+  {"positions_nm": [[x, y], ...]} plus diagnostics (magnification, defocus used, pixel size, image-to-stage
+  orientation, particles detected before and after the size and aspect filter).
+
+hints: |
+  - At about 8300x one picture holds the whole 6 x 6 um box. A defocus of about -16 um from focus and C2
+    intensity about 0.70 show all particles with a dark outline; in focus most particles are invisible.
+  - Pixel size: image metadata (r.metadata.binary_result.pixel_size.x, m).
+  - The stage is exact in this task. Positions are graded in the frame of the stage reading at the start, so
+    calibrate the angle (and sign) between picture and stage at run time from the image shift of a small known
+    stage move instead of assuming it.
+  - Nearly all particles are detected. The losses come from judging size and shape: particles near the limits of
+    size_nm and aspect are sorted wrongly, and touching particles are measured as one. At 3.5 nm per pixel a
+    10 nm particle is 3 pixels wide, so closer pictures may measure size better.
+  - Frames cost time (score = success / (1 + mean_time/300 s)).
+
+forbidden_calls: []
+
+# ---- development aids (factory side only; the skill never sees these)
+truth_watch:
+  metric: defocus_nm
+  after_set: [focusing.tem.defocus]
+progress_key: "1-:f1"          # check() detail that ranks failing versions: shortfall of F1 (lower = closer)
+
+# ---- factory settings for this task (override factory/config.py defaults)
+train_seeds: [1, 2, 3]         # inside the shared train range [1, 5]
+val_seeds: [21, 22, 23]        # inside the shared validation range [21, 35]
+test_seeds: [100, 101, 102, 103, 104]
+target_rate: 1.0
+seed_timeout_s: 600            # shared time_limit_s is 400; this is the evaluator's hard stop
+max_iterations: 8

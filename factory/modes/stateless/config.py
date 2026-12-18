@@ -24,6 +24,7 @@ PYTHON = sys.executable
 
 DEFAULTS = {
     # LLM
+    "llm": "auto",                    # api (Anthropic SDK, needs a key) | cli (Claude Code login) | auto: api if a key is set
     "model": "claude-opus-5-5",
     "effort": "high",                 # low | medium | high | xhigh | max
     "max_tokens": 64000,
@@ -33,7 +34,10 @@ DEFAULTS = {
     "train_seeds": [1, 2, 3],
     "val_seeds": [51, 52, 53],
     "test_seeds": [100, 101, 102, 103, 104],   # final checks only; the factory never runs these
-    "fail_fast": True,                # stop a train evaluation at the first failing seed (saves twin time)
+    "fail_fast": True,
+    # stress stage (Justin): after the holdout, the `stress:` cases of the shared tasks/<task>.yaml (other specimens,
+    # tilt backlash, larger height error); a backlash setting gets its own fresh twin on port + 2
+    "stress_stage": True,                # stop a train evaluation at the first failing seed (saves twin time)
     "target_rate": 1.0,
     "seed_timeout_s": 600,
     # score optimisation: once a version passes every train and holdout seed, keep asking for a higher score
@@ -61,6 +65,9 @@ def load_task(task: str, overrides: dict | None = None) -> dict:
     ov = {k: v for k, v in (overrides or {}).items() if v is not None}
     cfg = {**DEFAULTS, **spec, **ov}
     cfg["task"] = task
+    shared = REPO_ROOT / "tasks" / f"{task}.yaml"
+    if "stress" not in cfg and shared.is_file():
+        cfg["stress"] = (yaml.safe_load(shared.read_text(encoding="utf-8")) or {}).get("stress")
     return cfg
 
 

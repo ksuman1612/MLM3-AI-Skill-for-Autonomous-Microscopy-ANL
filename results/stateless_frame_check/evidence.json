@@ -1,0 +1,200 @@
+{
+ "checked": "2026-12-17 18:30:21",
+ "port": 7611,
+ "note": "no LLM call: a stub client replaced both the API and the CLI backend",
+ "dry_run": {
+  "exit": 0,
+  "lines": [
+   "tem_autofocus: train [1, 2, 3] holdout [51, 52, 53]  llm=cli claude-opus-5-5 effort high  fresh twin on port 7611  budget 8 versions, 12 LLM calls, 120 twin min  seed guard ok",
+   "eucentric_height: train [1, 2, 3] holdout [51, 52, 53]  llm=cli claude-opus-5-5 effort high  fresh twin on port 7611  budget 8 versions, 12 LLM calls, 120 twin min  seed guard ok",
+   "center_c2_aperture: train [1, 2, 3] holdout [51, 52, 53]  llm=cli claude-opus-5-5 effort high  fresh twin on port 7611  budget 8 versions, 12 LLM calls, 120 twin min  seed guard ok",
+   "find_particles: train [1, 2, 3] holdout [21, 22, 23]  llm=cli claude-opus-5-5 effort high  fresh twin on port 7611  budget 8 versions, 12 LLM calls, 120 twin min  seed guard ok",
+   "raster_count: train [1, 2, 3] holdout [51, 52, 53]  llm=cli claude-opus-5-5 effort high  fresh twin on port 7611  budget 8 versions, 12 LLM calls, 120 twin min  seed guard ok",
+   "[all] tem_autofocus: exit 0",
+   "[all] eucentric_height: exit 0",
+   "[all] center_c2_aperture: exit 0",
+   "[all] find_particles: exit 0",
+   "[all] raster_count: exit 0"
+  ]
+ },
+ "c2_end_to_end": {
+  "exit": 0,
+  "status": "success (score stopped improving)",
+  "llm_route": "claude-opus-5-5 via stub (no API call)",
+  "llm_calls": 3,
+  "stub_tags": [
+   "draft",
+   "repair",
+   "distill"
+  ],
+  "versions": [
+   {
+    "version": 1,
+    "status": "tested",
+    "problems": null,
+    "train": 3,
+    "train_tested": [
+     1,
+     2,
+     3
+    ],
+    "holdout": 3,
+    "score": 0.9947,
+    "details": [
+     {
+      "start": 0.34131281919078893,
+      "end": 0.00028163058818636983
+     },
+     {
+      "start": 0.2856180927087552,
+      "end": 0.002244251693794846
+     },
+     {
+      "start": 0.3249242043029516,
+      "end": 0.0011331973569278814
+     }
+    ]
+   },
+   {
+    "version": 2,
+    "status": "static_fail",
+    "problems": [
+     "factory/checker.py: line 6: getattr is not allowed"
+    ],
+    "train": null,
+    "train_tested": null,
+    "holdout": null,
+    "score": null,
+    "details": []
+   }
+  ],
+  "delivered_score": 0.9947,
+  "delivered_file_exists": true,
+  "twin_port_free_before": true,
+  "twin_port_free_after": true,
+  "files_written": [
+   "best.py",
+   "distill_prompt.md",
+   "distill_response.md",
+   "llm_calls.jsonl",
+   "run.json",
+   "summary.md",
+   "system_prompt.md",
+   "twin.log",
+   "v001",
+   "v002"
+  ]
+ },
+ "cli_images": {
+  "images_in_prompt": 1,
+  "files_in_call_folder": [
+   "image1.png"
+  ],
+  "png_header_ok": true,
+  "tools": "Read",
+  "allowed": "Read(./**)",
+  "prompt_mentions_file": true,
+  "code_extracted": "x = 1\n"
+ },
+ "find_particles": {
+  "exit": 1,
+  "status": "stopped: max iterations",
+  "seeds": {
+   "train": [
+    1,
+    2,
+    3
+   ],
+   "val": [
+    21,
+    22,
+    23
+   ]
+  },
+  "versions": [
+   {
+    "version": 1,
+    "status": "tested",
+    "problems": null,
+    "train": 0,
+    "train_tested": [
+     1
+    ],
+    "holdout": null,
+    "score": null,
+    "details": [
+     {
+      "true": 212,
+      "found": 0,
+      "matched": 0,
+      "f1": 0.0
+     }
+    ]
+   }
+  ],
+  "stub_tags": [
+   "draft"
+  ],
+  "twin_port_free_before": true,
+  "twin_port_free_after": true
+ },
+ "stress_stage": {
+  "cases": [
+   {
+    "seed": 6,
+    "backlash": "0.05,0.25"
+   },
+   {
+    "seed": 6,
+    "z_offset_um": 150
+   }
+  ],
+  "tested": [
+   "stress_6_backlash0.05-0.25",
+   "stress_6_z_offset_um150"
+  ],
+  "n_ok": 1,
+  "bench_error": false,
+  "per_case": [
+   {
+    "case": {
+     "seed": 6,
+     "backlash": "0.05,0.25"
+    },
+    "ok": true,
+    "seconds": 1.8,
+    "details": {
+     "start_um": -7.029523295257241,
+     "end_um": 0.04797786610858079
+    },
+    "error": null
+   },
+   {
+    "case": {
+     "seed": 6,
+     "z_offset_um": 150
+    },
+    "ok": false,
+    "seconds": 8.6,
+    "details": {
+     "start_um": 142.97047670474277,
+     "end_um": 142.97047670474277
+    },
+    "error": "Traceback (most recent call last):\n  File \"<repo>/factory/modes/stateless/worker.py\", line 108, in main\n    result = mod.run(Traced(m, tracer), **params) or {}\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo>/skills/eucentric_height.py\", line 233, in run\n    s1, q1, ds1 = good_pair()\n                  ^^^^^^^^^^^\n  File \"<repo>/skills/eucentric_height.py\", line 221, in good_pair\n    raise RuntimeError(\"no usable correlation after relocations\")\nRuntimeError: no usable correlation after relocations\n"
+   }
+  ],
+  "twin_logs": [
+   "twin.log",
+   "twin_stress0.log"
+  ],
+  "ports_free_before": true,
+  "ports_free_after": true
+ },
+ "results": {
+  "dry_run": true,
+  "c2_end_to_end": true,
+  "cli_images": true,
+  "find_particles": true,
+  "stress_stage": true
+ }
+}
