@@ -6,6 +6,10 @@ The **factory** lets an LLM write a microscope skill, tests it on a digital twin
 the LLM repair it, until the skill works on conditions it has not seen. The finished **skills** are plain Python files that
 run without an LLM.
 
+**Watch the video:** https://youtu.be/718S7Pflam0
+
+[![Watch the project video on YouTube](https://img.youtube.com/vi/718S7Pflam0/hqdefault.jpg)](https://youtu.be/718S7Pflam0)
+
 **New here? Read [HOW_IT_WORKS.md](HOW_IT_WORKS.md)**: the idea, the words and the results in plain language.
 
 ```
