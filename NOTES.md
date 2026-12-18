@@ -359,7 +359,7 @@ A second run at the same time needs its own port, for example `--port 7540`.
 
 Some landmark scripts contain paths of a temporary folder. About 1.7 GB of raw pictures are not kept in the project.
 
-**Links:** [team repo](https://github.com/ksuman1612/MLM3-Challenge-TEMSkill-ANL) ·
+**Links:** [team repo](https://github.com/ksuman1612/MLM3-AI-Skill-for-Autonomous-Microscopy-ANL) ·
 [challenge kit](https://github.com/christophys/MLM3_Challenges/tree/main/skill_factory) · [twin](https://github.com/ben-mengz/EDMORE)
 
 ## 13 Left to do
