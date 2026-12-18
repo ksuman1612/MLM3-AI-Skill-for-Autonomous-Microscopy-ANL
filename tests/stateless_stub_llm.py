@@ -33,5 +33,5 @@ def install(loop_module, replies):
             super().__init__(replies, log_path)
             made.append(self)
 
-    loop_module.ClaudeLLM = _Factory
+    loop_module.ClaudeLLM = loop_module.ClaudeCLI = _Factory     # whichever backend --llm picks
     return made

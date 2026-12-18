@@ -1,0 +1,31 @@
+CHECK dry_run: PASS
+[twin] starting a fresh twin on port 7611 -> <repo>/runs/stateless/center_c2_aperture/20261217-183021/twin.log
+[factory] center_c2_aperture  run 20261217-183021  llm=claude-opus-5-5 via stub (no API call)  -> <repo>/runs/stateless/center_c2_aperture/20261217-183021
+[v001] LLM draft ...
+[v001] train seeds [1, 2, 3]
+        seed1  ok       1.7 s  {"start": 0.34131281919078893, "end": 0.00028163058818636983}
+        seed2  ok       1.5 s  {"start": 0.2856180927087552, "end": 0.002244251693794846}
+        seed3  ok       1.7 s  {"start": 0.3249242043029516, "end": 0.0011331973569278814}
+[v001] train passed; holdout seeds [51, 52, 53]
+       seed51  ok       1.7 s  {"start": 0.315007019902114, "end": 0.0015366122055387958}
+       seed52  ok       1.4 s  {"start": 0.31968582680681723, "end": 0.0005184616309996033}
+       seed53  ok       1.5 s  {"start": 0.23413094972027468, "end": 0.0011035029953134694}
+[v001] passed every seed, score 0.9947; asking for a higher score
+[v002] LLM repair ...
+[v002] rejected before the twin (static_fail): ['factory/checker.py: line 6: getattr is not allowed']
+[lessons] updated: ['<temporary folder>']
+[factory] success (score stopped improving)  iterations=2  LLM calls=3  twin time=0.3 min  best=v001
+CHECK c2_end_to_end: PASS
+CHECK cli_images: PASS
+[twin] starting a fresh twin on port 7611 -> <repo>/runs/stateless/find_particles/20261217-183044/twin.log
+[factory] find_particles  run 20261217-183044  llm=claude-opus-5-5 via stub (no API call)  -> <repo>/runs/stateless/find_particles/20261217-183044
+[v001] LLM draft ...
+[v001] train seeds [1, 2, 3]
+        seed1  FAIL    -0.0 s  {"true": 212, "found": 0, "matched": 0, "f1": 0.0}
+[factory] stopped: max iterations  iterations=1  LLM calls=1  twin time=0.1 min  best=v001
+CHECK find_particles: PASS
+    stress: 1 case(s), tilt backlash 0.05,0.25 on a fresh twin
+    stress_6_backlash0.05-0.25  ok       1.8 s  {"start_um": -7.029523295257241, "end_um": 0.04797786610858079}
+    stress: 1 case(s)
+    stress_6_z_offset_um150  FAIL     8.6 s  {"start_um": 142.97047670474277, "end_um": 142.97047670474277}  error: RuntimeError: no usable correlation after relocations
+CHECK stress_stage: PASS

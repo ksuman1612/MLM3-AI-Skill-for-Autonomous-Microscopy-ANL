@@ -15,7 +15,7 @@ from pathlib import Path
 from factory import twin
 
 from . import config, evaluator, knowledge, report, seeds, static_check
-from .llm import ClaudeLLM, LLMError, extract_code, image_block, text_block
+from .llm import ClaudeCLI, ClaudeLLM, LLMError, extract_code, image_block, resolve, text_block
 
 
 # ------------------------------------------------------------------ prompts
@@ -78,7 +78,8 @@ def truth_feedback(metric: str, trace: list, head=8, tail=22) -> str:
 
 
 def seed_feedback(r: dict) -> str:
-    head = f"### seed {r['seed']}: {'PASS' if r['ok'] else 'FAIL'} in {r.get('seconds', 0)} s"
+    case = f" (stress case {json.dumps(r['case'])})" if r.get("case") else ""
+    head = f"### seed {r['seed']}{case}: {'PASS' if r['ok'] else 'FAIL'} in {r.get('seconds', 0)} s"
     lines = [head, f"check (ground truth): {json.dumps(r.get('details', {}), default=str)}",
              f"returned: {json.dumps(r.get('result', {}), default=str)[:600]}"]
     if r.get("error"):
@@ -107,6 +108,8 @@ def attempt_line(a: dict) -> str:
             s += f" (stopped after seed {t['tested'][-1]})"
         if a.get("val"):
             s += f", holdout {a['val']['n_ok']}/{len(a['val']['seeds'])}"
+        if a.get("stress"):
+            s += f", stress {a['stress']['n_ok']}/{len(a['stress']['seeds'])}"
         if a.get("progress") is not None:
             s += f", mean final error {a['progress']:.4g}"
         s += f", mean {t['mean_seconds']} s"
@@ -128,8 +131,10 @@ def fail_reason(ev: dict) -> str:
 
 def version_score(a: dict) -> float | None:
     """Challenge score of a version that passed every train and holdout seed (None otherwise)."""
-    v = a.get("val") or {}
+    v, st = a.get("val") or {}, a.get("stress")
     if not (a.get("passed_train") and v.get("seeds") and v.get("n_ok") == len(v["seeds"])):
+        return None
+    if st is not None and st["n_ok"] < len(st["seeds"]):
         return None
     return round(1.0 / (1.0 + a["mean_seconds"] / 300.0), 4)
 
@@ -157,6 +162,10 @@ def repair_content(cfg, it, attempts, best, last, last_code, best_code, run_dir,
             errs = {r["error"].strip().splitlines()[-1][:120] for r in v["runs"] if r.get("error")}
             parts.append(f"### holdout seeds (details withheld against overfitting): {v['n_ok']}/{len(v['seeds'])} "
                          f"passed, mean {v['mean_seconds']} s" + (f"; errors: {sorted(errs)}" if errs else ""))
+        if last.get("stress"):
+            st = last["stress"]
+            parts.append(f"### stress cases (harder starts): {st['n_ok']}/{len(st['seeds'])} passed; the failures:")
+            parts += [seed_feedback(r) for r in st["runs"] if not r["ok"]]
         feedback = "\n\n".join(parts)
     if best and best["version"] != last["version"]:
         best_section = (f"## Best version so far (v{best['version']:03d})\n\n{attempt_line(best)}\n\n"
@@ -250,13 +259,14 @@ def rank(a: dict, key: str | None = None) -> tuple:
     passed, and was offered to the model as the version to start from."""
     if a["status"] != "tested":
         return (-1,)
-    t, v = a["train"], a.get("val") or {"n_ok": 0}
+    t, v, st = a["train"], a.get("val") or {"n_ok": 0}, a.get("stress") or {"n_ok": 0}
     p = progress(a, key)
     # among versions that pass every train and holdout seed, closeness no longer counts (all are inside the
     # tolerance): the faster one is better, as in the score
     passed_all = a["passed_train"] and bool(a.get("val")) and v["n_ok"] == len(v.get("seeds", [])) > 0
     closeness = 0.0 if passed_all else -(p if p is not None else 0.0)
-    return (int(a["passed_train"]), v["n_ok"], t["n_ok"], closeness, -a.get("mean_seconds", t["mean_seconds"]))
+    return (int(a["passed_train"]), v["n_ok"], st["n_ok"], t["n_ok"], closeness,
+            -a.get("mean_seconds", t["mean_seconds"]))
 
 
 def run_factory(cfg: dict, log=print) -> dict:
@@ -276,7 +286,8 @@ def run_factory(cfg: dict, log=print) -> dict:
 
 def _develop(cfg: dict, run_dir: Path, run_id: str, log=print) -> dict:
     task = cfg["task"]
-    llm = ClaudeLLM(cfg["model"], cfg["effort"], cfg["max_tokens"], run_dir / "llm_calls.jsonl")
+    make = ClaudeLLM if resolve(cfg.get("llm")) == "api" else ClaudeCLI
+    llm = make(cfg["model"], cfg["effort"], cfg["max_tokens"], run_dir / "llm_calls.jsonl")
     state = {"task": task, "run_id": run_id, "llm": f"{cfg['model']} via {llm.route}",
              "effort": cfg["effort"], "config": {k: cfg[k] for k in config.DEFAULTS if k in cfg},
              "started": time.strftime("%Y-%m-%d %H:%M:%S"), "status": "running", "attempts": []}
@@ -365,6 +376,16 @@ def _develop(cfg: dict, run_dir: Path, run_id: str, log=print) -> dict:
             a["mean_seconds"] = round((tr["mean_seconds"] + va["mean_seconds"]) / 2, 1)
             if va["success_rate"] < cfg["target_rate"]:
                 a["fail_reason"] = f"holdout {va['n_ok']}/{len(va['seeds'])}"
+            elif cfg.get("stress") and cfg.get("stress_stage"):
+                st = stress_stage(vdir / "skill.py", cfg, vdir / "stress", log)
+                twin_seconds += st["twin_seconds"]; twin_calls += st["twin_calls"]
+                a["stress"] = st
+                if st["bench_error"]:
+                    a["fail_reason"] = "bench error in the stress stage"; a["score"] = None; attempts.append(a)
+                    state["status"] = "stopped: bench error in the stress stage"
+                    save(); break
+                if st["success_rate"] < cfg["target_rate"]:
+                    a["fail_reason"] = f"stress {st['n_ok']}/{len(st['seeds'])}"
         else:
             a["fail_reason"] = fail_reason(tr)
         a["score"] = version_score(a)
@@ -410,6 +431,32 @@ def _develop(cfg: dict, run_dir: Path, run_id: str, log=print) -> dict:
     log(f"[factory] {state['status']}  iterations={len(attempts)}  LLM calls={llm.calls}  "
         f"twin time={twin_seconds / 60:.1f} min  best=v{best['version']:03d}" if best else f"[factory] {state['status']}")
     return state
+
+
+def stress_stage(skill: Path, cfg: dict, out: Path, log=print) -> dict:
+    """Justin's stress cases (factory.loop.stress_cases), after the holdout. Cases without a tilt-backlash setting run
+    on the run's own twin; each backlash setting lives in the twin's environment, so it gets a fresh twin on port + 2."""
+    from factory.loop import stress_cases
+    cases = stress_cases(cfg["stress"])
+    out.mkdir(parents=True, exist_ok=True)
+    groups = {}
+    for c in cases:
+        groups.setdefault(c.get("backlash"), []).append(c)
+    runs = []
+    for i, (backlash, group) in enumerate(groups.items()):
+        log(f"    stress: {len(group)} case(s)" + (f", tilt backlash {backlash} on a fresh twin" if backlash else ""))
+        if backlash is None:
+            res = evaluator.evaluate(skill, cfg, group, out, False, log, watch_truth=False)
+        else:
+            port = cfg["port"] + 2
+            with twin.fresh(port, out.parent / f"twin_stress{i}.log", {"TEM_TWIN_TILT_BACKLASH": backlash}):
+                res = evaluator.evaluate(skill, {**cfg, "port": port}, group, out, False, log, watch_truth=False)
+        runs += res["runs"]
+        if res["bench_error"]:
+            break
+    agg = evaluator.aggregate(runs, cases)
+    agg["tested"] = [evaluator.label(r.get("case") or r["seed"]) for r in runs]
+    return agg
 
 
 def deliver(task: str, src: Path, run_id: str, best: dict):
