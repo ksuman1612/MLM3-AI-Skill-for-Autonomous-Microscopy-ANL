@@ -2,7 +2,7 @@
 
 **Use AI to write the microscope script once, then run it without AI.**
 
-[![Watch the video](https://img.youtube.com/vi/718S7Pflam0/hqdefault.jpg)](https://youtu.be/718S7Pflam0)
+[![Watch the video](https://img.youtube.com/vi/718S7Pflam0/maxresdefault.jpg)](https://youtu.be/718S7Pflam0)
 
 **Video:** https://youtu.be/718S7Pflam0
 
