@@ -1,0 +1,30 @@
+{
+ "task": "raster_count",
+ "version": "v4",
+ "status": "accepted",
+ "attempts": 1,
+ "llm_calls": 1,
+ "turns": 129,
+ "tokens_in": 11690451,
+ "tokens_out": 126085,
+ "cost_usd": 5.8181774000000015,
+ "llm_seconds": 2381.2,
+ "audit_calls": 1,
+ "audit_tokens": 18653,
+ "audit_cost_usd": 0.045222200000000004,
+ "audit_verdict": "clean",
+ "audit_findings": [],
+ "twin_seconds_dev": 614.0,
+ "frames_dev": 535,
+ "tool_twin_runs": 45,
+ "best_key": [
+  3,
+  10,
+  1.0
+ ],
+ "tuned": null,
+ "heldout_success": 1.0,
+ "final_success": 1.0,
+ "final_mean_seconds": 5.7,
+ "final_score": 0.981
+}

@@ -1,0 +1,30 @@
+{
+ "task": "find_particles",
+ "version": "v4",
+ "status": "accepted",
+ "attempts": 1,
+ "llm_calls": 1,
+ "turns": 188,
+ "tokens_in": 11337447,
+ "tokens_out": 116675,
+ "cost_usd": 5.705052599999999,
+ "llm_seconds": 3170.0,
+ "audit_calls": 1,
+ "audit_tokens": 19220,
+ "audit_cost_usd": 0.053356999999999995,
+ "audit_verdict": "clean",
+ "audit_findings": [],
+ "twin_seconds_dev": 1446.3,
+ "frames_dev": 1018,
+ "tool_twin_runs": 27,
+ "best_key": [
+  3,
+  10,
+  1.0
+ ],
+ "tuned": null,
+ "heldout_success": 1.0,
+ "final_success": 1.0,
+ "final_mean_seconds": 29.0,
+ "final_score": 0.912
+}
