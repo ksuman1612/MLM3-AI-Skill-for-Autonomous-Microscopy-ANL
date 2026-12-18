@@ -21,7 +21,7 @@ task file -> LLM writes a skill -> rule checker -> digital twin -> passes: final
 ## Start
 
 ```sh
-git clone https://github.com/ksuman1612/MLM3-Challenge-TEMSkill-ANL && cd MLM3-Challenge-TEMSkill-ANL
+git clone https://github.com/ksuman1612/MLM3-AI-Skill-for-Autonomous-Microscopy-ANL && cd MLM3-AI-Skill-for-Autonomous-Microscopy-ANL
 ./setup.sh                                                # needs pixi (https://pixi.sh); Windows: powershell -ExecutionPolicy Bypass -File setup.ps1
 pixi run python -m factory.selftest                       # checks the setup, no LLM call
 pixi run python -m factory.loop center_c2_aperture --calls 5   # builds a skill, needs the Claude Code CLI, logged in
