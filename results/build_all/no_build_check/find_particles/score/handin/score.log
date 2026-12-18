@@ -1,0 +1,10 @@
+find_particles       seed 900  ok    41.3 s  {"true": 313, "found": 319, "matched": 280, "f1": 0.8860759493670886}
+find_particles       seed 901  ok    36.7 s  {"true": 204, "found": 189, "matched": 174, "f1": 0.8854961832061068}
+find_particles       seed 902  ok    38.1 s  {"true": 212, "found": 193, "matched": 181, "f1": 0.893827160493827}
+find_particles       seed 903  ok    31.8 s  {"true": 307, "found": 260, "matched": 249, "f1": 0.8783068783068784}
+find_particles       seed 904  ok    34.5 s  {"true": 154, "found": 137, "matched": 130, "f1": 0.8934707903780068}
+find_particles       seed 905  ok    37.9 s  {"true": 426, "found": 414, "matched": 401, "f1": 0.9547619047619048}
+find_particles       seed 906  ok    44.3 s  {"true": 50, "found": 39, "matched": 35, "f1": 0.7865168539325842}
+find_particles       seed 907  ok    31.1 s  {"true": 310, "found": 304, "matched": 268, "f1": 0.8729641693811075}
+find_particles       seed 908  ok    25.8 s  {"true": 195, "found": 184, "matched": 165, "f1": 0.870712401055409}
+find_particles       seed 909  ok    25.0 s  {"true": 210, "found": 193, "matched": 178, "f1": 0.8833746898263027}

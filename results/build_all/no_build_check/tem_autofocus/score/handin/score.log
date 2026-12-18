@@ -1,0 +1,60 @@
+HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm
+pixel 0.6087 nm, frame (512, 512)
+frame 1 r=+5000 nm: |df|=7736 nm rho=0.92 rho2=0.07 low/high=2.92 t=1.1s
+single: E+=7736 nm -> r*=-2770 nm (bias -33.6 nm)
+done (single): final rel -2770 nm, readback -2.770e-06 m, frames 1, 1.4 s
+tem_autofocus        seed 900  ok    1.4 s  {"defocus_nm": -1.3495377443918355}
+HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm
+pixel 0.6087 nm, frame (512, 512)
+frame 1 r=+5000 nm: |df|=3592 nm rho=0.92 rho2=0.46 low/high=1.16 t=1.1s
+single: E+=3592 nm -> r*=+1374 nm (bias -33.6 nm)
+done (single): final rel +1374 nm, readback 1.374e-06 m, frames 1, 1.4 s
+tem_autofocus        seed 901  ok    1.4 s  {"defocus_nm": 0.34374132820268116}
+HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm
+pixel 0.6087 nm, frame (512, 512)
+frame 1 r=+5000 nm: |df|=7500 nm rho=0.78 rho2=0.15 low/high=9.56 t=1.7s
+single: E+=7500 nm -> r*=-2533 nm (bias -33.6 nm)
+done (single): final rel -2533 nm, readback -2.533e-06 m, frames 1, 2.0 s
+tem_autofocus        seed 902  ok    2.0 s  {"defocus_nm": -36.88463147873023}
+HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm
+pixel 0.6087 nm, frame (512, 512)
+frame 1 r=+5000 nm: |df|=3022 nm rho=0.92 rho2=0.53 low/high=1.44 t=0.7s
+single: E+=3022 nm -> r*=+1944 nm (bias -33.6 nm)
+done (single): final rel +1944 nm, readback 1.944e-06 m, frames 1, 1.0 s
+tem_autofocus        seed 903  ok    1.0 s  {"defocus_nm": -8.370881534137325}
+HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm
+pixel 0.6087 nm, frame (512, 512)
+frame 1 r=+5000 nm: |df|=3255 nm rho=0.94 rho2=0.55 low/high=0.50 t=0.8s
+single: E+=3255 nm -> r*=+1711 nm (bias -33.6 nm)
+done (single): final rel +1711 nm, readback 1.711e-06 m, frames 1, 1.1 s
+tem_autofocus        seed 904  ok    1.1 s  {"defocus_nm": -6.129470449702879}
+HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm
+pixel 0.6087 nm, frame (512, 512)
+frame 1 r=+5000 nm: |df|=6100 nm rho=0.93 rho2=0.08 low/high=1.55 t=0.9s
+single: E+=6100 nm -> r*=-1134 nm (bias -33.6 nm)
+done (single): final rel -1134 nm, readback -1.134e-06 m, frames 1, 1.1 s
+tem_autofocus        seed 905  ok    1.1 s  {"defocus_nm": -2.1758314809265986}
+HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm
+pixel 0.6087 nm, frame (512, 512)
+frame 1 r=+5000 nm: |df|=3339 nm rho=0.94 rho2=0.54 low/high=0.76 t=1.1s
+single: E+=3339 nm -> r*=+1628 nm (bias -33.6 nm)
+done (single): final rel +1628 nm, readback 1.628e-06 m, frames 1, 1.4 s
+tem_autofocus        seed 906  ok    1.4 s  {"defocus_nm": -4.758528315400344}
+HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm
+pixel 0.6087 nm, frame (512, 512)
+frame 1 r=+5000 nm: |df|=6885 nm rho=0.93 rho2=0.06 low/high=3.30 t=1.0s
+single: E+=6885 nm -> r*=-1919 nm (bias -33.6 nm)
+done (single): final rel -1919 nm, readback -1.919e-06 m, frames 1, 1.4 s
+tem_autofocus        seed 907  ok    1.4 s  {"defocus_nm": -2.158368353307595}
+HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm
+pixel 0.6087 nm, frame (512, 512)
+frame 1 r=+5000 nm: |df|=2159 nm rho=0.94 rho2=0.75 low/high=0.61 t=0.7s
+single: E+=2159 nm -> r*=+2807 nm (bias -33.6 nm)
+done (single): final rel +2807 nm, readback 2.807e-06 m, frames 1, 0.9 s
+tem_autofocus        seed 908  ok    0.9 s  {"defocus_nm": -1.125551566899899}
+HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm
+pixel 0.6087 nm, frame (512, 512)
+frame 1 r=+5000 nm: |df|=6498 nm rho=0.93 rho2=0.06 low/high=5.46 t=0.9s
+single: E+=6498 nm -> r*=-1531 nm (bias -33.6 nm)
+done (single): final rel -1531 nm, readback -1.531e-06 m, frames 1, 1.2 s
+tem_autofocus        seed 909  ok    1.2 s  {"defocus_nm": -5.377224884223146}

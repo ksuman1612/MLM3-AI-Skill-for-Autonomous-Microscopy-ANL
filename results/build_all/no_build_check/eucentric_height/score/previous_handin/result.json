@@ -1,0 +1,87 @@
+{
+ "score": 0.9429514380009429,
+ "success_rate": 1.0,
+ "mean_seconds": 18.15,
+ "runs": [
+  {
+   "seed": 900,
+   "ok": true,
+   "seconds": 17.7,
+   "error": null,
+   "start_um": -9.859861316462048,
+   "end_um": 0.0006247741922766892
+  },
+  {
+   "seed": 901,
+   "ok": true,
+   "seconds": 15.0,
+   "error": null,
+   "start_um": -5.417529082274996,
+   "end_um": 0.01320643091777729
+  },
+  {
+   "seed": 902,
+   "ok": true,
+   "seconds": 17.0,
+   "error": null,
+   "start_um": -12.727780618518592,
+   "end_um": 0.007982599152581926
+  },
+  {
+   "seed": 903,
+   "ok": true,
+   "seconds": 15.5,
+   "error": null,
+   "start_um": 9.910883315373212,
+   "end_um": 0.01339706508408156
+  },
+  {
+   "seed": 904,
+   "ok": true,
+   "seconds": 16.3,
+   "error": null,
+   "start_um": -9.355342009733432,
+   "end_um": -0.0008460559808920465
+  },
+  {
+   "seed": 905,
+   "ok": true,
+   "seconds": 15.7,
+   "error": null,
+   "start_um": -7.672948222397827,
+   "end_um": 0.019690021848871808
+  },
+  {
+   "seed": 906,
+   "ok": true,
+   "seconds": 19.9,
+   "error": null,
+   "start_um": 12.498972330568359,
+   "end_um": 0.01465234663169035
+  },
+  {
+   "seed": 907,
+   "ok": true,
+   "seconds": 19.4,
+   "error": null,
+   "start_um": -11.496366809145549,
+   "end_um": -0.014664877447096103
+  },
+  {
+   "seed": 908,
+   "ok": true,
+   "seconds": 19.8,
+   "error": null,
+   "start_um": -5.459449025639333,
+   "end_um": -0.02871351244655962
+  },
+  {
+   "seed": 909,
+   "ok": true,
+   "seconds": 25.2,
+   "error": null,
+   "start_um": -6.24705198223237,
+   "end_um": 0.014657281001804634
+  }
+ ]
+}

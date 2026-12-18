@@ -1,0 +1,1214 @@
+{
+ "seeds": [
+  900,
+  901,
+  902,
+  903,
+  904,
+  905,
+  906,
+  907,
+  908,
+  909
+ ],
+ "tasks": {
+  "tem_autofocus": {
+   "build": [],
+   "candidates": [
+    {
+     "origin": "handin",
+     "file": "results/build_all/no_build_check/tem_autofocus/candidates/handin.py",
+     "gate": [],
+     "result": {
+      "score": 0.9957184108334164,
+      "success_rate": 1.0,
+      "mean_seconds": 1.29,
+      "runs": [
+       {
+        "seed": 900,
+        "ok": true,
+        "seconds": 1.4,
+        "error": null,
+        "defocus_nm": -1.3495377443918355
+       },
+       {
+        "seed": 901,
+        "ok": true,
+        "seconds": 1.4,
+        "error": null,
+        "defocus_nm": 0.34374132820268116
+       },
+       {
+        "seed": 902,
+        "ok": true,
+        "seconds": 2.0,
+        "error": null,
+        "defocus_nm": -36.88463147873023
+       },
+       {
+        "seed": 903,
+        "ok": true,
+        "seconds": 1.0,
+        "error": null,
+        "defocus_nm": -8.370881534137325
+       },
+       {
+        "seed": 904,
+        "ok": true,
+        "seconds": 1.1,
+        "error": null,
+        "defocus_nm": -6.129470449702879
+       },
+       {
+        "seed": 905,
+        "ok": true,
+        "seconds": 1.1,
+        "error": null,
+        "defocus_nm": -2.1758314809265986
+       },
+       {
+        "seed": 906,
+        "ok": true,
+        "seconds": 1.4,
+        "error": null,
+        "defocus_nm": -4.758528315400344
+       },
+       {
+        "seed": 907,
+        "ok": true,
+        "seconds": 1.4,
+        "error": null,
+        "defocus_nm": -2.158368353307595
+       },
+       {
+        "seed": 908,
+        "ok": true,
+        "seconds": 0.9,
+        "error": null,
+        "defocus_nm": -1.125551566899899
+       },
+       {
+        "seed": 909,
+        "ok": true,
+        "seconds": 1.2,
+        "error": null,
+        "defocus_nm": -5.377224884223146
+       }
+      ]
+     }
+    },
+    {
+     "origin": "previous_handin",
+     "file": "results/build_all/no_build_check/tem_autofocus/candidates/previous_handin.py",
+     "gate": [],
+     "result": {
+      "score": 0.9587727708533078,
+      "success_rate": 1.0,
+      "mean_seconds": 12.9,
+      "runs": [
+       {
+        "seed": 900,
+        "ok": true,
+        "seconds": 13.4,
+        "error": null,
+        "defocus_nm": 0.4777622639454443
+       },
+       {
+        "seed": 901,
+        "ok": true,
+        "seconds": 12.9,
+        "error": null,
+        "defocus_nm": -9.745448659740934
+       },
+       {
+        "seed": 902,
+        "ok": true,
+        "seconds": 13.0,
+        "error": null,
+        "defocus_nm": 8.346355582179099
+       },
+       {
+        "seed": 903,
+        "ok": true,
+        "seconds": 12.4,
+        "error": null,
+        "defocus_nm": -8.457049996951516
+       },
+       {
+        "seed": 904,
+        "ok": true,
+        "seconds": 12.2,
+        "error": null,
+        "defocus_nm": -1.2720634666856114
+       },
+       {
+        "seed": 905,
+        "ok": true,
+        "seconds": 12.6,
+        "error": null,
+        "defocus_nm": -8.062120187154148
+       },
+       {
+        "seed": 906,
+        "ok": true,
+        "seconds": 11.9,
+        "error": null,
+        "defocus_nm": -8.276415600814685
+       },
+       {
+        "seed": 907,
+        "ok": true,
+        "seconds": 12.1,
+        "error": null,
+        "defocus_nm": -7.519380584586645
+       },
+       {
+        "seed": 908,
+        "ok": true,
+        "seconds": 14.1,
+        "error": null,
+        "defocus_nm": -10.509568927117352
+       },
+       {
+        "seed": 909,
+        "ok": true,
+        "seconds": 14.4,
+        "error": null,
+        "defocus_nm": -2.1742476890966196
+       }
+      ]
+     }
+    },
+    {
+     "origin": "yuqing_original",
+     "file": "results/build_all/no_build_check/tem_autofocus/candidates/yuqing_original.py",
+     "gate": [],
+     "result": {
+      "score": 0.9209799226376865,
+      "success_rate": 1.0,
+      "mean_seconds": 25.74,
+      "runs": [
+       {
+        "seed": 900,
+        "ok": true,
+        "seconds": 28.5,
+        "error": null,
+        "defocus_nm": 20.725303444969256
+       },
+       {
+        "seed": 901,
+        "ok": true,
+        "seconds": 45.5,
+        "error": null,
+        "defocus_nm": 24.559227190616387
+       },
+       {
+        "seed": 902,
+        "ok": true,
+        "seconds": 25.2,
+        "error": null,
+        "defocus_nm": 27.576182565035044
+       },
+       {
+        "seed": 903,
+        "ok": true,
+        "seconds": 23.1,
+        "error": null,
+        "defocus_nm": 32.14293960553334
+       },
+       {
+        "seed": 904,
+        "ok": true,
+        "seconds": 28.6,
+        "error": null,
+        "defocus_nm": 29.418141274300307
+       },
+       {
+        "seed": 905,
+        "ok": true,
+        "seconds": 19.1,
+        "error": null,
+        "defocus_nm": 19.072756418122495
+       },
+       {
+        "seed": 906,
+        "ok": true,
+        "seconds": 18.4,
+        "error": null,
+        "defocus_nm": 23.687784151970288
+       },
+       {
+        "seed": 907,
+        "ok": true,
+        "seconds": 27.0,
+        "error": null,
+        "defocus_nm": 19.667236242851242
+       },
+       {
+        "seed": 908,
+        "ok": true,
+        "seconds": 21.6,
+        "error": null,
+        "defocus_nm": 16.76568213672115
+       },
+       {
+        "seed": 909,
+        "ok": true,
+        "seconds": 20.4,
+        "error": null,
+        "defocus_nm": 19.395641780959984
+       }
+      ]
+     }
+    }
+   ],
+   "winner": "handin",
+   "winner_file": "results/build_all/no_build_check/tem_autofocus/candidates/handin.py",
+   "why": "same success rate, higher score (0.996 vs 0.959 for previous_handin)"
+  },
+  "eucentric_height": {
+   "build": [],
+   "candidates": [
+    {
+     "origin": "handin",
+     "file": "results/build_all/no_build_check/eucentric_height/candidates/handin.py",
+     "gate": [],
+     "result": {
+      "score": 0.9912440112340989,
+      "success_rate": 1.0,
+      "mean_seconds": 2.65,
+      "runs": [
+       {
+        "seed": 900,
+        "ok": true,
+        "seconds": 3.1,
+        "error": null,
+        "start_um": -9.859861316462048,
+        "end_um": 0.01701208239307661
+       },
+       {
+        "seed": 901,
+        "ok": true,
+        "seconds": 3.3,
+        "error": null,
+        "start_um": -5.417529082274996,
+        "end_um": 0.04594424521233176
+       },
+       {
+        "seed": 902,
+        "ok": true,
+        "seconds": 2.4,
+        "error": null,
+        "start_um": -12.727780618518592,
+        "end_um": 0.022945615763056537
+       },
+       {
+        "seed": 903,
+        "ok": true,
+        "seconds": 2.9,
+        "error": null,
+        "start_um": 9.910883315373212,
+        "end_um": -0.0043048196848882725
+       },
+       {
+        "seed": 904,
+        "ok": true,
+        "seconds": 2.3,
+        "error": null,
+        "start_um": -9.355342009733432,
+        "end_um": 0.006536715724353215
+       },
+       {
+        "seed": 905,
+        "ok": true,
+        "seconds": 2.8,
+        "error": null,
+        "start_um": -7.672948222397827,
+        "end_um": 0.006596781181262834
+       },
+       {
+        "seed": 906,
+        "ok": true,
+        "seconds": 2.2,
+        "error": null,
+        "start_um": 12.498972330568359,
+        "end_um": 0.052354939728040506
+       },
+       {
+        "seed": 907,
+        "ok": true,
+        "seconds": 2.1,
+        "error": null,
+        "start_um": -11.496366809145549,
+        "end_um": 0.00568149110074323
+       },
+       {
+        "seed": 908,
+        "ok": true,
+        "seconds": 2.5,
+        "error": null,
+        "start_um": -5.459449025639333,
+        "end_um": 0.03651588369427472
+       },
+       {
+        "seed": 909,
+        "ok": true,
+        "seconds": 2.9,
+        "error": null,
+        "start_um": -6.24705198223237,
+        "end_um": 0.0433420311247783
+       }
+      ]
+     }
+    },
+    {
+     "origin": "previous_handin",
+     "file": "results/build_all/no_build_check/eucentric_height/candidates/previous_handin.py",
+     "gate": [],
+     "result": {
+      "score": 0.9429514380009429,
+      "success_rate": 1.0,
+      "mean_seconds": 18.15,
+      "runs": [
+       {
+        "seed": 900,
+        "ok": true,
+        "seconds": 17.7,
+        "error": null,
+        "start_um": -9.859861316462048,
+        "end_um": 0.0006247741922766892
+       },
+       {
+        "seed": 901,
+        "ok": true,
+        "seconds": 15.0,
+        "error": null,
+        "start_um": -5.417529082274996,
+        "end_um": 0.01320643091777729
+       },
+       {
+        "seed": 902,
+        "ok": true,
+        "seconds": 17.0,
+        "error": null,
+        "start_um": -12.727780618518592,
+        "end_um": 0.007982599152581926
+       },
+       {
+        "seed": 903,
+        "ok": true,
+        "seconds": 15.5,
+        "error": null,
+        "start_um": 9.910883315373212,
+        "end_um": 0.01339706508408156
+       },
+       {
+        "seed": 904,
+        "ok": true,
+        "seconds": 16.3,
+        "error": null,
+        "start_um": -9.355342009733432,
+        "end_um": -0.0008460559808920465
+       },
+       {
+        "seed": 905,
+        "ok": true,
+        "seconds": 15.7,
+        "error": null,
+        "start_um": -7.672948222397827,
+        "end_um": 0.019690021848871808
+       },
+       {
+        "seed": 906,
+        "ok": true,
+        "seconds": 19.9,
+        "error": null,
+        "start_um": 12.498972330568359,
+        "end_um": 0.01465234663169035
+       },
+       {
+        "seed": 907,
+        "ok": true,
+        "seconds": 19.4,
+        "error": null,
+        "start_um": -11.496366809145549,
+        "end_um": -0.014664877447096103
+       },
+       {
+        "seed": 908,
+        "ok": true,
+        "seconds": 19.8,
+        "error": null,
+        "start_um": -5.459449025639333,
+        "end_um": -0.02871351244655962
+       },
+       {
+        "seed": 909,
+        "ok": true,
+        "seconds": 25.2,
+        "error": null,
+        "start_um": -6.24705198223237,
+        "end_um": 0.014657281001804634
+       }
+      ]
+     }
+    },
+    {
+     "origin": "yuqing_original",
+     "file": "results/build_all/no_build_check/eucentric_height/candidates/yuqing_original.py",
+     "gate": [
+      "line 17: import of importlib.util is not allowed",
+      "line 17: import of pathlib is not allowed",
+      "line 56: __file__ is not allowed"
+     ]
+    }
+   ],
+   "winner": "handin",
+   "winner_file": "results/build_all/no_build_check/eucentric_height/candidates/handin.py",
+   "why": "same success rate, higher score (0.991 vs 0.943 for previous_handin)"
+  },
+  "center_c2_aperture": {
+   "build": [],
+   "candidates": [
+    {
+     "origin": "handin",
+     "file": "results/build_all/no_build_check/center_c2_aperture/candidates/handin.py",
+     "gate": [],
+     "result": {
+      "score": 0.9909165978530139,
+      "success_rate": 1.0,
+      "mean_seconds": 2.75,
+      "runs": [
+       {
+        "seed": 900,
+        "ok": true,
+        "seconds": 2.7,
+        "error": null,
+        "start": 0.34686358977807685,
+        "end": 0.0033114832381531197
+       },
+       {
+        "seed": 901,
+        "ok": true,
+        "seconds": 2.5,
+        "error": null,
+        "start": 0.36462787523632867,
+        "end": 0.00018999199838379266
+       },
+       {
+        "seed": 902,
+        "ok": true,
+        "seconds": 2.7,
+        "error": null,
+        "start": 0.34692198419710624,
+        "end": 0.0024699348738095343
+       },
+       {
+        "seed": 903,
+        "ok": true,
+        "seconds": 4.8,
+        "error": null,
+        "start": 0.43966354827163745,
+        "end": 0.0012655080096067972
+       },
+       {
+        "seed": 904,
+        "ok": true,
+        "seconds": 2.5,
+        "error": null,
+        "start": 0.3061365145654417,
+        "end": 0.0008464870375627652
+       },
+       {
+        "seed": 905,
+        "ok": true,
+        "seconds": 2.2,
+        "error": null,
+        "start": 0.345863361589145,
+        "end": 0.00109193188335151
+       },
+       {
+        "seed": 906,
+        "ok": true,
+        "seconds": 1.8,
+        "error": null,
+        "start": 0.3219797659548931,
+        "end": 0.0015828866498881994
+       },
+       {
+        "seed": 907,
+        "ok": true,
+        "seconds": 3.9,
+        "error": null,
+        "start": 0.4303851553658026,
+        "end": 0.0009903750338215802
+       },
+       {
+        "seed": 908,
+        "ok": true,
+        "seconds": 2.4,
+        "error": null,
+        "start": 0.2953442796925083,
+        "end": 0.00208073855939543
+       },
+       {
+        "seed": 909,
+        "ok": true,
+        "seconds": 2.0,
+        "error": null,
+        "start": 0.2333886637561954,
+        "end": 0.0027143773795344013
+       }
+      ]
+     }
+    },
+    {
+     "origin": "previous_handin",
+     "file": "results/build_all/no_build_check/center_c2_aperture/candidates/previous_handin.py",
+     "gate": [],
+     "result": {
+      "score": 0.9801359121798223,
+      "success_rate": 1.0,
+      "mean_seconds": 6.08,
+      "runs": [
+       {
+        "seed": 900,
+        "ok": true,
+        "seconds": 6.2,
+        "error": null,
+        "start": 0.34686358977807685,
+        "end": 0.0003032544971182388
+       },
+       {
+        "seed": 901,
+        "ok": true,
+        "seconds": 5.1,
+        "error": null,
+        "start": 0.3646278752363286,
+        "end": 0.0002997693685924733
+       },
+       {
+        "seed": 902,
+        "ok": true,
+        "seconds": 6.7,
+        "error": null,
+        "start": 0.34692198419710624,
+        "end": 0.00028798472871049583
+       },
+       {
+        "seed": 903,
+        "ok": true,
+        "seconds": 6.4,
+        "error": null,
+        "start": 0.43966354827163745,
+        "end": 0.0002966474959744932
+       },
+       {
+        "seed": 904,
+        "ok": true,
+        "seconds": 5.6,
+        "error": null,
+        "start": 0.30613651456544183,
+        "end": 0.0003291820373807852
+       },
+       {
+        "seed": 905,
+        "ok": true,
+        "seconds": 6.1,
+        "error": null,
+        "start": 0.345863361589145,
+        "end": 0.0003235802640266252
+       },
+       {
+        "seed": 906,
+        "ok": true,
+        "seconds": 6.6,
+        "error": null,
+        "start": 0.3219797659548931,
+        "end": 0.00033627205877344367
+       },
+       {
+        "seed": 907,
+        "ok": true,
+        "seconds": 6.4,
+        "error": null,
+        "start": 0.4303851553658024,
+        "end": 0.0002994431262959801
+       },
+       {
+        "seed": 908,
+        "ok": true,
+        "seconds": 5.7,
+        "error": null,
+        "start": 0.29534427969250837,
+        "end": 0.00031792426901699816
+       },
+       {
+        "seed": 909,
+        "ok": true,
+        "seconds": 6.0,
+        "error": null,
+        "start": 0.2333886637561954,
+        "end": 0.0003135711814171422
+       }
+      ]
+     }
+    },
+    {
+     "origin": "yuqing_original",
+     "file": "results/build_all/no_build_check/center_c2_aperture/candidates/yuqing_original.py",
+     "gate": [],
+     "result": {
+      "score": 0.9440493423122917,
+      "success_rate": 1.0,
+      "mean_seconds": 17.78,
+      "runs": [
+       {
+        "seed": 900,
+        "ok": true,
+        "seconds": 13.7,
+        "error": null,
+        "start": 0.34686358977807685,
+        "end": 0.0005687724222297075
+       },
+       {
+        "seed": 901,
+        "ok": true,
+        "seconds": 13.8,
+        "error": null,
+        "start": 0.3646278752363286,
+        "end": 0.000420922120619107
+       },
+       {
+        "seed": 902,
+        "ok": true,
+        "seconds": 14.7,
+        "error": null,
+        "start": 0.34692198419710624,
+        "end": 0.0009462281164527886
+       },
+       {
+        "seed": 903,
+        "ok": true,
+        "seconds": 18.2,
+        "error": null,
+        "start": 0.43966354827163745,
+        "end": 0.0008178449982278754
+       },
+       {
+        "seed": 904,
+        "ok": true,
+        "seconds": 23.7,
+        "error": null,
+        "start": 0.3061365145654417,
+        "end": 0.0006771571872234973
+       },
+       {
+        "seed": 905,
+        "ok": true,
+        "seconds": 19.0,
+        "error": null,
+        "start": 0.345863361589145,
+        "end": 0.0005235264845712298
+       },
+       {
+        "seed": 906,
+        "ok": true,
+        "seconds": 23.0,
+        "error": null,
+        "start": 0.3219797659548931,
+        "end": 1.6969350951964385e-05
+       },
+       {
+        "seed": 907,
+        "ok": true,
+        "seconds": 22.2,
+        "error": null,
+        "start": 0.4303851553658024,
+        "end": 0.00013824384322043689
+       },
+       {
+        "seed": 908,
+        "ok": true,
+        "seconds": 17.4,
+        "error": null,
+        "start": 0.29534427969250826,
+        "end": 0.0008338739634798551
+       },
+       {
+        "seed": 909,
+        "ok": true,
+        "seconds": 12.1,
+        "error": null,
+        "start": 0.2333886637561954,
+        "end": 0.0001919153558541891
+       }
+      ]
+     }
+    }
+   ],
+   "winner": "handin",
+   "winner_file": "results/build_all/no_build_check/center_c2_aperture/candidates/handin.py",
+   "why": "same success rate, higher score (0.991 vs 0.980 for previous_handin)"
+  },
+  "find_particles": {
+   "build": [],
+   "candidates": [
+    {
+     "origin": "handin",
+     "file": "results/build_all/no_build_check/find_particles/candidates/handin.py",
+     "gate": [],
+     "result": {
+      "score": 0.8964589870013447,
+      "success_rate": 1.0,
+      "mean_seconds": 34.650000000000006,
+      "runs": [
+       {
+        "seed": 900,
+        "ok": true,
+        "seconds": 41.3,
+        "error": null,
+        "true": 313,
+        "found": 319,
+        "matched": 280,
+        "f1": 0.8860759493670886
+       },
+       {
+        "seed": 901,
+        "ok": true,
+        "seconds": 36.7,
+        "error": null,
+        "true": 204,
+        "found": 189,
+        "matched": 174,
+        "f1": 0.8854961832061068
+       },
+       {
+        "seed": 902,
+        "ok": true,
+        "seconds": 38.1,
+        "error": null,
+        "true": 212,
+        "found": 193,
+        "matched": 181,
+        "f1": 0.893827160493827
+       },
+       {
+        "seed": 903,
+        "ok": true,
+        "seconds": 31.8,
+        "error": null,
+        "true": 307,
+        "found": 260,
+        "matched": 249,
+        "f1": 0.8783068783068784
+       },
+       {
+        "seed": 904,
+        "ok": true,
+        "seconds": 34.5,
+        "error": null,
+        "true": 154,
+        "found": 137,
+        "matched": 130,
+        "f1": 0.8934707903780068
+       },
+       {
+        "seed": 905,
+        "ok": true,
+        "seconds": 37.9,
+        "error": null,
+        "true": 426,
+        "found": 414,
+        "matched": 401,
+        "f1": 0.9547619047619048
+       },
+       {
+        "seed": 906,
+        "ok": true,
+        "seconds": 44.3,
+        "error": null,
+        "true": 50,
+        "found": 39,
+        "matched": 35,
+        "f1": 0.7865168539325842
+       },
+       {
+        "seed": 907,
+        "ok": true,
+        "seconds": 31.1,
+        "error": null,
+        "true": 310,
+        "found": 304,
+        "matched": 268,
+        "f1": 0.8729641693811075
+       },
+       {
+        "seed": 908,
+        "ok": true,
+        "seconds": 25.8,
+        "error": null,
+        "true": 195,
+        "found": 184,
+        "matched": 165,
+        "f1": 0.870712401055409
+       },
+       {
+        "seed": 909,
+        "ok": true,
+        "seconds": 25.0,
+        "error": null,
+        "true": 210,
+        "found": 193,
+        "matched": 178,
+        "f1": 0.8833746898263027
+       }
+      ]
+     }
+    },
+    {
+     "origin": "previous_handin",
+     "file": "results/build_all/no_build_check/find_particles/candidates/previous_handin.py",
+     "gate": [],
+     "result": {
+      "score": 0.8601465434851864,
+      "success_rate": 0.9,
+      "mean_seconds": 13.899999999999997,
+      "runs": [
+       {
+        "seed": 900,
+        "ok": true,
+        "seconds": 10.7,
+        "error": null,
+        "true": 313,
+        "found": 230,
+        "matched": 185,
+        "f1": 0.6813996316758748
+       },
+       {
+        "seed": 901,
+        "ok": true,
+        "seconds": 7.8,
+        "error": null,
+        "true": 204,
+        "found": 235,
+        "matched": 177,
+        "f1": 0.806378132118451
+       },
+       {
+        "seed": 902,
+        "ok": true,
+        "seconds": 41.0,
+        "error": null,
+        "true": 212,
+        "found": 234,
+        "matched": 177,
+        "f1": 0.7937219730941704
+       },
+       {
+        "seed": 903,
+        "ok": true,
+        "seconds": 8.3,
+        "error": null,
+        "true": 307,
+        "found": 248,
+        "matched": 233,
+        "f1": 0.8396396396396397
+       },
+       {
+        "seed": 904,
+        "ok": true,
+        "seconds": 7.1,
+        "error": null,
+        "true": 154,
+        "found": 126,
+        "matched": 112,
+        "f1": 0.7999999999999999
+       },
+       {
+        "seed": 905,
+        "ok": true,
+        "seconds": 8.9,
+        "error": null,
+        "true": 426,
+        "found": 376,
+        "matched": 361,
+        "f1": 0.9002493765586035
+       },
+       {
+        "seed": 906,
+        "ok": false,
+        "seconds": 33.3,
+        "error": null,
+        "true": 50,
+        "found": 29,
+        "matched": 23,
+        "f1": 0.5822784810126583
+       },
+       {
+        "seed": 907,
+        "ok": true,
+        "seconds": 7.3,
+        "error": null,
+        "true": 310,
+        "found": 214,
+        "matched": 170,
+        "f1": 0.648854961832061
+       },
+       {
+        "seed": 908,
+        "ok": true,
+        "seconds": 7.4,
+        "error": null,
+        "true": 195,
+        "found": 229,
+        "matched": 165,
+        "f1": 0.7783018867924528
+       },
+       {
+        "seed": 909,
+        "ok": true,
+        "seconds": 7.2,
+        "error": null,
+        "true": 210,
+        "found": 248,
+        "matched": 180,
+        "f1": 0.7860262008733625
+       }
+      ]
+     }
+    },
+    {
+     "origin": "yuqing_original",
+     "file": "results/build_all/no_build_check/find_particles/candidates/yuqing_original.py",
+     "gate": [
+      "line 16: import of importlib.util is not allowed",
+      "line 17: import of pathlib is not allowed",
+      "line 256: __file__ is not allowed"
+     ]
+    }
+   ],
+   "winner": "handin",
+   "winner_file": "results/build_all/no_build_check/find_particles/candidates/handin.py",
+   "why": "highest success rate (1.00 vs 0.90 for previous_handin)"
+  },
+  "raster_count": {
+   "build": [],
+   "candidates": [
+    {
+     "origin": "handin",
+     "file": "results/build_all/no_build_check/raster_count/candidates/handin.py",
+     "gate": [],
+     "result": {
+      "score": 0.958527701450572,
+      "success_rate": 1.0,
+      "mean_seconds": 12.98,
+      "runs": [
+       {
+        "seed": 900,
+        "ok": true,
+        "seconds": 18.3,
+        "error": null,
+        "true": 215,
+        "count": 215,
+        "relative_error": 0.0
+       },
+       {
+        "seed": 901,
+        "ok": true,
+        "seconds": 11.8,
+        "error": null,
+        "true": 197,
+        "count": 192,
+        "relative_error": 0.025380710659898477
+       },
+       {
+        "seed": 902,
+        "ok": true,
+        "seconds": 10.8,
+        "error": null,
+        "true": 244,
+        "count": 242,
+        "relative_error": 0.00819672131147541
+       },
+       {
+        "seed": 903,
+        "ok": true,
+        "seconds": 12.7,
+        "error": null,
+        "true": 233,
+        "count": 233,
+        "relative_error": 0.0
+       },
+       {
+        "seed": 904,
+        "ok": true,
+        "seconds": 12.6,
+        "error": null,
+        "true": 241,
+        "count": 241,
+        "relative_error": 0.0
+       },
+       {
+        "seed": 905,
+        "ok": true,
+        "seconds": 13.8,
+        "error": null,
+        "true": 222,
+        "count": 223,
+        "relative_error": 0.0045045045045045045
+       },
+       {
+        "seed": 906,
+        "ok": true,
+        "seconds": 13.4,
+        "error": null,
+        "true": 201,
+        "count": 201,
+        "relative_error": 0.0
+       },
+       {
+        "seed": 907,
+        "ok": true,
+        "seconds": 13.0,
+        "error": null,
+        "true": 245,
+        "count": 244,
+        "relative_error": 0.004081632653061225
+       },
+       {
+        "seed": 908,
+        "ok": true,
+        "seconds": 11.8,
+        "error": null,
+        "true": 251,
+        "count": 250,
+        "relative_error": 0.00398406374501992
+       },
+       {
+        "seed": 909,
+        "ok": true,
+        "seconds": 11.6,
+        "error": null,
+        "true": 219,
+        "count": 219,
+        "relative_error": 0.0
+       }
+      ]
+     }
+    },
+    {
+     "origin": "previous_handin",
+     "file": "results/build_all/no_build_check/raster_count/candidates/previous_handin.py",
+     "gate": [],
+     "result": {
+      "score": 0.9420039564166168,
+      "success_rate": 1.0,
+      "mean_seconds": 18.47,
+      "runs": [
+       {
+        "seed": 900,
+        "ok": true,
+        "seconds": 31.7,
+        "error": null,
+        "true": 215,
+        "count": 214,
+        "relative_error": 0.004651162790697674
+       },
+       {
+        "seed": 901,
+        "ok": true,
+        "seconds": 18.7,
+        "error": null,
+        "true": 197,
+        "count": 191,
+        "relative_error": 0.030456852791878174
+       },
+       {
+        "seed": 902,
+        "ok": true,
+        "seconds": 20.1,
+        "error": null,
+        "true": 244,
+        "count": 241,
+        "relative_error": 0.012295081967213115
+       },
+       {
+        "seed": 903,
+        "ok": true,
+        "seconds": 20.6,
+        "error": null,
+        "true": 233,
+        "count": 228,
+        "relative_error": 0.02145922746781116
+       },
+       {
+        "seed": 904,
+        "ok": true,
+        "seconds": 18.2,
+        "error": null,
+        "true": 241,
+        "count": 240,
+        "relative_error": 0.004149377593360996
+       },
+       {
+        "seed": 905,
+        "ok": true,
+        "seconds": 18.1,
+        "error": null,
+        "true": 222,
+        "count": 221,
+        "relative_error": 0.0045045045045045045
+       },
+       {
+        "seed": 906,
+        "ok": true,
+        "seconds": 17.0,
+        "error": null,
+        "true": 201,
+        "count": 196,
+        "relative_error": 0.024875621890547265
+       },
+       {
+        "seed": 907,
+        "ok": true,
+        "seconds": 13.2,
+        "error": null,
+        "true": 245,
+        "count": 244,
+        "relative_error": 0.004081632653061225
+       },
+       {
+        "seed": 908,
+        "ok": true,
+        "seconds": 13.6,
+        "error": null,
+        "true": 251,
+        "count": 246,
+        "relative_error": 0.0199203187250996
+       },
+       {
+        "seed": 909,
+        "ok": true,
+        "seconds": 13.5,
+        "error": null,
+        "true": 219,
+        "count": 215,
+        "relative_error": 0.0182648401826484
+       }
+      ]
+     }
+    },
+    {
+     "origin": "yuqing_original",
+     "file": "results/build_all/no_build_check/raster_count/candidates/yuqing_original.py",
+     "gate": [],
+     "same_as": "handin"
+    }
+   ],
+   "winner": "handin",
+   "winner_file": "results/build_all/no_build_check/raster_count/candidates/handin.py",
+   "why": "same success rate, higher score (0.959 vs 0.942 for previous_handin)"
+  }
+ }
+}

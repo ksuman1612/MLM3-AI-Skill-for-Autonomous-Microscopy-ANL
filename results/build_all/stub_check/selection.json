@@ -1,0 +1,131 @@
+{
+ "seeds": [
+  900,
+  901,
+  902,
+  903,
+  904,
+  905,
+  906,
+  907,
+  908,
+  909
+ ],
+ "tasks": {
+  "center_c2_aperture": {
+   "build": [
+    {
+     "mode": "stateless",
+     "command": [
+      "python",
+      "-m",
+      "tests.stateless_stub_run",
+      "center_c2_aperture",
+      "--port",
+      "7606"
+     ],
+     "cwd": ".",
+     "exit_code": 0,
+     "product": "runs/stateless/delivered/center_c2_aperture.py"
+    }
+   ],
+   "candidates": [
+    {
+     "origin": "stateless",
+     "file": "results/build_all/stub_check/center_c2_aperture/candidates/stateless.py",
+     "gate": [],
+     "result": {
+      "score": 0.9953550099535502,
+      "success_rate": 1.0,
+      "mean_seconds": 1.4000000000000001,
+      "runs": [
+       {
+        "seed": 900,
+        "ok": true,
+        "seconds": 1.3,
+        "error": null,
+        "start": 0.34686358977807685,
+        "end": 0.0030883330516529206
+       },
+       {
+        "seed": 901,
+        "ok": true,
+        "seconds": 1.3,
+        "error": null,
+        "start": 0.36462787523632867,
+        "end": 0.00034356696173807954
+       },
+       {
+        "seed": 902,
+        "ok": true,
+        "seconds": 1.3,
+        "error": null,
+        "start": 0.34692198419710624,
+        "end": 0.002508207527201424
+       },
+       {
+        "seed": 903,
+        "ok": true,
+        "seconds": 2.0,
+        "error": null,
+        "start": 0.43966354827163745,
+        "end": 0.001366340167598824
+       },
+       {
+        "seed": 904,
+        "ok": true,
+        "seconds": 1.2,
+        "error": null,
+        "start": 0.3061365145654419,
+        "end": 0.0009507261266516063
+       },
+       {
+        "seed": 905,
+        "ok": true,
+        "seconds": 1.2,
+        "error": null,
+        "start": 0.345863361589145,
+        "end": 0.0010187704826151763
+       },
+       {
+        "seed": 906,
+        "ok": true,
+        "seconds": 1.1,
+        "error": null,
+        "start": 0.3219797659548931,
+        "end": 0.0018674266518895546
+       },
+       {
+        "seed": 907,
+        "ok": true,
+        "seconds": 2.2,
+        "error": null,
+        "start": 0.43038515536580224,
+        "end": 0.001271001256185738
+       },
+       {
+        "seed": 908,
+        "ok": true,
+        "seconds": 1.1,
+        "error": null,
+        "start": 0.29534427969250826,
+        "end": 0.0020879800211294442
+       },
+       {
+        "seed": 909,
+        "ok": true,
+        "seconds": 1.3,
+        "error": null,
+        "start": 0.2333886637561954,
+        "end": 0.002691536930533593
+       }
+      ]
+     }
+    }
+   ],
+   "winner": "stateless",
+   "winner_file": "results/build_all/stub_check/center_c2_aperture/candidates/stateless.py",
+   "why": "the only candidate that passed the gate"
+  }
+ }
+}
