@@ -1,0 +1,81 @@
+{
+ "task": "eucentric_height",
+ "model": "opus",
+ "settings": {
+  "model": "opus",
+  "effort": null,
+  "calls": 10,
+  "experiments": 2,
+  "patience": 3,
+  "max_twin_minutes": 120,
+  "port": 7631,
+  "knowledge": true,
+  "learn": false
+ },
+ "llm_calls": [
+  {
+   "seconds": 25.2,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 4407,
+   "output_tokens": 3158,
+   "list_price_usd": 0.098408
+  },
+  {
+   "seconds": 63.1,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 14578,
+   "output_tokens": 7366,
+   "list_price_usd": 0.2589518
+  },
+  {
+   "seconds": 65.0,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 30699,
+   "output_tokens": 7725,
+   "list_price_usd": 0.3950998
+  }
+ ],
+ "twin_seconds": 883.3634688854218,
+ "versions": [
+  {
+   "version": "v02",
+   "problems": [],
+   "train": 0.9886242305208072,
+   "validation": 0.9879318634370807,
+   "validation_rate": 1.0,
+   "stress": 0.5656306647237702,
+   "stress_rate": 0.5833333333333334
+  },
+  {
+   "version": "v03",
+   "problems": [],
+   "train": 0.9826915265785302,
+   "validation": 0.9830500328775623,
+   "validation_rate": 1.0,
+   "stress": 0.9817209022015091,
+   "stress_rate": 1.0
+  }
+ ],
+ "prompts": {
+  "id": "781804d2",
+  "folder": "prompts"
+ },
+ "experiments": [
+  {
+   "experiment": "e01",
+   "problems": []
+  }
+ ],
+ "chosen": "v03",
+ "exam": {
+  "rate": 1.0,
+  "mean_seconds": 4.06775,
+  "score": 0.9866222248166734
+ }
+}

@@ -11,3 +11,6 @@ video/.hyperframes/
 video/.thumbnails/
 video/.transcode-cache/
 video/node_modules/
+
+# run output of the agentic loop
+factories/yuqing/factory_runs/

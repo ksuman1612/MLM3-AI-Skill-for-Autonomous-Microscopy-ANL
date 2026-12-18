@@ -1,0 +1,314 @@
+{
+ "rate": 1.0,
+ "mean_seconds": 3.516666666666667,
+ "score": 0.9884135961781342,
+ "load_error": null,
+ "runs": [
+  {
+   "seed": "6, backlash 0",
+   "ok": true,
+   "seconds": 3.52,
+   "params": {},
+   "start": {
+    "eucentricZ_um": -7.029523295257241,
+    "defocus_nm": -7032.535184675822,
+    "beamShift": 0.019020339417387733
+   },
+   "check": {
+    "start_um": -7.029523295257241,
+    "end_um": 0.007428251586197199
+   },
+   "returned": {
+    "verified": true,
+    "message": "ok",
+    "z_change_um": 7.037,
+    "last_correction_um": 0.003,
+    "u": [
+     -0.995,
+     0.1
+    ],
+    "exposure_s": 2.0,
+    "log": [
+     [
+      0.0,
+      1.0,
+      20.81,
+      -2.2,
+      216.2,
+      -7.04
+     ],
+     [
+      3.0,
+      -3.0,
+      0.06,
+      -0.01,
+      211.8,
+      0.003
+     ]
+    ],
+    "time_s": 3.7
+   },
+   "error": null,
+   "images": [
+    {
+     "eucentricZ_um": -7.03,
+     "defocus_nm": -7032.523,
+     "beamShift": 0.019,
+     "size": 512,
+     "lens_nm": 0,
+     "stage_xy_um": [
+      0.15,
+      -0.63
+     ],
+     "mean": 324209.5,
+     "contrast": 0.0077
+    },
+    {
+     "eucentricZ_um": -7.03,
+     "defocus_nm": -7032.521,
+     "beamShift": 0.019,
+     "size": 512,
+     "lens_nm": 0,
+     "stage_xy_um": [
+      0.15,
+      -0.63
+     ],
+     "mean": 324038.0,
+     "contrast": 0.0084
+    },
+    {
+     "eucentricZ_um": 0.011,
+     "defocus_nm": 8013.72,
+     "beamShift": 0.019,
+     "size": 512,
+     "lens_nm": 8000,
+     "stage_xy_um": [
+      0.15,
+      -0.63
+     ],
+     "mean": 339023.7,
+     "contrast": 0.0101
+    },
+    {
+     "eucentricZ_um": 0.011,
+     "defocus_nm": 8013.712,
+     "beamShift": 0.019,
+     "size": 512,
+     "lens_nm": 8000,
+     "stage_xy_um": [
+      0.15,
+      -0.63
+     ],
+     "mean": 339096.3,
+     "contrast": 0.0091
+    }
+   ],
+   "harness_seconds": 0.14,
+   "particles": null
+  },
+  {
+   "seed": "7, backlash 0",
+   "ok": true,
+   "seconds": 3.46,
+   "params": {},
+   "start": {
+    "eucentricZ_um": -12.1752386899665,
+    "defocus_nm": -12172.238621893279,
+    "beamShift": 0.013622899908106778
+   },
+   "check": {
+    "start_um": -12.1752386899665,
+    "end_um": 0.005756798327414714
+   },
+   "returned": {
+    "verified": true,
+    "message": "ok",
+    "z_change_um": 12.181,
+    "last_correction_um": 0.006,
+    "u": [
+     -0.995,
+     0.1
+    ],
+    "exposure_s": 2.0,
+    "log": [
+     [
+      0.0,
+      1.0,
+      36.01,
+      -3.96,
+      385.6,
+      -12.187
+     ],
+     [
+      3.0,
+      -3.0,
+      0.11,
+      -0.01,
+      239.3,
+      0.006
+     ]
+    ],
+    "time_s": 3.6
+   },
+   "error": null,
+   "images": [
+    {
+     "eucentricZ_um": -12.175,
+     "defocus_nm": -12172.247,
+     "beamShift": 0.014,
+     "size": 512,
+     "lens_nm": 0,
+     "stage_xy_um": [
+      0.5,
+      1.59
+     ],
+     "mean": 318972.7,
+     "contrast": 0.014
+    },
+    {
+     "eucentricZ_um": -12.175,
+     "defocus_nm": -12172.259,
+     "beamShift": 0.014,
+     "size": 512,
+     "lens_nm": 0,
+     "stage_xy_um": [
+      0.5,
+      1.59
+     ],
+     "mean": 318681.7,
+     "contrast": 0.0171
+    },
+    {
+     "eucentricZ_um": 0.012,
+     "defocus_nm": 8014.801,
+     "beamShift": 0.014,
+     "size": 512,
+     "lens_nm": 8000,
+     "stage_xy_um": [
+      0.5,
+      1.59
+     ],
+     "mean": 338618.5,
+     "contrast": 0.0121
+    },
+    {
+     "eucentricZ_um": 0.012,
+     "defocus_nm": 8014.805,
+     "beamShift": 0.014,
+     "size": 512,
+     "lens_nm": 8000,
+     "stage_xy_um": [
+      0.5,
+      1.59
+     ],
+     "mean": 338673.9,
+     "contrast": 0.0095
+    }
+   ],
+   "harness_seconds": 0.13,
+   "particles": null
+  },
+  {
+   "seed": "8, backlash 0",
+   "ok": true,
+   "seconds": 3.57,
+   "params": {},
+   "start": {
+    "eucentricZ_um": -5.545366840227508,
+    "defocus_nm": -5548.368255046135,
+    "beamShift": 0.015141099283355289
+   },
+   "check": {
+    "start_um": -5.545366840227508,
+    "end_um": 0.006607481907368928
+   },
+   "returned": {
+    "verified": true,
+    "message": "ok",
+    "z_change_um": 5.552,
+    "last_correction_um": 0.009,
+    "u": [
+     -0.995,
+     0.1
+    ],
+    "exposure_s": 2.0,
+    "log": [
+     [
+      0.0,
+      1.0,
+      16.42,
+      -1.88,
+      294.1,
+      -5.561
+     ],
+     [
+      3.0,
+      -3.0,
+      0.17,
+      0.01,
+      312.2,
+      0.009
+     ]
+    ],
+    "time_s": 3.7
+   },
+   "error": null,
+   "images": [
+    {
+     "eucentricZ_um": -5.545,
+     "defocus_nm": -5548.362,
+     "beamShift": 0.015,
+     "size": 512,
+     "lens_nm": 0,
+     "stage_xy_um": [
+      -0.69,
+      1.95
+     ],
+     "mean": 324856.6,
+     "contrast": 0.0091
+    },
+    {
+     "eucentricZ_um": -5.545,
+     "defocus_nm": -5548.357,
+     "beamShift": 0.015,
+     "size": 512,
+     "lens_nm": 0,
+     "stage_xy_um": [
+      -0.69,
+      1.95
+     ],
+     "mean": 324670.0,
+     "contrast": 0.0074
+    },
+    {
+     "eucentricZ_um": 0.016,
+     "defocus_nm": 8018.863,
+     "beamShift": 0.015,
+     "size": 512,
+     "lens_nm": 8000,
+     "stage_xy_um": [
+      -0.69,
+      1.95
+     ],
+     "mean": 338228.0,
+     "contrast": 0.0094
+    },
+    {
+     "eucentricZ_um": 0.016,
+     "defocus_nm": 8018.856,
+     "beamShift": 0.015,
+     "size": 512,
+     "lens_nm": 8000,
+     "stage_xy_um": [
+      -0.69,
+      1.95
+     ],
+     "mean": 338173.0,
+     "contrast": 0.0114
+    }
+   ],
+   "harness_seconds": 0.13,
+   "particles": null
+  }
+ ]
+}

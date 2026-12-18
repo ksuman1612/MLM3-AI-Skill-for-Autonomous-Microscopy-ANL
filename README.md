@@ -47,7 +47,9 @@ pixi run python -m factory.build_all --install    # same, plus fallback loops an
 Shared by all loops: the strict checker, a fresh twin per run, the seed guard in `factory/config.py`, the organizers' scorer.
 Details in [factory/BUILD_ALL.md](factory/BUILD_ALL.md). The choose step, run on the candidates we have
 (`--no-build`, [results/build_all/no_build_check](results/build_all/no_build_check)), picks the hand-in set below for all five tasks.
-**Not yet run with a live LLM**: tonight every build step was proven with a stand-in for Claude on the real twin.
+**First live build, 17 December** ([results/live_build_17dec](results/live_build_17dec/README.md)): Suman's loop, on real Claude calls, delivered four of the five skills.
+Autofocus passed the ordinary starts but not all of our stress cases, so it delivered nothing. Three harness bugs turned up and were
+fixed on the way; eucentric height needed a second run because of one of them. Yuqing's loop has not yet completed a build from `build_all`.
 
 | Part | From |
 |---|---|

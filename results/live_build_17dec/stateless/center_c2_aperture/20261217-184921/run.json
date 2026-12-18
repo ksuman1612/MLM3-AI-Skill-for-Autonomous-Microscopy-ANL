@@ -1,0 +1,2870 @@
+{
+ "task": "center_c2_aperture",
+ "run_id": "20261217-184921",
+ "llm": "claude-opus-5-5 via Claude Code CLI (subscription login)",
+ "effort": "high",
+ "config": {
+  "llm": "cli",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "max_tokens": 64000,
+  "feedback_images": 1,
+  "port": 7632,
+  "train_seeds": [
+   1,
+   2,
+   3
+  ],
+  "val_seeds": [
+   51,
+   52,
+   53
+  ],
+  "test_seeds": [
+   100,
+   101,
+   102,
+   103,
+   104
+  ],
+  "fail_fast": true,
+  "stress_stage": true,
+  "target_rate": 1.0,
+  "seed_timeout_s": 600,
+  "optimize_score": true,
+  "score_min_gain": 0.005,
+  "score_patience": 1,
+  "max_iterations": 8,
+  "max_llm_calls": 12,
+  "max_twin_minutes": 120,
+  "patience": 4,
+  "plateau_window": 2,
+  "plateau_min_gain": 0.2,
+  "forbidden_calls": [
+   "run_aperture_centering",
+   "run_beam_centering"
+  ]
+ },
+ "started": "2026-12-17 18:49:23",
+ "status": "success (score stopped improving)",
+ "attempts": [
+  {
+   "version": 1,
+   "diagnosis": "**Plan (v001, not yet run on the twin)**\n\n- **Measure:** take one converged frame (I = 0.4723) and one spread frame (I = 0.4440). D = centre(spread) \u2212 centre(converged), and D is zero when C2 is centred. The tolerance (~0.2 \u00b5m) is only ~0.34 px of D, so I use the centroid of the disc's convex hull, which Au particles biting into the edge barely bias. The plain mask centroid is logged for comparison.\n- **Correct:** Newton step \u0394a = \u2212J\u207b\u00b9\u00b7D. It starts from the Jacobian known from earlier runs (\u22120.00659 hw/\u00b5m on both axes), used only if magnification and both disc radii look as expected.\n- **Calibrate at run time:** a second pair after the step checks the prediction and refines J (Broyden update). If the defaults don't apply or the prediction fails, the skill goes back and measures the full 2x2 J from probe steps.\n- **Stop:** once J is confirmed and the estimated residual is < 0.5 \u00b5m, apply that last small step and finish. This normally takes 4 frames, about 14 s going by earlier runs.\n- **Avoid making things worse:** step and frame limits, rejection of clipped or irregular discs, and a return to the last good position after a bad step. Intensity and magnification are always restored.\n- **If no usable disc is found:** scan the intensity, then lower the magnification.\n- **Next speed-up:** earlier runs passed 6/6 seeds with 2 frames, but this centroid code is new, so `verify=True` is the default. If `one_shot_error_um` stays below ~0.1 on the feedback seeds, set `verify=False`.",
+   "passed_train": true,
+   "plateau_rule": false,
+   "status": "tested",
+   "train": {
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "tested": [
+     1,
+     2,
+     3
+    ],
+    "complete": true,
+    "n_ok": 3,
+    "success_rate": 1.0,
+    "success_rate_tested": 1.0,
+    "mean_seconds": 3.9,
+    "score": 0.9870585654748849,
+    "twin_calls": 84,
+    "twin_seconds": 19.6,
+    "bench_error": false,
+    "runs": [
+     {
+      "seed": 1,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 2.8,
+      "params": {},
+      "seconds": 2.5,
+      "truth_metric": "c2Aperture",
+      "truth_trace": [
+       {
+        "after": "start",
+        "call": 0,
+        "value": 0.34131281919078893
+       },
+       {
+        "after": "optics.aperture_mechanisms.C2.position",
+        "call": 10,
+        "value": 0.003109281436893201
+       },
+       {
+        "after": "optics.aperture_mechanisms.C2.position",
+        "call": 17,
+        "value": 0.0011225043571819768
+       }
+      ],
+      "result": {
+       "ok": true,
+       "status": "converged",
+       "start_um": [
+        12.326358238283266,
+        -5.710342306966546
+       ],
+       "used_defaults": true,
+       "calibrations": 0,
+       "iterations": 2,
+       "steps_um": [
+        [
+         6.743711462628501,
+         -0.8627408432102385
+        ],
+        [
+         0.03475298894184187,
+         0.029479850187876896
+        ]
+       ],
+       "D_hw": [
+        [
+         0.04444105853872182,
+         -0.005685462156755472
+        ],
+        [
+         0.00022799163855524718,
+         0.00019339802282747343
+        ]
+       ],
+       "D_mask_hw": [
+        [
+         0.044459327551844785,
+         -0.005529920214593975
+        ],
+        [
+         0.00036189930642693824,
+         0.0002454180595528044
+        ]
+       ],
+       "one_shot_error_um": 0.04557227015951091,
+       "last_correction_um": 0.04557227015951091,
+       "J_hw_per_um": [
+        [
+         -0.006556736381907226,
+         -4.255502638364388e-06
+        ],
+        [
+         2.8216464480875737e-05,
+         -0.006593609806928062
+        ]
+       ],
+       "last_measured_shift_hw": 0.0002989698688575195,
+       "intensities": [
+        0.4723,
+        0.444
+       ],
+       "radii_hw": [
+        0.11400611669813861,
+        0.601873223338713
+       ],
+       "final_um": [
+        19.10482268985361,
+        -6.5436032999889076
+       ],
+       "moved_um": 6.829487843440051,
+       "frames": 4,
+       "seconds": 2.48382306098938
+      },
+      "log": "start: I=0.4571 mag=20000 C2=(12.326, -5.710) um\n[  0.7s] frame 1 I=0.4723 ok=True x=-0.0102 y=-0.0065 r=0.114 \n[  1.2s] frame 2 I=0.4440 ok=True x=+0.0342 y=-0.0122 r=0.602 \niter 1: D=(+0.04444, -0.00569) hw -> step (+6.744, -0.863) um, |step|=6.799\n[  1.8s] frame 3 I=0.4723 ok=True x=-0.0202 y=-0.0056 r=0.114 \n[  2.3s] frame 4 I=0.4440 ok=True x=-0.0200 y=-0.0054 r=0.602 \none-shot residual estimate: 0.046 um\niter 2: D=(+0.00023, +0.00019) hw -> step (+0.035, +0.029) um, |step|=0.046\ndone: converged, C2=(19.105, -6.544) um, moved 6.829 um, 4 frames, 2.5 s\n",
+      "twin_calls": 19,
+      "frames": 4,
+      "top_calls": [
+       {
+        "call": "set m.optics.intensity",
+        "n": 9,
+        "seconds": 0.17
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 4,
+        "seconds": 1.9
+       },
+       {
+        "call": "get m.optics.magnification.value",
+        "n": 2,
+        "seconds": 0.1
+       },
+       {
+        "call": "set m.optics.aperture_mechanisms.C2.position",
+        "n": 2,
+        "seconds": 0.13
+       },
+       {
+        "call": "get m.optics.intensity",
+        "n": 1,
+        "seconds": 0.01
+       },
+       {
+        "call": "get m.optics.aperture_mechanisms.C2.position",
+        "n": 1,
+        "seconds": 0.06
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.intensity  [0.01s]",
+       "get  m.optics.magnification.value  [0.05s]",
+       "get  m.optics.aperture_mechanisms.C2.position  [0.06s]",
+       "set  m.optics.intensity = 0.4683  [0.02s]",
+       "set  m.optics.intensity = 0.4723  [0.02s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.55s]",
+       "set  m.optics.intensity = 0.44  [0.02s]",
+       "set  m.optics.intensity = 0.444  [0.03s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.40s]",
+       "set  m.optics.aperture_mechanisms.C2.position = Point(x=1.907007e-05, y=-6.5730832e-06)  [0.07s]",
+       "set  m.optics.intensity = 0.4683  [0.01s]",
+       "set  m.optics.intensity = 0.4723  [0.02s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.46s]",
+       "set  m.optics.intensity = 0.44  [0.01s]",
+       "set  m.optics.intensity = 0.444  [0.02s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.49s]",
+       "set  m.optics.aperture_mechanisms.C2.position = Point(x=1.9104823e-05, y=-6.5436033e-06)  [0.06s]",
+       "set  m.optics.intensity = 0.457138  [0.02s]",
+       "get  m.optics.magnification.value  [0.05s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "start": 0.34131281919078893,
+       "end": 0.0011225043571819768
+      },
+      "twin_seconds": 7.6
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 0.6,
+      "params": {},
+      "seconds": 2.6,
+      "truth_metric": "c2Aperture",
+      "truth_trace": [
+       {
+        "after": "start",
+        "call": 0,
+        "value": 0.2856180927087552
+       },
+       {
+        "after": "optics.aperture_mechanisms.C2.position",
+        "call": 10,
+        "value": 0.003948732405940408
+       },
+       {
+        "after": "optics.aperture_mechanisms.C2.position",
+        "call": 17,
+        "value": 0.0018513684060269867
+       }
+      ],
+      "result": {
+       "ok": true,
+       "status": "converged",
+       "start_um": [
+        19.10482268985361,
+        -6.5436032999889076
+       ],
+       "used_defaults": true,
+       "calibrations": 0,
+       "iterations": 2,
+       "steps_um": [
+        [
+         -5.544728552469138,
+         -1.2706548347882185
+        ],
+        [
+         -0.035775114117857866,
+         -0.10071088695168398
+        ]
+       ],
+       "D_hw": [
+        [
+         -0.03653976116077162,
+         -0.00837361536125436
+        ],
+        [
+         -0.00023340415140205018,
+         -0.000657058396193122
+        ]
+       ],
+       "D_mask_hw": [
+        [
+         -0.03649273227131866,
+         -0.00874039570073748
+        ],
+        [
+         -0.00015998263777117216,
+         -0.0005213117135283163
+        ]
+       ],
+       "one_shot_error_um": 0.10687629082607902,
+       "last_correction_um": 0.10687629082607902,
+       "J_hw_per_um": [
+        [
+         -0.006550005577335424,
+         9.165301067926589e-06
+        ],
+        [
+         0.00011258870527709932,
+         -0.0065641986679150985
+        ]
+       ],
+       "last_measured_shift_hw": 0.0006972827503241342,
+       "intensities": [
+        0.4723,
+        0.444
+       ],
+       "radii_hw": [
+        0.11943650093059477,
+        0.607967382766698
+       ],
+       "final_um": [
+        13.524319023266614,
+        -7.91496902172881
+       ],
+       "moved_um": 5.746535053017088,
+       "frames": 4,
+       "seconds": 2.634608030319214
+      },
+      "log": "start: I=0.4571 mag=20000 C2=(19.105, -6.544) um\n[  0.7s] frame 1 I=0.4723 ok=True x=+0.0007 y=-0.0339 r=0.120 \n[  1.2s] frame 2 I=0.4440 ok=True x=-0.0359 y=-0.0422 r=0.608 \niter 1: D=(-0.03654, -0.00837) hw -> step (-5.545, -1.271) um, |step|=5.688\n[  1.9s] frame 3 I=0.4723 ok=True x=+0.0092 y=-0.0316 r=0.119 \n[  2.5s] frame 4 I=0.4440 ok=True x=+0.0090 y=-0.0322 r=0.608 \none-shot residual estimate: 0.107 um\niter 2: D=(-0.00023, -0.00066) hw -> step (-0.036, -0.101) um, |step|=0.107\ndone: converged, C2=(13.524, -7.915) um, moved 5.747 um, 4 frames, 2.6 s\n",
+      "twin_calls": 19,
+      "frames": 4,
+      "top_calls": [
+       {
+        "call": "set m.optics.intensity",
+        "n": 9,
+        "seconds": 0.15
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 4,
+        "seconds": 2.04
+       },
+       {
+        "call": "get m.optics.magnification.value",
+        "n": 2,
+        "seconds": 0.1
+       },
+       {
+        "call": "set m.optics.aperture_mechanisms.C2.position",
+        "n": 2,
+        "seconds": 0.15
+       },
+       {
+        "call": "get m.optics.intensity",
+        "n": 1,
+        "seconds": 0.03
+       },
+       {
+        "call": "get m.optics.aperture_mechanisms.C2.position",
+        "n": 1,
+        "seconds": 0.06
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.intensity  [0.03s]",
+       "get  m.optics.magnification.value  [0.04s]",
+       "get  m.optics.aperture_mechanisms.C2.position  [0.06s]",
+       "set  m.optics.intensity = 0.4683  [0.02s]",
+       "set  m.optics.intensity = 0.4723  [0.02s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.58s]",
+       "set  m.optics.intensity = 0.44  [0.01s]",
+       "set  m.optics.intensity = 0.444  [0.01s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.46s]",
+       "set  m.optics.aperture_mechanisms.C2.position = Point(x=1.3560094e-05, y=-7.8142581e-06)  [0.07s]",
+       "set  m.optics.intensity = 0.4683  [0.01s]",
+       "set  m.optics.intensity = 0.4723  [0.02s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.54s]",
+       "set  m.optics.intensity = 0.44  [0.02s]",
+       "set  m.optics.intensity = 0.444  [0.02s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.46s]",
+       "set  m.optics.aperture_mechanisms.C2.position = Point(x=1.3524319e-05, y=-7.914969e-06)  [0.08s]",
+       "set  m.optics.intensity = 0.457138  [0.01s]",
+       "get  m.optics.magnification.value  [0.05s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "start": 0.2856180927087552,
+       "end": 0.0018513684060269867
+      },
+      "twin_seconds": 3.9
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 0.8,
+      "params": {},
+      "seconds": 6.7,
+      "truth_metric": "c2Aperture",
+      "truth_trace": [
+       {
+        "after": "start",
+        "call": 0,
+        "value": 0.3249242043029516
+       },
+       {
+        "after": "optics.aperture_mechanisms.C2.position",
+        "call": 22,
+        "value": 0.2029848625280907
+       },
+       {
+        "after": "optics.aperture_mechanisms.C2.position",
+        "call": 29,
+        "value": 0.2895881188004908
+       },
+       {
+        "after": "optics.aperture_mechanisms.C2.position",
+        "call": 36,
+        "value": 0.3249242043029516
+       },
+       {
+        "after": "optics.aperture_mechanisms.C2.position",
+        "call": 37,
+        "value": 0.006083891790277427
+       },
+       {
+        "after": "optics.aperture_mechanisms.C2.position",
+        "call": 44,
+        "value": 0.001780208194122273
+       }
+      ],
+      "result": {
+       "ok": true,
+       "status": "converged",
+       "start_um": [
+        13.524319023266612,
+        -7.914969021728809
+       ],
+       "used_defaults": false,
+       "calibrations": 1,
+       "iterations": 2,
+       "steps_um": [
+        [
+         5.783680047691238,
+         3.0690553048810023
+        ],
+        [
+         -0.026602270648720984,
+         -0.11242444995592872
+        ]
+       ],
+       "D_hw": [
+        [
+         -0.028146750801321563,
+         -0.014251456221831327
+        ],
+        [
+         0.00013014774302411158,
+         0.0005336252478964632
+        ]
+       ],
+       "D_mask_hw": [
+        [
+         -0.028135681718231442,
+         -0.014258603103454393
+        ],
+        [
+         6.894280163716182e-05,
+         0.0005501581348279494
+        ]
+       ],
+       "last_correction_um": 0.1155289476778912,
+       "J_hw_per_um": [
+        [
+         0.004888614549190657,
+         8.850004541325955e-07
+        ],
+        [
+         4.305307219504196e-05,
+         0.004736335722579991
+        ]
+       ],
+       "last_measured_shift_hw": 0.000549267093686516,
+       "intensities": [
+        0.444,
+        0.465
+       ],
+       "radii_hw": [
+        0.6031549638496267,
+        0.23678994540009365
+       ],
+       "final_um": [
+        19.28139680030913,
+        -4.958338166803736
+       ],
+       "moved_um": 6.471909342938278,
+       "frames": 12,
+       "seconds": 6.649941921234131
+      },
+      "log": "start: I=0.4571 mag=20000 C2=(13.524, -7.915) um\n[  0.6s] frame 1 I=0.4723 ok=False x=-0.0137 y=-0.0078 r=0.115 not round (aspect 0.75)\n[  1.1s] frame 2 I=0.4440 ok=True x=+0.0242 y=+0.0116 r=0.603 \ndefault setting not applicable: searching and calibrating\n[  1.6s] frame 3 I=0.4571 ok=True x=+0.0066 y=+0.0025 r=0.374 \n[  2.2s] frame 4 I=0.4650 ok=True x=-0.0040 y=-0.0027 r=0.237 \n[  2.7s] frame 5 I=0.4440 ok=True x=+0.0242 y=+0.0116 r=0.603 \n[  3.2s] frame 6 I=0.4650 ok=True x=-0.0040 y=-0.0027 r=0.237 \n[  3.7s] frame 7 I=0.4440 ok=True x=+0.0002 y=+0.0116 r=0.603 \n[  4.3s] frame 8 I=0.4650 ok=True x=-0.0133 y=-0.0027 r=0.237 \n[  4.8s] frame 9 I=0.4440 ok=True x=+0.0243 y=-0.0125 r=0.603 \n[  5.4s] frame 10 I=0.4650 ok=True x=-0.0039 y=-0.0126 r=0.237 \ncalibrated J [hw/um] = [[0.00487, -1e-05], [-3e-05, 0.0047]], singular values [0.00487, 0.0047]\niter 1: D=(-0.02815, -0.01425) hw -> step (+5.784, +3.069) um, |step|=6.548\n[  6.0s] frame 11 I=0.4440 ok=True x=-0.0222 y=-0.0132 r=0.603 \n[  6.5s] frame 12 I=0.4650 ok=True x=-0.0221 y=-0.0127 r=0.237 \niter 2: D=(+0.00013, +0.00053) hw -> step (-0.027, -0.112) um, |step|=0.116\ndone: converged, C2=(19.281, -4.958) um, moved 6.472 um, 12 frames, 6.6 s\n",
+      "twin_calls": 46,
+      "frames": 12,
+      "top_calls": [
+       {
+        "call": "set m.optics.intensity",
+        "n": 25,
+        "seconds": 0.47
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 12,
+        "seconds": 5.27
+       },
+       {
+        "call": "set m.optics.aperture_mechanisms.C2.position",
+        "n": 5,
+        "seconds": 0.29
+       },
+       {
+        "call": "get m.optics.magnification.value",
+        "n": 2,
+        "seconds": 0.12
+       },
+       {
+        "call": "get m.optics.intensity",
+        "n": 1,
+        "seconds": 0.01
+       },
+       {
+        "call": "get m.optics.aperture_mechanisms.C2.position",
+        "n": 1,
+        "seconds": 0.07
+       }
+      ],
+      "last_calls": [
+       "set  m.optics.intensity = 0.44  [0.01s]",
+       "set  m.optics.intensity = 0.444  [0.02s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.44s]",
+       "set  m.optics.intensity = 0.453138  [0.01s]",
+       "set  m.optics.intensity = 0.457138  [0.03s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.43s]",
+       "set  m.optics.intensity = 0.461  [0.01s]",
+       "set  m.optics.intensity = 0.465  [0.02s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.47s]",
+       "set  m.optics.intensity = 0.44  [0.02s]",
+       "set  m.optics.intensity = 0.444  [0.02s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.44s]",
+       "set  m.optics.intensity = 0.461  [0.02s]",
+       "set  m.optics.intensity = 0.465  [0.02s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.41s]",
+       "set  m.optics.aperture_mechanisms.C2.position = Point(x=1.6524319e-05, y=-7.914969e-06)  [0.07s]",
+       "set  m.optics.intensity = 0.44  [0.02s]",
+       "set  m.optics.intensity = 0.444  [0.02s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.43s]",
+       "set  m.optics.intensity = 0.461  [0.03s]",
+       "set  m.optics.intensity = 0.465  [0.02s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.45s]",
+       "set  m.optics.aperture_mechanisms.C2.position = Point(x=1.3524319e-05, y=-4.914969e-06)  [0.05s]",
+       "set  m.optics.intensity = 0.44  [0.01s]",
+       "set  m.optics.intensity = 0.444  [0.02s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.44s]",
+       "set  m.optics.intensity = 0.461  [0.02s]",
+       "set  m.optics.intensity = 0.465  [0.03s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.45s]",
+       "set  m.optics.aperture_mechanisms.C2.position = Point(x=1.3524319e-05, y=-7.914969e-06)  [0.07s]",
+       "set  m.optics.aperture_mechanisms.C2.position = Point(x=1.9307999e-05, y=-4.8459137e-06)  [0.05s]",
+       "set  m.optics.intensity = 0.44  [0.03s]",
+       "set  m.optics.intensity = 0.444  [0.02s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.46s]",
+       "set  m.optics.intensity = 0.461  [0.01s]",
+       "set  m.optics.intensity = 0.465  [0.02s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.39s]",
+       "set  m.optics.aperture_mechanisms.C2.position = Point(x=1.9281397e-05, y=-4.9583382e-06)  [0.06s]",
+       "set  m.optics.intensity = 0.457138  [0.02s]",
+       "get  m.optics.magnification.value  [0.07s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "start": 0.3249242043029516,
+       "end": 0.001780208194122273
+      },
+      "twin_seconds": 8.1
+     }
+    ]
+   },
+   "mean_seconds": 3.2,
+   "val": {
+    "seeds": [
+     51,
+     52,
+     53
+    ],
+    "tested": [
+     51,
+     52,
+     53
+    ],
+    "complete": true,
+    "n_ok": 3,
+    "success_rate": 1.0,
+    "success_rate_tested": 1.0,
+    "mean_seconds": 2.5,
+    "score": 0.9916262670780079,
+    "twin_calls": 55,
+    "twin_seconds": 11.4,
+    "bench_error": false,
+    "runs": [
+     {
+      "seed": 51,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 0.8,
+      "params": {},
+      "seconds": 2.4,
+      "result": {
+       "ok": true,
+       "status": "converged",
+       "start_um": [
+        19.281396800309125,
+        -4.958338166803736
+       ],
+       "used_defaults": true,
+       "calibrations": 0,
+       "iterations": 2,
+       "steps_um": [
+        [
+         5.3377620244714254,
+         3.3005868447865345
+        ]
+       ],
+       "D_hw": [
+        [
+         0.035175851741266695,
+         0.021750867307143262
+        ],
+        [
+         4.184420496222696e-05,
+         6.030602545670227e-05
+        ]
+       ],
+       "D_mask_hw": [
+        [
+         0.035280311454879976,
+         0.02169703221383401
+        ],
+        [
+         0.0001400422099997467,
+         4.512218522934042e-05
+        ]
+       ],
+       "one_shot_error_um": 0.011156445023686814,
+       "last_correction_um": 0.011156445023686814,
+       "J_hw_per_um": [
+        [
+         -0.006584329030434774,
+         3.5066245850524057e-06
+        ],
+        [
+         8.173022650888897e-06,
+         -0.0065849462394689025
+        ]
+       ],
+       "last_measured_shift_hw": 7.34013228443826e-05,
+       "intensities": [
+        0.4723,
+        0.444
+       ],
+       "radii_hw": [
+        0.12254760863868755,
+        0.6104866725024994
+       ],
+       "final_um": [
+        24.61915882478055,
+        -1.657751322017201
+       ],
+       "moved_um": 6.27579293395402,
+       "frames": 4,
+       "seconds": 2.253761053085327
+      },
+      "log": "start: I=0.4571 mag=20000 C2=(19.281, -4.958) um\n[  0.6s] frame 1 I=0.4723 ok=True x=-0.0243 y=+0.0010 r=0.122 \n[  1.1s] frame 2 I=0.4440 ok=True x=+0.0109 y=+0.0228 r=0.611 \niter 1: D=(+0.03518, +0.02175) hw -> step (+5.338, +3.301) um, |step|=6.276\n[  1.6s] frame 3 I=0.4723 ok=True x=-0.0320 y=-0.0035 r=0.123 \n[  2.2s] frame 4 I=0.4440 ok=True x=-0.0320 y=-0.0034 r=0.610 \none-shot residual estimate: 0.011 um\niter 2: D=(+0.00004, +0.00006) hw -> step (+0.006, +0.009) um, |step|=0.011\ndone: converged, C2=(24.619, -1.658) um, moved 6.276 um, 4 frames, 2.3 s\n",
+      "twin_calls": 18,
+      "frames": 4,
+      "top_calls": [
+       {
+        "call": "set m.optics.intensity",
+        "n": 9,
+        "seconds": 0.19
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 4,
+        "seconds": 1.72
+       },
+       {
+        "call": "get m.optics.magnification.value",
+        "n": 2,
+        "seconds": 0.25
+       },
+       {
+        "call": "get m.optics.intensity",
+        "n": 1,
+        "seconds": 0.01
+       },
+       {
+        "call": "get m.optics.aperture_mechanisms.C2.position",
+        "n": 1,
+        "seconds": 0.07
+       },
+       {
+        "call": "set m.optics.aperture_mechanisms.C2.position",
+        "n": 1,
+        "seconds": 0.06
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.intensity  [0.01s]",
+       "get  m.optics.magnification.value  [0.18s]",
+       "get  m.optics.aperture_mechanisms.C2.position  [0.07s]",
+       "set  m.optics.intensity = 0.4683  [0.02s]",
+       "set  m.optics.intensity = 0.4723  [0.02s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.45s]",
+       "set  m.optics.intensity = 0.44  [0.02s]",
+       "set  m.optics.intensity = 0.444  [0.02s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.44s]",
+       "set  m.optics.aperture_mechanisms.C2.position = Point(x=2.4619159e-05, y=-1.6577513e-06)  [0.06s]",
+       "set  m.optics.intensity = 0.4683  [0.02s]",
+       "set  m.optics.intensity = 0.4723  [0.03s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.39s]",
+       "set  m.optics.intensity = 0.44  [0.02s]",
+       "set  m.optics.intensity = 0.444  [0.03s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.44s]",
+       "set  m.optics.intensity = 0.457138  [0.01s]",
+       "get  m.optics.magnification.value  [0.07s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "start": 0.3150070199021138,
+       "end": 0.0012875982887064754
+      },
+      "twin_seconds": 3.7
+     },
+     {
+      "seed": 52,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 0.7,
+      "params": {},
+      "seconds": 2.6,
+      "result": {
+       "ok": true,
+       "status": "converged",
+       "start_um": [
+        24.619158824780545,
+        -1.6577513220172009
+       ],
+       "used_defaults": true,
+       "calibrations": 0,
+       "iterations": 2,
+       "steps_um": [
+        [
+         3.075864686193543,
+         -5.677835509083992
+        ],
+        [
+         -0.03267062636155502,
+         0.03353578422539258
+        ]
+       ],
+       "D_hw": [
+        [
+         0.02026994828201545,
+         -0.03741693600486351
+        ],
+        [
+         -0.00021681196280465276,
+         0.00022255340689325553
+        ]
+       ],
+       "D_mask_hw": [
+        [
+         0.020008028488463947,
+         -0.037233164386393014
+        ],
+        [
+         -0.00023303392671669698,
+         0.00022268894401666905
+        ]
+       ],
+       "one_shot_error_um": 0.04681899881958631,
+       "last_correction_um": 0.04681899881958631,
+       "J_hw_per_um": [
+        [
+         -0.006605992904003782,
+         2.952180525158923e-05
+        ],
+        [
+         1.64164155248455e-05,
+         -0.006620303578508259
+        ]
+       ],
+       "last_measured_shift_hw": 0.00031070475718115596,
+       "intensities": [
+        0.4723,
+        0.444
+       ],
+       "radii_hw": [
+        0.12129271993093549,
+        0.609567063493028
+       ],
+       "final_um": [
+        27.662352884612535,
+        -7.3020510468758
+       ],
+       "moved_um": 6.4124214981421455,
+       "frames": 4,
+       "seconds": 2.450160026550293
+      },
+      "log": "start: I=0.4571 mag=20000 C2=(24.619, -1.658) um\n[  0.6s] frame 1 I=0.4723 ok=True x=-0.0249 y=-0.0062 r=0.121 \n[  1.2s] frame 2 I=0.4440 ok=True x=-0.0046 y=-0.0437 r=0.610 \niter 1: D=(+0.02027, -0.03742) hw -> step (+3.076, -5.678) um, |step|=6.457\n[  1.7s] frame 3 I=0.4723 ok=True x=-0.0293 y=+0.0018 r=0.121 \n[  2.3s] frame 4 I=0.4440 ok=True x=-0.0295 y=+0.0021 r=0.610 \none-shot residual estimate: 0.047 um\niter 2: D=(-0.00022, +0.00022) hw -> step (-0.033, +0.034) um, |step|=0.047\ndone: converged, C2=(27.662, -7.302) um, moved 6.412 um, 4 frames, 2.5 s\n",
+      "twin_calls": 19,
+      "frames": 4,
+      "top_calls": [
+       {
+        "call": "set m.optics.intensity",
+        "n": 9,
+        "seconds": 0.15
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 4,
+        "seconds": 1.88
+       },
+       {
+        "call": "get m.optics.magnification.value",
+        "n": 2,
+        "seconds": 0.09
+       },
+       {
+        "call": "set m.optics.aperture_mechanisms.C2.position",
+        "n": 2,
+        "seconds": 0.16
+       },
+       {
+        "call": "get m.optics.intensity",
+        "n": 1,
+        "seconds": 0.12
+       },
+       {
+        "call": "get m.optics.aperture_mechanisms.C2.position",
+        "n": 1,
+        "seconds": 0.07
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.intensity  [0.12s]",
+       "get  m.optics.magnification.value  [0.04s]",
+       "get  m.optics.aperture_mechanisms.C2.position  [0.07s]",
+       "set  m.optics.intensity = 0.4683  [0.02s]",
+       "set  m.optics.intensity = 0.4723  [0.01s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.49s]",
+       "set  m.optics.intensity = 0.44  [0.02s]",
+       "set  m.optics.intensity = 0.444  [0.01s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.48s]",
+       "set  m.optics.aperture_mechanisms.C2.position = Point(x=2.7695024e-05, y=-7.3355868e-06)  [0.06s]",
+       "set  m.optics.intensity = 0.4683  [0.01s]",
+       "set  m.optics.intensity = 0.4723  [0.02s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.44s]",
+       "set  m.optics.intensity = 0.44  [0.02s]",
+       "set  m.optics.intensity = 0.444  [0.02s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.47s]",
+       "set  m.optics.aperture_mechanisms.C2.position = Point(x=2.7662353e-05, y=-7.302051e-06)  [0.09s]",
+       "set  m.optics.intensity = 0.457138  [0.02s]",
+       "get  m.optics.magnification.value  [0.04s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "start": 0.3196858268068172,
+       "end": 0.0009865258847152278
+      },
+      "twin_seconds": 3.8
+     },
+     {
+      "seed": 53,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 0.8,
+      "params": {},
+      "seconds": 2.6,
+      "result": {
+       "ok": true,
+       "status": "converged",
+       "start_um": [
+        27.662352884612535,
+        -7.302051046875801
+       ],
+       "used_defaults": true,
+       "calibrations": 0,
+       "iterations": 2,
+       "steps_um": [
+        [
+         4.610711647014225,
+         -0.9715655535482083
+        ]
+       ],
+       "D_hw": [
+        [
+         0.030384589753823743,
+         -0.006402616997882693
+        ],
+        [
+         6.951231444896067e-07,
+         -0.0001013672498564322
+        ]
+       ],
+       "D_mask_hw": [
+        [
+         0.03020512386786267,
+         -0.006441385795486365
+        ],
+        [
+         -0.00020366206671851295,
+         -0.00011776262691476358
+        ]
+       ],
+       "one_shot_error_um": 0.01539304017462416,
+       "last_correction_um": 0.01539304017462416,
+       "J_hw_per_um": [
+        [
+         -0.006589855646989116,
+         -3.041795359659054e-08
+        ],
+        [
+         -2.1050468305985316e-05,
+         -0.006585564261776076
+        ]
+       ],
+       "last_measured_shift_hw": 0.00010136963322239238,
+       "intensities": [
+        0.4723,
+        0.444
+       ],
+       "radii_hw": [
+        0.12256742392034971,
+        0.6104349564030936
+       ],
+       "final_um": [
+        32.27306453162676,
+        -8.27361660042401
+       ],
+       "moved_um": 4.711963658259055,
+       "frames": 4,
+       "seconds": 2.514281988143921
+      },
+      "log": "start: I=0.4571 mag=20000 C2=(27.662, -7.302) um\n[  0.7s] frame 1 I=0.4723 ok=True x=-0.0088 y=+0.0253 r=0.122 \n[  1.3s] frame 2 I=0.4440 ok=True x=+0.0216 y=+0.0189 r=0.611 \niter 1: D=(+0.03038, -0.00640) hw -> step (+4.611, -0.972) um, |step|=4.712\n[  1.9s] frame 3 I=0.4723 ok=True x=-0.0154 y=+0.0269 r=0.123 \n[  2.4s] frame 4 I=0.4440 ok=True x=-0.0154 y=+0.0268 r=0.610 \none-shot residual estimate: 0.015 um\niter 2: D=(+0.00000, -0.00010) hw -> step (+0.000, -0.015) um, |step|=0.015\ndone: converged, C2=(32.273, -8.274) um, moved 4.712 um, 4 frames, 2.5 s\n",
+      "twin_calls": 18,
+      "frames": 4,
+      "top_calls": [
+       {
+        "call": "set m.optics.intensity",
+        "n": 9,
+        "seconds": 0.32
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 4,
+        "seconds": 1.83
+       },
+       {
+        "call": "get m.optics.magnification.value",
+        "n": 2,
+        "seconds": 0.1
+       },
+       {
+        "call": "get m.optics.intensity",
+        "n": 1,
+        "seconds": 0.02
+       },
+       {
+        "call": "get m.optics.aperture_mechanisms.C2.position",
+        "n": 1,
+        "seconds": 0.07
+       },
+       {
+        "call": "set m.optics.aperture_mechanisms.C2.position",
+        "n": 1,
+        "seconds": 0.08
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.intensity  [0.02s]",
+       "get  m.optics.magnification.value  [0.05s]",
+       "get  m.optics.aperture_mechanisms.C2.position  [0.07s]",
+       "set  m.optics.intensity = 0.4683  [0.09s]",
+       "set  m.optics.intensity = 0.4723  [0.09s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.47s]",
+       "set  m.optics.intensity = 0.44  [0.02s]",
+       "set  m.optics.intensity = 0.444  [0.02s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.45s]",
+       "set  m.optics.aperture_mechanisms.C2.position = Point(x=3.2273065e-05, y=-8.2736166e-06)  [0.08s]",
+       "set  m.optics.intensity = 0.4683  [0.02s]",
+       "set  m.optics.intensity = 0.4723  [0.02s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.42s]",
+       "set  m.optics.intensity = 0.44  [0.01s]",
+       "set  m.optics.intensity = 0.444  [0.02s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.49s]",
+       "set  m.optics.intensity = 0.457138  [0.04s]",
+       "get  m.optics.magnification.value  [0.05s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "start": 0.23413094972027462,
+       "end": 0.0021936309335508705
+      },
+      "twin_seconds": 3.9
+     }
+    ]
+   },
+   "score": 0.9894,
+   "progress": 0.0015846936524437456
+  },
+  {
+   "version": 2,
+   "diagnosis": "**Diagnosis (v001 passed everything, so this is a speed repair)**\n\n- **Seeds 1 and 2:** the second frame pair only confirmed the first step, with residuals of 0.046 and 0.107 \u00b5m against a tolerance of about 0.2 \u00b5m. The mask centroid gives a better first step than the convex-hull centroid. On seed 2 in y, the total correction was 1.372 \u00b5m; mask predicts about 1.33 and hull 1.27. The measured Jacobians are -0.00656 and -0.00655 hw/\u00b5m.\n- **Seed 3:** the slow run came from my own validity check. The calibrated J is +0.00489, which is the default scaled to the pair 0.4440/0.4650, so the 0.4723 frame had been rejected. The log line with the reason isn't in the feedback. The likely cause is the roundness test, because astigmatism elongates the disc near crossover. An ellipse still has a valid centroid.\n- **Seed 3's substitute pair** was about 0.25 \u00b5m off in y with the default J, so a one-shot step from a substitute pair isn't safe.\n\n**Changes**\n1. D now uses the mask centroid, and the hull centroid is only a cross-check. The default J is -0.00656.\n2. Smooth elongated discs are accepted but flagged.\n3. If both discs are regular, the two centroids agree and the step is under 8 \u00b5m, the skill applies one step and stops (2 frames). Otherwise it measures a second pair and corrects (4 frames). The full search and calibration fallback stays.\n\nI expect about 1.3 s on regular seeds and 2.5 s on flagged ones, based on v001's frame times. This version has not been run yet.",
+   "passed_train": true,
+   "plateau_rule": false,
+   "status": "tested",
+   "train": {
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "tested": [
+     1,
+     2,
+     3
+    ],
+    "complete": true,
+    "n_ok": 3,
+    "success_rate": 1.0,
+    "success_rate_tested": 1.0,
+    "mean_seconds": 1.5,
+    "score": 0.9950248756218907,
+    "twin_calls": 42,
+    "twin_seconds": 8.5,
+    "bench_error": false,
+    "runs": [
+     {
+      "seed": 1,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 0.8,
+      "params": {},
+      "seconds": 1.2,
+      "truth_metric": "c2Aperture",
+      "truth_trace": [
+       {
+        "after": "start",
+        "call": 0,
+        "value": 0.34131281919078915
+       },
+       {
+        "after": "optics.aperture_mechanisms.C2.position",
+        "call": 10,
+        "value": 0.0015934563698761582
+       }
+      ],
+      "result": {
+       "ok": true,
+       "status": "one-shot",
+       "start_um": [
+        32.27306453162675,
+        -8.27361660042401
+       ],
+       "used_defaults": true,
+       "one_shot": true,
+       "calibrations": 0,
+       "iterations": 1,
+       "steps_um": [
+        [
+         6.772703454739118,
+         -0.8422546653796216
+        ]
+       ],
+       "D_hw": [
+        [
+         0.044428934663088615,
+         -0.005525190604890318
+        ]
+       ],
+       "D_hull_hw": [
+        [
+         0.04442407968735895,
+         -0.0056862923301794766
+        ]
+       ],
+       "first_checks": [
+        [
+         "",
+         0.11368614380584291,
+         0.9344262295081968,
+         0.9845922585494176
+        ],
+        [
+         "",
+         0.6019256750434056,
+         0.9870967741935484,
+         0.9955761703040378
+        ]
+       ],
+       "last_correction_um": 6.82487399203743,
+       "J_hw_per_um": [
+        [
+         -0.00656,
+         0.0
+        ],
+        [
+         0.0,
+         -0.00656
+        ]
+       ],
+       "last_measured_shift_hw": 0.044771173387765546,
+       "intensities": [
+        0.4723,
+        0.444
+       ],
+       "radii_hw": [
+        0.11368614380584291,
+        0.6019256750434056
+       ],
+       "final_um": [
+        39.04576798636587,
+        -9.115871265803632
+       ],
+       "moved_um": 6.8248739920374275,
+       "frames": 2,
+       "seconds": 1.2495250701904297
+      },
+      "log": "start: I=0.4571 mag=20000 C2=(32.273, -8.274) um\n[  0.6s] frame 1 I=0.4723 ok=True x=-0.0103 y=-0.0066 r=0.114 asp=0.93 sol=0.985 \n[  1.1s] frame 2 I=0.4440 ok=True x=+0.0341 y=-0.0122 r=0.602 asp=0.99 sol=0.996 \niter 1: D=(+0.04443, -0.00553) hw -> step (+6.773, -0.842) um, |step|=6.825, mask-hull 0.00016 hw\ndone: one-shot, C2=(39.046, -9.116) um, moved 6.825 um, 2 frames, 1.2 s\n",
+      "twin_calls": 12,
+      "frames": 2,
+      "top_calls": [
+       {
+        "call": "set m.optics.intensity",
+        "n": 5,
+        "seconds": 0.14
+       },
+       {
+        "call": "get m.optics.magnification.value",
+        "n": 2,
+        "seconds": 0.11
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 2,
+        "seconds": 0.86
+       },
+       {
+        "call": "get m.optics.intensity",
+        "n": 1,
+        "seconds": 0.02
+       },
+       {
+        "call": "get m.optics.aperture_mechanisms.C2.position",
+        "n": 1,
+        "seconds": 0.07
+       },
+       {
+        "call": "set m.optics.aperture_mechanisms.C2.position",
+        "n": 1,
+        "seconds": 0.05
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.intensity  [0.02s]",
+       "get  m.optics.magnification.value  [0.05s]",
+       "get  m.optics.aperture_mechanisms.C2.position  [0.07s]",
+       "set  m.optics.intensity = 0.4683  [0.02s]",
+       "set  m.optics.intensity = 0.4723  [0.07s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.47s]",
+       "set  m.optics.intensity = 0.44  [0.02s]",
+       "set  m.optics.intensity = 0.444  [0.02s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.39s]",
+       "set  m.optics.aperture_mechanisms.C2.position = Point(x=3.9045768e-05, y=-9.1158713e-06)  [0.05s]",
+       "set  m.optics.intensity = 0.457138  [0.01s]",
+       "get  m.optics.magnification.value  [0.07s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "start": 0.34131281919078915,
+       "end": 0.0015934563698761582
+      },
+      "twin_seconds": 2.6
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 0.7,
+      "params": {},
+      "seconds": 1.2,
+      "truth_metric": "c2Aperture",
+      "truth_trace": [
+       {
+        "after": "start",
+        "call": 0,
+        "value": 0.285618092708755
+       },
+       {
+        "after": "optics.aperture_mechanisms.C2.position",
+        "call": 10,
+        "value": 0.0010162678254679578
+       }
+      ],
+      "result": {
+       "ok": true,
+       "status": "one-shot",
+       "start_um": [
+        39.04576798636587,
+        -9.11587126580363
+       ],
+       "used_defaults": true,
+       "one_shot": true,
+       "calibrations": 0,
+       "iterations": 1,
+       "steps_um": [
+        [
+         -5.566868235962671,
+         -1.337096875892946
+        ]
+       ],
+       "D_hw": [
+        [
+         -0.03651865562791512,
+         -0.008771355505857725
+        ]
+       ],
+       "D_hull_hw": [
+        [
+         -0.036558654939683244,
+         -0.008399800139683888
+        ]
+       ],
+       "first_checks": [
+        [
+         "",
+         0.11970053909181526,
+         0.8235294117647058,
+         0.9820338983050847
+        ],
+        [
+         "",
+         0.6079793660794897,
+         0.9621451104100947,
+         0.9956901082728897
+        ]
+       ],
+       "last_correction_um": 5.725194320902376,
+       "J_hw_per_um": [
+        [
+         -0.00656,
+         0.0
+        ],
+        [
+         0.0,
+         -0.00656
+        ]
+       ],
+       "last_measured_shift_hw": 0.037557274745119586,
+       "intensities": [
+        0.4723,
+        0.444
+       ],
+       "radii_hw": [
+        0.11970053909181526,
+        0.6079793660794897
+       ],
+       "final_um": [
+        33.478899750403194,
+        -10.452968141696577
+       ],
+       "moved_um": 5.725194320902378,
+       "frames": 2,
+       "seconds": 1.3166251182556152
+      },
+      "log": "start: I=0.4571 mag=20000 C2=(39.046, -9.116) um\n[  0.7s] frame 1 I=0.4723 ok=True x=+0.0008 y=-0.0335 r=0.120 asp=0.82 sol=0.982 \n[  1.2s] frame 2 I=0.4440 ok=True x=-0.0358 y=-0.0423 r=0.608 asp=0.96 sol=0.996 \niter 1: D=(-0.03652, -0.00877) hw -> step (-5.567, -1.337) um, |step|=5.725, mask-hull 0.00037 hw\ndone: one-shot, C2=(33.479, -10.453) um, moved 5.725 um, 2 frames, 1.3 s\n",
+      "twin_calls": 12,
+      "frames": 2,
+      "top_calls": [
+       {
+        "call": "set m.optics.intensity",
+        "n": 5,
+        "seconds": 0.15
+       },
+       {
+        "call": "get m.optics.magnification.value",
+        "n": 2,
+        "seconds": 0.12
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 2,
+        "seconds": 0.9
+       },
+       {
+        "call": "get m.optics.intensity",
+        "n": 1,
+        "seconds": 0.02
+       },
+       {
+        "call": "get m.optics.aperture_mechanisms.C2.position",
+        "n": 1,
+        "seconds": 0.07
+       },
+       {
+        "call": "set m.optics.aperture_mechanisms.C2.position",
+        "n": 1,
+        "seconds": 0.07
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.intensity  [0.02s]",
+       "get  m.optics.magnification.value  [0.05s]",
+       "get  m.optics.aperture_mechanisms.C2.position  [0.07s]",
+       "set  m.optics.intensity = 0.4683  [0.02s]",
+       "set  m.optics.intensity = 0.4723  [0.08s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.49s]",
+       "set  m.optics.intensity = 0.44  [0.02s]",
+       "set  m.optics.intensity = 0.444  [0.01s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.40s]",
+       "set  m.optics.aperture_mechanisms.C2.position = Point(x=3.34789e-05, y=-1.0452968e-05)  [0.07s]",
+       "set  m.optics.intensity = 0.457138  [0.01s]",
+       "get  m.optics.magnification.value  [0.07s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "start": 0.285618092708755,
+       "end": 0.0010162678254679578
+      },
+      "twin_seconds": 2.6
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 0.8,
+      "params": {},
+      "seconds": 2.1,
+      "truth_metric": "c2Aperture",
+      "truth_trace": [
+       {
+        "after": "start",
+        "call": 0,
+        "value": 0.32492420430295177
+       },
+       {
+        "after": "optics.aperture_mechanisms.C2.position",
+        "call": 10,
+        "value": 0.0002719051141934243
+       }
+      ],
+      "result": {
+       "ok": true,
+       "status": "converged",
+       "start_um": [
+        33.478899750403194,
+        -10.452968141696577
+       ],
+       "used_defaults": true,
+       "one_shot": false,
+       "calibrations": 0,
+       "iterations": 2,
+       "steps_um": [
+        [
+         5.786093076009064,
+         2.9478767311555716
+        ]
+       ],
+       "D_hw": [
+        [
+         0.03795677057861946,
+         0.01933807135638055
+        ],
+        [
+         5.1571034424213735e-05,
+         -9.452177452740074e-05
+        ]
+       ],
+       "D_hull_hw": [
+        [
+         0.03784284328975995,
+         0.019354878585114754
+        ],
+        [
+         -0.00013887251078548157,
+         -0.0003835934200848712
+        ]
+       ],
+       "first_checks": [
+        [
+         "elongated (aspect 0.75)",
+         0.11536136330165293,
+         0.75,
+         0.9835766423357665
+        ],
+        [
+         "",
+         0.6031227522065191,
+         0.9493670886075949,
+         0.9959141708837942
+        ]
+       ],
+       "one_shot_error_um": 0.0164150668155162,
+       "last_correction_um": 0.0164150668155162,
+       "J_hw_per_um": [
+        [
+         -0.006552923809801858,
+         3.60515051457183e-06
+        ],
+        [
+         -1.2969568322402318e-05,
+         -0.006566607686424759
+        ]
+       ],
+       "last_measured_shift_hw": 0.00010767514778904286,
+       "intensities": [
+        0.4723,
+        0.444
+       ],
+       "radii_hw": [
+        0.11550862871095156,
+        0.6030865120515283
+       ],
+       "final_um": [
+        39.26499282641226,
+        -7.505091410541005
+       ],
+       "moved_um": 6.493754715596249,
+       "frames": 4,
+       "seconds": 2.0938949584960938
+      },
+      "log": "start: I=0.4571 mag=20000 C2=(33.479, -10.453) um\n[  0.5s] frame 1 I=0.4723 ok=True x=-0.0137 y=-0.0078 r=0.115 asp=0.75 sol=0.984 elongated (aspect 0.75)\n[  1.0s] frame 2 I=0.4440 ok=True x=+0.0242 y=+0.0115 r=0.603 asp=0.95 sol=0.996 \niter 1: D=(+0.03796, +0.01934) hw -> step (+5.786, +2.948) um, |step|=6.494, mask-hull 0.00012 hw\n[  1.6s] frame 3 I=0.4723 ok=True x=-0.0223 y=-0.0120 r=0.116 asp=0.75 sol=0.981 elongated (aspect 0.75)\n[  2.0s] frame 4 I=0.4440 ok=True x=-0.0222 y=-0.0121 r=0.603 asp=0.95 sol=0.996 \none-shot residual estimate: 0.016 um\niter 2: D=(+0.00005, -0.00009) hw -> step (+0.008, -0.014) um, |step|=0.016, mask-hull 0.00035 hw\ndone: converged, C2=(39.265, -7.505) um, moved 6.494 um, 4 frames, 2.1 s\n",
+      "twin_calls": 18,
+      "frames": 4,
+      "top_calls": [
+       {
+        "call": "set m.optics.intensity",
+        "n": 9,
+        "seconds": 0.13
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 4,
+        "seconds": 1.63
+       },
+       {
+        "call": "get m.optics.magnification.value",
+        "n": 2,
+        "seconds": 0.11
+       },
+       {
+        "call": "get m.optics.intensity",
+        "n": 1,
+        "seconds": 0.01
+       },
+       {
+        "call": "get m.optics.aperture_mechanisms.C2.position",
+        "n": 1,
+        "seconds": 0.09
+       },
+       {
+        "call": "set m.optics.aperture_mechanisms.C2.position",
+        "n": 1,
+        "seconds": 0.04
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.intensity  [0.01s]",
+       "get  m.optics.magnification.value  [0.06s]",
+       "get  m.optics.aperture_mechanisms.C2.position  [0.09s]",
+       "set  m.optics.intensity = 0.4683  [0.02s]",
+       "set  m.optics.intensity = 0.4723  [0.01s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.40s]",
+       "set  m.optics.intensity = 0.44  [0.01s]",
+       "set  m.optics.intensity = 0.444  [0.01s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.40s]",
+       "set  m.optics.aperture_mechanisms.C2.position = Point(x=3.9264993e-05, y=-7.5050914e-06)  [0.04s]",
+       "set  m.optics.intensity = 0.4683  [0.02s]",
+       "set  m.optics.intensity = 0.4723  [0.02s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.43s]",
+       "set  m.optics.intensity = 0.44  [0.01s]",
+       "set  m.optics.intensity = 0.444  [0.02s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.40s]",
+       "set  m.optics.intensity = 0.457138  [0.01s]",
+       "get  m.optics.magnification.value  [0.05s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "start": 0.32492420430295177,
+       "end": 0.0002719051141934243
+      },
+      "twin_seconds": 3.3
+     }
+    ]
+   },
+   "mean_seconds": 1.4,
+   "val": {
+    "seeds": [
+     51,
+     52,
+     53
+    ],
+    "tested": [
+     51,
+     52,
+     53
+    ],
+    "complete": true,
+    "n_ok": 3,
+    "success_rate": 1.0,
+    "success_rate_tested": 1.0,
+    "mean_seconds": 1.3,
+    "score": 0.9956853634251577,
+    "twin_calls": 36,
+    "twin_seconds": 7.4,
+    "bench_error": false,
+    "runs": [
+     {
+      "seed": 51,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 0.7,
+      "params": {},
+      "seconds": 1.3,
+      "result": {
+       "ok": true,
+       "status": "one-shot",
+       "start_um": [
+        39.26499282641226,
+        -7.505091410541005
+       ],
+       "used_defaults": true,
+       "one_shot": true,
+       "calibrations": 0,
+       "iterations": 1,
+       "steps_um": [
+        [
+         5.380748871802326,
+         3.316944342958665
+        ]
+       ],
+       "D_hw": [
+        [
+         0.035297712599023257,
+         0.02175915488980884
+        ]
+       ],
+       "D_hull_hw": [
+        [
+         0.03510766555550515,
+         0.02182363091244577
+        ]
+       ],
+       "first_checks": [
+        [
+         "",
+         0.12244848413113162,
+         0.96875,
+         0.982831227729187
+        ],
+        [
+         "",
+         0.6105383842212554,
+         0.9936102236421726,
+         0.9956870716389128
+        ]
+       ],
+       "last_correction_um": 6.320963391421238,
+       "J_hw_per_um": [
+        [
+         -0.00656,
+         0.0
+        ],
+        [
+         0.0,
+         -0.00656
+        ]
+       ],
+       "last_measured_shift_hw": 0.04146551984772333,
+       "intensities": [
+        0.4723,
+        0.444
+       ],
+       "radii_hw": [
+        0.12244848413113162,
+        0.6105383842212554
+       ],
+       "final_um": [
+        44.645741698214586,
+        -4.1881470675823405
+       ],
+       "moved_um": 6.320963391421238,
+       "frames": 2,
+       "seconds": 1.2062950134277344
+      },
+      "log": "start: I=0.4571 mag=20000 C2=(39.265, -7.505) um\n[  0.6s] frame 1 I=0.4723 ok=True x=-0.0244 y=+0.0011 r=0.122 asp=0.97 sol=0.983 \n[  1.1s] frame 2 I=0.4440 ok=True x=+0.0109 y=+0.0229 r=0.611 asp=0.99 sol=0.996 \niter 1: D=(+0.03530, +0.02176) hw -> step (+5.381, +3.317) um, |step|=6.321, mask-hull 0.00020 hw\ndone: one-shot, C2=(44.646, -4.188) um, moved 6.321 um, 2 frames, 1.2 s\n",
+      "twin_calls": 12,
+      "frames": 2,
+      "top_calls": [
+       {
+        "call": "set m.optics.intensity",
+        "n": 5,
+        "seconds": 0.08
+       },
+       {
+        "call": "get m.optics.magnification.value",
+        "n": 2,
+        "seconds": 0.18
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 2,
+        "seconds": 0.83
+       },
+       {
+        "call": "get m.optics.intensity",
+        "n": 1,
+        "seconds": 0.01
+       },
+       {
+        "call": "get m.optics.aperture_mechanisms.C2.position",
+        "n": 1,
+        "seconds": 0.11
+       },
+       {
+        "call": "set m.optics.aperture_mechanisms.C2.position",
+        "n": 1,
+        "seconds": 0.05
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.intensity  [0.01s]",
+       "get  m.optics.magnification.value  [0.11s]",
+       "get  m.optics.aperture_mechanisms.C2.position  [0.11s]",
+       "set  m.optics.intensity = 0.4683  [0.01s]",
+       "set  m.optics.intensity = 0.4723  [0.02s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.43s]",
+       "set  m.optics.intensity = 0.44  [0.02s]",
+       "set  m.optics.intensity = 0.444  [0.01s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.41s]",
+       "set  m.optics.aperture_mechanisms.C2.position = Point(x=4.4645742e-05, y=-4.1881471e-06)  [0.05s]",
+       "set  m.optics.intensity = 0.457138  [0.01s]",
+       "get  m.optics.magnification.value  [0.07s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "start": 0.3150070199021139,
+       "end": 0.001041232320951187
+      },
+      "twin_seconds": 2.5
+     },
+     {
+      "seed": 52,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 0.8,
+      "params": {},
+      "seconds": 1.3,
+      "result": {
+       "ok": true,
+       "status": "one-shot",
+       "start_um": [
+        44.64574169821458,
+        -4.1881470675823405
+       ],
+       "used_defaults": true,
+       "one_shot": true,
+       "calibrations": 0,
+       "iterations": 1,
+       "steps_um": [
+        [
+         3.0431051829582603,
+         -5.673441767171227
+        ]
+       ],
+       "D_hw": [
+        [
+         0.019962770000206187,
+         -0.03721777799264325
+        ]
+       ],
+       "D_hull_hw": [
+        [
+         0.02018563957683761,
+         -0.03739163409599344
+        ]
+       ],
+       "first_checks": [
+        [
+         "",
+         0.1211725289320382,
+         0.7971014492753623,
+         0.9847833278200463
+        ],
+        [
+         "",
+         0.60955511139296,
+         0.9529780564263323,
+         0.9957646505183074
+        ]
+       ],
+       "last_correction_um": 6.438045560574297,
+       "J_hw_per_um": [
+        [
+         -0.00656,
+         0.0
+        ],
+        [
+         0.0,
+         -0.00656
+        ]
+       ],
+       "last_measured_shift_hw": 0.04223357887736739,
+       "intensities": [
+        0.4723,
+        0.444
+       ],
+       "radii_hw": [
+        0.1211725289320382,
+        0.60955511139296
+       ],
+       "final_um": [
+        47.688846881172836,
+        -9.861588834753569
+       ],
+       "moved_um": 6.438045560574295,
+       "frames": 2,
+       "seconds": 1.2497131824493408
+      },
+      "log": "start: I=0.4571 mag=20000 C2=(44.646, -4.188) um\n[  0.6s] frame 1 I=0.4723 ok=True x=-0.0247 y=-0.0064 r=0.121 asp=0.80 sol=0.985 \n[  1.1s] frame 2 I=0.4440 ok=True x=-0.0047 y=-0.0436 r=0.610 asp=0.95 sol=0.996 \niter 1: D=(+0.01996, -0.03722) hw -> step (+3.043, -5.673) um, |step|=6.438, mask-hull 0.00028 hw\ndone: one-shot, C2=(47.689, -9.862) um, moved 6.438 um, 2 frames, 1.2 s\n",
+      "twin_calls": 12,
+      "frames": 2,
+      "top_calls": [
+       {
+        "call": "set m.optics.intensity",
+        "n": 5,
+        "seconds": 0.08
+       },
+       {
+        "call": "get m.optics.magnification.value",
+        "n": 2,
+        "seconds": 0.11
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 2,
+        "seconds": 0.78
+       },
+       {
+        "call": "get m.optics.intensity",
+        "n": 1,
+        "seconds": 0.02
+       },
+       {
+        "call": "get m.optics.aperture_mechanisms.C2.position",
+        "n": 1,
+        "seconds": 0.2
+       },
+       {
+        "call": "set m.optics.aperture_mechanisms.C2.position",
+        "n": 1,
+        "seconds": 0.06
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.intensity  [0.02s]",
+       "get  m.optics.magnification.value  [0.05s]",
+       "get  m.optics.aperture_mechanisms.C2.position  [0.20s]",
+       "set  m.optics.intensity = 0.4683  [0.02s]",
+       "set  m.optics.intensity = 0.4723  [0.02s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.38s]",
+       "set  m.optics.intensity = 0.44  [0.01s]",
+       "set  m.optics.intensity = 0.444  [0.01s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.40s]",
+       "set  m.optics.aperture_mechanisms.C2.position = Point(x=4.7688847e-05, y=-9.8615888e-06)  [0.06s]",
+       "set  m.optics.intensity = 0.457138  [0.02s]",
+       "get  m.optics.magnification.value  [0.06s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "start": 0.31968582680681723,
+       "end": 0.0022485332253995567
+      },
+      "twin_seconds": 2.5
+     },
+     {
+      "seed": 53,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 0.7,
+      "params": {},
+      "seconds": 1.3,
+      "result": {
+       "ok": true,
+       "status": "one-shot",
+       "start_um": [
+        47.688846881172836,
+        -9.861588834753567
+       ],
+       "used_defaults": true,
+       "one_shot": true,
+       "calibrations": 0,
+       "iterations": 1,
+       "steps_um": [
+        [
+         4.613214034719124,
+         -0.9786733510736509
+        ]
+       ],
+       "D_hw": [
+        [
+         0.03026268406775745,
+         -0.00642009718304315
+        ]
+       ],
+       "D_hull_hw": [
+        [
+         0.03046974301911498,
+         -0.006469083852321256
+        ]
+       ],
+       "first_checks": [
+        [
+         "",
+         0.12224999399555864,
+         0.8507462686567164,
+         0.9853753656158596
+        ],
+        [
+         "",
+         0.6105662271788129,
+         0.9684542586750788,
+         0.9957004937917736
+        ]
+       ],
+       "last_correction_um": 4.715882235407413,
+       "J_hw_per_um": [
+        [
+         -0.00656,
+         0.0
+        ],
+        [
+         0.0,
+         -0.00656
+        ]
+       ],
+       "last_measured_shift_hw": 0.030936187464272635,
+       "intensities": [
+        0.4723,
+        0.444
+       ],
+       "radii_hw": [
+        0.12224999399555864,
+        0.6105662271788129
+       ],
+       "final_um": [
+        52.30206091589196,
+        -10.840262185827218
+       ],
+       "moved_um": 4.715882235407411,
+       "frames": 2,
+       "seconds": 1.2679429054260254
+      },
+      "log": "start: I=0.4571 mag=20000 C2=(47.689, -9.862) um\n[  0.6s] frame 1 I=0.4723 ok=True x=-0.0087 y=+0.0254 r=0.122 asp=0.85 sol=0.985 \n[  1.1s] frame 2 I=0.4440 ok=True x=+0.0216 y=+0.0189 r=0.611 asp=0.97 sol=0.996 \niter 1: D=(+0.03026, -0.00642) hw -> step (+4.613, -0.979) um, |step|=4.716, mask-hull 0.00021 hw\ndone: one-shot, C2=(52.302, -10.840) um, moved 4.716 um, 2 frames, 1.3 s\n",
+      "twin_calls": 12,
+      "frames": 2,
+      "top_calls": [
+       {
+        "call": "set m.optics.intensity",
+        "n": 5,
+        "seconds": 0.09
+       },
+       {
+        "call": "get m.optics.magnification.value",
+        "n": 2,
+        "seconds": 0.09
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 2,
+        "seconds": 0.82
+       },
+       {
+        "call": "get m.optics.intensity",
+        "n": 1,
+        "seconds": 0.02
+       },
+       {
+        "call": "get m.optics.aperture_mechanisms.C2.position",
+        "n": 1,
+        "seconds": 0.18
+       },
+       {
+        "call": "set m.optics.aperture_mechanisms.C2.position",
+        "n": 1,
+        "seconds": 0.06
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.intensity  [0.02s]",
+       "get  m.optics.magnification.value  [0.05s]",
+       "get  m.optics.aperture_mechanisms.C2.position  [0.18s]",
+       "set  m.optics.intensity = 0.4683  [0.02s]",
+       "set  m.optics.intensity = 0.4723  [0.02s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.41s]",
+       "set  m.optics.intensity = 0.44  [0.02s]",
+       "set  m.optics.intensity = 0.444  [0.02s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.41s]",
+       "set  m.optics.aperture_mechanisms.C2.position = Point(x=5.2302061e-05, y=-1.0840262e-05)  [0.06s]",
+       "set  m.optics.intensity = 0.457138  [0.02s]",
+       "get  m.optics.magnification.value  [0.05s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "start": 0.23413094972027468,
+       "end": 0.002117482072636594
+      },
+      "twin_seconds": 2.4
+     }
+    ]
+   },
+   "score": 0.9954,
+   "progress": 0.00096054310317918
+  },
+  {
+   "version": 3,
+   "diagnosis": "**Diagnosis**\n\n- v002 passed all 6 seeds, and nothing is broken. The only avoidable cost is on seed 3, which used 4 frames (2.1 s) where seeds 1 and 2 used 2 frames (1.2 s).\n- **Cause:** seed 3's converged disc had a bounding-box aspect of exactly 0.75. The \"regular\" test needs more than 0.75, so the skill took a second pair to verify the step. Seed 2, at 0.82, only just avoided this.\n- **The check wasn't needed:** after seed 3's first step the remaining shift was (+0.00005, -0.00009) hw, or about 0.016 \u00b5m. The tolerance is about 0.2 \u00b5m. The converged disc is a smooth ellipse (solidity 0.984), and its mask and hull centroids agreed to about 0.0001 hw.\n\n**Change (one only)**\n\n- A smooth ellipse with aspect 0.60-1.67 and solidity of at least 0.97 now also counts as regular, so it can take the one-shot step.\n- The other one-shot guards are unchanged: radius windows, mask/hull agreement, step under 8 \u00b5m, and disc clear of the frame edge. Less regular discs are still verified, and the search and calibration fallback is the same.\n\n**Expected gain**\n\n- Seeds like seed 3 should drop from about 2.1 s to 1.2 s. The mean would go from about 1.4 s to 1.2 s, and the score from 0.9954 to about 0.996.\n- That is below the factory's 0.005 threshold. No version can reach it, because a perfect score of 1.0 is only 0.0046 above v002.\n- I don't recommend going below 2 frames, since one intensity can't separate beam position from aperture offset.\n- This version has not been run on the twin yet.",
+   "passed_train": true,
+   "plateau_rule": false,
+   "status": "tested",
+   "train": {
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "tested": [
+     1,
+     2,
+     3
+    ],
+    "complete": true,
+    "n_ok": 3,
+    "success_rate": 1.0,
+    "success_rate_tested": 1.0,
+    "mean_seconds": 1.4,
+    "score": 0.9954651034177634,
+    "twin_calls": 36,
+    "twin_seconds": 7.6,
+    "bench_error": false,
+    "runs": [
+     {
+      "seed": 1,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 0.7,
+      "params": {},
+      "seconds": 1.4,
+      "truth_metric": "c2Aperture",
+      "truth_trace": [
+       {
+        "after": "start",
+        "call": 0,
+        "value": 0.34131281919078915
+       },
+       {
+        "after": "optics.aperture_mechanisms.C2.position",
+        "call": 10,
+        "value": 0.0016187957443276814
+       }
+      ],
+      "result": {
+       "ok": true,
+       "status": "one-shot",
+       "start_um": [
+        52.30206091589196,
+        -10.840262185827218
+       ],
+       "used_defaults": true,
+       "one_shot": true,
+       "calibrations": 0,
+       "iterations": 1,
+       "steps_um": [
+        [
+         6.771032185306211,
+         -0.8424495517734331
+        ]
+       ],
+       "D_hw": [
+        [
+         0.04441797113560875,
+         -0.005526469059633721
+        ]
+       ],
+       "D_hull_hw": [
+        [
+         0.04436374152554201,
+         -0.005637209579961278
+        ]
+       ],
+       "first_checks": [
+        [
+         "",
+         0.11368614380584291,
+         0.9344262295081968,
+         0.9845922585494176
+        ],
+        [
+         "",
+         0.601861118450015,
+         0.9870967741935484,
+         0.9956958970233306
+        ]
+       ],
+       "last_correction_um": 6.823239560629236,
+       "J_hw_per_um": [
+        [
+         -0.00656,
+         0.0
+        ],
+        [
+         0.0,
+         -0.00656
+        ]
+       ],
+       "last_measured_shift_hw": 0.0447604515177278,
+       "intensities": [
+        0.4723,
+        0.444
+       ],
+       "radii_hw": [
+        0.11368614380584291,
+        0.601861118450015
+       ],
+       "final_um": [
+        59.07309310119817,
+        -11.68271173760065
+       ],
+       "moved_um": 6.823239560629236,
+       "frames": 2,
+       "seconds": 1.350404977798462
+      },
+      "log": "start: I=0.4571 mag=20000 C2=(52.302, -10.840) um\n[  0.7s] frame 1 I=0.4723 ok=True x=-0.0103 y=-0.0066 r=0.114 asp=0.93 sol=0.985 \n[  1.2s] frame 2 I=0.4440 ok=True x=+0.0341 y=-0.0122 r=0.602 asp=0.99 sol=0.996 \niter 1: D=(+0.04442, -0.00553) hw -> step (+6.771, -0.842) um, |step|=6.823, mask-hull 0.00012 hw\ndone: one-shot, C2=(59.073, -11.683) um, moved 6.823 um, 2 frames, 1.4 s\n",
+      "twin_calls": 12,
+      "frames": 2,
+      "top_calls": [
+       {
+        "call": "set m.optics.intensity",
+        "n": 5,
+        "seconds": 0.07
+       },
+       {
+        "call": "get m.optics.magnification.value",
+        "n": 2,
+        "seconds": 0.1
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 2,
+        "seconds": 0.89
+       },
+       {
+        "call": "get m.optics.intensity",
+        "n": 1,
+        "seconds": 0.02
+       },
+       {
+        "call": "get m.optics.aperture_mechanisms.C2.position",
+        "n": 1,
+        "seconds": 0.2
+       },
+       {
+        "call": "set m.optics.aperture_mechanisms.C2.position",
+        "n": 1,
+        "seconds": 0.07
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.intensity  [0.02s]",
+       "get  m.optics.magnification.value  [0.05s]",
+       "get  m.optics.aperture_mechanisms.C2.position  [0.20s]",
+       "set  m.optics.intensity = 0.4683  [0.01s]",
+       "set  m.optics.intensity = 0.4723  [0.02s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.47s]",
+       "set  m.optics.intensity = 0.44  [0.01s]",
+       "set  m.optics.intensity = 0.444  [0.02s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.42s]",
+       "set  m.optics.aperture_mechanisms.C2.position = Point(x=5.9073093e-05, y=-1.1682712e-05)  [0.07s]",
+       "set  m.optics.intensity = 0.457138  [0.01s]",
+       "get  m.optics.magnification.value  [0.05s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "start": 0.34131281919078915,
+       "end": 0.0016187957443276814
+      },
+      "twin_seconds": 2.6
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 0.7,
+      "params": {},
+      "seconds": 1.4,
+      "truth_metric": "c2Aperture",
+      "truth_trace": [
+       {
+        "after": "start",
+        "call": 0,
+        "value": 0.2856180927087552
+       },
+       {
+        "after": "optics.aperture_mechanisms.C2.position",
+        "call": 10,
+        "value": 0.0011243531645921416
+       }
+      ],
+      "result": {
+       "ok": true,
+       "status": "one-shot",
+       "start_um": [
+        59.07309310119816,
+        -11.682711737600648
+       ],
+       "used_defaults": true,
+       "one_shot": true,
+       "calibrations": 0,
+       "iterations": 1,
+       "steps_um": [
+        [
+         -5.563309426448516,
+         -1.3307899898407827
+        ]
+       ],
+       "D_hw": [
+        [
+         -0.036495309837502266,
+         -0.008729982333355535
+        ]
+       ],
+       "D_hull_hw": [
+        [
+         -0.03652403748706656,
+         -0.008348941421600475
+        ]
+       ],
+       "first_checks": [
+        [
+         "",
+         0.1196802491452178,
+         0.8235294117647058,
+         0.9820278060359444
+        ],
+        [
+         "",
+         0.6079633882766123,
+         0.9621451104100947,
+         0.9957161629434954
+        ]
+       ],
+       "last_correction_um": 5.720263435495899,
+       "J_hw_per_um": [
+        [
+         -0.00656,
+         0.0
+        ],
+        [
+         0.0,
+         -0.00656
+        ]
+       ],
+       "last_measured_shift_hw": 0.0375249281368531,
+       "intensities": [
+        0.4723,
+        0.444
+       ],
+       "radii_hw": [
+        0.1196802491452178,
+        0.6079633882766123
+       ],
+       "final_um": [
+        53.50978367474964,
+        -13.013501727441431
+       ],
+       "moved_um": 5.7202634354959025,
+       "frames": 2,
+       "seconds": 1.3160676956176758
+      },
+      "log": "start: I=0.4571 mag=20000 C2=(59.073, -11.683) um\n[  0.6s] frame 1 I=0.4723 ok=True x=+0.0007 y=-0.0336 r=0.120 asp=0.82 sol=0.982 \n[  1.2s] frame 2 I=0.4440 ok=True x=-0.0357 y=-0.0423 r=0.608 asp=0.96 sol=0.996 \niter 1: D=(-0.03650, -0.00873) hw -> step (-5.563, -1.331) um, |step|=5.720, mask-hull 0.00038 hw\ndone: one-shot, C2=(53.510, -13.014) um, moved 5.720 um, 2 frames, 1.3 s\n",
+      "twin_calls": 12,
+      "frames": 2,
+      "top_calls": [
+       {
+        "call": "set m.optics.intensity",
+        "n": 5,
+        "seconds": 0.07
+       },
+       {
+        "call": "get m.optics.magnification.value",
+        "n": 2,
+        "seconds": 0.12
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 2,
+        "seconds": 0.84
+       },
+       {
+        "call": "get m.optics.intensity",
+        "n": 1,
+        "seconds": 0.01
+       },
+       {
+        "call": "get m.optics.aperture_mechanisms.C2.position",
+        "n": 1,
+        "seconds": 0.2
+       },
+       {
+        "call": "set m.optics.aperture_mechanisms.C2.position",
+        "n": 1,
+        "seconds": 0.06
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.intensity  [0.01s]",
+       "get  m.optics.magnification.value  [0.05s]",
+       "get  m.optics.aperture_mechanisms.C2.position  [0.20s]",
+       "set  m.optics.intensity = 0.4683  [0.01s]",
+       "set  m.optics.intensity = 0.4723  [0.02s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.38s]",
+       "set  m.optics.intensity = 0.44  [0.01s]",
+       "set  m.optics.intensity = 0.444  [0.02s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.46s]",
+       "set  m.optics.aperture_mechanisms.C2.position = Point(x=5.3509784e-05, y=-1.3013502e-05)  [0.06s]",
+       "set  m.optics.intensity = 0.457138  [0.01s]",
+       "get  m.optics.magnification.value  [0.07s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "start": 0.2856180927087552,
+       "end": 0.0011243531645921416
+      },
+      "twin_seconds": 2.5
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 0.8,
+      "params": {},
+      "seconds": 1.3,
+      "truth_metric": "c2Aperture",
+      "truth_trace": [
+       {
+        "after": "start",
+        "call": 0,
+        "value": 0.32492420430295194
+       },
+       {
+        "after": "optics.aperture_mechanisms.C2.position",
+        "call": 10,
+        "value": 0.00032736425060349284
+       }
+      ],
+      "result": {
+       "ok": true,
+       "status": "one-shot",
+       "start_um": [
+        53.50978367474964,
+        -13.01350172744143
+       ],
+       "used_defaults": true,
+       "one_shot": true,
+       "calibrations": 0,
+       "iterations": 1,
+       "steps_um": [
+        [
+         5.785574148836287,
+         2.9503595980899795
+        ]
+       ],
+       "D_hw": [
+        [
+         0.03795336641636604,
+         0.019354358963470264
+        ]
+       ],
+       "D_hull_hw": [
+        [
+         0.037847377530175086,
+         0.019374365787224956
+        ]
+       ],
+       "first_checks": [
+        [
+         "clean ellipse (aspect 0.75)",
+         0.11536136330165293,
+         0.75,
+         0.9835766423357665
+        ],
+        [
+         "",
+         0.6031348317742854,
+         0.9493670886075949,
+         0.9958742790002136
+        ]
+       ],
+       "last_correction_um": 6.494419911718397,
+       "J_hw_per_um": [
+        [
+         -0.00656,
+         0.0
+        ],
+        [
+         0.0,
+         -0.00656
+        ]
+       ],
+       "last_measured_shift_hw": 0.04260339462087268,
+       "intensities": [
+        0.4723,
+        0.444
+       ],
+       "radii_hw": [
+        0.11536136330165293,
+        0.6031348317742854
+       ],
+       "final_um": [
+        59.29535782358593,
+        -10.06314212935145
+       ],
+       "moved_um": 6.494419911718399,
+       "frames": 2,
+       "seconds": 1.2198529243469238
+      },
+      "log": "start: I=0.4571 mag=20000 C2=(53.510, -13.014) um\n[  0.6s] frame 1 I=0.4723 ok=True x=-0.0137 y=-0.0078 r=0.115 asp=0.75 sol=0.984 clean ellipse (aspect 0.75)\n[  1.1s] frame 2 I=0.4440 ok=True x=+0.0242 y=+0.0115 r=0.603 asp=0.95 sol=0.996 \niter 1: D=(+0.03795, +0.01935) hw -> step (+5.786, +2.950) um, |step|=6.494, mask-hull 0.00011 hw\ndone: one-shot, C2=(59.295, -10.063) um, moved 6.494 um, 2 frames, 1.2 s\n",
+      "twin_calls": 12,
+      "frames": 2,
+      "top_calls": [
+       {
+        "call": "set m.optics.intensity",
+        "n": 5,
+        "seconds": 0.07
+       },
+       {
+        "call": "get m.optics.magnification.value",
+        "n": 2,
+        "seconds": 0.1
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 2,
+        "seconds": 0.87
+       },
+       {
+        "call": "get m.optics.intensity",
+        "n": 1,
+        "seconds": 0.04
+       },
+       {
+        "call": "get m.optics.aperture_mechanisms.C2.position",
+        "n": 1,
+        "seconds": 0.09
+       },
+       {
+        "call": "set m.optics.aperture_mechanisms.C2.position",
+        "n": 1,
+        "seconds": 0.07
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.intensity  [0.04s]",
+       "get  m.optics.magnification.value  [0.05s]",
+       "get  m.optics.aperture_mechanisms.C2.position  [0.09s]",
+       "set  m.optics.intensity = 0.4683  [0.01s]",
+       "set  m.optics.intensity = 0.4723  [0.02s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.43s]",
+       "set  m.optics.intensity = 0.44  [0.01s]",
+       "set  m.optics.intensity = 0.444  [0.02s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.44s]",
+       "set  m.optics.aperture_mechanisms.C2.position = Point(x=5.9295358e-05, y=-1.0063142e-05)  [0.07s]",
+       "set  m.optics.intensity = 0.457138  [0.01s]",
+       "get  m.optics.magnification.value  [0.05s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "start": 0.32492420430295194,
+       "end": 0.00032736425060349284
+      },
+      "twin_seconds": 2.5
+     }
+    ]
+   },
+   "mean_seconds": 1.4,
+   "val": {
+    "seeds": [
+     51,
+     52,
+     53
+    ],
+    "tested": [
+     51,
+     52,
+     53
+    ],
+    "complete": true,
+    "n_ok": 3,
+    "success_rate": 1.0,
+    "success_rate_tested": 1.0,
+    "mean_seconds": 1.5,
+    "score": 0.9949148795047535,
+    "twin_calls": 36,
+    "twin_seconds": 7.8,
+    "bench_error": false,
+    "runs": [
+     {
+      "seed": 51,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 0.6,
+      "params": {},
+      "seconds": 1.4,
+      "result": {
+       "ok": true,
+       "status": "one-shot",
+       "start_um": [
+        59.295357823585924,
+        -10.063142129351448
+       ],
+       "used_defaults": true,
+       "one_shot": true,
+       "calibrations": 0,
+       "iterations": 1,
+       "steps_um": [
+        [
+         5.3850932219172725,
+         3.3154334489532626
+        ]
+       ],
+       "D_hw": [
+        [
+         0.03532621153577731,
+         0.021749243425133402
+        ]
+       ],
+       "D_hull_hw": [
+        [
+         0.03507897793531667,
+         0.021845755672384004
+        ]
+       ],
+       "first_checks": [
+        [
+         "",
+         0.12244848413113162,
+         0.96875,
+         0.9831551668286362
+        ],
+        [
+         "",
+         0.6105184956170061,
+         0.9936102236421726,
+         0.9957389140094604
+        ]
+       ],
+       "last_correction_um": 6.323869698466081,
+       "J_hw_per_um": [
+        [
+         -0.00656,
+         0.0
+        ],
+        [
+         0.0,
+         -0.00656
+        ]
+       ],
+       "last_measured_shift_hw": 0.04148458522193749,
+       "intensities": [
+        0.4723,
+        0.444
+       ],
+       "radii_hw": [
+        0.12244848413113162,
+        0.6105184956170061
+       ],
+       "final_um": [
+        64.68045104550319,
+        -6.747708680398185
+       ],
+       "moved_um": 6.323869698466075,
+       "frames": 2,
+       "seconds": 1.2256391048431396
+      },
+      "log": "start: I=0.4571 mag=20000 C2=(59.295, -10.063) um\n[  0.6s] frame 1 I=0.4723 ok=True x=-0.0244 y=+0.0011 r=0.122 asp=0.97 sol=0.983 \n[  1.1s] frame 2 I=0.4440 ok=True x=+0.0109 y=+0.0229 r=0.611 asp=0.99 sol=0.996 \niter 1: D=(+0.03533, +0.02175) hw -> step (+5.385, +3.315) um, |step|=6.324, mask-hull 0.00027 hw\ndone: one-shot, C2=(64.680, -6.748) um, moved 6.324 um, 2 frames, 1.2 s\n",
+      "twin_calls": 12,
+      "frames": 2,
+      "top_calls": [
+       {
+        "call": "set m.optics.intensity",
+        "n": 5,
+        "seconds": 0.09
+       },
+       {
+        "call": "get m.optics.magnification.value",
+        "n": 2,
+        "seconds": 0.11
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 2,
+        "seconds": 0.91
+       },
+       {
+        "call": "get m.optics.intensity",
+        "n": 1,
+        "seconds": 0.11
+       },
+       {
+        "call": "get m.optics.aperture_mechanisms.C2.position",
+        "n": 1,
+        "seconds": 0.06
+       },
+       {
+        "call": "set m.optics.aperture_mechanisms.C2.position",
+        "n": 1,
+        "seconds": 0.05
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.intensity  [0.11s]",
+       "get  m.optics.magnification.value  [0.06s]",
+       "get  m.optics.aperture_mechanisms.C2.position  [0.06s]",
+       "set  m.optics.intensity = 0.4683  [0.02s]",
+       "set  m.optics.intensity = 0.4723  [0.02s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.44s]",
+       "set  m.optics.intensity = 0.44  [0.02s]",
+       "set  m.optics.intensity = 0.444  [0.02s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.47s]",
+       "set  m.optics.aperture_mechanisms.C2.position = Point(x=6.4680451e-05, y=-6.7477087e-06)  [0.05s]",
+       "set  m.optics.intensity = 0.457138  [0.01s]",
+       "get  m.optics.magnification.value  [0.05s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "start": 0.3150070199021137,
+       "end": 0.0012017533340016261
+      },
+      "twin_seconds": 2.4
+     },
+     {
+      "seed": 52,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 0.6,
+      "params": {},
+      "seconds": 1.7,
+      "result": {
+       "ok": true,
+       "status": "one-shot",
+       "start_um": [
+        64.68045104550319,
+        -6.747708680398185
+       ],
+       "used_defaults": true,
+       "one_shot": true,
+       "calibrations": 0,
+       "iterations": 1,
+       "steps_um": [
+        [
+         3.0431051829582603,
+         -5.673441767171227
+        ]
+       ],
+       "D_hw": [
+        [
+         0.019962770000206187,
+         -0.03721777799264325
+        ]
+       ],
+       "D_hull_hw": [
+        [
+         0.02018563957683761,
+         -0.03739163409599344
+        ]
+       ],
+       "first_checks": [
+        [
+         "",
+         0.1211725289320382,
+         0.7971014492753623,
+         0.9847833278200463
+        ],
+        [
+         "",
+         0.60955511139296,
+         0.9529780564263323,
+         0.9957646505183074
+        ]
+       ],
+       "last_correction_um": 6.438045560574297,
+       "J_hw_per_um": [
+        [
+         -0.00656,
+         0.0
+        ],
+        [
+         0.0,
+         -0.00656
+        ]
+       ],
+       "last_measured_shift_hw": 0.04223357887736739,
+       "intensities": [
+        0.4723,
+        0.444
+       ],
+       "radii_hw": [
+        0.1211725289320382,
+        0.60955511139296
+       ],
+       "final_um": [
+        67.72355622846145,
+        -12.421150447569413
+       ],
+       "moved_um": 6.438045560574295,
+       "frames": 2,
+       "seconds": 1.4614930152893066
+      },
+      "log": "start: I=0.4571 mag=20000 C2=(64.680, -6.748) um\n[  0.8s] frame 1 I=0.4723 ok=True x=-0.0247 y=-0.0064 r=0.121 asp=0.80 sol=0.985 \n[  1.3s] frame 2 I=0.4440 ok=True x=-0.0047 y=-0.0436 r=0.610 asp=0.95 sol=0.996 \niter 1: D=(+0.01996, -0.03722) hw -> step (+3.043, -5.673) um, |step|=6.438, mask-hull 0.00028 hw\ndone: one-shot, C2=(67.724, -12.421) um, moved 6.438 um, 2 frames, 1.5 s\n",
+      "twin_calls": 12,
+      "frames": 2,
+      "top_calls": [
+       {
+        "call": "set m.optics.intensity",
+        "n": 5,
+        "seconds": 0.08
+       },
+       {
+        "call": "get m.optics.magnification.value",
+        "n": 2,
+        "seconds": 0.13
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 2,
+        "seconds": 1.13
+       },
+       {
+        "call": "get m.optics.intensity",
+        "n": 1,
+        "seconds": 0.14
+       },
+       {
+        "call": "get m.optics.aperture_mechanisms.C2.position",
+        "n": 1,
+        "seconds": 0.06
+       },
+       {
+        "call": "set m.optics.aperture_mechanisms.C2.position",
+        "n": 1,
+        "seconds": 0.06
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.intensity  [0.14s]",
+       "get  m.optics.magnification.value  [0.07s]",
+       "get  m.optics.aperture_mechanisms.C2.position  [0.06s]",
+       "set  m.optics.intensity = 0.4683  [0.02s]",
+       "set  m.optics.intensity = 0.4723  [0.02s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.63s]",
+       "set  m.optics.intensity = 0.44  [0.01s]",
+       "set  m.optics.intensity = 0.444  [0.02s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.50s]",
+       "set  m.optics.aperture_mechanisms.C2.position = Point(x=6.7723556e-05, y=-1.242115e-05)  [0.06s]",
+       "set  m.optics.intensity = 0.457138  [0.02s]",
+       "get  m.optics.magnification.value  [0.06s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "start": 0.3196858268068172,
+       "end": 0.002248533225399662
+      },
+      "twin_seconds": 2.8
+     },
+     {
+      "seed": 53,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 0.6,
+      "params": {},
+      "seconds": 1.5,
+      "result": {
+       "ok": true,
+       "status": "one-shot",
+       "start_um": [
+        67.72355622846145,
+        -12.421150447569413
+       ],
+       "used_defaults": true,
+       "one_shot": true,
+       "calibrations": 0,
+       "iterations": 1,
+       "steps_um": [
+        [
+         4.603294414989416,
+         -0.9813676066313989
+        ]
+       ],
+       "D_hw": [
+        [
+         0.030197611362330568,
+         -0.006437771499501976
+        ]
+       ],
+       "D_hull_hw": [
+        [
+         0.030383470858957207,
+         -0.0063946078772552095
+        ]
+       ],
+       "first_checks": [
+        [
+         "",
+         0.12223012725389898,
+         0.8507462686567164,
+         0.9850455136540962
+        ],
+        [
+         "",
+         0.6105025842671046,
+         0.9684542586750788,
+         0.9958168810352243
+        ]
+       ],
+       "last_correction_um": 4.706740044916247,
+       "J_hw_per_um": [
+        [
+         -0.00656,
+         0.0
+        ],
+        [
+         0.0,
+         -0.00656
+        ]
+       ],
+       "last_measured_shift_hw": 0.030876214694650576,
+       "intensities": [
+        0.4723,
+        0.444
+       ],
+       "radii_hw": [
+        0.12223012725389898,
+        0.6105025842671046
+       ],
+       "final_um": [
+        72.32685064345087,
+        -13.402518054200812
+       ],
+       "moved_um": 4.706740044916251,
+       "frames": 2,
+       "seconds": 1.3030571937561035
+      },
+      "log": "start: I=0.4571 mag=20000 C2=(67.724, -12.421) um\n[  0.6s] frame 1 I=0.4723 ok=True x=-0.0086 y=+0.0254 r=0.122 asp=0.85 sol=0.985 \n[  1.2s] frame 2 I=0.4440 ok=True x=+0.0215 y=+0.0190 r=0.611 asp=0.97 sol=0.996 \niter 1: D=(+0.03020, -0.00644) hw -> step (+4.603, -0.981) um, |step|=4.707, mask-hull 0.00019 hw\ndone: one-shot, C2=(72.327, -13.403) um, moved 4.707 um, 2 frames, 1.3 s\n",
+      "twin_calls": 12,
+      "frames": 2,
+      "top_calls": [
+       {
+        "call": "set m.optics.intensity",
+        "n": 5,
+        "seconds": 0.09
+       },
+       {
+        "call": "get m.optics.magnification.value",
+        "n": 2,
+        "seconds": 0.1
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 2,
+        "seconds": 0.97
+       },
+       {
+        "call": "get m.optics.intensity",
+        "n": 1,
+        "seconds": 0.13
+       },
+       {
+        "call": "get m.optics.aperture_mechanisms.C2.position",
+        "n": 1,
+        "seconds": 0.07
+       },
+       {
+        "call": "set m.optics.aperture_mechanisms.C2.position",
+        "n": 1,
+        "seconds": 0.06
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.intensity  [0.13s]",
+       "get  m.optics.magnification.value  [0.06s]",
+       "get  m.optics.aperture_mechanisms.C2.position  [0.07s]",
+       "set  m.optics.intensity = 0.4683  [0.02s]",
+       "set  m.optics.intensity = 0.4723  [0.01s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.49s]",
+       "set  m.optics.intensity = 0.44  [0.01s]",
+       "set  m.optics.intensity = 0.444  [0.01s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [0.48s]",
+       "set  m.optics.aperture_mechanisms.C2.position = Point(x=7.2326851e-05, y=-1.3402518e-05)  [0.06s]",
+       "set  m.optics.intensity = 0.457138  [0.03s]",
+       "get  m.optics.magnification.value  [0.04s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "start": 0.23413094972027462,
+       "end": 0.0016157428663512558
+      },
+      "twin_seconds": 2.6
+     }
+    ]
+   },
+   "score": 0.9954,
+   "progress": 0.001023504386507772
+  }
+ ],
+ "lessons_at_start": "62d0da2aab1a",
+ "general_lessons": "knowledge/general.md",
+ "seeds": {
+  "train": [
+   1,
+   2,
+   3
+  ],
+  "val": [
+   51,
+   52,
+   53
+  ]
+ },
+ "best_version": 2,
+ "iterations": 3,
+ "twin_seconds": 62.3,
+ "twin_calls": 289,
+ "wall_seconds": 351.1,
+ "llm_calls": 4,
+ "llm_failed_calls": 0,
+ "tokens": {
+  "input": 320,
+  "output": 37266,
+  "cache_read": 44349,
+  "cache_write": 45570
+ },
+ "llm_seconds": 286.7,
+ "list_price_usd": 1.12,
+ "delivered": "<repo>/runs/stateless/delivered/center_c2_aperture.py",
+ "delivered_score": 0.9954,
+ "lessons_written": [
+  "<repo>/factory/modes/stateless/knowledge/general.md",
+  "<repo>/factory/modes/stateless/knowledge/tasks/center_c2_aperture.md"
+ ],
+ "distill_calls": 1
+}

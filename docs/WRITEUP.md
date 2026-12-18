@@ -109,6 +109,11 @@ The development log of each delivered skill is in `results/<task>/development_lo
 check starts once as a final test after delivery (Suman's 100-104 and 700-704, Yuqing's 110-114); none tuned on them, but the
 starts no factory ever saw are 900-909.
 
+The merged factory was then run live on all five tasks (`results/live_build_17dec/README.md`). Suman's loop delivered four skills in 70 minutes;
+autofocus reached 8 of 9 of our stress cases and delivered nothing. On seeds 900-909 the new C2 and eucentric skills equal the ones
+above, the new raster count is faster but less exact (largest error 5.5 % against 1.5 %), and the new find particles fails one start.
+That run also exposed three bugs in our harness, now fixed. The fallback to Yuqing's loop has not completed a build.
+
 Limits of this evidence. Each skill was scored on 10 neutral starts and 10 check starts, and the organizers grade on 3 they keep
 hidden. The `find_particles` skill has the most margin of any we had (lowest F1 0.80 on the neutral starts, limit 0.60) but is also
 the slowest, 20 to 27 s per start. The set has been run on one Mac only, with other twins running, so the times are upper bounds. We have not shown that our prompts or

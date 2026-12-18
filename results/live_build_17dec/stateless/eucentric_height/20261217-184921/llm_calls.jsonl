@@ -1,0 +1,1 @@
+{"call": 1, "tag": "draft", "model": "claude-opus-5-5", "seconds": 80.2, "stop_reason": "end_turn", "input": 2, "output": 9966, "cache_read": 0, "cache_write": 7239, "list_price_usd": 0.25724, "images": 0}

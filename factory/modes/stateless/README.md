@@ -93,8 +93,8 @@ ledger, because autofocus stress reuses train seeds 1-3 on other specimens. `str
 
 ## Not proven here
 
-**This mode has not been run against a live LLM in this repository.** The Anthropic API key on the machine where
-it was merged had no credit left, so no real call was made. Her own run earlier today, in her own tree, did work
+**The CLI backend has run live** (`results/live_build_17dec/README.md`: four of five skills delivered). The API route has not: the Anthropic API
+key on the machine where it was merged had no credit left. Her own run earlier today, in her own tree, did work
 and produced the delivered `center_c2_aperture` skill.
 
 What is proven offline, on a fresh twin: the gate, the twin start and stop, the held-out seed guard, the
@@ -103,9 +103,7 @@ returns a known-good skill first and a broken one second (evidence in
 `results/center_c2_aperture/stateless_mode_check/`).
 
 Since 17 December the CLI backend, `python -m factory`, find_particles and the stress stage are checked the same
-way (evidence in `results/stateless_frame_check/`). No real `claude -p` call was made either: whether the CLI
-accepts these exact flags with this model name and effort, and whether the model opens the PNG with Read, are
-unproven.
+way (evidence in `results/stateless_frame_check/`). Whether the model opens the PNG files with Read was not checked.
 
 What stays unproven: the real `anthropic` call path in `llm.py` (streaming, prompt caching, `output_config`
 effort, the fallback beta, the retry on a dropped stream against a real endpoint), whether a real model's reply

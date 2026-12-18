@@ -1,0 +1,1395 @@
+{
+ "task": "tem_autofocus",
+ "run_id": "20261217-184921",
+ "llm": "claude-opus-5-5 via Claude Code CLI (subscription login)",
+ "effort": "high",
+ "config": {
+  "llm": "cli",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "max_tokens": 64000,
+  "feedback_images": 1,
+  "port": 7630,
+  "train_seeds": [
+   1,
+   2,
+   3
+  ],
+  "val_seeds": [
+   51,
+   52,
+   53
+  ],
+  "test_seeds": [
+   100,
+   101,
+   102,
+   103,
+   104
+  ],
+  "fail_fast": true,
+  "stress_stage": true,
+  "target_rate": 1.0,
+  "seed_timeout_s": 600,
+  "optimize_score": true,
+  "score_min_gain": 0.005,
+  "score_patience": 1,
+  "max_iterations": 8,
+  "max_llm_calls": 12,
+  "max_twin_minutes": 120,
+  "patience": 4,
+  "plateau_window": 2,
+  "plateau_min_gain": 0.2,
+  "forbidden_calls": [
+   "run_autofocus",
+   "run_auto_focus"
+  ]
+ },
+ "started": "2026-12-17 18:49:23",
+ "status": "stopped: bench error in the stress stage",
+ "attempts": [
+  {
+   "version": 1,
+   "diagnosis": "**Plan (first version, no run evidence yet)**\n\n- **Measure:** one 512 px frame's Thon rings give |defocus|. I fit the detrended log radial power spectrum with sin\u00b2 CTF templates. Near focus this fit gives false readings, so I never measure there.\n- **Correction:** take frames at readback d0 + 5 \u00b5m and d0 \u2212 5 \u00b5m. The true defocus is then 2-8 \u00b5m with a known sign on both sides. Focus is at d0 + (E\u208b \u2212 E\u208a)/2, where an estimator bias common to both sides cancels. The \u221233.6 nm bias in the notes belongs to different code, so I use it only as a last resort.\n- **Run-time calibration:** (E\u208a + E\u208b)/(2S) must be about 1, which checks the lens scale, wavelength and pixel size together. If it matches another standard high voltage instead, the result is rescaled.\n- **Robustness:** six analysis variants (three k bands, two radial averages) are fitted to each frame. The answer is the median of those that pass the fit-quality and scale checks.\n- **Vacuum or weak rings:** if fewer than two variants reach rho \u2265 0.6, the stage moves a few \u00b5m and the frame is repeated. The stage position is restored at the end.\n- **Stopping:** stop after a consistent pair, normally 2 frames. There is no near-focus \"verification\" frame, because it could overrule a good result. If the pair is inconsistent, repeat with another step size and position, up to a frame cap.\n- **Not making things worse:** corrections above 3.6 \u00b5m are rejected. If nothing is usable, the starting defocus is restored.\n- **Next step:** the log gives each variant's bias, which should show whether one frame is enough in a later version.",
+   "passed_train": true,
+   "plateau_rule": false,
+   "status": "tested",
+   "train": {
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "tested": [
+     1,
+     2,
+     3
+    ],
+    "complete": true,
+    "n_ok": 3,
+    "success_rate": 1.0,
+    "success_rate_tested": 1.0,
+    "mean_seconds": 1.3,
+    "score": 0.9957955299845099,
+    "twin_calls": 21,
+    "twin_seconds": 13.1,
+    "bench_error": false,
+    "runs": [
+     {
+      "seed": 1,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 3.7,
+      "params": {},
+      "seconds": 1.4,
+      "truth_metric": "defocus_nm",
+      "truth_trace": [
+       {
+        "after": "start",
+        "call": 0,
+        "value": 854.4011340498695
+       },
+       {
+        "after": "optics.focusing.tem.defocus",
+        "call": 2,
+        "value": 5860.3990657386685
+       },
+       {
+        "after": "optics.focusing.tem.defocus",
+        "call": 4,
+        "value": -4145.612236194378
+       },
+       {
+        "after": "optics.focusing.tem.defocus",
+        "call": 6,
+        "value": -3.709031281583477
+       }
+      ],
+      "result": {
+       "method": "pair",
+       "verified": true,
+       "start_readback_nm": 0.0,
+       "final_readback_nm": -864.101451230752,
+       "correction_nm": -864.1014512307521,
+       "estimated_start_defocus_nm": 864.1014512307521,
+       "pair_scale": 0.9913289149521118,
+       "pair_spread_nm": 0.16754650687428244,
+       "pair_variants": 6,
+       "assumed_kv": 300.0,
+       "frames": 2,
+       "stage_moves": 0,
+       "readings": [
+        {
+         "offset_um": 5.0,
+         "best_rho": 0.9465226731556559,
+         "best_abs_defocus_nm": 5819.968398009396,
+         "stage_position": 0,
+         "variants": {
+          "1.25_logmean": [
+           "np.float64(5821.5)",
+           "0.944"
+          ],
+          "1.25_meanlog": [
+           "np.float64(5820.0)",
+           "0.947"
+          ],
+          "0.95_logmean": [
+           "np.float64(5821.5)",
+           "0.944"
+          ],
+          "0.95_meanlog": [
+           "np.float64(5820.0)",
+           "0.947"
+          ],
+          "0.70_logmean": [
+           "np.float64(5821.5)",
+           "0.944"
+          ],
+          "0.70_meanlog": [
+           "np.float64(5820.0)",
+           "0.947"
+          ]
+         }
+        },
+        {
+         "offset_um": -5.0,
+         "best_rho": 0.9513596658578071,
+         "best_abs_defocus_nm": 4093.65584452547,
+         "stage_position": 0,
+         "variants": {
+          "1.25_logmean": [
+           "np.float64(4093.7)",
+           "0.951"
+          ],
+          "1.25_meanlog": [
+           "np.float64(4091.4)",
+           "0.948"
+          ],
+          "0.95_logmean": [
+           "np.float64(4093.7)",
+           "0.951"
+          ],
+          "0.95_meanlog": [
+           "np.float64(4091.4)",
+           "0.948"
+          ],
+          "0.70_logmean": [
+           "np.float64(4093.7)",
+           "0.951"
+          ],
+          "0.70_meanlog": [
+           "np.float64(4091.4)",
+           "0.948"
+          ]
+         }
+        }
+       ],
+       "elapsed_s": 1.368293046951294
+      },
+      "log": "frame 1: r +5.00 um, pixel 0.6087 nm, median 12628.0, MAD/median 0.0472, |df| 5820.0 nm, rho 0.95, good variants 6/6, t 0.7 s\nframe 2: r -5.00 um, pixel 0.6087 nm, median 10632.0, MAD/median 0.0488, |df| 4093.7 nm, rho 0.95, good variants 6/6, t 1.2 s\n  pair 1.25/nm logmean: E+ 5821.5 E- 4093.7 nm, rho 0.94/0.95, csum 0.9915, bias -42.4 nm -> r* -863.9 nm\n  pair 1.25/nm meanlog: E+ 5820.0 E- 4091.4 nm, rho 0.95/0.95, csum 0.9911, bias -44.3 nm -> r* -864.3 nm\n  pair 0.95/nm logmean: E+ 5821.5 E- 4093.7 nm, rho 0.94/0.95, csum 0.9915, bias -42.4 nm -> r* -863.9 nm\n  pair 0.95/nm meanlog: E+ 5820.0 E- 4091.4 nm, rho 0.95/0.95, csum 0.9911, bias -44.3 nm -> r* -864.3 nm\n  pair 0.70/nm logmean: E+ 5821.5 E- 4093.7 nm, rho 0.94/0.95, csum 0.9915, bias -42.4 nm -> r* -863.9 nm\n  pair 0.70/nm meanlog: E+ 5820.0 E- 4091.4 nm, rho 0.95/0.95, csum 0.9911, bias -44.3 nm -> r* -864.3 nm\npair: r* -864.1 nm, spread 0.2 nm, 6 variants, csum 0.9913\ndone: method pair, defocus 0.0 -> -864.1 nm, 2 frames, 1.4 s\n",
+      "twin_calls": 7,
+      "frames": 2,
+      "top_calls": [
+       {
+        "call": "set m.optics.focusing.tem.defocus",
+        "n": 3,
+        "seconds": 0.32
+       },
+       {
+        "call": "get m.optics.focusing.tem.defocus",
+        "n": 2,
+        "seconds": 0.09
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 2,
+        "seconds": 0.91
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.focusing.tem.defocus  [0.04s]",
+       "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.10s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [0.50s]",
+       "set  m.optics.focusing.tem.defocus = -4.9999999999999996e-06  [0.14s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [0.41s]",
+       "set  m.optics.focusing.tem.defocus = -8.641014512307521e-07  [0.08s]",
+       "get  m.optics.focusing.tem.defocus  [0.05s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "defocus_nm": -3.7102312559976283
+      },
+      "twin_seconds": 5.4
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 2.2,
+      "params": {},
+      "seconds": 1.2,
+      "truth_metric": "defocus_nm",
+      "truth_trace": [
+       {
+        "after": "start",
+        "call": 0,
+        "value": -2541.558240735555
+       },
+       {
+        "after": "optics.focusing.tem.defocus",
+        "call": 2,
+        "value": 2464.4407866406327
+       },
+       {
+        "after": "optics.focusing.tem.defocus",
+        "call": 4,
+        "value": -7541.553264018043
+       },
+       {
+        "after": "optics.focusing.tem.defocus",
+        "call": 6,
+        "value": 6.373810651075943
+       }
+      ],
+      "result": {
+       "method": "pair",
+       "verified": true,
+       "start_readback_nm": 0.0,
+       "final_readback_nm": 2541.910582915791,
+       "correction_nm": 2541.910582915791,
+       "estimated_start_defocus_nm": -2541.910582915791,
+       "pair_scale": 0.992508138137858,
+       "pair_spread_nm": 0.1684107283928377,
+       "pair_variants": 6,
+       "assumed_kv": 300.0,
+       "frames": 2,
+       "stage_moves": 0,
+       "readings": [
+        {
+         "offset_um": 5.0,
+         "best_rho": 0.948991061532316,
+         "best_abs_defocus_nm": 2421.164979622737,
+         "stage_position": 0,
+         "variants": {
+          "1.25_logmean": [
+           "np.float64(2421.2)",
+           "0.949"
+          ],
+          "1.25_meanlog": [
+           "np.float64(2420.1)",
+           "0.948"
+          ],
+          "0.95_logmean": [
+           "np.float64(2421.2)",
+           "0.949"
+          ],
+          "0.95_meanlog": [
+           "np.float64(2420.1)",
+           "0.948"
+          ],
+          "0.70_logmean": [
+           "np.float64(2421.2)",
+           "0.949"
+          ],
+          "0.70_meanlog": [
+           "np.float64(2420.1)",
+           "0.948"
+          ]
+         }
+        },
+        {
+         "offset_um": -5.0,
+         "best_rho": 0.9504263121716148,
+         "best_abs_defocus_nm": 7504.649323997533,
+         "stage_position": 0,
+         "variants": {
+          "1.25_logmean": [
+           "np.float64(7504.6)",
+           "0.95"
+          ],
+          "1.25_meanlog": [
+           "np.float64(7504.3)",
+           "0.949"
+          ],
+          "0.95_logmean": [
+           "np.float64(7504.6)",
+           "0.95"
+          ],
+          "0.95_meanlog": [
+           "np.float64(7504.3)",
+           "0.949"
+          ],
+          "0.70_logmean": [
+           "np.float64(7504.6)",
+           "0.95"
+          ],
+          "0.70_meanlog": [
+           "np.float64(7504.3)",
+           "0.949"
+          ]
+         }
+        }
+       ],
+       "elapsed_s": 1.234818935394287
+      },
+      "log": "frame 1: r +5.00 um, pixel 0.6087 nm, median 11891.0, MAD/median 0.0532, |df| 2421.2 nm, rho 0.95, good variants 6/6, t 0.5 s\nframe 2: r -5.00 um, pixel 0.6087 nm, median 10046.0, MAD/median 0.0537, |df| 7504.6 nm, rho 0.95, good variants 6/6, t 1.1 s\n  pair 1.25/nm logmean: E+ 2421.2 E- 7504.6 nm, rho 0.95/0.95, csum 0.9926, bias -37.1 nm -> r* 2541.7 nm\n  pair 1.25/nm meanlog: E+ 2420.1 E- 7504.3 nm, rho 0.95/0.95, csum 0.9924, bias -37.8 nm -> r* 2542.1 nm\n  pair 0.95/nm logmean: E+ 2421.2 E- 7504.6 nm, rho 0.95/0.95, csum 0.9926, bias -37.1 nm -> r* 2541.7 nm\n  pair 0.95/nm meanlog: E+ 2420.1 E- 7504.3 nm, rho 0.95/0.95, csum 0.9924, bias -37.8 nm -> r* 2542.1 nm\n  pair 0.70/nm logmean: E+ 2421.2 E- 7504.6 nm, rho 0.95/0.95, csum 0.9926, bias -37.1 nm -> r* 2541.7 nm\n  pair 0.70/nm meanlog: E+ 2420.1 E- 7504.3 nm, rho 0.95/0.95, csum 0.9924, bias -37.8 nm -> r* 2542.1 nm\npair: r* 2541.9 nm, spread 0.2 nm, 6 variants, csum 0.9925\ndone: method pair, defocus 0.0 -> 2541.9 nm, 2 frames, 1.2 s\n",
+      "twin_calls": 7,
+      "frames": 2,
+      "top_calls": [
+       {
+        "call": "set m.optics.focusing.tem.defocus",
+        "n": 3,
+        "seconds": 0.27
+       },
+       {
+        "call": "get m.optics.focusing.tem.defocus",
+        "n": 2,
+        "seconds": 0.08
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 2,
+        "seconds": 0.84
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.focusing.tem.defocus  [0.04s]",
+       "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.09s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [0.38s]",
+       "set  m.optics.focusing.tem.defocus = -4.9999999999999996e-06  [0.10s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [0.46s]",
+       "set  m.optics.focusing.tem.defocus = 2.541910582915791e-06  [0.08s]",
+       "get  m.optics.focusing.tem.defocus  [0.04s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "defocus_nm": 6.371634700975915
+      },
+      "twin_seconds": 3.8
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 2.2,
+      "params": {},
+      "seconds": 1.2,
+      "truth_metric": "defocus_nm",
+      "truth_trace": [
+       {
+        "after": "start",
+        "call": 0,
+        "value": 2509.1932351038404
+       },
+       {
+        "after": "optics.focusing.tem.defocus",
+        "call": 2,
+        "value": 7509.19469047799
+       },
+       {
+        "after": "optics.focusing.tem.defocus",
+        "call": 4,
+        "value": -2496.800867793247
+       },
+       {
+        "after": "optics.focusing.tem.defocus",
+        "call": 6,
+        "value": 1.5113039988564674
+       }
+      ],
+      "result": {
+       "method": "pair",
+       "verified": true,
+       "start_readback_nm": 0.0,
+       "final_readback_nm": -2507.691859574665,
+       "correction_nm": -2507.691859574665,
+       "estimated_start_defocus_nm": 2507.691859574665,
+       "pair_scale": 0.9931958095649089,
+       "pair_spread_nm": 0.21618571734411932,
+       "pair_variants": 6,
+       "assumed_kv": 300.0,
+       "frames": 2,
+       "stage_moves": 0,
+       "readings": [
+        {
+         "offset_um": 5.0,
+         "best_rho": 0.9393983423057423,
+         "best_abs_defocus_nm": 7473.745339552078,
+         "stage_position": 0,
+         "variants": {
+          "1.25_logmean": [
+           "np.float64(7473.6)",
+           "0.939"
+          ],
+          "1.25_meanlog": [
+           "np.float64(7473.7)",
+           "0.939"
+          ],
+          "0.95_logmean": [
+           "np.float64(7473.6)",
+           "0.939"
+          ],
+          "0.95_meanlog": [
+           "np.float64(7473.7)",
+           "0.939"
+          ],
+          "0.70_logmean": [
+           "np.float64(7473.6)",
+           "0.939"
+          ],
+          "0.70_meanlog": [
+           "np.float64(7473.7)",
+           "0.939"
+          ]
+         }
+        },
+        {
+         "offset_um": -5.0,
+         "best_rho": 0.9452499675262521,
+         "best_abs_defocus_nm": 2458.6451275317004,
+         "stage_position": 0,
+         "variants": {
+          "1.25_logmean": [
+           "np.float64(2458.6)",
+           "0.945"
+          ],
+          "1.25_meanlog": [
+           "np.float64(2457.9)",
+           "0.942"
+          ],
+          "0.95_logmean": [
+           "np.float64(2458.6)",
+           "0.945"
+          ],
+          "0.95_meanlog": [
+           "np.float64(2457.9)",
+           "0.942"
+          ],
+          "0.70_logmean": [
+           "np.float64(2458.6)",
+           "0.945"
+          ],
+          "0.70_meanlog": [
+           "np.float64(2457.9)",
+           "0.942"
+          ]
+         }
+        }
+       ],
+       "elapsed_s": 1.2683768272399902
+      },
+      "log": "frame 1: r +5.00 um, pixel 0.6087 nm, median 12996.0, MAD/median 0.0517, |df| 7473.7 nm, rho 0.94, good variants 6/6, t 0.6 s\nframe 2: r -5.00 um, pixel 0.6087 nm, median 10924.0, MAD/median 0.0540, |df| 2458.6 nm, rho 0.95, good variants 6/6, t 1.1 s\n  pair 1.25/nm logmean: E+ 7473.6 E- 2458.6 nm, rho 0.94/0.95, csum 0.9932, bias -33.9 nm -> r* -2507.5 nm\n  pair 1.25/nm meanlog: E+ 7473.7 E- 2457.9 nm, rho 0.94/0.94, csum 0.9932, bias -34.2 nm -> r* -2507.9 nm\n  pair 0.95/nm logmean: E+ 7473.6 E- 2458.6 nm, rho 0.94/0.95, csum 0.9932, bias -33.9 nm -> r* -2507.5 nm\n  pair 0.95/nm meanlog: E+ 7473.7 E- 2457.9 nm, rho 0.94/0.94, csum 0.9932, bias -34.2 nm -> r* -2507.9 nm\n  pair 0.70/nm logmean: E+ 7473.6 E- 2458.6 nm, rho 0.94/0.95, csum 0.9932, bias -33.9 nm -> r* -2507.5 nm\n  pair 0.70/nm meanlog: E+ 7473.7 E- 2457.9 nm, rho 0.94/0.94, csum 0.9932, bias -34.2 nm -> r* -2507.9 nm\npair: r* -2507.7 nm, spread 0.2 nm, 6 variants, csum 0.9932\ndone: method pair, defocus 0.0 -> -2507.7 nm, 2 frames, 1.3 s\n",
+      "twin_calls": 7,
+      "frames": 2,
+      "top_calls": [
+       {
+        "call": "set m.optics.focusing.tem.defocus",
+        "n": 3,
+        "seconds": 0.28
+       },
+       {
+        "call": "get m.optics.focusing.tem.defocus",
+        "n": 2,
+        "seconds": 0.1
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 2,
+        "seconds": 0.84
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.focusing.tem.defocus  [0.04s]",
+       "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.09s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [0.44s]",
+       "set  m.optics.focusing.tem.defocus = -4.9999999999999996e-06  [0.13s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [0.40s]",
+       "set  m.optics.focusing.tem.defocus = -2.5076918595746652e-06  [0.07s]",
+       "get  m.optics.focusing.tem.defocus  [0.05s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "defocus_nm": 1.5108207090722536
+      },
+      "twin_seconds": 3.9
+     }
+    ]
+   },
+   "mean_seconds": 1.3,
+   "val": {
+    "seeds": [
+     51,
+     52,
+     53
+    ],
+    "tested": [
+     51,
+     52,
+     53
+    ],
+    "complete": true,
+    "n_ok": 3,
+    "success_rate": 1.0,
+    "success_rate_tested": 1.0,
+    "mean_seconds": 1.3,
+    "score": 0.9956853634251577,
+    "twin_calls": 21,
+    "twin_seconds": 11.9,
+    "bench_error": false,
+    "runs": [
+     {
+      "seed": 51,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 2.2,
+      "params": {},
+      "seconds": 1.4,
+      "result": {
+       "method": "pair",
+       "verified": true,
+       "start_readback_nm": 0.0,
+       "final_readback_nm": 1137.4892616890695,
+       "correction_nm": 1137.4892616890695,
+       "estimated_start_defocus_nm": -1137.4892616890695,
+       "pair_scale": 0.9937883869524717,
+       "pair_spread_nm": 0.9521403810982274,
+       "pair_variants": 6,
+       "assumed_kv": 300.0,
+       "frames": 2,
+       "stage_moves": 0,
+       "readings": [
+        {
+         "offset_um": 5.0,
+         "best_rho": 0.9383986959285313,
+         "best_abs_defocus_nm": 3832.725374233333,
+         "stage_position": 0,
+         "variants": {
+          "1.25_logmean": [
+           "np.float64(3830.2)",
+           "0.938"
+          ],
+          "1.25_meanlog": [
+           "np.float64(3832.7)",
+           "0.938"
+          ],
+          "0.95_logmean": [
+           "np.float64(3830.2)",
+           "0.938"
+          ],
+          "0.95_meanlog": [
+           "np.float64(3832.7)",
+           "0.938"
+          ],
+          "0.70_logmean": [
+           "np.float64(3830.2)",
+           "0.938"
+          ],
+          "0.70_meanlog": [
+           "np.float64(3832.7)",
+           "0.938"
+          ]
+         }
+        },
+        {
+         "offset_um": -5.0,
+         "best_rho": 0.9386402978409324,
+         "best_abs_defocus_nm": 6105.7996168492755,
+         "stage_position": 0,
+         "variants": {
+          "1.25_logmean": [
+           "np.float64(6107.1)",
+           "0.938"
+          ],
+          "1.25_meanlog": [
+           "np.float64(6105.8)",
+           "0.939"
+          ],
+          "0.95_logmean": [
+           "np.float64(6107.1)",
+           "0.938"
+          ],
+          "0.95_meanlog": [
+           "np.float64(6105.8)",
+           "0.939"
+          ],
+          "0.70_logmean": [
+           "np.float64(6107.1)",
+           "0.938"
+          ],
+          "0.70_meanlog": [
+           "np.float64(6105.8)",
+           "0.939"
+          ]
+         }
+        }
+       ],
+       "elapsed_s": 1.365821361541748
+      },
+      "log": "frame 1: r +5.00 um, pixel 0.6087 nm, median 12176.0, MAD/median 0.0503, |df| 3832.7 nm, rho 0.94, good variants 6/6, t 0.6 s\nframe 2: r -5.00 um, pixel 0.6087 nm, median 10275.0, MAD/median 0.0512, |df| 6105.8 nm, rho 0.94, good variants 6/6, t 1.2 s\n  pair 1.25/nm logmean: E+ 3830.2 E- 6107.1 nm, rho 0.94/0.94, csum 0.9937, bias -31.4 nm -> r* 1138.4 nm\n  pair 1.25/nm meanlog: E+ 3832.7 E- 6105.8 nm, rho 0.94/0.94, csum 0.9939, bias -30.7 nm -> r* 1136.5 nm\n  pair 0.95/nm logmean: E+ 3830.2 E- 6107.1 nm, rho 0.94/0.94, csum 0.9937, bias -31.4 nm -> r* 1138.4 nm\n  pair 0.95/nm meanlog: E+ 3832.7 E- 6105.8 nm, rho 0.94/0.94, csum 0.9939, bias -30.7 nm -> r* 1136.5 nm\n  pair 0.70/nm logmean: E+ 3830.2 E- 6107.1 nm, rho 0.94/0.94, csum 0.9937, bias -31.4 nm -> r* 1138.4 nm\n  pair 0.70/nm meanlog: E+ 3832.7 E- 6105.8 nm, rho 0.94/0.94, csum 0.9939, bias -30.7 nm -> r* 1136.5 nm\npair: r* 1137.5 nm, spread 1.0 nm, 6 variants, csum 0.9938\ndone: method pair, defocus 0.0 -> 1137.5 nm, 2 frames, 1.4 s\n",
+      "twin_calls": 7,
+      "frames": 2,
+      "top_calls": [
+       {
+        "call": "set m.optics.focusing.tem.defocus",
+        "n": 3,
+        "seconds": 0.34
+       },
+       {
+        "call": "get m.optics.focusing.tem.defocus",
+        "n": 2,
+        "seconds": 0.08
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 2,
+        "seconds": 0.91
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.focusing.tem.defocus  [0.04s]",
+       "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.10s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [0.45s]",
+       "set  m.optics.focusing.tem.defocus = -4.9999999999999996e-06  [0.11s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [0.47s]",
+       "set  m.optics.focusing.tem.defocus = 1.1374892616890696e-06  [0.13s]",
+       "get  m.optics.focusing.tem.defocus  [0.04s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "defocus_nm": 0.24411337064197164
+      },
+      "twin_seconds": 4.0
+     },
+     {
+      "seed": 52,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 2.3,
+      "params": {},
+      "seconds": 1.3,
+      "result": {
+       "method": "pair",
+       "verified": true,
+       "start_readback_nm": 0.0,
+       "final_readback_nm": -1803.292659857561,
+       "correction_nm": -1803.292659857561,
+       "estimated_start_defocus_nm": 1803.292659857561,
+       "pair_scale": 0.9938596004866256,
+       "pair_spread_nm": 0.479836720691368,
+       "pair_variants": 6,
+       "assumed_kv": 300.0,
+       "frames": 2,
+       "stage_moves": 0,
+       "readings": [
+        {
+         "offset_um": 5.0,
+         "best_rho": 0.9290072251664769,
+         "best_abs_defocus_nm": 6772.330509113041,
+         "stage_position": 0,
+         "variants": {
+          "1.25_logmean": [
+           "np.float64(6772.3)",
+           "0.929"
+          ],
+          "1.25_meanlog": [
+           "np.float64(6772.9)",
+           "0.925"
+          ],
+          "0.95_logmean": [
+           "np.float64(6772.3)",
+           "0.929"
+          ],
+          "0.95_meanlog": [
+           "np.float64(6772.9)",
+           "0.925"
+          ],
+          "0.70_logmean": [
+           "np.float64(6772.3)",
+           "0.929"
+          ],
+          "0.70_meanlog": [
+           "np.float64(6772.9)",
+           "0.925"
+          ]
+         }
+        },
+        {
+         "offset_um": -5.0,
+         "best_rho": 0.940016389135863,
+         "best_abs_defocus_nm": 3166.7048628393027,
+         "stage_position": 0,
+         "variants": {
+          "1.25_logmean": [
+           "np.float64(3166.7)",
+           "0.94"
+          ],
+          "1.25_meanlog": [
+           "np.float64(3165.3)",
+           "0.939"
+          ],
+          "0.95_logmean": [
+           "np.float64(3166.7)",
+           "0.94"
+          ],
+          "0.95_meanlog": [
+           "np.float64(3165.3)",
+           "0.939"
+          ],
+          "0.70_logmean": [
+           "np.float64(3166.7)",
+           "0.94"
+          ],
+          "0.70_meanlog": [
+           "np.float64(3165.3)",
+           "0.939"
+          ]
+         }
+        }
+       ],
+       "elapsed_s": 1.2671968936920166
+      },
+      "log": "frame 1: r +5.00 um, pixel 0.6087 nm, median 12843.0, MAD/median 0.0506, |df| 6772.3 nm, rho 0.93, good variants 6/6, t 0.6 s\nframe 2: r -5.00 um, pixel 0.6087 nm, median 10805.0, MAD/median 0.0526, |df| 3166.7 nm, rho 0.94, good variants 6/6, t 1.1 s\n  pair 1.25/nm logmean: E+ 6772.3 E- 3166.7 nm, rho 0.93/0.94, csum 0.9939, bias -30.5 nm -> r* -1802.8 nm\n  pair 1.25/nm meanlog: E+ 6772.9 E- 3165.3 nm, rho 0.93/0.94, csum 0.9938, bias -30.9 nm -> r* -1803.8 nm\n  pair 0.95/nm logmean: E+ 6772.3 E- 3166.7 nm, rho 0.93/0.94, csum 0.9939, bias -30.5 nm -> r* -1802.8 nm\n  pair 0.95/nm meanlog: E+ 6772.9 E- 3165.3 nm, rho 0.93/0.94, csum 0.9938, bias -30.9 nm -> r* -1803.8 nm\n  pair 0.70/nm logmean: E+ 6772.3 E- 3166.7 nm, rho 0.93/0.94, csum 0.9939, bias -30.5 nm -> r* -1802.8 nm\n  pair 0.70/nm meanlog: E+ 6772.9 E- 3165.3 nm, rho 0.93/0.94, csum 0.9938, bias -30.9 nm -> r* -1803.8 nm\npair: r* -1803.3 nm, spread 0.5 nm, 6 variants, csum 0.9939\ndone: method pair, defocus 0.0 -> -1803.3 nm, 2 frames, 1.3 s\n",
+      "twin_calls": 7,
+      "frames": 2,
+      "top_calls": [
+       {
+        "call": "set m.optics.focusing.tem.defocus",
+        "n": 3,
+        "seconds": 0.3
+       },
+       {
+        "call": "get m.optics.focusing.tem.defocus",
+        "n": 2,
+        "seconds": 0.07
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 2,
+        "seconds": 0.86
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.focusing.tem.defocus  [0.03s]",
+       "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.11s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [0.41s]",
+       "set  m.optics.focusing.tem.defocus = -4.9999999999999996e-06  [0.12s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [0.45s]",
+       "set  m.optics.focusing.tem.defocus = -1.8032926598575608e-06  [0.08s]",
+       "get  m.optics.focusing.tem.defocus  [0.04s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "defocus_nm": 1.5716629066697438
+      },
+      "twin_seconds": 4.1
+     },
+     {
+      "seed": 53,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 2.1,
+      "params": {},
+      "seconds": 1.2,
+      "result": {
+       "method": "pair",
+       "verified": true,
+       "start_readback_nm": 0.0,
+       "final_readback_nm": -1325.8147579123315,
+       "correction_nm": -1325.8147579123317,
+       "estimated_start_defocus_nm": 1325.8147579123317,
+       "pair_scale": 0.9939797468200474,
+       "pair_spread_nm": 0.8294138316810339,
+       "pair_variants": 6,
+       "assumed_kv": 300.0,
+       "frames": 2,
+       "stage_moves": 0,
+       "readings": [
+        {
+         "offset_um": 5.0,
+         "best_rho": 0.9566035772808151,
+         "best_abs_defocus_nm": 6294.554552575652,
+         "stage_position": 0,
+         "variants": {
+          "1.25_logmean": [
+           "np.float64(6294.6)",
+           "0.957"
+          ],
+          "1.25_meanlog": [
+           "np.float64(6296.9)",
+           "0.956"
+          ],
+          "0.95_logmean": [
+           "np.float64(6294.6)",
+           "0.957"
+          ],
+          "0.95_meanlog": [
+           "np.float64(6296.9)",
+           "0.956"
+          ],
+          "0.70_logmean": [
+           "np.float64(6294.6)",
+           "0.957"
+          ],
+          "0.70_meanlog": [
+           "np.float64(6296.9)",
+           "0.956"
+          ]
+         }
+        },
+        {
+         "offset_um": -5.0,
+         "best_rho": 0.9588153125160789,
+         "best_abs_defocus_nm": 3643.584087961459,
+         "stage_position": 0,
+         "variants": {
+          "1.25_logmean": [
+           "np.float64(3644.6)",
+           "0.958"
+          ],
+          "1.25_meanlog": [
+           "np.float64(3643.6)",
+           "0.959"
+          ],
+          "0.95_logmean": [
+           "np.float64(3644.6)",
+           "0.958"
+          ],
+          "0.95_meanlog": [
+           "np.float64(3643.6)",
+           "0.959"
+          ],
+          "0.70_logmean": [
+           "np.float64(3644.6)",
+           "0.958"
+          ],
+          "0.70_meanlog": [
+           "np.float64(3643.6)",
+           "0.959"
+          ]
+         }
+        }
+       ],
+       "elapsed_s": 1.219344139099121
+      },
+      "log": "frame 1: r +5.00 um, pixel 0.6087 nm, median 12726.0, MAD/median 0.0520, |df| 6294.6 nm, rho 0.96, good variants 6/6, t 0.5 s\nframe 2: r -5.00 um, pixel 0.6087 nm, median 10711.0, MAD/median 0.0538, |df| 3643.6 nm, rho 0.96, good variants 6/6, t 1.1 s\n  pair 1.25/nm logmean: E+ 6294.6 E- 3644.6 nm, rho 0.96/0.96, csum 0.9939, bias -30.4 nm -> r* -1325.0 nm\n  pair 1.25/nm meanlog: E+ 6296.9 E- 3643.6 nm, rho 0.96/0.96, csum 0.9940, bias -29.8 nm -> r* -1326.6 nm\n  pair 0.95/nm logmean: E+ 6294.6 E- 3644.6 nm, rho 0.96/0.96, csum 0.9939, bias -30.4 nm -> r* -1325.0 nm\n  pair 0.95/nm meanlog: E+ 6296.9 E- 3643.6 nm, rho 0.96/0.96, csum 0.9940, bias -29.8 nm -> r* -1326.6 nm\n  pair 0.70/nm logmean: E+ 6294.6 E- 3644.6 nm, rho 0.96/0.96, csum 0.9939, bias -30.4 nm -> r* -1325.0 nm\n  pair 0.70/nm meanlog: E+ 6296.9 E- 3643.6 nm, rho 0.96/0.96, csum 0.9940, bias -29.8 nm -> r* -1326.6 nm\npair: r* -1325.8 nm, spread 0.8 nm, 6 variants, csum 0.9940\ndone: method pair, defocus 0.0 -> -1325.8 nm, 2 frames, 1.2 s\n",
+      "twin_calls": 7,
+      "frames": 2,
+      "top_calls": [
+       {
+        "call": "set m.optics.focusing.tem.defocus",
+        "n": 3,
+        "seconds": 0.29
+       },
+       {
+        "call": "get m.optics.focusing.tem.defocus",
+        "n": 2,
+        "seconds": 0.06
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 2,
+        "seconds": 0.83
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.focusing.tem.defocus  [0.04s]",
+       "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.09s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [0.38s]",
+       "set  m.optics.focusing.tem.defocus = -4.9999999999999996e-06  [0.11s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [0.46s]",
+       "set  m.optics.focusing.tem.defocus = -1.3258147579123317e-06  [0.09s]",
+       "get  m.optics.focusing.tem.defocus  [0.03s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "defocus_nm": 7.981163751055228
+      },
+      "twin_seconds": 3.8
+     }
+    ]
+   },
+   "stress": {
+    "seeds": [
+     {
+      "seed": 1,
+      "specimen": "hole"
+     },
+     {
+      "seed": 2,
+      "specimen": "hole"
+     },
+     {
+      "seed": 3,
+      "specimen": "hole"
+     },
+     {
+      "seed": 1,
+      "specimen": "MgO_cubes_on_lacey"
+     },
+     {
+      "seed": 2,
+      "specimen": "MgO_cubes_on_lacey"
+     },
+     {
+      "seed": 3,
+      "specimen": "MgO_cubes_on_lacey"
+     },
+     {
+      "seed": 1,
+      "specimen": "SrTiO3_ion_milled"
+     },
+     {
+      "seed": 2,
+      "specimen": "SrTiO3_ion_milled"
+     },
+     {
+      "seed": 3,
+      "specimen": "SrTiO3_ion_milled"
+     }
+    ],
+    "tested": [
+     "stress_1_specimenhole",
+     "stress_2_specimenhole",
+     "stress_3_specimenhole"
+    ],
+    "complete": false,
+    "n_ok": 2,
+    "success_rate": 0.2222222222222222,
+    "success_rate_tested": 0.6666666666666666,
+    "mean_seconds": 1.8,
+    "score": 0.22087244616234122,
+    "twin_calls": 27,
+    "twin_seconds": 90.6,
+    "bench_error": true,
+    "runs": [
+     {
+      "seed": 1,
+      "ok": true,
+      "error": null,
+      "case": {
+       "seed": 1,
+       "specimen": "hole"
+      },
+      "prepare_seconds": 6.5,
+      "params": {},
+      "seconds": 3.2,
+      "result": {
+       "method": "pair",
+       "verified": true,
+       "start_readback_nm": -2600.3413217848693,
+       "final_readback_nm": -1351.6498056558376,
+       "correction_nm": 1248.6915161290317,
+       "estimated_start_defocus_nm": -1248.6915161290317,
+       "pair_scale": 0.993096160620285,
+       "pair_spread_nm": 0.6549490362343773,
+       "pair_variants": 6,
+       "assumed_kv": 300.0,
+       "frames": 4,
+       "stage_moves": 2,
+       "readings": [
+        {
+         "offset_um": 5.0,
+         "best_rho": 0.20853954359666116,
+         "best_abs_defocus_nm": 7335.718800819769,
+         "stage_position": 0,
+         "variants": {
+          "1.25_logmean": [
+           "np.float64(7232.5)",
+           "0.153"
+          ],
+          "1.25_meanlog": [
+           "np.float64(7335.7)",
+           "0.209"
+          ],
+          "0.95_logmean": [
+           "np.float64(7232.5)",
+           "0.153"
+          ],
+          "0.95_meanlog": [
+           "np.float64(7335.7)",
+           "0.209"
+          ],
+          "0.70_logmean": [
+           "np.float64(7232.5)",
+           "0.153"
+          ],
+          "0.70_meanlog": [
+           "np.float64(7335.7)",
+           "0.209"
+          ]
+         }
+        },
+        {
+         "offset_um": 5.0,
+         "best_rho": 0.34663282888438296,
+         "best_abs_defocus_nm": 1797.4414736383387,
+         "stage_position": 1,
+         "variants": {
+          "1.25_logmean": [
+           "np.float64(1797.4)",
+           "0.347"
+          ],
+          "1.25_meanlog": [
+           "np.float64(1658.4)",
+           "0.306"
+          ],
+          "0.95_logmean": [
+           "np.float64(1797.4)",
+           "0.347"
+          ],
+          "0.95_meanlog": [
+           "np.float64(1658.4)",
+           "0.306"
+          ],
+          "0.70_logmean": [
+           "np.float64(1797.4)",
+           "0.347"
+          ],
+          "0.70_meanlog": [
+           "np.float64(1658.4)",
+           "0.306"
+          ]
+         }
+        },
+        {
+         "offset_um": 5.0,
+         "best_rho": 0.9212278568146438,
+         "best_abs_defocus_nm": 3717.7348154975643,
+         "stage_position": 2,
+         "variants": {
+          "1.25_logmean": [
+           "np.float64(3717.7)",
+           "0.921"
+          ],
+          "1.25_meanlog": [
+           "np.float64(3715.8)",
+           "0.919"
+          ],
+          "0.95_logmean": [
+           "np.float64(3717.7)",
+           "0.921"
+          ],
+          "0.95_meanlog": [
+           "np.float64(3715.8)",
+           "0.919"
+          ],
+          "0.70_logmean": [
+           "np.float64(3717.7)",
+           "0.921"
+          ],
+          "0.70_meanlog": [
+           "np.float64(3715.8)",
+           "0.919"
+          ]
+         }
+        },
+        {
+         "offset_um": -5.0,
+         "best_rho": 0.940397095446764,
+         "best_abs_defocus_nm": 6216.427745828097,
+         "stage_position": 2,
+         "variants": {
+          "1.25_logmean": [
+           "np.float64(6216.4)",
+           "0.94"
+          ],
+          "1.25_meanlog": [
+           "np.float64(6211.9)",
+           "0.939"
+          ],
+          "0.95_logmean": [
+           "np.float64(6216.4)",
+           "0.94"
+          ],
+          "0.95_meanlog": [
+           "np.float64(6211.9)",
+           "0.939"
+          ],
+          "0.70_logmean": [
+           "np.float64(6216.4)",
+           "0.94"
+          ],
+          "0.70_meanlog": [
+           "np.float64(6211.9)",
+           "0.939"
+          ]
+         }
+        }
+       ],
+       "elapsed_s": 3.2400460243225098
+      },
+      "log": "frame 1: r +5.00 um, pixel 0.6087 nm, median 12193.0, MAD/median 0.0215, |df| 7335.7 nm, rho 0.21, good variants 0/6, t 0.4 s\n  weak rings: vacuum or a poor area\nstage: move to offset (1.5, 0.0) um\nframe 2: r +5.00 um, pixel 0.6087 nm, median 12192.0, MAD/median 0.0216, |df| 1797.4 nm, rho 0.35, good variants 0/6, t 1.3 s\n  weak rings: vacuum or a poor area\nstage: move to offset (-1.5, 1.0) um\nframe 3: r +5.00 um, pixel 0.6087 nm, median 12162.0, MAD/median 0.0590, |df| 3717.7 nm, rho 0.92, good variants 6/6, t 2.3 s\nframe 4: r -5.00 um, pixel 0.6087 nm, median 10261.0, MAD/median 0.0510, |df| 6216.4 nm, rho 0.94, good variants 6/6, t 2.9 s\n  pair 1.25/nm logmean: E+ 3717.7 E- 6216.4 nm, rho 0.92/0.94, csum 0.9934, bias -32.9 nm -> r* 1249.3 nm\n  pair 1.25/nm meanlog: E+ 3715.8 E- 6211.9 nm, rho 0.92/0.94, csum 0.9928, bias -36.1 nm -> r* 1248.0 nm\n  pair 0.95/nm logmean: E+ 3717.7 E- 6216.4 nm, rho 0.92/0.94, csum 0.9934, bias -32.9 nm -> r* 1249.3 nm\n  pair 0.95/nm meanlog: E+ 3715.8 E- 6211.9 nm, rho 0.92/0.94, csum 0.9928, bias -36.1 nm -> r* 1248.0 nm\n  pair 0.70/nm logmean: E+ 3717.7 E- 6216.4 nm, rho 0.92/0.94, csum 0.9934, bias -32.9 nm -> r* 1249.3 nm\n  pair 0.70/nm meanlog: E+ 3715.8 E- 6211.9 nm, rho 0.92/0.94, csum 0.9928, bias -36.1 nm -> r* 1248.0 nm\npair: r* 1248.7 nm, spread 0.7 nm, 6 variants, csum 0.9931\ndone: method pair, defocus -2600.3 -> -1351.6 nm, 4 frames, 3.2 s\n",
+      "twin_calls": 15,
+      "frames": 4,
+      "top_calls": [
+       {
+        "call": "set m.optics.focusing.tem.defocus",
+        "n": 5,
+        "seconds": 0.49
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 4,
+        "seconds": 1.59
+       },
+       {
+        "call": "call m.specimen.stage.absolute_move",
+        "n": 3,
+        "seconds": 0.31
+       },
+       {
+        "call": "get m.optics.focusing.tem.defocus",
+        "n": 2,
+        "seconds": 0.15
+       },
+       {
+        "call": "get m.specimen.stage.position",
+        "n": 1,
+        "seconds": 0.04
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.focusing.tem.defocus  [0.03s]",
+       "set  m.optics.focusing.tem.defocus = 2.39965867821513e-06  [0.06s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [0.29s]",
+       "get  m.specimen.stage.position  [0.04s]",
+       "call m.specimen.stage.absolute_move(StagePosition(x=-5.3162968e-07, y=3.4611)  [0.08s]",
+       "set  m.optics.focusing.tem.defocus = 2.39965867821513e-06  [0.08s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [0.38s]",
+       "call m.specimen.stage.absolute_move(StagePosition(x=-3.5316297e-06, y=4.4611)  [0.13s]",
+       "set  m.optics.focusing.tem.defocus = 2.39965867821513e-06  [0.08s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [0.45s]",
+       "set  m.optics.focusing.tem.defocus = -7.6003413217848685e-06  [0.12s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [0.48s]",
+       "set  m.optics.focusing.tem.defocus = -1.3516498056558377e-06  [0.14s]",
+       "call m.specimen.stage.absolute_move(StagePosition(x=-2.0316297e-06, y=3.4611)  [0.10s]",
+       "get  m.optics.focusing.tem.defocus  [0.11s]"
+      ],
+      "check_seconds": 0.1,
+      "details": {
+       "defocus_nm": -3.279260529051567
+      },
+      "twin_seconds": 10.2
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "error": null,
+      "case": {
+       "seed": 2,
+       "specimen": "hole"
+      },
+      "prepare_seconds": 16.4,
+      "params": {},
+      "seconds": 2.3,
+      "result": {
+       "method": "pair",
+       "verified": true,
+       "start_readback_nm": -2105.656339178504,
+       "final_readback_nm": 559.6638775817613,
+       "correction_nm": 2665.3202167602653,
+       "estimated_start_defocus_nm": -2665.3202167602653,
+       "pair_scale": 0.9916192505007437,
+       "pair_spread_nm": 0.5543518550206223,
+       "pair_variants": 6,
+       "assumed_kv": 300.0,
+       "frames": 3,
+       "stage_moves": 1,
+       "readings": [
+        {
+         "offset_um": 5.0,
+         "best_rho": 0.19642420533570734,
+         "best_abs_defocus_nm": 4191.2272192496,
+         "stage_position": 0,
+         "variants": {
+          "1.25_logmean": [
+           "np.float64(4191.2)",
+           "0.196"
+          ],
+          "1.25_meanlog": [
+           "np.float64(5517.8)",
+           "0.182"
+          ],
+          "0.95_logmean": [
+           "np.float64(4191.2)",
+           "0.196"
+          ],
+          "0.95_meanlog": [
+           "np.float64(5517.8)",
+           "0.182"
+          ],
+          "0.70_logmean": [
+           "np.float64(4191.2)",
+           "0.196"
+          ],
+          "0.70_meanlog": [
+           "np.float64(5517.8)",
+           "0.182"
+          ]
+         }
+        },
+        {
+         "offset_um": 5.0,
+         "best_rho": 0.9527874674757622,
+         "best_abs_defocus_nm": 2294.173011388502,
+         "stage_position": 1,
+         "variants": {
+          "1.25_logmean": [
+           "np.float64(2294.2)",
+           "0.953"
+          ],
+          "1.25_meanlog": [
+           "np.float64(2291.4)",
+           "0.95"
+          ],
+          "0.95_logmean": [
+           "np.float64(2294.2)",
+           "0.953"
+          ],
+          "0.95_meanlog": [
+           "np.float64(2291.4)",
+           "0.95"
+          ],
+          "0.70_logmean": [
+           "np.float64(2294.2)",
+           "0.953"
+          ],
+          "0.70_meanlog": [
+           "np.float64(2291.4)",
+           "0.95"
+          ]
+         }
+        },
+        {
+         "offset_um": -5.0,
+         "best_rho": 0.9465426290729971,
+         "best_abs_defocus_nm": 7623.7047411989915,
+         "stage_position": 1,
+         "variants": {
+          "1.25_logmean": [
+           "np.float64(7623.7)",
+           "0.947"
+          ],
+          "1.25_meanlog": [
+           "np.float64(7623.1)",
+           "0.941"
+          ],
+          "0.95_logmean": [
+           "np.float64(7623.7)",
+           "0.947"
+          ],
+          "0.95_meanlog": [
+           "np.float64(7623.1)",
+           "0.941"
+          ],
+          "0.70_logmean": [
+           "np.float64(7623.7)",
+           "0.947"
+          ],
+          "0.70_meanlog": [
+           "np.float64(7623.1)",
+           "0.941"
+          ]
+         }
+        }
+       ],
+       "elapsed_s": 2.2684032917022705
+      },
+      "log": "frame 1: r +5.00 um, pixel 0.6087 nm, median 11894.0, MAD/median 0.0218, |df| 4191.2 nm, rho 0.20, good variants 0/6, t 0.5 s\n  weak rings: vacuum or a poor area\nstage: move to offset (1.5, 0.0) um\nframe 2: r +5.00 um, pixel 0.6087 nm, median 11867.0, MAD/median 0.0572, |df| 2294.2 nm, rho 0.95, good variants 6/6, t 1.4 s\nframe 3: r -5.00 um, pixel 0.6087 nm, median 10029.0, MAD/median 0.0501, |df| 7623.7 nm, rho 0.95, good variants 6/6, t 2.0 s\n  pair 1.25/nm logmean: E+ 2294.2 E- 7623.7 nm, rho 0.95/0.95, csum 0.9918, bias -41.1 nm -> r* 2664.8 nm\n  pair 1.25/nm meanlog: E+ 2291.4 E- 7623.1 nm, rho 0.95/0.94, csum 0.9915, bias -42.7 nm -> r* 2665.9 nm\n  pair 0.95/nm logmean: E+ 2294.2 E- 7623.7 nm, rho 0.95/0.95, csum 0.9918, bias -41.1 nm -> r* 2664.8 nm\n  pair 0.95/nm meanlog: E+ 2291.4 E- 7623.1 nm, rho 0.95/0.94, csum 0.9915, bias -42.7 nm -> r* 2665.9 nm\n  pair 0.70/nm logmean: E+ 2294.2 E- 7623.7 nm, rho 0.95/0.95, csum 0.9918, bias -41.1 nm -> r* 2664.8 nm\n  pair 0.70/nm meanlog: E+ 2291.4 E- 7623.1 nm, rho 0.95/0.94, csum 0.9915, bias -42.7 nm -> r* 2665.9 nm\npair: r* 2665.3 nm, spread 0.6 nm, 6 variants, csum 0.9916\ndone: method pair, defocus -2105.7 -> 559.7 nm, 3 frames, 2.3 s\n",
+      "twin_calls": 12,
+      "frames": 3,
+      "top_calls": [
+       {
+        "call": "set m.optics.focusing.tem.defocus",
+        "n": 4,
+        "seconds": 0.41
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 3,
+        "seconds": 1.16
+       },
+       {
+        "call": "get m.optics.focusing.tem.defocus",
+        "n": 2,
+        "seconds": 0.1
+       },
+       {
+        "call": "call m.specimen.stage.absolute_move",
+        "n": 2,
+        "seconds": 0.22
+       },
+       {
+        "call": "get m.specimen.stage.position",
+        "n": 1,
+        "seconds": 0.03
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.focusing.tem.defocus  [0.04s]",
+       "set  m.optics.focusing.tem.defocus = 2.8943436608214957e-06  [0.10s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [0.32s]",
+       "get  m.specimen.stage.position  [0.03s]",
+       "call m.specimen.stage.absolute_move(StagePosition(x=1.6989383e-06, y=1.10972)  [0.09s]",
+       "set  m.optics.focusing.tem.defocus = 2.8943436608214957e-06  [0.07s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [0.41s]",
+       "set  m.optics.focusing.tem.defocus = -7.105656339178503e-06  [0.11s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [0.42s]",
+       "set  m.optics.focusing.tem.defocus = 5.596638775817613e-07  [0.13s]",
+       "call m.specimen.stage.absolute_move(StagePosition(x=1.9893833e-07, y=1.10972)  [0.13s]",
+       "get  m.optics.focusing.tem.defocus  [0.05s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "defocus_nm": 10.039035807415443
+      },
+      "twin_seconds": 19.1
+     },
+     {
+      "seed": 3,
+      "ok": false,
+      "error": "BENCH ERROR (not the skill): Traceback (most recent call last):\n  File \"<repo>/factory/modes/stateless/worker.py\", line 76, in main\n    params, truth = prepare_stress(m, bench, case, a.task)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo>/factory/evaluate.py\", line 41, in prepare_stress\n    raise RuntimeError(\"no hole found for seed %d\" % seed)\nRuntimeError: no hole found for seed 3\n",
+      "case": {
+       "seed": 3,
+       "specimen": "hole"
+      },
+      "bench_error": true,
+      "twin_seconds": 61.3
+     }
+    ]
+   },
+   "fail_reason": "bench error in the stress stage",
+   "score": null
+  }
+ ],
+ "lessons_at_start": "e2bf6b48e791",
+ "general_lessons": "knowledge/general.md",
+ "seeds": {
+  "train": [
+   1,
+   2,
+   3
+  ],
+  "val": [
+   51,
+   52,
+   53
+  ]
+ },
+ "best_version": null,
+ "iterations": 1,
+ "twin_seconds": 115.6,
+ "twin_calls": 69,
+ "wall_seconds": 223.7,
+ "llm_calls": 1,
+ "llm_failed_calls": 0,
+ "tokens": {
+  "input": 2,
+  "output": 12714,
+  "cache_read": 0,
+  "cache_write": 7363
+ },
+ "llm_seconds": 106.8,
+ "list_price_usd": 0.3132,
+ "distill_calls": 0
+}

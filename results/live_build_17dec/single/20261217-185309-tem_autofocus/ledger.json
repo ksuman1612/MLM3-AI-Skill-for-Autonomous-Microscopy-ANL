@@ -1,0 +1,178 @@
+{
+ "task": "tem_autofocus",
+ "model": "opus",
+ "settings": {
+  "model": "opus",
+  "effort": null,
+  "calls": 10,
+  "experiments": 2,
+  "patience": 3,
+  "max_twin_minutes": 120,
+  "port": 7630,
+  "knowledge": true,
+  "learn": false
+ },
+ "llm_calls": [
+  {
+   "seconds": 23.6,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 3986,
+   "output_tokens": 2854,
+   "list_price_usd": 0.0839758
+  },
+  {
+   "seconds": 47.3,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 11177,
+   "output_tokens": 5894,
+   "list_price_usd": 0.20230379999999998
+  },
+  {
+   "seconds": 59.7,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 26664,
+   "output_tokens": 6712,
+   "list_price_usd": 0.3425598
+  },
+  {
+   "seconds": 116.7,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 36928,
+   "output_tokens": 13401,
+   "list_price_usd": 0.5584518
+  },
+  {
+   "seconds": 140.1,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 40919,
+   "output_tokens": 16905,
+   "list_price_usd": 0.6604598
+  },
+  {
+   "seconds": 117.4,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 35453,
+   "output_tokens": 15161,
+   "list_price_usd": 0.5818518000000001
+  },
+  {
+   "seconds": 147.1,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 36348,
+   "output_tokens": 18659,
+   "list_price_usd": 0.6589718
+  },
+  {
+   "seconds": 164.9,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 50306,
+   "output_tokens": 21379,
+   "list_price_usd": 0.8250358
+  },
+  {
+   "seconds": 163.9,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "input_tokens": 53125,
+   "output_tokens": 21723,
+   "list_price_usd": 0.8544678
+  }
+ ],
+ "twin_seconds": 2932.165866136551,
+ "versions": [
+  {
+   "version": "v02",
+   "problems": [],
+   "train": 0.9898833917364536,
+   "validation": 0.9892849448418684,
+   "validation_rate": 1.0,
+   "stress": 0.5095229845818345,
+   "stress_rate": 0.5555555555555556
+  },
+  {
+   "version": "v04",
+   "problems": [],
+   "train": 0.9876543209876544,
+   "validation": 0.98933061890325,
+   "validation_rate": 1.0,
+   "stress": 0.40717164999524963,
+   "stress_rate": 0.4444444444444444
+  },
+  {
+   "version": "v05",
+   "problems": [],
+   "train": 0.9892436243248413,
+   "validation": 0.988726322751032,
+   "validation_rate": 1.0,
+   "stress": 0.6132649202244549,
+   "stress_rate": 0.6666666666666666
+  },
+  {
+   "version": "v06",
+   "problems": [],
+   "train": 0.989008815365241,
+   "validation": 0.9897484059552063,
+   "validation_rate": 1.0,
+   "stress": 0.632526627614004,
+   "stress_rate": 0.6666666666666666
+  },
+  {
+   "version": "v07",
+   "problems": [],
+   "train": 0.9897005166236696,
+   "validation": 0.9910540851249389,
+   "validation_rate": 1.0,
+   "stress": 0.6232924384239011,
+   "stress_rate": 0.6666666666666666
+  },
+  {
+   "version": "v08",
+   "problems": [],
+   "train": 0.9902754946426097,
+   "validation": 0.9912789480988372,
+   "validation_rate": 1.0,
+   "stress": 0.6218389851587762,
+   "stress_rate": 0.6666666666666666
+  },
+  {
+   "version": "v09",
+   "problems": [],
+   "train": 0.9905959425190194,
+   "validation": 0.9908227792358774,
+   "validation_rate": 1.0,
+   "stress": 0.6220861312809098,
+   "stress_rate": 0.6666666666666666
+  }
+ ],
+ "prompts": {
+  "id": "a86d052d",
+  "folder": "prompts"
+ },
+ "experiments": [
+  {
+   "experiment": "e01",
+   "problems": []
+  },
+  {
+   "experiment": "e03",
+   "problems": []
+  }
+ ]
+}

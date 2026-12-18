@@ -1,0 +1,47 @@
+{
+ "score": 0.9942334460131238,
+ "success_rate": 1.0,
+ "mean_seconds": 1.7400000000000002,
+ "runs": [
+  {
+   "seed": 110,
+   "ok": true,
+   "seconds": 1.8,
+   "error": null,
+   "start_um": -11.555352467880585,
+   "end_um": -0.013587775983372907
+  },
+  {
+   "seed": 111,
+   "ok": true,
+   "seconds": 1.7,
+   "error": null,
+   "start_um": 9.92498654325027,
+   "end_um": 0.012010753027723808
+  },
+  {
+   "seed": 112,
+   "ok": true,
+   "seconds": 1.7,
+   "error": null,
+   "start_um": -14.446021248819306,
+   "end_um": -0.00209750505283246
+  },
+  {
+   "seed": 113,
+   "ok": true,
+   "seconds": 1.7,
+   "error": null,
+   "start_um": -12.488111334736459,
+   "end_um": -0.003429142501436999
+  },
+  {
+   "seed": 114,
+   "ok": true,
+   "seconds": 1.8,
+   "error": null,
+   "start_um": -6.290606784168631,
+   "end_um": 0.03890123789728417
+  }
+ ]
+}

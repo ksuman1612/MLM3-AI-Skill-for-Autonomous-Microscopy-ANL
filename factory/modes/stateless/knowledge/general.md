@@ -1,59 +1,36 @@
-- (Built-in general lessons, curated from development runs on the Titan twin and updated by later task runs.
-  Task-independent; measurements in a run override them.)
-- Frame cost: one BM_CETA frame takes about 1.5-4 s on the twin, depending on server load.
-  - Size and exposure do not change the cost for 128-512 px requests: 128/256 px still return 512x512 frames in the
-    same time, and exposure 0.02-0.5 s costs the same. 1024 px frames are slower.
-  - Lens, aperture, stage and read calls cost ~0.02-0.07 s each. Run time ≈ frames x frame time + CPU.
-- CPU can dominate:
-  - Masked Gaussian backgrounds with sigma up to 256 px on 1024² frames took ~60 s of a 92 s run.
-  - Do large-sigma blurs on binned images, cache FFT kernels, and avoid repeated full-frame filter banks.
-  - Print the elapsed time per frame so CPU and camera time can be told apart.
-- Frame economy (confirmed on four tasks: 11->5, 12->2, 5->1, 4->2 frames, every seed passing):
-  - Every frame must carry new information. Reuse the first frame as one end of a measured pair, and as a data tile.
-  - Instrument properties are the same on every seed (lens crossover, Jacobian scale and rotation, shift directions,
-    estimator bias). Build them in as defaults, check them in the run, and fall back to the full measurement only
-    when a check fails.
-  - Ladder that worked: (1) a robust full calibration that logs everything; (2) defaults plus one measured correction
-    and a verification; (3) a one-shot correction once the logs prove it.
+- (General lessons, curated from development runs on the Titan twin and updated by task runs. Measurements in a run override them.)
+- Static checker: `setattr` is rejected, also inside lambdas. Restore settings in `finally` with plain attribute assignments, each in its own `try/except`.
+- Frame cost (compare versions by frame count, not seconds): a 512 px BM_CETA frame took ~0.5-1 s in some runs and 1.5-4 s in others (server load); a 2048 px frame ~3.4 s.
+  - 128-512 px requests cost the same (128/256 px still return 512x512); 1024 px is slower.
+  - Nominal exposure up to ~2 s adds no visible run time, so use it for weak contrast. Cut it if >0.5 % of lit pixels sit at the frame maximum.
+  - Lens, aperture, stage and read calls cost ~0.02-0.07 s each; trimming them gains nothing measurable.
+- CPU can dominate (~5-6 s per run for 4-5 frames of 2048 px with segmentation and FFTs): filter on binned images, cache FFTs and kernels, avoid repeated full-frame filter banks. Report camera and other time separately.
+- Frame economy (15->5, 12->2, 9->4-5 frames on different tasks):
+  - Every frame must carry new information. Reuse the first frame as a tile, illumination check or one end of a measured pair. An L of three overlapping tiles gives data and orientation calibration at once.
+  - Instrument properties (lens slopes, crossover, camera rotation/mirror, centre offsets between magnifications, estimator bias) are the same on every seed. Log them, then use them as defaults, check them in the run, and calibrate fully only when a check fails.
+  - Ladder: full calibration with logging -> defaults + one correction + verification -> one-shot. If the task lessons hold a proven procedure, start there and keep the calibration as fallback.
   - Drop verification frames when ground truth shows the first estimate is well inside the tolerance.
+- Fast path + proven fallback: use a strict in-run check and return the rejection reason. Judge it by mean time over all seeds, since a rejection costs its own frames plus the fallback. On small samples (~10 objects) scale the limits to the sample size.
+- Stress tests can start far outside the stated range (stage Z more than 100 µm off was seen). Build a bounded search into the first version; unused, it adds no frames.
+- Fallback search: try the most likely good state first (stage zero, original x/y, default beam, zero tilt). Reset changed settings at each site, cap the frames, return to the start value if nothing is confirmed.
+- Validity checks: reject only what really biases the estimate. Use two levels, "usable" (go on, verify) and "regular" (one-shot allowed), with margin around logged values.
+- Dark frames need an absolute count check; a relative lit fraction reads 1.00 on pure noise. Unlit: mean ~3 counts; lit at ~100 kx, default beam: ~1e5 counts.
 - Feedback strategy:
-  - Training stops at the first failed seed, so a failing skill only ever gets feedback on seed 1.
-  - Return several alternative estimates as diagnostics (e.g. counts with and without splitting, different
-    thresholds). Compare them with the reported truth and you get the fix in one iteration instead of several.
-  - Once a version passes, change one thing per version. A speed change (e.g. a different magnification) can silently
-    break the analysis tuned at the old setting.
-  - When a metric is stuck at the same value across versions whatever you change, stop tuning that component.
-    A/B-test the remaining hypotheses one per version, using the returned counts as the probe.
-- Error budget: reconstruct each seed's true offset as final readback minus the final metric. Compare it with every
-  logged estimate to get bias and spread. Accept a one-shot step when the residual is ≤ half the tolerance.
-- Sign ambiguity: make an unsigned estimator signed from a measured instrument direction (cos > 0.999 across seeds).
-  Never fill in a failed axis by assuming det = +1; mirrored camera mappings are possible.
-- Constant bias: a symmetric +S/-S pair cancels it ((E+ - E-)/2). Do not fit a scale from the sum.
-- Illumination depends on magnification (default C2 / intensity ~0.457):
-  - It fills the field at ~80-100 kx (at 80 kx a dark corner still shows), lights only ~37 % of the field width at
-    ~20 kx, and ~2 % at ~7 kx. The lit disc is ~1.1 µm across in specimen space.
-  - Always check the lit fraction of the first frame before any analysis; restrict statistics to the lit disc.
-  - Spreading the beam lowers the dose. Raise the exposure instead of trusting full-field statistics.
-- Pixel size: the metadata pixel size matches stage-step calibration within ~0.1 % (2.306 vs 2.307 and 1.515 vs
-  1.513 nm/px measured). Trust it for scale; measure only the rotation/sign.
-- Phase correlation that worked (512 px meso frames with dense texture): smooth sigma 1, flat-field by a sigma-24
-  blur, Hann window, whitened cross-power with Gaussian low-pass (0.15 cycles/px), parabolic subpixel peak.
-  Judge by PSR (sidelobes outside 13x13): noise ~6-7, good pairs 150-300.
-- Sparse particles on shot noise: whitened phase correlation fails (PSR ~8). What worked instead:
-  - Correlate particle maps (z above ~3.5σ, clipped, blurred 1.5 px), normalised by the overlap of the valid masks.
-    Search only an annulus around the expected shift length.
-  - Accept with z > 7-8 and peak/second > 1.2-1.3. Solve the 2x2 matrix by least squares over the stage-step pairs.
-    Residual ~0.0-0.05 px.
-- Blind rotation+scale searches between sparse particle maps are ambiguous (peak/2nd ~1.09). Measure the geometry.
-- Failure modes that read as confident small shifts:
-  - The specimen leaves the field, or a static beam-disc edge dominates: the correlation returns ~0 with high PSR.
-  - The shift exceeds half the field and wraps round. Keep the worst-case shift below ~0.4 field.
-- Stage: `absolute_move(StagePosition(x=, y=))` moves both axes in one call. Read the position back after each move.
-  Backlash exists unless the task says otherwise.
-- Apertures are set exactly. Defocus showed no history effect. Other settings show history effects of
-  ~3e-3-5e-3 of the half-field; approach each setting from the same side.
-- Particle images on the twin carry Fresnel fringes/halos, so blobs are thin and irregular (median area ~90 px but
-  inscribed radius ~2 px at 1.5 nm/px).
-  - Splitting blobs by intensity maxima, by area ratio or by distance-transform h-maxima overcounts by 30-110 %.
-  - One detection per hysteresis blob was accurate to ~1-3 %.
-- Restore magnification, intensity, defocus, tilt and stage in `finally`. Print every per-frame measurement.
+  - Training stops at the first failed seed and long output gets cut. Put a one-line `summary` first in the returned dict (parameters, frames, times, calibration, offsets, rejection reasons, counts with each filter varied) and long lists last.
+  - Comparing the alternative counts with the true count shows which filter or size definition is wrong. If counts agree but matches are missing, suspect a position offset instead.
+  - Compare the returned last frame by eye with the detections; it showed merged objects and false ones.
+  - Once a version passes, change one thing per version, speed changes included. A bundle of three speed-ups lost a holdout seed, and the cause could not be isolated.
+  - Passing training does not prove the holdout: 3/3 training with 2/3 holdout occurred three times in one run. Check that every parameter class and code branch has been exercised; treat unlogged branches as untested.
+  - Score = success/(1+t/300): ~21 s gives 0.934, ~11 s 0.965, ~7 s 0.978, ~2 s 0.993. Stop once everything passes and the remaining gain is small; one lost seed costs far more.
+- Error budget: true offset = final readback minus final metric. Compare with every logged estimate for bias and spread. Accept a one-shot step when the residual is <= half the tolerance.
+- Orientation: BM_CETA-to-stage is mirrored (det -1), rotation ~84° (83.8° at 14 kx, ~84° at 50-80 kx). Take signs from a measured direction, never assume det = +1. A symmetric +S/-S pair cancels a constant bias.
+- Pixel size: metadata matches stage calibration within ~0.1 %. Trust the scale; measure only rotation/mirror.
+- Image centre: it moves by some nm between magnifications (~10 nm between 14 kx and 20 kx), and defocus with residual beam tilt shifts the image by a few nm. Correct both when positions must be good to ~10 nm.
+- Illumination (default intensity ~0.457): lit disc ~1.1 µm across; fills the field at ~80-100 kx, ~37 % of the field width at ~20 kx. Restrict statistics to the lit disc. Lowering intensity from the default widens the beam (lit radius ~26 µm per unit, less for larger steps). 0.70 also spreads it enough for fields of several µm. Raise exposure with the area.
+- Lit-disc centroid: smooth (sigma ~1.5 px), threshold at ~40 % of the disc's median level above background, open, largest component, fill holes, mask mean. Better than the convex hull.
+- Phase correlation (dense texture, 512 px): smooth sigma 1, flat-field by sigma-24 blur, Hann window, whitened cross-power with Gaussian low-pass (0.15 cycles/px), parabolic peak. PSR: noise ~6-9, good 150-600. Keep shifts below ~0.4 field; a static beam edge or lost specimen gives confident false shifts, so check the direction too.
+- Sparse particles: whitened phase correlation fails. Correlate clipped, blurred, overlap-normalised particle maps in an annulus around the expected shift (accept z > 7, peak/second > 1.15-1.2), then refine the matrix by least squares on particles matched in the tile overlaps.
+- Small-object detection: a grey closing as background merges neighbouring fringed particles; a block-median background with a wide median filter does not. Film-hole edges mimic strings of particles and need an explicit line test.
+- Stage: one `absolute_move(StagePosition(...))` can set several axes. Read back after each move. Backlash exists unless the task says otherwise.
+- Apertures are set exactly; defocus showed no history effect. Other settings show ~3e-3-5e-3 of the half-field: approach each from the same side.
+- Iterative corrections: limit the step, compare the response with the prediction, return to the last good position if it is off. Restore every changed setting that is not the task's result.

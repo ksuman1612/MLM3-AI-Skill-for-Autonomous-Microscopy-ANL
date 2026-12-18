@@ -1,0 +1,1817 @@
+{
+ "rate": 0.6666666666666666,
+ "mean_seconds": 26.12333333333333,
+ "score": 0.6132649202244549,
+ "load_error": null,
+ "runs": [
+  {
+   "seed": "1 on hole",
+   "ok": true,
+   "seconds": 9.98,
+   "params": {},
+   "start": {
+    "defocus_nm": 1038.0411495511814
+   },
+   "check": {
+    "defocus_nm": -3.4477644214570713
+   },
+   "returned": {
+    "verified": true,
+    "lens_change_nm": -1047.5,
+    "images": 14,
+    "empty_views": 7,
+    "stage_moved": true,
+    "time_s": 11.23,
+    "survey": [
+     [
+      "ref",
+      167501,
+      238296,
+      0.9
+     ],
+     [
+      0.0,
+      0.143
+     ],
+     [
+      "cal",
+      [
+       -7.0,
+       67.0
+      ],
+      3.3,
+      0.115
+     ]
+    ],
+    "log": [
+     [
+      512,
+      1050.0,
+      0.76,
+      0.26,
+      1050.0,
+      0.85,
+      0.43
+     ],
+     [
+      "chk",
+      [
+       1490.0,
+       1495.0
+      ],
+      [
+       0.74,
+       0.76
+      ],
+      1050.0,
+      0.85
+     ],
+     [
+      "phase",
+      -10.0,
+      0.0,
+      0.05,
+      false
+     ]
+    ]
+   },
+   "error": null,
+   "images": [
+    {
+     "defocus_nm": 1038.035,
+     "size": 512,
+     "lens_nm": -304,
+     "stage_xy_um": [
+      4.03,
+      -2.61
+     ],
+     "mean": 58155.2,
+     "contrast": 0.0099
+    },
+    {
+     "defocus_nm": 1038.039,
+     "size": 512,
+     "lens_nm": -304,
+     "stage_xy_um": [
+      4.43,
+      -2.61
+     ],
+     "mean": 58149.7,
+     "contrast": 0.0099
+    },
+    {
+     "defocus_nm": 1038.037,
+     "size": 512,
+     "lens_nm": -304,
+     "stage_xy_um": [
+      4.04,
+      -2.22
+     ],
+     "mean": 58149.5,
+     "contrast": 0.0099
+    },
+    {
+     "defocus_nm": 1038.052,
+     "size": 512,
+     "lens_nm": -304,
+     "stage_xy_um": [
+      3.63,
+      -2.6
+     ],
+     "mean": 58149.0,
+     "contrast": 0.0099
+    },
+    {
+     "defocus_nm": 1038.061,
+     "size": 512,
+     "lens_nm": -304,
+     "stage_xy_um": [
+      4.02,
+      -3.01
+     ],
+     "mean": 58157.3,
+     "contrast": 0.0099
+    },
+    {
+     "defocus_nm": 1038.059,
+     "size": 512,
+     "lens_nm": -304,
+     "stage_xy_um": [
+      4.93,
+      -2.62
+     ],
+     "mean": 58152.0,
+     "contrast": 0.0099
+    },
+    {
+     "defocus_nm": 1038.069,
+     "size": 512,
+     "lens_nm": -304,
+     "stage_xy_um": [
+      3.14,
+      -2.61
+     ],
+     "mean": 58156.2,
+     "contrast": 0.0099
+    },
+    {
+     "defocus_nm": 16044.07,
+     "size": 512,
+     "lens_nm": 14696,
+     "stage_xy_um": [
+      4.01,
+      -2.61
+     ],
+     "mean": 158324.9,
+     "contrast": 0.0504
+    },
+    {
+     "defocus_nm": 16044.064,
+     "size": 512,
+     "lens_nm": 14696,
+     "stage_xy_um": [
+      5.23,
+      -2.61
+     ],
+     "mean": 158229.3,
+     "contrast": 0.0504
+    },
+    {
+     "defocus_nm": 1038.05,
+     "size": 512,
+     "lens_nm": -304,
+     "stage_xy_um": [
+      5.63,
+      -2.61
+     ],
+     "mean": 58068.2,
+     "contrast": 0.0634
+    },
+    {
+     "defocus_nm": 3044.056,
+     "size": 512,
+     "lens_nm": 1696,
+     "stage_xy_um": [
+      5.63,
+      -2.61
+     ],
+     "mean": 60208.3,
+     "contrast": 0.1046
+    },
+    {
+     "defocus_nm": -961.943,
+     "size": 512,
+     "lens_nm": -2304,
+     "stage_xy_um": [
+      5.63,
+      -2.61
+     ],
+     "mean": 56116.0,
+     "contrast": 0.0623
+    },
+    {
+     "defocus_nm": 1494.047,
+     "size": 512,
+     "lens_nm": 146,
+     "stage_xy_um": [
+      5.63,
+      -2.61
+     ],
+     "mean": 58542.2,
+     "contrast": 0.0746
+    },
+    {
+     "defocus_nm": -1511.941,
+     "size": 512,
+     "lens_nm": -2854,
+     "stage_xy_um": [
+      5.63,
+      -2.61
+     ],
+     "mean": 55606.6,
+     "contrast": 0.0743
+    }
+   ],
+   "harness_seconds": 1.26,
+   "particles": null
+  },
+  {
+   "seed": "2 on hole",
+   "ok": true,
+   "seconds": 9.82,
+   "params": {},
+   "start": {
+    "defocus_nm": -2117.0894694900635
+   },
+   "check": {
+    "defocus_nm": 18.928987070605135
+   },
+   "returned": {
+    "verified": true,
+    "lens_change_nm": 2130.0,
+    "images": 14,
+    "empty_views": 7,
+    "stage_moved": true,
+    "time_s": 10.86,
+    "survey": [
+     [
+      "ref",
+      168170,
+      238140,
+      0.9
+     ],
+     [
+      0.0,
+      0.112
+     ],
+     [
+      "cal",
+      [
+       65.0,
+       -3.0
+      ],
+      2.1,
+      0.088
+     ]
+    ],
+    "log": [
+     [
+      512,
+      -2130.0,
+      0.58,
+      0.36,
+      -2120.0,
+      0.88,
+      0.15
+     ],
+     [
+      "chk",
+      [
+       1480.0,
+       1500.0
+      ],
+      [
+       0.84,
+       0.72
+      ],
+      -2120.0,
+      0.88
+     ],
+     [
+      "phase",
+      20.0,
+      0.002,
+      -0.15,
+      false
+     ]
+    ]
+   },
+   "error": null,
+   "images": [
+    {
+     "defocus_nm": -2117.085,
+     "size": 512,
+     "lens_nm": -1561,
+     "stage_xy_um": [
+      2.16,
+      4.2
+     ],
+     "mean": 55120.7,
+     "contrast": 0.0101
+    },
+    {
+     "defocus_nm": -2117.083,
+     "size": 512,
+     "lens_nm": -1561,
+     "stage_xy_um": [
+      2.56,
+      4.2
+     ],
+     "mean": 55124.8,
+     "contrast": 0.0102
+    },
+    {
+     "defocus_nm": -2117.091,
+     "size": 512,
+     "lens_nm": -1561,
+     "stage_xy_um": [
+      2.17,
+      4.59
+     ],
+     "mean": 55123.7,
+     "contrast": 0.0102
+    },
+    {
+     "defocus_nm": -2117.091,
+     "size": 512,
+     "lens_nm": -1561,
+     "stage_xy_um": [
+      1.76,
+      4.22
+     ],
+     "mean": 55124.6,
+     "contrast": 0.0102
+    },
+    {
+     "defocus_nm": -2117.088,
+     "size": 512,
+     "lens_nm": -1561,
+     "stage_xy_um": [
+      2.14,
+      3.8
+     ],
+     "mean": 55122.5,
+     "contrast": 0.0102
+    },
+    {
+     "defocus_nm": -2117.093,
+     "size": 512,
+     "lens_nm": -1561,
+     "stage_xy_um": [
+      3.06,
+      4.19
+     ],
+     "mean": 55127.0,
+     "contrast": 0.0102
+    },
+    {
+     "defocus_nm": -2117.095,
+     "size": 512,
+     "lens_nm": -1561,
+     "stage_xy_um": [
+      1.27,
+      4.2
+     ],
+     "mean": 55123.5,
+     "contrast": 0.0102
+    },
+    {
+     "defocus_nm": 12888.904,
+     "size": 512,
+     "lens_nm": 13439,
+     "stage_xy_um": [
+      2.14,
+      4.2
+     ],
+     "mean": 159246.1,
+     "contrast": 0.0516
+    },
+    {
+     "defocus_nm": 12888.897,
+     "size": 512,
+     "lens_nm": 13439,
+     "stage_xy_um": [
+      3.36,
+      4.2
+     ],
+     "mean": 159125.7,
+     "contrast": 0.0516
+    },
+    {
+     "defocus_nm": -2117.082,
+     "size": 512,
+     "lens_nm": -1561,
+     "stage_xy_um": [
+      3.76,
+      4.2
+     ],
+     "mean": 55117.1,
+     "contrast": 0.0841
+    },
+    {
+     "defocus_nm": -111.077,
+     "size": 512,
+     "lens_nm": 439,
+     "stage_xy_um": [
+      3.76,
+      4.2
+     ],
+     "mean": 56968.5,
+     "contrast": 0.0179
+    },
+    {
+     "defocus_nm": -4117.069,
+     "size": 512,
+     "lens_nm": -3561,
+     "stage_xy_um": [
+      3.76,
+      4.2
+     ],
+     "mean": 53365.7,
+     "contrast": 0.1198
+    },
+    {
+     "defocus_nm": 1508.929,
+     "size": 512,
+     "lens_nm": 2059,
+     "stage_xy_um": [
+      3.76,
+      4.2
+     ],
+     "mean": 58574.8,
+     "contrast": 0.0697
+    },
+    {
+     "defocus_nm": -1497.067,
+     "size": 512,
+     "lens_nm": -941,
+     "stage_xy_um": [
+      3.76,
+      4.2
+     ],
+     "mean": 55659.3,
+     "contrast": 0.069
+    }
+   ],
+   "harness_seconds": 1.04,
+   "particles": null
+  },
+  {
+   "seed": "3 on hole",
+   "ok": true,
+   "seconds": 12.1,
+   "params": {},
+   "start": {
+    "defocus_nm": -1216.5059255628598
+   },
+   "check": {
+    "defocus_nm": 21.95485748651065
+   },
+   "returned": {
+    "verified": true,
+    "lens_change_nm": 1232.5,
+    "images": 15,
+    "empty_views": 4,
+    "stage_moved": true,
+    "time_s": 13.51,
+    "survey": [],
+    "log": [
+     [
+      512,
+      5320.0,
+      0.06,
+      0.06,
+      5050.0,
+      0.11,
+      0.1
+     ],
+     [
+      1024,
+      -1040.0,
+      0.07,
+      0.06,
+      -1020.0,
+      0.18,
+      0.15
+     ],
+     [
+      512,
+      -1240.0,
+      0.63,
+      0.35,
+      -1220.0,
+      0.89,
+      0.46
+     ],
+     [
+      "chk",
+      [
+       1500.0,
+       1485.0
+      ],
+      [
+       0.79,
+       0.7
+      ],
+      -1230.0,
+      0.87
+     ],
+     [
+      "phase",
+      50.0,
+      0.007,
+      -0.3,
+      false
+     ]
+    ]
+   },
+   "error": null,
+   "images": [
+    {
+     "defocus_nm": -1216.502,
+     "size": 512,
+     "lens_nm": -2161,
+     "stage_xy_um": [
+      2.85,
+      5.48
+     ],
+     "mean": 55955.0,
+     "contrast": 0.0101
+    },
+    {
+     "defocus_nm": -1216.509,
+     "size": 512,
+     "lens_nm": -2161,
+     "stage_xy_um": [
+      3.25,
+      5.48
+     ],
+     "mean": 55955.9,
+     "contrast": 0.0298
+    },
+    {
+     "defocus_nm": 789.487,
+     "size": 512,
+     "lens_nm": -161,
+     "stage_xy_um": [
+      3.25,
+      5.48
+     ],
+     "mean": 57905.9,
+     "contrast": 0.0267
+    },
+    {
+     "defocus_nm": -3216.523,
+     "size": 512,
+     "lens_nm": -4161,
+     "stage_xy_um": [
+      3.25,
+      5.48
+     ],
+     "mean": 54138.8,
+     "contrast": 0.055
+    },
+    {
+     "defocus_nm": -1210.545,
+     "size": 1024,
+     "lens_nm": -2161,
+     "stage_xy_um": [
+      3.25,
+      5.48
+     ],
+     "mean": 55969.1,
+     "contrast": 0.037
+    },
+    {
+     "defocus_nm": 789.454,
+     "size": 1024,
+     "lens_nm": -161,
+     "stage_xy_um": [
+      3.25,
+      5.48
+     ],
+     "mean": 57897.5,
+     "contrast": 0.0331
+    },
+    {
+     "defocus_nm": -3216.555,
+     "size": 1024,
+     "lens_nm": -4161,
+     "stage_xy_um": [
+      3.25,
+      5.48
+     ],
+     "mean": 54135.9,
+     "contrast": 0.0611
+    },
+    {
+     "defocus_nm": -1210.541,
+     "size": 512,
+     "lens_nm": -2161,
+     "stage_xy_um": [
+      2.87,
+      5.88
+     ],
+     "mean": 55956.2,
+     "contrast": 0.0101
+    },
+    {
+     "defocus_nm": -1210.533,
+     "size": 512,
+     "lens_nm": -2161,
+     "stage_xy_um": [
+      2.45,
+      5.48
+     ],
+     "mean": 55952.3,
+     "contrast": 0.0101
+    },
+    {
+     "defocus_nm": -1210.544,
+     "size": 512,
+     "lens_nm": -2161,
+     "stage_xy_um": [
+      2.84,
+      5.08
+     ],
+     "mean": 55950.7,
+     "contrast": 0.0101
+    },
+    {
+     "defocus_nm": -1210.537,
+     "size": 512,
+     "lens_nm": -2161,
+     "stage_xy_um": [
+      3.75,
+      5.46
+     ],
+     "mean": 55905.9,
+     "contrast": 0.0739
+    },
+    {
+     "defocus_nm": 789.461,
+     "size": 512,
+     "lens_nm": -161,
+     "stage_xy_um": [
+      3.75,
+      5.46
+     ],
+     "mean": 57808.6,
+     "contrast": 0.061
+    },
+    {
+     "defocus_nm": -3216.555,
+     "size": 512,
+     "lens_nm": -4161,
+     "stage_xy_um": [
+      3.75,
+      5.46
+     ],
+     "mean": 54161.5,
+     "contrast": 0.1283
+    },
+    {
+     "defocus_nm": 1529.449,
+     "size": 512,
+     "lens_nm": 579,
+     "stage_xy_um": [
+      3.75,
+      5.46
+     ],
+     "mean": 58540.6,
+     "contrast": 0.0782
+    },
+    {
+     "defocus_nm": -1476.544,
+     "size": 512,
+     "lens_nm": -2421,
+     "stage_xy_um": [
+      3.75,
+      5.46
+     ],
+     "mean": 55657.9,
+     "contrast": 0.0835
+    }
+   ],
+   "harness_seconds": 1.41,
+   "particles": null
+  },
+  {
+   "seed": "1 on MgO_cubes_on_lacey",
+   "ok": true,
+   "seconds": 4.79,
+   "params": {},
+   "start": {
+    "defocus_nm": 854.4045853083416
+   },
+   "check": {
+    "defocus_nm": 20.409999785079687
+   },
+   "returned": {
+    "verified": true,
+    "lens_change_nm": -840.0,
+    "images": 8,
+    "empty_views": 1,
+    "stage_moved": true,
+    "time_s": 5.37,
+    "survey": [],
+    "log": [
+     [
+      512,
+      940.0,
+      0.55,
+      0.26,
+      960.0,
+      0.7,
+      0.32
+     ],
+     [
+      "chk",
+      [
+       1485.0,
+       1545.0
+      ],
+      [
+       0.7,
+       0.59
+      ],
+      950.0,
+      0.72
+     ],
+     [
+      "weak",
+      960.0,
+      0.76,
+      0.16,
+      950.0,
+      960.0
+     ],
+     [
+      "phase",
+      -120.0,
+      0.024,
+      0.6,
+      true
+     ]
+    ]
+   },
+   "error": null,
+   "images": [
+    {
+     "defocus_nm": 854.405,
+     "size": 512,
+     "lens_nm": -488,
+     "stage_xy_um": [
+      0.06,
+      1.81
+     ],
+     "mean": 57972.6,
+     "contrast": 0.0099
+    },
+    {
+     "defocus_nm": 854.404,
+     "size": 512,
+     "lens_nm": -488,
+     "stage_xy_um": [
+      0.46,
+      1.81
+     ],
+     "mean": 57790.5,
+     "contrast": 0.0775
+    },
+    {
+     "defocus_nm": 2860.403,
+     "size": 512,
+     "lens_nm": 1512,
+     "stage_xy_um": [
+      0.46,
+      1.81
+     ],
+     "mean": 59939.1,
+     "contrast": 0.1667
+    },
+    {
+     "defocus_nm": -1145.598,
+     "size": 512,
+     "lens_nm": -2488,
+     "stage_xy_um": [
+      0.46,
+      1.81
+     ],
+     "mean": 55762.1,
+     "contrast": 0.1105
+    },
+    {
+     "defocus_nm": 1400.407,
+     "size": 512,
+     "lens_nm": 52,
+     "stage_xy_um": [
+      0.46,
+      1.81
+     ],
+     "mean": 58242.6,
+     "contrast": 0.1109
+    },
+    {
+     "defocus_nm": -1605.598,
+     "size": 512,
+     "lens_nm": -2948,
+     "stage_xy_um": [
+      0.46,
+      1.81
+     ],
+     "mean": 55379.8,
+     "contrast": 0.1346
+    },
+    {
+     "defocus_nm": 2400.402,
+     "size": 512,
+     "lens_nm": 1052,
+     "stage_xy_um": [
+      0.46,
+      1.81
+     ],
+     "mean": 59422.8,
+     "contrast": 0.1533
+    },
+    {
+     "defocus_nm": -2605.591,
+     "size": 512,
+     "lens_nm": -3948,
+     "stage_xy_um": [
+      0.46,
+      1.81
+     ],
+     "mean": 54581.1,
+     "contrast": 0.1792
+    }
+   ],
+   "harness_seconds": 0.57,
+   "particles": null
+  },
+  {
+   "seed": "2 on MgO_cubes_on_lacey",
+   "ok": true,
+   "seconds": 12.3,
+   "params": {},
+   "start": {
+    "defocus_nm": -2541.568217553736
+   },
+   "check": {
+    "defocus_nm": 4.467897322360717
+   },
+   "returned": {
+    "verified": true,
+    "lens_change_nm": 2540.0,
+    "images": 10,
+    "empty_views": 0,
+    "stage_moved": false,
+    "time_s": 13.27,
+    "survey": [],
+    "log": [
+     [
+      512,
+      -2290.0,
+      0.1,
+      0.09,
+      -2370.0,
+      0.17,
+      0.08
+     ],
+     [
+      1024,
+      -2540.0,
+      0.37,
+      0.21,
+      -2540.0,
+      0.39,
+      0.2
+     ],
+     [
+      "chk",
+      [
+       1510.0,
+       1495.0
+      ],
+      [
+       0.81,
+       0.7
+      ],
+      -2530.0,
+      0.53
+     ],
+     [
+      "weak",
+      -2540.0,
+      0.54,
+      0.1,
+      -2540.0,
+      -2540.0
+     ],
+     [
+      "phase",
+      -40.0,
+      0.066,
+      0.8,
+      false
+     ]
+    ]
+   },
+   "error": null,
+   "images": [
+    {
+     "defocus_nm": -2541.569,
+     "size": 512,
+     "lens_nm": -1986,
+     "stage_xy_um": [
+      -0.94,
+      -0.81
+     ],
+     "mean": 54812.1,
+     "contrast": 0.1299
+    },
+    {
+     "defocus_nm": -535.561,
+     "size": 512,
+     "lens_nm": 14,
+     "stage_xy_um": [
+      -0.94,
+      -0.81
+     ],
+     "mean": 56612.9,
+     "contrast": 0.0512
+    },
+    {
+     "defocus_nm": -4541.565,
+     "size": 512,
+     "lens_nm": -3986,
+     "stage_xy_um": [
+      -0.94,
+      -0.81
+     ],
+     "mean": 53206.6,
+     "contrast": 0.1985
+    },
+    {
+     "defocus_nm": -2535.584,
+     "size": 1024,
+     "lens_nm": -1986,
+     "stage_xy_um": [
+      -0.94,
+      -0.81
+     ],
+     "mean": 54819.3,
+     "contrast": 0.1447
+    },
+    {
+     "defocus_nm": -535.576,
+     "size": 1024,
+     "lens_nm": 14,
+     "stage_xy_um": [
+      -0.94,
+      -0.81
+     ],
+     "mean": 56614.9,
+     "contrast": 0.0681
+    },
+    {
+     "defocus_nm": -4541.563,
+     "size": 1024,
+     "lens_nm": -3986,
+     "stage_xy_um": [
+      -0.94,
+      -0.81
+     ],
+     "mean": 53220.4,
+     "contrast": 0.1957
+    },
+    {
+     "defocus_nm": 1504.434,
+     "size": 1024,
+     "lens_nm": 2054,
+     "stage_xy_um": [
+      -0.94,
+      -0.81
+     ],
+     "mean": 58674.3,
+     "contrast": 0.1014
+    },
+    {
+     "defocus_nm": -1501.557,
+     "size": 1024,
+     "lens_nm": -946,
+     "stage_xy_um": [
+      -0.94,
+      -0.81
+     ],
+     "mean": 55746.1,
+     "contrast": 0.1151
+    },
+    {
+     "defocus_nm": 2504.447,
+     "size": 1024,
+     "lens_nm": 3054,
+     "stage_xy_um": [
+      -0.94,
+      -0.81
+     ],
+     "mean": 59796.6,
+     "contrast": 0.1358
+    },
+    {
+     "defocus_nm": -2501.535,
+     "size": 1024,
+     "lens_nm": -1946,
+     "stage_xy_um": [
+      -0.94,
+      -0.81
+     ],
+     "mean": 54816.8,
+     "contrast": 0.1325
+    }
+   ],
+   "harness_seconds": 0.98,
+   "particles": null
+  },
+  {
+   "seed": "3 on MgO_cubes_on_lacey",
+   "ok": true,
+   "seconds": 10.6,
+   "params": {},
+   "start": {
+    "defocus_nm": 2509.192238144378
+   },
+   "check": {
+    "defocus_nm": -40.81659075215317
+   },
+   "returned": {
+    "verified": true,
+    "lens_change_nm": -2550.0,
+    "images": 14,
+    "empty_views": 1,
+    "stage_moved": true,
+    "time_s": 11.85,
+    "survey": [],
+    "log": [
+     [
+      512,
+      -2500.0,
+      0.1,
+      0.07,
+      -2580.0,
+      0.15,
+      0.13
+     ],
+     [
+      1024,
+      -2090.0,
+      0.11,
+      0.1,
+      -2100.0,
+      0.17,
+      0.17
+     ],
+     [
+      512,
+      2560.0,
+      0.55,
+      0.29,
+      2560.0,
+      0.79,
+      0.24
+     ],
+     [
+      "chk",
+      [
+       1455.0,
+       1505.0
+      ],
+      [
+       0.53,
+       0.5
+      ],
+      2550.0,
+      0.68
+     ],
+     [
+      "weak",
+      2550.0,
+      0.68,
+      0.15,
+      2550.0,
+      2560.0
+     ],
+     [
+      "phase",
+      -70.0,
+      0.01,
+      0.35,
+      false
+     ]
+    ]
+   },
+   "error": null,
+   "images": [
+    {
+     "defocus_nm": 2509.188,
+     "size": 512,
+     "lens_nm": 1559,
+     "stage_xy_um": [
+      -1.66,
+      -1.05
+     ],
+     "mean": 59664.7,
+     "contrast": 0.035
+    },
+    {
+     "defocus_nm": 4509.198,
+     "size": 512,
+     "lens_nm": 3559,
+     "stage_xy_um": [
+      -1.66,
+      -1.05
+     ],
+     "mean": 61817.4,
+     "contrast": 0.0468
+    },
+    {
+     "defocus_nm": 503.204,
+     "size": 512,
+     "lens_nm": -441,
+     "stage_xy_um": [
+      -1.66,
+      -1.05
+     ],
+     "mean": 57621.1,
+     "contrast": 0.0161
+    },
+    {
+     "defocus_nm": 2509.202,
+     "size": 1024,
+     "lens_nm": 1559,
+     "stage_xy_um": [
+      -1.66,
+      -1.05
+     ],
+     "mean": 59672.0,
+     "contrast": 0.0404
+    },
+    {
+     "defocus_nm": 4509.203,
+     "size": 1024,
+     "lens_nm": 3559,
+     "stage_xy_um": [
+      -1.66,
+      -1.05
+     ],
+     "mean": 61816.8,
+     "contrast": 0.0515
+    },
+    {
+     "defocus_nm": 503.207,
+     "size": 1024,
+     "lens_nm": -441,
+     "stage_xy_um": [
+      -1.66,
+      -1.05
+     ],
+     "mean": 57617.8,
+     "contrast": 0.0215
+    },
+    {
+     "defocus_nm": 2509.193,
+     "size": 512,
+     "lens_nm": 1559,
+     "stage_xy_um": [
+      -1.26,
+      -1.05
+     ],
+     "mean": 59664.1,
+     "contrast": 0.0098
+    },
+    {
+     "defocus_nm": 2509.194,
+     "size": 512,
+     "lens_nm": 1559,
+     "stage_xy_um": [
+      -1.64,
+      -0.65
+     ],
+     "mean": 59743.7,
+     "contrast": 0.1372
+    },
+    {
+     "defocus_nm": 4509.19,
+     "size": 512,
+     "lens_nm": 3559,
+     "stage_xy_um": [
+      -1.64,
+      -0.65
+     ],
+     "mean": 62256.2,
+     "contrast": 0.2158
+    },
+    {
+     "defocus_nm": 503.182,
+     "size": 512,
+     "lens_nm": -441,
+     "stage_xy_um": [
+      -1.64,
+      -0.65
+     ],
+     "mean": 57585.4,
+     "contrast": 0.0565
+    },
+    {
+     "defocus_nm": 1449.177,
+     "size": 512,
+     "lens_nm": 499,
+     "stage_xy_um": [
+      -1.64,
+      -0.65
+     ],
+     "mean": 58588.1,
+     "contrast": 0.1032
+    },
+    {
+     "defocus_nm": -1556.819,
+     "size": 512,
+     "lens_nm": -2501,
+     "stage_xy_um": [
+      -1.64,
+      -0.65
+     ],
+     "mean": 55675.0,
+     "contrast": 0.1142
+    },
+    {
+     "defocus_nm": 2449.179,
+     "size": 512,
+     "lens_nm": 1499,
+     "stage_xy_um": [
+      -1.64,
+      -0.65
+     ],
+     "mean": 59767.2,
+     "contrast": 0.1467
+    },
+    {
+     "defocus_nm": -2556.818,
+     "size": 512,
+     "lens_nm": -3501,
+     "stage_xy_um": [
+      -1.64,
+      -0.65
+     ],
+     "mean": 54848.9,
+     "contrast": 0.155
+    }
+   ],
+   "harness_seconds": 1.25,
+   "particles": null
+  },
+  {
+   "seed": "1 on SrTiO3_ion_milled",
+   "ok": false,
+   "seconds": 61.89,
+   "params": {},
+   "start": {
+    "defocus_nm": 854.3983946526023
+   },
+   "check": {
+    "defocus_nm": 854.5169503530934
+   },
+   "returned": {},
+   "error": "TooSlow: time limit reached\nTraceback (most recent call last):\n  File \"<repo>/.pixi/envs/default/lib/python3.12/site-packages/autoscript_core/orc/engines.py\", line 481, in __receive_message_directly\n    frame = socket.receive_frame()\n            ^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo>/.pixi/envs/default/lib/python3.12/site-packages/autoscript_core/framed_transport.py\", line 100, in receive_frame\n    frame = self._receive_frame_synchronously()\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo>/.pixi/envs/default/lib/python3.12/site-packages/autoscript_core/framed_transport.py\", line 139, in _receive_frame_synchronously\n    header_bytes = self._tcp_socket.recv(Frame.HEADER_LENGTH)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nKeyboardInterrupt\n",
+   "images": [
+    {
+     "defocus_nm": 854.397,
+     "size": 512,
+     "lens_nm": -488,
+     "stage_xy_um": [
+      0.03,
+      1.8
+     ],
+     "mean": 57968.8,
+     "contrast": 0.0099
+    },
+    {
+     "defocus_nm": 854.394,
+     "size": 512,
+     "lens_nm": -488,
+     "stage_xy_um": [
+      0.43,
+      1.8
+     ],
+     "mean": 57963.4,
+     "contrast": 0.0099
+    },
+    {
+     "defocus_nm": 854.397,
+     "size": 512,
+     "lens_nm": -488,
+     "stage_xy_um": [
+      0.04,
+      2.2
+     ],
+     "mean": 57961.9,
+     "contrast": 0.0099
+    },
+    {
+     "defocus_nm": 854.398,
+     "size": 512,
+     "lens_nm": -488,
+     "stage_xy_um": [
+      -0.37,
+      1.81
+     ],
+     "mean": 57965.2,
+     "contrast": 0.0099
+    },
+    {
+     "defocus_nm": 854.405,
+     "size": 512,
+     "lens_nm": -488,
+     "stage_xy_um": [
+      0.02,
+      1.4
+     ],
+     "mean": 57966.8,
+     "contrast": 0.0099
+    },
+    {
+     "defocus_nm": 854.413,
+     "size": 512,
+     "lens_nm": -488,
+     "stage_xy_um": [
+      0.93,
+      1.79
+     ],
+     "mean": 57968.0,
+     "contrast": 0.0099
+    },
+    {
+     "defocus_nm": 854.405,
+     "size": 512,
+     "lens_nm": -488,
+     "stage_xy_um": [
+      -0.86,
+      1.8
+     ],
+     "mean": 57972.5,
+     "contrast": 0.0099
+    },
+    {
+     "defocus_nm": 15860.396,
+     "size": 512,
+     "lens_nm": 14512,
+     "stage_xy_um": [
+      0.02,
+      1.8
+     ],
+     "mean": 158535.2,
+     "contrast": 0.0505
+    },
+    {
+     "defocus_nm": 15860.365,
+     "size": 512,
+     "lens_nm": 14512,
+     "stage_xy_um": [
+      6.03,
+      1.8
+     ],
+     "mean": 158517.6,
+     "contrast": 0.0505
+    }
+   ],
+   "harness_seconds": 0.66,
+   "particles": null
+  },
+  {
+   "seed": "2 on SrTiO3_ion_milled",
+   "ok": false,
+   "seconds": 71.81,
+   "params": {},
+   "start": {
+    "defocus_nm": -2541.567476121515
+   },
+   "check": {
+    "defocus_nm": -2541.579058044808
+   },
+   "returned": {},
+   "error": "TooSlow: time limit reached\nTraceback (most recent call last):\n  File \"<repo>/.pixi/envs/default/lib/python3.12/site-packages/autoscript_core/orc/engines.py\", line 481, in __receive_message_directly\n    frame = socket.receive_frame()\n            ^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo>/.pixi/envs/default/lib/python3.12/site-packages/autoscript_core/framed_transport.py\", line 100, in receive_frame\n    frame = self._receive_frame_synchronously()\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo>/.pixi/envs/default/lib/python3.12/site-packages/autoscript_core/framed_transport.py\", line 139, in _receive_frame_synchronously\n    header_bytes = self._tcp_socket.recv(Frame.HEADER_LENGTH)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nKeyboardInterrupt\n",
+   "images": [
+    {
+     "defocus_nm": -2541.557,
+     "size": 512,
+     "lens_nm": -1986,
+     "stage_xy_um": [
+      -0.94,
+      -0.79
+     ],
+     "mean": 54727.0,
+     "contrast": 0.0102
+    },
+    {
+     "defocus_nm": -2541.569,
+     "size": 512,
+     "lens_nm": -1986,
+     "stage_xy_um": [
+      -0.54,
+      -0.79
+     ],
+     "mean": 54735.7,
+     "contrast": 0.0102
+    },
+    {
+     "defocus_nm": -2541.572,
+     "size": 512,
+     "lens_nm": -1986,
+     "stage_xy_um": [
+      -0.93,
+      -0.39
+     ],
+     "mean": 54736.2,
+     "contrast": 0.0102
+    },
+    {
+     "defocus_nm": -2541.572,
+     "size": 512,
+     "lens_nm": -1986,
+     "stage_xy_um": [
+      -1.34,
+      -0.78
+     ],
+     "mean": 54738.2,
+     "contrast": 0.0102
+    },
+    {
+     "defocus_nm": -2541.572,
+     "size": 512,
+     "lens_nm": -1986,
+     "stage_xy_um": [
+      -0.95,
+      -1.19
+     ],
+     "mean": 54737.4,
+     "contrast": 0.0102
+    },
+    {
+     "defocus_nm": -2541.583,
+     "size": 512,
+     "lens_nm": -1986,
+     "stage_xy_um": [
+      -0.04,
+      -0.81
+     ],
+     "mean": 54736.8,
+     "contrast": 0.0102
+    },
+    {
+     "defocus_nm": -2541.566,
+     "size": 512,
+     "lens_nm": -1986,
+     "stage_xy_um": [
+      -1.83,
+      -0.79
+     ],
+     "mean": 54736.0,
+     "contrast": 0.0102
+    },
+    {
+     "defocus_nm": 12464.445,
+     "size": 512,
+     "lens_nm": 13014,
+     "stage_xy_um": [
+      -0.95,
+      -0.79
+     ],
+     "mean": 159510.1,
+     "contrast": 0.052
+    },
+    {
+     "defocus_nm": 12464.426,
+     "size": 512,
+     "lens_nm": 13014,
+     "stage_xy_um": [
+      5.06,
+      -0.79
+     ],
+     "mean": 159524.8,
+     "contrast": 0.052
+    }
+   ],
+   "harness_seconds": 0.67,
+   "particles": null
+  },
+  {
+   "seed": "3 on SrTiO3_ion_milled",
+   "ok": false,
+   "seconds": 41.82,
+   "params": {},
+   "start": {
+    "defocus_nm": 2503.1916127627187
+   },
+   "check": {
+    "defocus_nm": 2497.362229310166
+   },
+   "returned": {
+    "verified": false,
+    "lens_change_nm": 0.0,
+    "images": 23,
+    "empty_views": 20,
+    "stage_moved": true,
+    "time_s": 43.94,
+    "survey": [
+     [
+      "ref",
+      163187,
+      238437,
+      1.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      6.0,
+      0.0
+     ],
+     [
+      12.0,
+      0.022
+     ]
+    ],
+    "log": []
+   },
+   "error": null,
+   "images": [
+    {
+     "defocus_nm": 2503.207,
+     "size": 512,
+     "lens_nm": 1553,
+     "stage_xy_um": [
+      -1.65,
+      -1.04
+     ],
+     "mean": 59656.4,
+     "contrast": 0.0098
+    },
+    {
+     "defocus_nm": 2503.207,
+     "size": 512,
+     "lens_nm": 1553,
+     "stage_xy_um": [
+      -1.25,
+      -1.04
+     ],
+     "mean": 59654.1,
+     "contrast": 0.0098
+    },
+    {
+     "defocus_nm": 2503.209,
+     "size": 512,
+     "lens_nm": 1553,
+     "stage_xy_um": [
+      -1.64,
+      -0.64
+     ],
+     "mean": 59645.4,
+     "contrast": 0.0098
+    },
+    {
+     "defocus_nm": 2503.197,
+     "size": 512,
+     "lens_nm": 1553,
+     "stage_xy_um": [
+      -2.05,
+      -1.02
+     ],
+     "mean": 59649.5,
+     "contrast": 0.0098
+    },
+    {
+     "defocus_nm": 2503.197,
+     "size": 512,
+     "lens_nm": 1553,
+     "stage_xy_um": [
+      -1.66,
+      -1.44
+     ],
+     "mean": 59646.1,
+     "contrast": 0.0098
+    },
+    {
+     "defocus_nm": 2503.208,
+     "size": 512,
+     "lens_nm": 1553,
+     "stage_xy_um": [
+      -0.75,
+      -1.05
+     ],
+     "mean": 59641.1,
+     "contrast": 0.0098
+    },
+    {
+     "defocus_nm": 2503.203,
+     "size": 512,
+     "lens_nm": 1553,
+     "stage_xy_um": [
+      -2.53,
+      -1.04
+     ],
+     "mean": 59642.0,
+     "contrast": 0.0098
+    },
+    {
+     "defocus_nm": 17503.217,
+     "size": 512,
+     "lens_nm": 16553,
+     "stage_xy_um": [
+      -1.66,
+      -1.04
+     ],
+     "mean": 158130.8,
+     "contrast": 0.0495
+    },
+    {
+     "defocus_nm": 17503.215,
+     "size": 512,
+     "lens_nm": 16553,
+     "stage_xy_um": [
+      4.35,
+      -1.04
+     ],
+     "mean": 158129.0,
+     "contrast": 0.0495
+    },
+    {
+     "defocus_nm": 17503.336,
+     "size": 512,
+     "lens_nm": 16553,
+     "stage_xy_um": [
+      10.35,
+      -1.04
+     ],
+     "mean": 158021.4,
+     "contrast": 0.0503
+    },
+    {
+     "defocus_nm": 2497.344,
+     "size": 512,
+     "lens_nm": 1553,
+     "stage_xy_um": [
+      12.35,
+      -1.04
+     ],
+     "mean": 59625.6,
+     "contrast": 0.0098
+    },
+    {
+     "defocus_nm": 2497.344,
+     "size": 512,
+     "lens_nm": 1553,
+     "stage_xy_um": [
+      12.65,
+      -1.04
+     ],
+     "mean": 59619.4,
+     "contrast": 0.0098
+    },
+    {
+     "defocus_nm": 2497.361,
+     "size": 512,
+     "lens_nm": 1553,
+     "stage_xy_um": [
+      13.05,
+      -1.04
+     ],
+     "mean": 59616.3,
+     "contrast": 0.0098
+    },
+    {
+     "defocus_nm": 2497.364,
+     "size": 512,
+     "lens_nm": 1553,
+     "stage_xy_um": [
+      12.36,
+      -0.54
+     ],
+     "mean": 59619.1,
+     "contrast": 0.0098
+    },
+    {
+     "defocus_nm": 2497.369,
+     "size": 512,
+     "lens_nm": 1553,
+     "stage_xy_um": [
+      12.35,
+      -1.53
+     ],
+     "mean": 59615.5,
+     "contrast": 0.0098
+    },
+    {
+     "defocus_nm": 2497.36,
+     "size": 512,
+     "lens_nm": 1553,
+     "stage_xy_um": [
+      12.05,
+      -1.05
+     ],
+     "mean": 59620.6,
+     "contrast": 0.0098
+    },
+    {
+     "defocus_nm": 2497.349,
+     "size": 512,
+     "lens_nm": 1553,
+     "stage_xy_um": [
+      13.84,
+      -1.04
+     ],
+     "mean": 59619.2,
+     "contrast": 0.0098
+    },
+    {
+     "defocus_nm": 2497.358,
+     "size": 512,
+     "lens_nm": 1553,
+     "stage_xy_um": [
+      -0.03,
+      -1.04
+     ],
+     "mean": 59617.1,
+     "contrast": 0.0098
+    },
+    {
+     "defocus_nm": 2497.363,
+     "size": 512,
+     "lens_nm": 1553,
+     "stage_xy_um": [
+      -0.51,
+      0.1
+     ],
+     "mean": 59618.2,
+     "contrast": 0.0098
+    },
+    {
+     "defocus_nm": 2497.371,
+     "size": 512,
+     "lens_nm": 1553,
+     "stage_xy_um": [
+      -1.65,
+      0.56
+     ],
+     "mean": 59615.3,
+     "contrast": 0.0098
+    },
+    {
+     "defocus_nm": 2497.366,
+     "size": 512,
+     "lens_nm": 1553,
+     "stage_xy_um": [
+      -2.78,
+      0.1
+     ],
+     "mean": 59617.4,
+     "contrast": 0.0098
+    },
+    {
+     "defocus_nm": 2497.367,
+     "size": 512,
+     "lens_nm": 1553,
+     "stage_xy_um": [
+      -3.25,
+      -1.04
+     ],
+     "mean": 59613.6,
+     "contrast": 0.0098
+    },
+    {
+     "defocus_nm": 2497.362,
+     "size": 512,
+     "lens_nm": 1553,
+     "stage_xy_um": [
+      -2.78,
+      -2.17
+     ],
+     "mean": 59614.4,
+     "contrast": 0.0098
+    }
+   ],
+   "harness_seconds": 2.12,
+   "particles": null
+  }
+ ]
+}

@@ -62,8 +62,8 @@ Proven:
   with its own `--dry-run`.
 - `tests/test_build_all.py`: ranking, gate, seed roles and commands, offline.
 
-Not proven: a build of all five tasks with a real LLM (no API credit tonight, and the CLI was not called). Yuqing's and
-Joseph's loops were never launched from build_all, only their command lines checked. The `--jobs 5` run scored five tasks
+**Live build** with real LLM calls: `results/live_build_17dec/README.md`. Suman's loop delivered four of five tasks and Joseph's loop ran as the
+fallback. Not proven: a complete run of Yuqing's loop from build_all (it crashed at start; the cause is fixed, not re-run). The `--jobs 5` run scored five tasks
 at the same time on one Mac, so its mean times are about twice those of a lone run (center_c2_aperture: 2.8 s there,
 1.4 s alone in the stub check); candidates of one task were scored one after another, so the ranking within a task is
 fair, but compare times across runs with care. The scorer runs 900-909 only; the stress cases of the task files (where

@@ -38,6 +38,9 @@
 - [x] Development log of every hand-in skill: `results/<task>/development_log/README.md` (Suman's and Yuqing's runs, matched to
       the delivered bytes). Two files have no run log of their own because of the hand edits (autofocus `getattr`, find particles
       made single-file); both edits have equivalence evidence
+- [x] Live build of all five tasks with the merged factory: four delivered, autofocus not (`results/live_build_17dec/README.md`)
+- [ ] Decide (Joseph): swap in the new `eucentric_height` (same score, 12/12 stress cases). The other new skills stay out: find
+      particles fails seed 906, raster count has the larger error, C2 is equal
 - [ ] Jury disclosure: the teammates' factories used organizer check seeds as a final test after delivery (Suman: 100-104 for
       autofocus, 700-704 for eucentric; Yuqing: 110-114). Used once, not tuned on, but our official numbers on 100-104 and 110-114
       are therefore not on seeds those factories never saw. Seeds 900-909 were never used by any of them

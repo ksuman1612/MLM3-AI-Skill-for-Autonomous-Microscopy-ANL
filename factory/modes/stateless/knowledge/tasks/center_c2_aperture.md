@@ -1,37 +1,28 @@
-- Status: solved. 2-frame skill (v003/v004), 6/6 seeds, ~6.5 s, final metric 0.0004-0.002 vs tolerance 0.01.
-  Run history: v001 full calibration (10-12 frames, 42 s), v002 default + verify (4 frames, 14 s), v003 one-shot (2 frames).
-- Signal: D = centroid(spread disc) - centroid(converged disc), in hw units with y up.
-  - D is linear in the C2 aperture offset and is zero at the centred aperture.
-  - The seed's beam or column misalignment ("slight") did not bias it.
-  - One frame cannot work: a single intensity cannot separate the beam-axis position from the aperture offset.
-- Instrument properties (same on all seeds, about 20 kx, default spot size, BM_CETA 512 px):
-  - Converged disc (r ≈ 0.12 hw) at intensity Is = 0.4723; spread disc (r ≈ 0.6 hw, still inside the field) at Il = 0.4440.
-    The spread across seeds is ±0.0004. The default intensity 0.457 lies between them.
-  - Lowering the intensity spreads the beam in this range. The radius model is r ≈ g·|I - Ix|.
-  - Jacobian dD/d(aperture) ≈ diag(-0.00659, -0.00659) hw/µm. Off-diagonal terms are < 1.5 %, diagonal spread ~2 %.
-    There is no rotation and the sign is negative on both axes.
-  - Hidden metric ≈ 0.05 per µm of aperture offset, so the tolerance 0.01 ≈ 0.2 µm.
-  - Required corrections on all seeds seen were ~6-7 µm.
-- Error budget of the one-shot step:
-  - The default-Jacobian step error is ≤ ~1.3 % of the step length, plus a ~0.025 µm bias that persists even after
-    re-measurement.
-  - A step < 8 µm therefore lands at ≤ ~0.1 µm (≤ half the tolerance).
+- Status: solved in two separate factory runs. The 2-frame one-shot skill passes all train and holdout seeds: ~1.2 s at ~0.55 s/frame (~6.5 s under heavier server load), mean final metric ~0.001 vs tolerance 0.01.
+- Start the next run directly with the one-shot procedure below. The score is then ~0.995; more tuning gained only ~0.1 s and stayed below the factory's improvement threshold.
+- Signal: D = centroid(spread disc) - centroid(converged disc), in half-field widths (hw), y up.
+  - D is linear in the C2 aperture offset and zero at the centred aperture. The "slight" column misalignment did not bias it.
+  - Two frames are the minimum: one intensity cannot separate beam position from aperture offset.
+- Instrument properties (same on all seeds; ~20 kx, default spot size, BM_CETA 512 px):
+  - Converged disc r ≈ 0.12 hw at intensity 0.4723; spread disc r ≈ 0.6 hw, inside the field, at 0.4440. Lowering the intensity spreads the beam in this range.
+  - Jacobian dD/d(aperture) ≈ diag(-0.00656, -0.00656) hw/µm for this pair (runs gave -0.00655 to -0.00659). Off-diagonal < 1.5 %, no rotation.
+  - J scales with the intensity difference of the pair: ≈ 0.232 hw/µm per unit of intensity (pair 0.4440/0.4650 measured 0.00489). Its sign flips if the order of the two discs is swapped.
+  - Hidden metric ≈ 0.05 per µm of aperture offset, so the tolerance is ≈ 0.2 µm ≈ 0.0013 hw (~0.34 px) of D.
+  - All seeds so far needed a correction below 8 µm.
+- Centroid choice matters at this tolerance:
+  - Use the centroid of the filled threshold mask. The convex-hull centroid underestimated D and left first-step residuals of ~0.05-0.1 µm.
+  - Keep the hull centroid only as a cross-check (mask-hull difference in D < 0.001 hw).
+- The converged disc can be a smooth ellipse (bounding-box aspect ~0.75-0.82 seen, solidity ~0.98). Its centroid is fine: the one-shot residual was ~0.02 µm.
+  - A strict roundness test was the likely reason the first version of the latest run rejected a good converged frame and fell into the slow fallback.
+  - Aspect 0.60-1.67 with solidity >= 0.97 counted as regular in a version that passed all seeds.
 - Procedure that works:
-  1. Read I0 and the aperture position once.
-  2. Measure the converged disc at Is and the spread disc at Il (same-side approach: write I - 0.004, then I).
-     Compute D.
-  3. Validity check: both frames ok (not edge, frac < 0.97), and the radius difference is ≥ 0.06 hw.
-  4. Newton step Δa = -J_def⁻¹·D. If |Δa| < 8 µm, apply it and stop (2 frames).
-  5. If |Δa| ≥ 8 µm, apply it, re-measure the pair, Broyden-update J, then take a blind final step once the estimated
-     residual is < 0.5 µm. This path is untested so far (no seed needed it) (unconfirmed).
-  6. Fallback (implemented, never triggered on any seed so far):
-     - search intensities until a disc is visible, lowering the magnification if needed;
-     - measure the radius slope;
-     - choose a pair with r ≈ 0.12 and r ≤ 0.6 hw, keeping the predicted spread disc inside 0.88 hw;
-     - calibrate J from 2 µm probes (×4 if the response is weak, halved if a frame is invalid);
-     - iterate with step limits, Broyden updates and revert-to-best.
-  7. Restore the intensity to I0 (a single write).
-- v001's full calibration also passed with large margin (error ~0.001). Use it to re-measure the defaults if the
-  magnification, camera or instrument differs from the above.
-- What did not help: trimming non-frame calls in v004 (6.6 s vs 6.5 s, within timing noise).
-  A second measured pair after the first step reduced the error only marginally, because of the persistent bias.
+  1. Read the intensity I0, the magnification and the C2 position once.
+  2. Take the converged frame (0.4723) and the spread frame (0.4440). Approach each from the same side (write I - 0.004, then I). Compute D from the mask centroids.
+  3. One-shot conditions: magnification 16-25 kx; radii 0.05-0.22 and 0.48-0.74 hw; discs clear of the frame edge; smooth shape as above; mask-hull agreement; step < 8 µm.
+  4. Apply Δa = -J⁻¹·D with the default J, restore I0 and stop.
+  5. If the discs are usable but a one-shot condition fails: apply the step (limited to 15 µm), measure a second pair, Broyden-update J, then apply a final blind step once the estimate is < 0.5 µm (4 frames, confirmed).
+  6. If the defaults do not apply: scan intensities (I0, 0.4723, 0.4440, 0.4650, 0.4500, ...) for two complete discs >= 0.02 apart, calibrate J with one 3 µm probe per axis, then iterate.
+- Fallback status: intensity scan plus probe calibration was triggered once and passed, but is much slower. Lowering the magnification, steps > 8 µm and the revert-to-last-good path have not been needed (unconfirmed).
+- A one-shot step from a substitute intensity pair with a merely scaled default J was ~0.25 µm off, more than the tolerance. With any pair other than 0.4723/0.4440, calibrate or verify.
+- What did not help: trimming non-frame calls, and a verification pair on regular discs (it only confirmed the first step).
+- If the camera, magnification or instrument differs, re-measure J and the two intensities with the full calibration (10-12 frames), then go back to one-shot.

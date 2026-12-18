@@ -1,0 +1,4 @@
+{"call": 1, "tag": "draft", "model": "claude-opus-5-5", "seconds": 113.9, "stop_reason": "end_turn", "input": 2, "output": 13781, "cache_read": 0, "cache_write": 7519, "list_price_usd": 0.33577999999999997, "images": 0}
+{"call": 2, "tag": "repair", "model": "claude-opus-5-5", "seconds": 86.9, "stop_reason": "end_turn", "input": 158, "output": 11519, "cache_read": 15192, "cache_write": 16486, "list_price_usd": 0.3659384, "images": 1}
+{"call": 3, "tag": "repair", "model": "claude-opus-5-5", "seconds": 51.6, "stop_reason": "end_turn", "input": 158, "output": 7720, "cache_read": 23006, "cache_write": 9176, "list_price_usd": 0.23304120000000003, "images": 1}
+{"call": 4, "tag": "distill", "model": "claude-opus-5-5", "seconds": 34.3, "stop_reason": "end_turn", "input": 2, "output": 4246, "cache_read": 6151, "cache_write": 12389, "list_price_usd": 0.1852702, "images": 0}
