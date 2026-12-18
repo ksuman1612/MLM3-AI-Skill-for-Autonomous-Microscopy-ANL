@@ -37,9 +37,9 @@ def test_selection_seeds_scored_but_never_trained():
 
 def test_escalation_commands():
     argv, cwd = build_all.command("stateless", "raster_count", 7606, llm="cli")
-    assert argv[1:] == ["-m", "factory.loop", "raster_count", "--mode", "stateless", "--port", "7606", "--llm", "cli"]
+    assert argv[1:] == ["-m", "factory", "raster_count", "--port", "7606", "--llm", "cli"]
     argv, cwd = build_all.command("agentic", "raster_count", 7606)
     assert cwd == build_all.YUQING and argv[1:4] == ["-m", "factory", "run"] and "raster_count" in argv
     argv, _ = build_all.command("single", "raster_count", 7606)
-    assert argv[1:] == ["-m", "factory.loop", "raster_count", "--port", "7606"]
+    assert argv[1:] == ["-m", "factory", "raster_count", "--mode", "single", "--port", "7606"]
     assert build_all.ESCALATION[0] == "stateless"

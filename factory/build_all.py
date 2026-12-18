@@ -3,7 +3,7 @@
     pixi run python -m factory.build_all [--tasks all] [--escalate failure|always] [--no-build] [--select-seeds 900-909]
                                          [--port 7601] [--jobs 1] [--install] [--dry-run] [--llm cli|api]
 
-Build: per task, Suman's stateless loop (python -m factory.loop <task> --mode stateless). If it does not deliver a skill that
+Build: per task, Suman's stateless loop (python -m factory <task>). If it does not deliver a skill that
 passes its train and holdout seeds, Yuqing's agentic loop (factories/yuqing), then Joseph's single loop (factory/loop.py).
 Each product is a candidate. --no-build takes the skills already in the repository instead.
 Gate: factory/checker.py on every candidate. Select: the organizers' scorer on the selection seeds, a fresh twin per
@@ -35,12 +35,12 @@ def command(mode, task, port, llm=None, stub=False):
     """(argv, cwd) of one loop, through its own command line."""
     py = sys.executable
     if mode == "stateless":
-        head = [py, "-m", "tests.stateless_stub_run"] if stub else [py, "-m", "factory.loop"]   # stub: test only, no LLM
-        return head + [task, "--mode", "stateless", "--port", str(port)] + (["--llm", llm] if llm else []), ROOT
-    if mode == "agentic":
+        head = [py, "-m", "tests.stateless_stub_run"] if stub else [py, "-m", "factory"]   # stub: test only, no LLM
+        return head + [task, "--port", str(port)] + (["--llm", llm] if llm else []), ROOT
+    if mode == "agentic":                                      # `--task all --tasks`: her run folder keeps the product
         return [py, "-m", "factory", "run", "--task", "all", "--tasks", task, "--config", "configs/v5.json",
                 "--port", str(port)], YUQING
-    return [py, "-m", "factory.loop", task, "--port", str(port)], ROOT
+    return [py, "-m", "factory", task, "--mode", "single", "--port", str(port)], ROOT
 
 
 def product(mode, task, since):
@@ -63,7 +63,7 @@ def build(task, out, a, port):
     cands, record = [], []
     for mode in ESCALATION:
         argv, cwd = command(mode, task, port, a.llm, a.llm_stub)
-        rec = {"mode": mode, "command": argv, "cwd": str(cwd)}
+        rec = {"mode": mode, "command": ["python"] + argv[1:], "cwd": cwd.relative_to(ROOT).as_posix()}
         record.append(rec)
         if a.dry_run:
             print("DRY RUN", task, mode, "cwd=%s" % cwd, " ".join(argv), flush=True)
@@ -74,7 +74,7 @@ def build(task, out, a, port):
                                                      else contextlib.nullcontext()):
             rec["exit_code"] = subprocess.run(argv, cwd=cwd, stdout=f, stderr=subprocess.STDOUT).returncode
         made = product(mode, task, since)
-        rec["product"] = str(made) if made else None
+        rec["product"] = made.relative_to(ROOT).as_posix() if made else None
         if made:
             cands.append((mode, shutil.copy(made, out / "candidates" / (mode + ".py"))))
         ok = made is not None and (rec["exit_code"] == 0 or mode != "stateless")   # stateless exits 0 only on train+holdout

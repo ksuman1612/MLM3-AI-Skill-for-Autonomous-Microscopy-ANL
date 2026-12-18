@@ -1,0 +1,3 @@
+DRY RUN find_particles stateless cwd=<repo> <repo>/.pixi/envs/default/bin/python -m factory find_particles --port 7607 --llm cli
+DRY RUN find_particles agentic cwd=<repo>/factories/yuqing <repo>/.pixi/envs/default/bin/python -m factory run --task all --tasks find_particles --config configs/v5.json --port 7607
+DRY RUN find_particles single cwd=<repo> <repo>/.pixi/envs/default/bin/python -m factory find_particles --mode single --port 7607

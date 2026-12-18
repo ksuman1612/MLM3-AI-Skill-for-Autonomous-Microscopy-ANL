@@ -1,0 +1,107 @@
+{
+ "score": 0.8601465434851864,
+ "success_rate": 0.9,
+ "mean_seconds": 13.899999999999997,
+ "runs": [
+  {
+   "seed": 900,
+   "ok": true,
+   "seconds": 10.7,
+   "error": null,
+   "true": 313,
+   "found": 230,
+   "matched": 185,
+   "f1": 0.6813996316758748
+  },
+  {
+   "seed": 901,
+   "ok": true,
+   "seconds": 7.8,
+   "error": null,
+   "true": 204,
+   "found": 235,
+   "matched": 177,
+   "f1": 0.806378132118451
+  },
+  {
+   "seed": 902,
+   "ok": true,
+   "seconds": 41.0,
+   "error": null,
+   "true": 212,
+   "found": 234,
+   "matched": 177,
+   "f1": 0.7937219730941704
+  },
+  {
+   "seed": 903,
+   "ok": true,
+   "seconds": 8.3,
+   "error": null,
+   "true": 307,
+   "found": 248,
+   "matched": 233,
+   "f1": 0.8396396396396397
+  },
+  {
+   "seed": 904,
+   "ok": true,
+   "seconds": 7.1,
+   "error": null,
+   "true": 154,
+   "found": 126,
+   "matched": 112,
+   "f1": 0.7999999999999999
+  },
+  {
+   "seed": 905,
+   "ok": true,
+   "seconds": 8.9,
+   "error": null,
+   "true": 426,
+   "found": 376,
+   "matched": 361,
+   "f1": 0.9002493765586035
+  },
+  {
+   "seed": 906,
+   "ok": false,
+   "seconds": 33.3,
+   "error": null,
+   "true": 50,
+   "found": 29,
+   "matched": 23,
+   "f1": 0.5822784810126583
+  },
+  {
+   "seed": 907,
+   "ok": true,
+   "seconds": 7.3,
+   "error": null,
+   "true": 310,
+   "found": 214,
+   "matched": 170,
+   "f1": 0.648854961832061
+  },
+  {
+   "seed": 908,
+   "ok": true,
+   "seconds": 7.4,
+   "error": null,
+   "true": 195,
+   "found": 229,
+   "matched": 165,
+   "f1": 0.7783018867924528
+  },
+  {
+   "seed": 909,
+   "ok": true,
+   "seconds": 7.2,
+   "error": null,
+   "true": 210,
+   "found": 248,
+   "matched": 180,
+   "f1": 0.7860262008733625
+  }
+ ]
+}

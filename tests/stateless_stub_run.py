@@ -1,8 +1,8 @@
 """TEST ONLY: the stateless mode's own command line, with the stub LLM of tests/stateless_stub_llm.py instead of Claude.
 
-    python -m tests.stateless_stub_run <task> --mode stateless --port 7606
+    python -m tests.stateless_stub_run <task> --port 7606
 
-`factory.build_all --llm-stub` launches this in place of `python -m factory.loop`, to prove its subprocess wiring and candidate
+`factory.build_all --llm-stub` launches this in place of `python -m factory`, to prove its subprocess wiring and candidate
 collection without an LLM call. The stub's first draft is the hand-in skills/<task>.py; its second draft is broken."""
 import sys
 import tempfile

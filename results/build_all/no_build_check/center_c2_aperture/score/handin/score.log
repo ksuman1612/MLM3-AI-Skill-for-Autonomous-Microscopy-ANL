@@ -1,0 +1,90 @@
+start: I0=0.4571 C2=(12.326,-5.710)um mag=20000.0
+  [f0-s] I=0.4723 a=(12.326,-5.710)um -> ok c=(-0.0285,-0.0401) r=0.120 frac=0.011
+  [f0-l] I=0.4440 a=(12.326,-5.710)um -> ok c=(-0.0694,-0.0597) r=0.612 frac=0.295
+fast: D0=(-0.04082,-0.01964) |D0|=0.04530
+fast: step 6.874um < 8.0um -> one-shot step (-6.194,-2.980)um
+final C2=(6.132,-8.691)um moved (-6.194,-2.980)um mode=fast-oneshot
+frames=2 time=2.7s
+center_c2_aperture   seed 900  ok    2.7 s  {"start": 0.34686358977807685, "end": 0.0033114832381531197}
+start: I0=0.4571 C2=(6.132,-8.691)um mag=20000.0
+  [f0-s] I=0.4723 a=(6.132,-8.691)um -> ok c=(-0.0042,+0.0209) r=0.119 frac=0.011
+  [f0-l] I=0.4440 a=(6.132,-8.691)um -> ok c=(-0.0361,-0.0151) r=0.611 frac=0.293
+fast: D0=(-0.03186,-0.03600) |D0|=0.04808
+fast: step 7.296um < 8.0um -> one-shot step (-4.835,-5.463)um
+final C2=(1.297,-14.154)um moved (-4.835,-5.463)um mode=fast-oneshot
+frames=2 time=2.5s
+center_c2_aperture   seed 901  ok    2.5 s  {"start": 0.36462787523632867, "end": 0.00018999199838379266}
+start: I0=0.4571 C2=(1.297,-14.154)um mag=20000.0
+  [f0-s] I=0.4723 a=(1.297,-14.154)um -> ok c=(+0.0225,+0.0296) r=0.121 frac=0.011
+  [f0-l] I=0.4440 a=(1.297,-14.154)um -> ok c=(-0.0090,+0.0623) r=0.613 frac=0.295
+fast: D0=(-0.03158,+0.03272) |D0|=0.04547
+fast: step 6.900um < 8.0um -> one-shot step (-4.791,+4.965)um
+final C2=(-3.494,-9.189)um moved (-4.791,+4.965)um mode=fast-oneshot
+frames=2 time=2.7s
+center_c2_aperture   seed 902  ok    2.7 s  {"start": 0.34692198419710624, "end": 0.0024699348738095343}
+start: I0=0.4571 C2=(-3.494,-9.189)um mag=20000.0
+  [f0-s] I=0.4723 a=(-3.494,-9.189)um -> ok c=(+0.0040,+0.0321) r=0.115 frac=0.010
+  [f0-l] I=0.4440 a=(-3.494,-9.189)um -> ok c=(-0.0150,+0.0868) r=0.607 frac=0.289
+fast: D0=(-0.01901,+0.05466) |D0|=0.05787
+fast: step 8.781um >= one-shot limit -> verified iterations
+fast it1: step (-2.884,+8.294)um
+  [f1-s] I=0.4723 a=(-6.378,-0.896)um -> ok c=(+0.0082,+0.0199) r=0.115 frac=0.010
+  [f1-l] I=0.4440 a=(-6.378,-0.896)um -> ok c=(+0.0081,+0.0201) r=0.607 frac=0.289
+  D=(-0.00010,+0.00021) |D|=0.00023
+fast: est residual 35.2nm -> final blind step (-15.5,+31.6)nm
+final C2=(-6.394,-0.864)um moved (-2.900,+8.325)um mode=fast
+frames=4 time=4.8s
+center_c2_aperture   seed 903  ok    4.8 s  {"start": 0.43966354827163745, "end": 0.0012655080096067972}
+start: I0=0.4571 C2=(-6.394,-0.864)um mag=20000.0
+  [f0-s] I=0.4723 a=(-6.394,-0.864)um -> ok c=(-0.0042,+0.0495) r=0.120 frac=0.011
+  [f0-l] I=0.4440 a=(-6.394,-0.864)um -> ok c=(-0.0392,+0.0694) r=0.612 frac=0.294
+fast: D0=(-0.03495,+0.01994) |D0|=0.04024
+fast: step 6.106um < 8.0um -> one-shot step (-5.304,+3.026)um
+final C2=(-11.698,2.162)um moved (-5.304,+3.026)um mode=fast-oneshot
+frames=2 time=2.5s
+center_c2_aperture   seed 904  ok    2.5 s  {"start": 0.3061365145654417, "end": 0.0008464870375627652}
+start: I0=0.4571 C2=(-11.698,2.162)um mag=20000.0
+  [f0-s] I=0.4723 a=(-11.698,2.162)um -> ok c=(+0.0182,+0.0172) r=0.120 frac=0.011
+  [f0-l] I=0.4440 a=(-11.698,2.162)um -> ok c=(-0.0050,+0.0565) r=0.612 frac=0.294
+fast: D0=(-0.02322,+0.03928) |D0|=0.04563
+fast: step 6.925um < 8.0um -> one-shot step (-3.524,+5.961)um
+final C2=(-15.221,8.123)um moved (-3.524,+5.961)um mode=fast-oneshot
+frames=2 time=2.2s
+center_c2_aperture   seed 905  ok    2.2 s  {"start": 0.345863361589145, "end": 0.00109193188335151}
+start: I0=0.4571 C2=(-15.221,8.123)um mag=20000.0
+  [f0-s] I=0.4723 a=(-15.221,8.123)um -> ok c=(+0.0255,+0.0260) r=0.114 frac=0.010
+  [f0-l] I=0.4440 a=(-15.221,8.123)um -> ok c=(+0.0673,+0.0326) r=0.606 frac=0.288
+fast: D0=(+0.04172,+0.00658) |D0|=0.04224
+fast: step 6.409um < 8.0um -> one-shot step (+6.331,+0.999)um
+final C2=(-8.891,9.122)um moved (+6.331,+0.999)um mode=fast-oneshot
+frames=2 time=1.8s
+center_c2_aperture   seed 906  ok    1.8 s  {"start": 0.3219797659548931, "end": 0.0015828866498881994}
+start: I0=0.4571 C2=(-8.891,9.122)um mag=20000.0
+  [f0-s] I=0.4723 a=(-8.891,9.122)um -> ok c=(+0.0083,+0.0052) r=0.121 frac=0.011
+  [f0-l] I=0.4440 a=(-8.891,9.122)um -> ok c=(-0.0444,-0.0151) r=0.613 frac=0.295
+fast: D0=(-0.05273,-0.02026) |D0|=0.05649
+fast: step 8.572um >= one-shot limit -> verified iterations
+fast it1: step (-8.001,-3.075)um
+  [f1-s] I=0.4723 a=(-16.892,6.047)um -> ok c=(+0.0202,+0.0097) r=0.121 frac=0.011
+  [f1-l] I=0.4440 a=(-16.892,6.047)um -> ok c=(+0.0200,+0.0096) r=0.613 frac=0.295
+  D=(-0.00021,-0.00004) |D|=0.00021
+fast: est residual 32.3nm -> final blind step (-31.6,-6.4)nm
+final C2=(-16.923,6.041)um moved (-8.033,-3.081)um mode=fast
+frames=4 time=3.9s
+center_c2_aperture   seed 907  ok    3.9 s  {"start": 0.4303851553658026, "end": 0.0009903750338215802}
+start: I0=0.4571 C2=(-16.923,6.041)um mag=20000.0
+  [f0-s] I=0.4723 a=(-16.923,6.041)um -> ok c=(+0.0066,+0.0227) r=0.119 frac=0.011
+  [f0-l] I=0.4440 a=(-16.923,6.041)um -> ok c=(-0.0170,-0.0080) r=0.611 frac=0.293
+fast: D0=(-0.02364,-0.03073) |D0|=0.03877
+fast: step 5.883um < 8.0um -> one-shot step (-3.588,-4.662)um
+final C2=(-20.511,1.378)um moved (-3.588,-4.662)um mode=fast-oneshot
+frames=2 time=2.4s
+center_c2_aperture   seed 908  ok    2.4 s  {"start": 0.2953442796925083, "end": 0.00208073855939543}
+start: I0=0.4571 C2=(-20.511,1.378)um mag=20000.0
+  [f0-s] I=0.4723 a=(-20.511,1.378)um -> ok c=(-0.0343,+0.0049) r=0.119 frac=0.011
+  [f0-l] I=0.4440 a=(-20.511,1.378)um -> ok c=(-0.0041,+0.0010) r=0.611 frac=0.293
+fast: D0=(+0.03020,-0.00393) |D0|=0.03046
+fast: step 4.622um < 8.0um -> one-shot step (+4.583,-0.596)um
+final C2=(-15.928,0.782)um moved (+4.583,-0.596)um mode=fast-oneshot
+frames=2 time=2.0s
+center_c2_aperture   seed 909  ok    2.0 s  {"start": 0.2333886637561954, "end": 0.0027143773795344013}

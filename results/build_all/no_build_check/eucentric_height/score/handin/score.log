@@ -1,0 +1,80 @@
+start: z=0.000um a=0.000deg int=0.4571
+illum: dark_frac=0.000 intensity=0.4571
+pix=1.195nm field=0.612um tilt=0.467deg
+pair: a_lo=0.0000 a_hi=0.4675deg shift=(-6.83,67.08)px psr=223.0
+pair1: z=0.000um |dz|=9.877um cos(dir,ref)=1.000 signed h0=-9.877um psr=223.0
+moved z -> 9.877um a=0.0000deg (one_shot=True)
+done: z=9.877um frames=2 time=3.1s
+eucentric_height     seed 900  ok    3.1 s  {"start_um": -9.859861316462048, "end_um": 0.01701208239307661}
+start: z=0.000um a=0.000deg int=0.4571
+illum: dark_frac=0.000 intensity=0.4571
+pix=1.195nm field=0.612um tilt=0.467deg
+pair: a_lo=0.0000 a_hi=0.4675deg shift=(-3.80,37.10)px psr=297.4
+pair1: z=0.000um |dz|=5.463um cos(dir,ref)=1.000 signed h0=-5.463um psr=297.4
+moved z -> 5.463um a=0.0000deg (one_shot=True)
+done: z=5.463um frames=2 time=3.3s
+eucentric_height     seed 901  ok    3.3 s  {"start_um": -5.417529082274996, "end_um": 0.04594424521233176}
+start: z=0.000um a=0.000deg int=0.4571
+illum: dark_frac=0.000 intensity=0.4571
+pix=1.195nm field=0.612um tilt=0.467deg
+pair: a_lo=0.0000 a_hi=0.4675deg shift=(-8.68,86.61)px psr=135.3
+pair1: z=0.000um |dz|=12.751um cos(dir,ref)=1.000 signed h0=-12.751um psr=135.3
+moved z -> 12.751um a=0.0000deg (one_shot=True)
+done: z=12.751um frames=2 time=2.4s
+eucentric_height     seed 902  ok    2.4 s  {"start_um": -12.727780618518592, "end_um": 0.022945615763056537}
+start: z=0.000um a=0.000deg int=0.4571
+illum: dark_frac=0.000 intensity=0.4571
+pix=1.195nm field=0.612um tilt=0.467deg
+pair: a_lo=0.0000 a_hi=0.4675deg shift=(6.88,-67.34)px psr=243.6
+pair1: z=0.000um |dz|=9.915um cos(dir,ref)=1.000 signed h0=+9.915um psr=243.6
+moved z -> -9.915um a=0.0000deg (one_shot=True)
+done: z=-9.915um frames=2 time=2.9s
+eucentric_height     seed 903  ok    2.9 s  {"start_um": 9.910883315373212, "end_um": -0.0043048196848882725}
+start: z=0.000um a=0.000deg int=0.4571
+illum: dark_frac=0.000 intensity=0.4571
+pix=1.195nm field=0.612um tilt=0.467deg
+pair: a_lo=0.0000 a_hi=0.4675deg shift=(-6.44,63.59)px psr=356.8
+pair1: z=0.000um |dz|=9.362um cos(dir,ref)=1.000 signed h0=-9.362um psr=356.8
+moved z -> 9.362um a=0.0000deg (one_shot=True)
+done: z=9.362um frames=2 time=2.3s
+eucentric_height     seed 904  ok    2.3 s  {"start_um": -9.355342009733432, "end_um": 0.006536715724353215}
+start: z=0.000um a=0.000deg int=0.4571
+illum: dark_frac=0.000 intensity=0.4571
+pix=1.195nm field=0.612um tilt=0.467deg
+pair: a_lo=0.0000 a_hi=0.4675deg shift=(-5.32,52.15)px psr=230.9
+pair1: z=0.000um |dz|=7.680um cos(dir,ref)=1.000 signed h0=-7.680um psr=230.9
+moved z -> 7.680um a=0.0000deg (one_shot=True)
+done: z=7.680um frames=2 time=2.8s
+eucentric_height     seed 905  ok    2.8 s  {"start_um": -7.672948222397827, "end_um": 0.006596781181262834}
+start: z=0.000um a=0.000deg int=0.4571
+illum: dark_frac=0.020 intensity=0.4571
+pix=1.195nm field=0.612um tilt=0.467deg
+pair: a_lo=0.0000 a_hi=0.4675deg shift=(8.99,-84.49)px psr=208.6
+pair1: z=0.000um |dz|=12.447um cos(dir,ref)=1.000 signed h0=+12.447um psr=208.6
+moved z -> -12.447um a=0.0000deg (one_shot=True)
+done: z=-12.447um frames=2 time=2.2s
+eucentric_height     seed 906  ok    2.2 s  {"start_um": 12.498972330568359, "end_um": 0.052354939728040506}
+start: z=0.000um a=0.000deg int=0.4571
+illum: dark_frac=0.000 intensity=0.4571
+pix=1.195nm field=0.612um tilt=0.467deg
+pair: a_lo=0.0000 a_hi=0.4675deg shift=(-7.93,78.12)px psr=197.6
+pair1: z=0.000um |dz|=11.502um cos(dir,ref)=1.000 signed h0=-11.502um psr=197.6
+moved z -> 11.502um a=0.0000deg (one_shot=True)
+done: z=11.502um frames=2 time=2.1s
+eucentric_height     seed 907  ok    2.1 s  {"start_um": -11.496366809145549, "end_um": 0.00568149110074323}
+start: z=0.000um a=0.000deg int=0.4571
+illum: dark_frac=0.000 intensity=0.4571
+pix=1.195nm field=0.612um tilt=0.467deg
+pair: a_lo=0.0000 a_hi=0.4675deg shift=(-3.89,37.32)px psr=290.5
+pair1: z=0.000um |dz|=5.496um cos(dir,ref)=1.000 signed h0=-5.496um psr=290.5
+moved z -> 5.496um a=0.0000deg (one_shot=True)
+done: z=5.496um frames=2 time=2.5s
+eucentric_height     seed 908  ok    2.5 s  {"start_um": -5.459449025639333, "end_um": 0.03651588369427472}
+start: z=0.000um a=0.000deg int=0.4571
+illum: dark_frac=0.000 intensity=0.4571
+pix=1.195nm field=0.612um tilt=0.467deg
+pair: a_lo=0.0000 a_hi=0.4675deg shift=(-4.31,42.73)px psr=226.5
+pair1: z=0.000um |dz|=6.290um cos(dir,ref)=1.000 signed h0=-6.290um psr=226.5
+moved z -> 6.290um a=0.0000deg (one_shot=True)
+done: z=6.290um frames=2 time=2.9s
+eucentric_height     seed 909  ok    2.9 s  {"start_um": -6.24705198223237, "end_um": 0.0433420311247783}

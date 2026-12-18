@@ -1,0 +1,10 @@
+raster_count         seed 900  ok    31.7 s  {"true": 215, "count": 214, "relative_error": 0.004651162790697674}
+raster_count         seed 901  ok    18.7 s  {"true": 197, "count": 191, "relative_error": 0.030456852791878174}
+raster_count         seed 902  ok    20.1 s  {"true": 244, "count": 241, "relative_error": 0.012295081967213115}
+raster_count         seed 903  ok    20.6 s  {"true": 233, "count": 228, "relative_error": 0.02145922746781116}
+raster_count         seed 904  ok    18.2 s  {"true": 241, "count": 240, "relative_error": 0.004149377593360996}
+raster_count         seed 905  ok    18.1 s  {"true": 222, "count": 221, "relative_error": 0.0045045045045045045}
+raster_count         seed 906  ok    17.0 s  {"true": 201, "count": 196, "relative_error": 0.024875621890547265}
+raster_count         seed 907  ok    13.2 s  {"true": 245, "count": 244, "relative_error": 0.004081632653061225}
+raster_count         seed 908  ok    13.6 s  {"true": 251, "count": 246, "relative_error": 0.0199203187250996}
+raster_count         seed 909  ok    13.5 s  {"true": 219, "count": 215, "relative_error": 0.0182648401826484}
