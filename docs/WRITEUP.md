@@ -105,6 +105,10 @@ bias of -33.6 nm that was calibrated against the twin's true focus on three trai
 correction without a confirming image; the raster count assumes a default focus when its fit fails. None of these breaks a rule, and
 all of them would need checking on a real microscope.
 
+The development log of each delivered skill is in `results/<task>/development_log/`. Two of the teammates' runs used organizer
+check starts once as a final test after delivery (Suman's 100-104 and 700-704, Yuqing's 110-114); none tuned on them, but the
+starts no factory ever saw are 900-909.
+
 Limits of this evidence. Each skill was scored on 10 neutral starts and 10 check starts, and the organizers grade on 3 they keep
 hidden. The `find_particles` skill has the most margin of any we had (lowest F1 0.80 on the neutral starts, limit 0.60) but is also
 the slowest, 20 to 27 s per start. The set has been run on one Mac only, with other twins running, so the times are upper bounds. We have not shown that our prompts or

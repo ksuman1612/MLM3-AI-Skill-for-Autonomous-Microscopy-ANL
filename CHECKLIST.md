@@ -35,6 +35,12 @@
       900-909), so the seed-906 failure of the old one no longer applies. Previous files in `results/<task>/previous_handin/`
 - [ ] Decide (Joseph): keep this set, or swap in the faster hand-tuned particle files from `speed_17dec` (+0.008 total, but tuned
       without dev-seed evidence; lane H2 did not adopt them)
+- [x] Development log of every hand-in skill: `results/<task>/development_log/README.md` (Suman's and Yuqing's runs, matched to
+      the delivered bytes). Two files have no run log of their own because of the hand edits (autofocus `getattr`, find particles
+      made single-file); both edits have equivalence evidence
+- [ ] Jury disclosure: the teammates' factories used organizer check seeds as a final test after delivery (Suman: 100-104 for
+      autofocus, 700-704 for eucentric; Yuqing: 110-114). Used once, not tuned on, but our official numbers on 100-104 and 110-114
+      are therefore not on seeds those factories never saw. Seeds 900-909 were never used by any of them
 - [ ] Jury disclosure: autofocus `thon_bias_nm=-33.6` was calibrated against the twin's true focus on three train seeds (Suman's run log)
 - [ ] A teammate tries the setup on Windows or Linux (`setup.ps1` or `setup.sh`, then the self-test)
 - [ ] Rerun the official scorer once on exactly the files we hand in
