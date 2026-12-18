@@ -1,0 +1,3313 @@
+{
+ "seeds": [
+  1000,
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008,
+  1009,
+  1010,
+  1011,
+  1012,
+  1013,
+  1014,
+  1015,
+  1016,
+  1017,
+  1018,
+  1019,
+  1020,
+  1021,
+  1022,
+  1023,
+  1024,
+  1025,
+  1026,
+  1027,
+  1028,
+  1029,
+  1030,
+  1031,
+  1032,
+  1033,
+  1034,
+  1035,
+  1036,
+  1037,
+  1038,
+  1039
+ ],
+ "tested": [
+  1000,
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008,
+  1009,
+  1010,
+  1011,
+  1012,
+  1013,
+  1014,
+  1015,
+  1016,
+  1017,
+  1018,
+  1019,
+  1020,
+  1021,
+  1022,
+  1023,
+  1024,
+  1025,
+  1026,
+  1027,
+  1028,
+  1029,
+  1030,
+  1031,
+  1032,
+  1033,
+  1034,
+  1035,
+  1036,
+  1037,
+  1038,
+  1039
+ ],
+ "complete": true,
+ "n_ok": 40,
+ "success_rate": 1.0,
+ "success_rate_tested": 1.0,
+ "mean_seconds": 3.3,
+ "score": 0.9891196834817014,
+ "twin_calls": 251,
+ "twin_seconds": 666.3,
+ "bench_error": false,
+ "runs": [
+  {
+   "seed": 1000,
+   "ok": true,
+   "error": null,
+   "prepare_seconds": 9.3,
+   "params": {},
+   "seconds": 4.5,
+   "truth_metric": "defocus_nm",
+   "truth_trace": [
+    {
+     "after": "start",
+     "call": 0,
+     "value": -1683.3598698347994
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 2,
+     "value": 3322.6414466654855
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 4,
+     "value": -107.34605396413608
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 5,
+     "value": -1.343509120419634
+    }
+   ],
+   "result": {
+    "frames": 1,
+    "E_plus_nm": 3290.4039670981074,
+    "rho_plus": 0.8992751245060306,
+    "rho2_plus": 0.5084230110387864,
+    "r_single_nm": 1675.996032901892,
+    "mode": "single",
+    "final_rel_readback_nm": 1675.996032901892,
+    "final_readback_m": 1.6759960329018922e-06,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 4.561614751815796
+   },
+   "log": "HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm\npixel 0.6087 nm, frame (512, 512)\nframe 1 r=+5000 nm: |df|=3290 nm rho=0.90 rho2=0.51 low/high=8.70 t=3.9s\nsingle: E+=3290 nm -> r*=+1676 nm (bias -33.6 nm)\ndone (single): final rel +1676 nm, readback 1.676e-06 m, frames 1, 4.6 s\n",
+   "twin_calls": 6,
+   "frames": 1,
+   "top_calls": [
+    {
+     "call": "set m.optics.focusing.tem.defocus",
+     "n": 3,
+     "seconds": 1.03
+    },
+    {
+     "call": "get m.optics.focusing.tem.defocus",
+     "n": 2,
+     "seconds": 0.25
+    },
+    {
+     "call": "call m.acquisition.acquire_camera_image",
+     "n": 1,
+     "seconds": 3.16
+    }
+   ],
+   "last_calls": [
+    "get  m.optics.focusing.tem.defocus  [0.15s]",
+    "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.48s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [3.16s]",
+    "set  m.optics.focusing.tem.defocus = 1.5759960329018921e-06  [0.32s]",
+    "set  m.optics.focusing.tem.defocus = 1.675996032901892e-06  [0.24s]",
+    "get  m.optics.focusing.tem.defocus  [0.10s]"
+   ],
+   "check_seconds": 0.0,
+   "details": {
+    "defocus_nm": -1.3434820948527881
+   },
+   "twin_seconds": 19.7
+  },
+  {
+   "seed": 1001,
+   "ok": true,
+   "error": null,
+   "prepare_seconds": 7.1,
+   "params": {},
+   "seconds": 3.4,
+   "truth_metric": "defocus_nm",
+   "truth_trace": [
+    {
+     "after": "start",
+     "call": 0,
+     "value": 975.2278371537367
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 2,
+     "value": 5975.231448160115
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 4,
+     "value": -110.3261314546195
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 5,
+     "value": -4.322309772736047
+    }
+   ],
+   "result": {
+    "frames": 1,
+    "E_plus_nm": 5945.94775812277,
+    "rho_plus": 0.9194039623106739,
+    "rho2_plus": 0.052558297890296306,
+    "r_single_nm": -979.547758122771,
+    "mode": "single",
+    "final_rel_readback_nm": -979.547758122771,
+    "final_readback_m": -9.79547758122771e-07,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 3.466708183288574
+   },
+   "log": "HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm\npixel 0.6087 nm, frame (512, 512)\nframe 1 r=+5000 nm: |df|=5946 nm rho=0.92 rho2=0.05 low/high=4.24 t=2.7s\nsingle: E+=5946 nm -> r*=-980 nm (bias -33.6 nm)\ndone (single): final rel -980 nm, readback -9.795e-07 m, frames 1, 3.5 s\n",
+   "twin_calls": 6,
+   "frames": 1,
+   "top_calls": [
+    {
+     "call": "set m.optics.focusing.tem.defocus",
+     "n": 3,
+     "seconds": 1.01
+    },
+    {
+     "call": "get m.optics.focusing.tem.defocus",
+     "n": 2,
+     "seconds": 0.23
+    },
+    {
+     "call": "call m.acquisition.acquire_camera_image",
+     "n": 1,
+     "seconds": 2.11
+    }
+   ],
+   "last_calls": [
+    "get  m.optics.focusing.tem.defocus  [0.11s]",
+    "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.36s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [2.11s]",
+    "set  m.optics.focusing.tem.defocus = -1.0795477581227709e-06  [0.39s]",
+    "set  m.optics.focusing.tem.defocus = -9.79547758122771e-07  [0.26s]",
+    "get  m.optics.focusing.tem.defocus  [0.13s]"
+   ],
+   "check_seconds": 0.0,
+   "details": {
+    "defocus_nm": -4.31859790517562
+   },
+   "twin_seconds": 15.9
+  },
+  {
+   "seed": 1002,
+   "ok": true,
+   "error": null,
+   "prepare_seconds": 7.1,
+   "params": {},
+   "seconds": 3.6,
+   "truth_metric": "defocus_nm",
+   "truth_trace": [
+    {
+     "after": "start",
+     "call": 0,
+     "value": 2375.013561742002
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 2,
+     "value": 7375.01463057232
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 4,
+     "value": -108.29278982785735
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 5,
+     "value": -2.301493661012839
+    }
+   ],
+   "result": {
+    "frames": 1,
+    "E_plus_nm": 7343.680109899785,
+    "rho_plus": 0.920193872545019,
+    "rho2_plus": 0.0637583555679326,
+    "r_single_nm": -2377.280109899785,
+    "mode": "single",
+    "final_rel_readback_nm": -2377.280109899785,
+    "final_readback_m": -2.377280109899785e-06,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 3.6531553268432617
+   },
+   "log": "HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm\npixel 0.6087 nm, frame (512, 512)\nframe 1 r=+5000 nm: |df|=7344 nm rho=0.92 rho2=0.06 low/high=1.26 t=2.9s\nsingle: E+=7344 nm -> r*=-2377 nm (bias -33.6 nm)\ndone (single): final rel -2377 nm, readback -2.377e-06 m, frames 1, 3.7 s\n",
+   "twin_calls": 6,
+   "frames": 1,
+   "top_calls": [
+    {
+     "call": "set m.optics.focusing.tem.defocus",
+     "n": 3,
+     "seconds": 0.95
+    },
+    {
+     "call": "get m.optics.focusing.tem.defocus",
+     "n": 2,
+     "seconds": 0.27
+    },
+    {
+     "call": "call m.acquisition.acquire_camera_image",
+     "n": 1,
+     "seconds": 2.32
+    }
+   ],
+   "last_calls": [
+    "get  m.optics.focusing.tem.defocus  [0.13s]",
+    "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.31s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [2.32s]",
+    "set  m.optics.focusing.tem.defocus = -2.477280109899785e-06  [0.31s]",
+    "set  m.optics.focusing.tem.defocus = -2.377280109899785e-06  [0.33s]",
+    "get  m.optics.focusing.tem.defocus  [0.14s]"
+   ],
+   "check_seconds": 0.0,
+   "details": {
+    "defocus_nm": -2.295810846260853
+   },
+   "twin_seconds": 16.1
+  },
+  {
+   "seed": 1003,
+   "ok": true,
+   "error": null,
+   "prepare_seconds": 7.2,
+   "params": {},
+   "seconds": 3.3,
+   "truth_metric": "defocus_nm",
+   "truth_trace": [
+    {
+     "after": "start",
+     "call": 0,
+     "value": 1742.7029615571932
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 2,
+     "value": 6742.70978036761
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 4,
+     "value": -109.57742117977523
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 5,
+     "value": -3.5743842198863542
+    }
+   ],
+   "result": {
+    "frames": 1,
+    "E_plus_nm": 6712.688330761088,
+    "rho_plus": 0.8964058070570742,
+    "rho2_plus": 0.03826536105497522,
+    "r_single_nm": -1746.2883307610882,
+    "mode": "single",
+    "final_rel_readback_nm": -1746.2883307610882,
+    "final_readback_m": -1.7462883307610883e-06,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 3.362852096557617
+   },
+   "log": "HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm\npixel 0.6087 nm, frame (512, 512)\nframe 1 r=+5000 nm: |df|=6713 nm rho=0.90 rho2=0.04 low/high=16.45 t=2.6s\nsingle: E+=6713 nm -> r*=-1746 nm (bias -33.6 nm)\ndone (single): final rel -1746 nm, readback -1.746e-06 m, frames 1, 3.4 s\n",
+   "twin_calls": 6,
+   "frames": 1,
+   "top_calls": [
+    {
+     "call": "set m.optics.focusing.tem.defocus",
+     "n": 3,
+     "seconds": 0.91
+    },
+    {
+     "call": "get m.optics.focusing.tem.defocus",
+     "n": 2,
+     "seconds": 0.25
+    },
+    {
+     "call": "call m.acquisition.acquire_camera_image",
+     "n": 1,
+     "seconds": 2.11
+    }
+   ],
+   "last_calls": [
+    "get  m.optics.focusing.tem.defocus  [0.11s]",
+    "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.31s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [2.11s]",
+    "set  m.optics.focusing.tem.defocus = -1.8462883307610881e-06  [0.32s]",
+    "set  m.optics.focusing.tem.defocus = -1.7462883307610883e-06  [0.28s]",
+    "get  m.optics.focusing.tem.defocus  [0.14s]"
+   ],
+   "check_seconds": 0.0,
+   "details": {
+    "defocus_nm": -3.5696511228094576
+   },
+   "twin_seconds": 15.7
+  },
+  {
+   "seed": 1004,
+   "ok": true,
+   "error": null,
+   "prepare_seconds": 6.6,
+   "params": {},
+   "seconds": 3.3,
+   "truth_metric": "defocus_nm",
+   "truth_trace": [
+    {
+     "after": "start",
+     "call": 0,
+     "value": 846.1904036938921
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 2,
+     "value": 5852.199128890719
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 4,
+     "value": -113.39973568844802
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 5,
+     "value": -7.394317027785156
+    }
+   ],
+   "result": {
+    "frames": 1,
+    "E_plus_nm": 5825.979207916136,
+    "rho_plus": 0.9286735960789382,
+    "rho2_plus": 0.06030284989820894,
+    "r_single_nm": -859.5792079161363,
+    "mode": "single",
+    "final_rel_readback_nm": -859.5792079161363,
+    "final_readback_m": -8.595792079161365e-07,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 3.339616298675537
+   },
+   "log": "HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm\npixel 0.6087 nm, frame (512, 512)\nframe 1 r=+5000 nm: |df|=5826 nm rho=0.93 rho2=0.06 low/high=1.24 t=2.5s\nsingle: E+=5826 nm -> r*=-860 nm (bias -33.6 nm)\ndone (single): final rel -860 nm, readback -8.596e-07 m, frames 1, 3.3 s\n",
+   "twin_calls": 6,
+   "frames": 1,
+   "top_calls": [
+    {
+     "call": "set m.optics.focusing.tem.defocus",
+     "n": 3,
+     "seconds": 1.03
+    },
+    {
+     "call": "get m.optics.focusing.tem.defocus",
+     "n": 2,
+     "seconds": 0.19
+    },
+    {
+     "call": "call m.acquisition.acquire_camera_image",
+     "n": 1,
+     "seconds": 1.96
+    }
+   ],
+   "last_calls": [
+    "get  m.optics.focusing.tem.defocus  [0.09s]",
+    "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.33s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [1.96s]",
+    "set  m.optics.focusing.tem.defocus = -9.595792079161362e-07  [0.46s]",
+    "set  m.optics.focusing.tem.defocus = -8.595792079161363e-07  [0.24s]",
+    "get  m.optics.focusing.tem.defocus  [0.10s]"
+   ],
+   "check_seconds": 0.0,
+   "details": {
+    "defocus_nm": -7.392088221616555
+   },
+   "twin_seconds": 15.1
+  },
+  {
+   "seed": 1005,
+   "ok": true,
+   "error": null,
+   "prepare_seconds": 5.8,
+   "params": {},
+   "seconds": 11.6,
+   "truth_metric": "defocus_nm",
+   "truth_trace": [
+    {
+     "after": "start",
+     "call": 0,
+     "value": -1224.2158399655993
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 2,
+     "value": 3781.7808739442694
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 5,
+     "value": -6324.233445991155
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 6,
+     "value": -6218.238717246885
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 9,
+     "value": 3681.750112504929
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 10,
+     "value": 3781.7366143224094
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 12,
+     "value": -6324.275604621754
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 13,
+     "value": -6218.271988745309
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 15,
+     "value": -107.35927087111206
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 16,
+     "value": -7.359956437267833
+    }
+   ],
+   "result": {
+    "frames": 4,
+    "stage_moves": 1,
+    "E_plus_nm": 3755.8527553524045,
+    "E_minus_nm": 6177.6559421860275,
+    "csum": 0.9933508697538433,
+    "D0_pair_nm": -1210.9015934168117,
+    "r_coarse_nm": 1210.9015934168117,
+    "mode": "pair",
+    "final_rel_readback_nm": 1210.9015934168117,
+    "final_readback_m": 1.2109015934168119e-06,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "time_s": 11.912939310073853
+   },
+   "log": "HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm\npixel 0.6087 nm, frame (512, 512)\nframe 1 r=+5000 nm: |df|=10000 nm rho=0.28 rho2=0.23 low/high=0.98 t=2.0s\nsingle frame weak (rho 0.28): fallback to pair\nframe 2 r=-5000 nm: |df|=7763 nm rho=0.21 rho2=0.19 low/high=0.99 t=4.9s\nweak rings (rho 0.28 / 0.21): vacuum suspected, stage to +2.0, +0.0 um\nframe 3 r=+5000 nm: |df|=3756 nm rho=0.88 rho2=0.42 low/high=9.49 t=8.5s\nframe 4 r=-5000 nm: |df|=6178 nm rho=0.90 rho2=0.04 low/high=15.08 t=11.1s\ncoarse pair: E+=3756 E-=6178 nm -> csum=0.9934 D0=-1211 nm, r*=+1211 nm\ndone (pair): final rel +1211 nm, readback 1.211e-06 m, frames 4, 11.9 s\n",
+   "twin_calls": 17,
+   "frames": 4,
+   "top_calls": [
+    {
+     "call": "set m.optics.focusing.tem.defocus",
+     "n": 9,
+     "seconds": 3.15
+    },
+    {
+     "call": "call m.acquisition.acquire_camera_image",
+     "n": 4,
+     "seconds": 7.36
+    },
+    {
+     "call": "get m.optics.focusing.tem.defocus",
+     "n": 2,
+     "seconds": 0.21
+    },
+    {
+     "call": "get m.specimen.stage.position",
+     "n": 1,
+     "seconds": 0.16
+    },
+    {
+     "call": "call m.specimen.stage.absolute_move",
+     "n": 1,
+     "seconds": 0.44
+    }
+   ],
+   "last_calls": [
+    "get  m.optics.focusing.tem.defocus  [0.10s]",
+    "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.28s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [1.58s]",
+    "get  m.specimen.stage.position  [0.16s]",
+    "set  m.optics.focusing.tem.defocus = -5.0999999999999995e-06  [0.41s]",
+    "set  m.optics.focusing.tem.defocus = -4.9999999999999996e-06  [0.23s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [1.95s]",
+    "call m.specimen.stage.absolute_move(StagePosition(x=3.2887669e-07, y=1.72224)  [0.44s]",
+    "set  m.optics.focusing.tem.defocus = 4.9e-06  [0.46s]",
+    "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.46s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [1.97s]",
+    "set  m.optics.focusing.tem.defocus = -5.0999999999999995e-06  [0.42s]",
+    "set  m.optics.focusing.tem.defocus = -4.9999999999999996e-06  [0.23s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [1.86s]",
+    "set  m.optics.focusing.tem.defocus = 1.1109015934168118e-06  [0.44s]",
+    "set  m.optics.focusing.tem.defocus = 1.2109015934168117e-06  [0.22s]",
+    "get  m.optics.focusing.tem.defocus  [0.11s]"
+   ],
+   "check_seconds": 0.0,
+   "details": {
+    "defocus_nm": -7.357778723133884
+   },
+   "twin_seconds": 22.7
+  },
+  {
+   "seed": 1006,
+   "ok": true,
+   "error": null,
+   "prepare_seconds": 7.3,
+   "params": {},
+   "seconds": 3.1,
+   "truth_metric": "defocus_nm",
+   "truth_trace": [
+    {
+     "after": "start",
+     "call": 0,
+     "value": -1244.5850866642145
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 2,
+     "value": 3761.4181069696065
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 4,
+     "value": -106.0453417318223
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 5,
+     "value": -0.04625956420328574
+    }
+   ],
+   "result": {
+    "frames": 1,
+    "E_plus_nm": 3727.853349499307,
+    "rho_plus": 0.904889509327823,
+    "rho2_plus": 0.461141438056584,
+    "r_single_nm": 1238.5466505006923,
+    "mode": "single",
+    "final_rel_readback_nm": 1238.5466505006923,
+    "final_readback_m": 1.2385466505006923e-06,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 3.1829235553741455
+   },
+   "log": "HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm\npixel 0.6087 nm, frame (512, 512)\nframe 1 r=+5000 nm: |df|=3728 nm rho=0.90 rho2=0.46 low/high=11.03 t=2.4s\nsingle: E+=3728 nm -> r*=+1239 nm (bias -33.6 nm)\ndone (single): final rel +1239 nm, readback 1.239e-06 m, frames 1, 3.2 s\n",
+   "twin_calls": 6,
+   "frames": 1,
+   "top_calls": [
+    {
+     "call": "set m.optics.focusing.tem.defocus",
+     "n": 3,
+     "seconds": 1.0
+    },
+    {
+     "call": "get m.optics.focusing.tem.defocus",
+     "n": 2,
+     "seconds": 0.23
+    },
+    {
+     "call": "call m.acquisition.acquire_camera_image",
+     "n": 1,
+     "seconds": 1.81
+    }
+   ],
+   "last_calls": [
+    "get  m.optics.focusing.tem.defocus  [0.09s]",
+    "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.34s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [1.81s]",
+    "set  m.optics.focusing.tem.defocus = 1.1385466505006924e-06  [0.35s]",
+    "set  m.optics.focusing.tem.defocus = 1.2385466505006923e-06  [0.31s]",
+    "get  m.optics.focusing.tem.defocus  [0.14s]"
+   ],
+   "check_seconds": 0.0,
+   "details": {
+    "defocus_nm": -0.042925089832297036
+   },
+   "twin_seconds": 15.9
+  },
+  {
+   "seed": 1007,
+   "ok": true,
+   "error": null,
+   "prepare_seconds": 11.8,
+   "params": {},
+   "seconds": 4.5,
+   "truth_metric": "defocus_nm",
+   "truth_trace": [
+    {
+     "after": "start",
+     "call": 0,
+     "value": -2113.3268067423314
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 2,
+     "value": 2892.675187888849
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 4,
+     "value": -128.43210051335527
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 5,
+     "value": -22.435003030489113
+    }
+   ],
+   "result": {
+    "frames": 1,
+    "E_plus_nm": 2881.525488625099,
+    "rho_plus": 0.9449388722182631,
+    "rho2_plus": 0.5706176373373424,
+    "r_single_nm": 2084.8745113749,
+    "mode": "single",
+    "final_rel_readback_nm": 2084.8745113749,
+    "final_readback_m": 2.0848745113749003e-06,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 4.617870092391968
+   },
+   "log": "HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm\npixel 0.6087 nm, frame (512, 512)\nframe 1 r=+5000 nm: |df|=2882 nm rho=0.94 rho2=0.57 low/high=9.20 t=3.4s\nsingle: E+=2882 nm -> r*=+2085 nm (bias -33.6 nm)\ndone (single): final rel +2085 nm, readback 2.085e-06 m, frames 1, 4.6 s\n",
+   "twin_calls": 6,
+   "frames": 1,
+   "top_calls": [
+    {
+     "call": "set m.optics.focusing.tem.defocus",
+     "n": 3,
+     "seconds": 1.33
+    },
+    {
+     "call": "get m.optics.focusing.tem.defocus",
+     "n": 2,
+     "seconds": 0.4
+    },
+    {
+     "call": "call m.acquisition.acquire_camera_image",
+     "n": 1,
+     "seconds": 2.67
+    }
+   ],
+   "last_calls": [
+    "get  m.optics.focusing.tem.defocus  [0.20s]",
+    "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.33s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [2.67s]",
+    "set  m.optics.focusing.tem.defocus = 1.9848745113749004e-06  [0.52s]",
+    "set  m.optics.focusing.tem.defocus = 2.0848745113749003e-06  [0.47s]",
+    "get  m.optics.focusing.tem.defocus  [0.21s]"
+   ],
+   "check_seconds": 0.1,
+   "details": {
+    "defocus_nm": -22.43078083393009
+   },
+   "twin_seconds": 23.9
+  },
+  {
+   "seed": 1008,
+   "ok": true,
+   "error": null,
+   "prepare_seconds": 11.9,
+   "params": {},
+   "seconds": 5.4,
+   "truth_metric": "defocus_nm",
+   "truth_trace": [
+    {
+     "after": "start",
+     "call": 0,
+     "value": -1049.568585595969
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 2,
+     "value": 3956.437154443428
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 4,
+     "value": -110.0522713451939
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 5,
+     "value": -4.05408905515191
+    }
+   ],
+   "result": {
+    "frames": 1,
+    "E_plus_nm": 3926.889842087113,
+    "rho_plus": 0.9151372070561835,
+    "rho2_plus": 0.33807069527611305,
+    "r_single_nm": 1039.5101579128866,
+    "mode": "single",
+    "final_rel_readback_nm": 1039.5101579128866,
+    "final_readback_m": 1.0395101579128866e-06,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 5.530023813247681
+   },
+   "log": "HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm\npixel 0.6087 nm, frame (512, 512)\nframe 1 r=+5000 nm: |df|=3927 nm rho=0.92 rho2=0.34 low/high=8.93 t=4.3s\nsingle: E+=3927 nm -> r*=+1040 nm (bias -33.6 nm)\ndone (single): final rel +1040 nm, readback 1.040e-06 m, frames 1, 5.5 s\n",
+   "twin_calls": 6,
+   "frames": 1,
+   "top_calls": [
+    {
+     "call": "set m.optics.focusing.tem.defocus",
+     "n": 3,
+     "seconds": 1.63
+    },
+    {
+     "call": "get m.optics.focusing.tem.defocus",
+     "n": 2,
+     "seconds": 0.41
+    },
+    {
+     "call": "call m.acquisition.acquire_camera_image",
+     "n": 1,
+     "seconds": 3.34
+    }
+   ],
+   "last_calls": [
+    "get  m.optics.focusing.tem.defocus  [0.21s]",
+    "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.66s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [3.34s]",
+    "set  m.optics.focusing.tem.defocus = 9.395101579128866e-07  [0.48s]",
+    "set  m.optics.focusing.tem.defocus = 1.0395101579128866e-06  [0.48s]",
+    "get  m.optics.focusing.tem.defocus  [0.20s]"
+   ],
+   "check_seconds": 0.1,
+   "details": {
+    "defocus_nm": -4.052692494443448
+   },
+   "twin_seconds": 27.6
+  },
+  {
+   "seed": 1009,
+   "ok": true,
+   "error": null,
+   "prepare_seconds": 10.0,
+   "params": {},
+   "seconds": 3.2,
+   "truth_metric": "defocus_nm",
+   "truth_trace": [
+    {
+     "after": "start",
+     "call": 0,
+     "value": 624.6271221153996
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 2,
+     "value": 5630.626726314355
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 4,
+     "value": -106.26004813457571
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 5,
+     "value": -0.2592140026043349
+    }
+   ],
+   "result": {
+    "frames": 1,
+    "E_plus_nm": 5597.298787431643,
+    "rho_plus": 0.9262774397762695,
+    "rho2_plus": 0.11814253258482202,
+    "r_single_nm": -630.8987874316439,
+    "mode": "single",
+    "final_rel_readback_nm": -630.8987874316439,
+    "final_readback_m": -6.308987874316438e-07,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 3.2827014923095703
+   },
+   "log": "HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm\npixel 0.6087 nm, frame (512, 512)\nframe 1 r=+5000 nm: |df|=5597 nm rho=0.93 rho2=0.12 low/high=2.71 t=2.6s\nsingle: E+=5597 nm -> r*=-631 nm (bias -33.6 nm)\ndone (single): final rel -631 nm, readback -6.309e-07 m, frames 1, 3.3 s\n",
+   "twin_calls": 6,
+   "frames": 1,
+   "top_calls": [
+    {
+     "call": "set m.optics.focusing.tem.defocus",
+     "n": 3,
+     "seconds": 0.87
+    },
+    {
+     "call": "get m.optics.focusing.tem.defocus",
+     "n": 2,
+     "seconds": 0.2
+    },
+    {
+     "call": "call m.acquisition.acquire_camera_image",
+     "n": 1,
+     "seconds": 2.09
+    }
+   ],
+   "last_calls": [
+    "get  m.optics.focusing.tem.defocus  [0.10s]",
+    "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.29s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [2.09s]",
+    "set  m.optics.focusing.tem.defocus = -7.308987874316439e-07  [0.30s]",
+    "set  m.optics.focusing.tem.defocus = -6.308987874316439e-07  [0.28s]",
+    "get  m.optics.focusing.tem.defocus  [0.11s]"
+   ],
+   "check_seconds": 0.0,
+   "details": {
+    "defocus_nm": -0.26042640287793595
+   },
+   "twin_seconds": 24.7
+  },
+  {
+   "seed": 1010,
+   "ok": true,
+   "error": null,
+   "prepare_seconds": 6.6,
+   "params": {},
+   "seconds": 3.0,
+   "truth_metric": "defocus_nm",
+   "truth_trace": [
+    {
+     "after": "start",
+     "call": 0,
+     "value": -2800.187379646176
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 2,
+     "value": 2205.8124627212355
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 4,
+     "value": -109.97895122294437
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 5,
+     "value": -3.9816266687352977
+    }
+   ],
+   "result": {
+    "frames": 1,
+    "E_plus_nm": 2176.2124027871196,
+    "rho_plus": 0.9503202275156861,
+    "rho2_plus": 0.7657387259393609,
+    "r_single_nm": 2790.18759721288,
+    "mode": "single",
+    "final_rel_readback_nm": 2790.18759721288,
+    "final_readback_m": 2.79018759721288e-06,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 3.0592334270477295
+   },
+   "log": "HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm\npixel 0.6087 nm, frame (512, 512)\nframe 1 r=+5000 nm: |df|=2176 nm rho=0.95 rho2=0.77 low/high=0.46 t=2.4s\nsingle: E+=2176 nm -> r*=+2790 nm (bias -33.6 nm)\ndone (single): final rel +2790 nm, readback 2.790e-06 m, frames 1, 3.1 s\n",
+   "twin_calls": 6,
+   "frames": 1,
+   "top_calls": [
+    {
+     "call": "set m.optics.focusing.tem.defocus",
+     "n": 3,
+     "seconds": 0.82
+    },
+    {
+     "call": "get m.optics.focusing.tem.defocus",
+     "n": 2,
+     "seconds": 0.19
+    },
+    {
+     "call": "call m.acquisition.acquire_camera_image",
+     "n": 1,
+     "seconds": 1.97
+    }
+   ],
+   "last_calls": [
+    "get  m.optics.focusing.tem.defocus  [0.09s]",
+    "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.27s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [1.97s]",
+    "set  m.optics.focusing.tem.defocus = 2.69018759721288e-06  [0.33s]",
+    "set  m.optics.focusing.tem.defocus = 2.79018759721288e-06  [0.22s]",
+    "get  m.optics.focusing.tem.defocus  [0.10s]"
+   ],
+   "check_seconds": 0.0,
+   "details": {
+    "defocus_nm": -3.9823765216915747
+   },
+   "twin_seconds": 18.8
+  },
+  {
+   "seed": 1011,
+   "ok": true,
+   "error": null,
+   "prepare_seconds": 11.8,
+   "params": {},
+   "seconds": 5.0,
+   "truth_metric": "defocus_nm",
+   "truth_trace": [
+    {
+     "after": "start",
+     "call": 0,
+     "value": 1031.4896091101436
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 2,
+     "value": 6037.488640327896
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 4,
+     "value": -111.19700037370076
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 5,
+     "value": -5.196578775016258
+    }
+   ],
+   "result": {
+    "frames": 1,
+    "E_plus_nm": 6009.086436066806,
+    "rho_plus": 0.9327806270597058,
+    "rho2_plus": 0.06919032781610736,
+    "r_single_nm": -1042.686436066806,
+    "mode": "single",
+    "final_rel_readback_nm": -1042.686436066806,
+    "final_readback_m": -1.042686436066806e-06,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 5.150928974151611
+   },
+   "log": "HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm\npixel 0.6087 nm, frame (512, 512)\nframe 1 r=+5000 nm: |df|=6009 nm rho=0.93 rho2=0.07 low/high=1.07 t=4.0s\nsingle: E+=6009 nm -> r*=-1043 nm (bias -33.6 nm)\ndone (single): final rel -1043 nm, readback -1.043e-06 m, frames 1, 5.2 s\n",
+   "twin_calls": 6,
+   "frames": 1,
+   "top_calls": [
+    {
+     "call": "set m.optics.focusing.tem.defocus",
+     "n": 3,
+     "seconds": 1.63
+    },
+    {
+     "call": "get m.optics.focusing.tem.defocus",
+     "n": 2,
+     "seconds": 0.42
+    },
+    {
+     "call": "call m.acquisition.acquire_camera_image",
+     "n": 1,
+     "seconds": 2.9
+    }
+   ],
+   "last_calls": [
+    "get  m.optics.focusing.tem.defocus  [0.21s]",
+    "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.68s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [2.90s]",
+    "set  m.optics.focusing.tem.defocus = -1.142686436066806e-06  [0.48s]",
+    "set  m.optics.focusing.tem.defocus = -1.042686436066806e-06  [0.47s]",
+    "get  m.optics.focusing.tem.defocus  [0.21s]"
+   ],
+   "check_seconds": 0.1,
+   "details": {
+    "defocus_nm": -5.194093252442418
+   },
+   "twin_seconds": 26.4
+  },
+  {
+   "seed": 1012,
+   "ok": true,
+   "error": null,
+   "prepare_seconds": 12.2,
+   "params": {},
+   "seconds": 5.3,
+   "truth_metric": "defocus_nm",
+   "truth_trace": [
+    {
+     "after": "start",
+     "call": 0,
+     "value": -1102.086908994511
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 2,
+     "value": 3903.9126466102093
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 4,
+     "value": -112.32322273481525
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 5,
+     "value": -6.32759069219615
+    }
+   ],
+   "result": {
+    "frames": 1,
+    "E_plus_nm": 3876.632151222227,
+    "rho_plus": 0.9242901976598926,
+    "rho2_plus": 0.38888378538138885,
+    "r_single_nm": 1089.7678487777723,
+    "mode": "single",
+    "final_rel_readback_nm": 1089.7678487777723,
+    "final_readback_m": 1.0897678487777723e-06,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 5.477300643920898
+   },
+   "log": "HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm\npixel 0.6087 nm, frame (512, 512)\nframe 1 r=+5000 nm: |df|=3877 nm rho=0.92 rho2=0.39 low/high=1.49 t=4.3s\nsingle: E+=3877 nm -> r*=+1090 nm (bias -33.6 nm)\ndone (single): final rel +1090 nm, readback 1.090e-06 m, frames 1, 5.5 s\n",
+   "twin_calls": 6,
+   "frames": 1,
+   "top_calls": [
+    {
+     "call": "set m.optics.focusing.tem.defocus",
+     "n": 3,
+     "seconds": 1.65
+    },
+    {
+     "call": "get m.optics.focusing.tem.defocus",
+     "n": 2,
+     "seconds": 0.4
+    },
+    {
+     "call": "call m.acquisition.acquire_camera_image",
+     "n": 1,
+     "seconds": 3.17
+    }
+   ],
+   "last_calls": [
+    "get  m.optics.focusing.tem.defocus  [0.20s]",
+    "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.71s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [3.17s]",
+    "set  m.optics.focusing.tem.defocus = 9.897678487777724e-07  [0.49s]",
+    "set  m.optics.focusing.tem.defocus = 1.0897678487777723e-06  [0.45s]",
+    "get  m.optics.focusing.tem.defocus  [0.20s]"
+   ],
+   "check_seconds": 0.0,
+   "details": {
+    "defocus_nm": -6.328319220675463
+   },
+   "twin_seconds": 31.2
+  },
+  {
+   "seed": 1013,
+   "ok": true,
+   "error": null,
+   "prepare_seconds": 6.3,
+   "params": {},
+   "seconds": 3.1,
+   "truth_metric": "defocus_nm",
+   "truth_trace": [
+    {
+     "after": "start",
+     "call": 0,
+     "value": 2187.651499483939
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 2,
+     "value": 7187.655080743654
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 4,
+     "value": -105.37930103049396
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 5,
+     "value": 0.6291815813509781
+    }
+   ],
+   "result": {
+    "frames": 1,
+    "E_plus_nm": 7153.436093605594,
+    "rho_plus": 0.9142967201448653,
+    "rho2_plus": 0.052361949310715375,
+    "r_single_nm": -2187.0360936055936,
+    "mode": "single",
+    "final_rel_readback_nm": -2187.0360936055936,
+    "final_readback_m": -2.1870360936055938e-06,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 3.117607831954956
+   },
+   "log": "HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm\npixel 0.6087 nm, frame (512, 512)\nframe 1 r=+5000 nm: |df|=7153 nm rho=0.91 rho2=0.05 low/high=2.58 t=2.5s\nsingle: E+=7153 nm -> r*=-2187 nm (bias -33.6 nm)\ndone (single): final rel -2187 nm, readback -2.187e-06 m, frames 1, 3.1 s\n",
+   "twin_calls": 6,
+   "frames": 1,
+   "top_calls": [
+    {
+     "call": "set m.optics.focusing.tem.defocus",
+     "n": 3,
+     "seconds": 0.81
+    },
+    {
+     "call": "get m.optics.focusing.tem.defocus",
+     "n": 2,
+     "seconds": 0.2
+    },
+    {
+     "call": "call m.acquisition.acquire_camera_image",
+     "n": 1,
+     "seconds": 1.98
+    }
+   ],
+   "last_calls": [
+    "get  m.optics.focusing.tem.defocus  [0.11s]",
+    "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.31s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [1.98s]",
+    "set  m.optics.focusing.tem.defocus = -2.2870360936055937e-06  [0.28s]",
+    "set  m.optics.focusing.tem.defocus = -2.1870360936055938e-06  [0.22s]",
+    "get  m.optics.focusing.tem.defocus  [0.09s]"
+   ],
+   "check_seconds": 0.0,
+   "details": {
+    "defocus_nm": 0.628850104743563
+   },
+   "twin_seconds": 18.5
+  },
+  {
+   "seed": 1014,
+   "ok": true,
+   "error": null,
+   "prepare_seconds": 11.8,
+   "params": {},
+   "seconds": 3.6,
+   "truth_metric": "defocus_nm",
+   "truth_trace": [
+    {
+     "after": "start",
+     "call": 0,
+     "value": -2744.899930892062
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 2,
+     "value": 2261.090529859965
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 4,
+     "value": -120.37241317403864
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 5,
+     "value": -14.380156447241157
+    }
+   ],
+   "result": {
+    "frames": 1,
+    "E_plus_nm": 2241.830831783402,
+    "rho_plus": 0.9068257826339264,
+    "rho2_plus": 0.7351480199003374,
+    "r_single_nm": 2724.5691682165975,
+    "mode": "single",
+    "final_rel_readback_nm": 2724.5691682165975,
+    "final_readback_m": 2.7245691682165974e-06,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 3.5941178798675537
+   },
+   "log": "HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm\npixel 0.6087 nm, frame (512, 512)\nframe 1 r=+5000 nm: |df|=2242 nm rho=0.91 rho2=0.74 low/high=5.78 t=3.0s\nsingle: E+=2242 nm -> r*=+2725 nm (bias -33.6 nm)\ndone (single): final rel +2725 nm, readback 2.725e-06 m, frames 1, 3.6 s\n",
+   "twin_calls": 6,
+   "frames": 1,
+   "top_calls": [
+    {
+     "call": "set m.optics.focusing.tem.defocus",
+     "n": 3,
+     "seconds": 0.99
+    },
+    {
+     "call": "get m.optics.focusing.tem.defocus",
+     "n": 2,
+     "seconds": 0.33
+    },
+    {
+     "call": "call m.acquisition.acquire_camera_image",
+     "n": 1,
+     "seconds": 2.2
+    }
+   ],
+   "last_calls": [
+    "get  m.optics.focusing.tem.defocus  [0.22s]",
+    "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.50s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [2.20s]",
+    "set  m.optics.focusing.tem.defocus = 2.6245691682165975e-06  [0.26s]",
+    "set  m.optics.focusing.tem.defocus = 2.7245691682165974e-06  [0.23s]",
+    "get  m.optics.focusing.tem.defocus  [0.10s]"
+   ],
+   "check_seconds": 0.0,
+   "details": {
+    "defocus_nm": -14.378051827859947
+   },
+   "twin_seconds": 27.6
+  },
+  {
+   "seed": 1015,
+   "ok": true,
+   "error": null,
+   "prepare_seconds": 4.4,
+   "params": {},
+   "seconds": 2.2,
+   "truth_metric": "defocus_nm",
+   "truth_trace": [
+    {
+     "after": "start",
+     "call": 0,
+     "value": -2103.261092202421
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 2,
+     "value": 2902.733911840405
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 4,
+     "value": -114.29012177425433
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 5,
+     "value": -8.288570298872399
+    }
+   ],
+   "result": {
+    "frames": 1,
+    "E_plus_nm": 2877.4282493180763,
+    "rho_plus": 0.90805032653878,
+    "rho2_plus": 0.5823424591973608,
+    "r_single_nm": 2088.9717506819234,
+    "mode": "single",
+    "final_rel_readback_nm": 2088.9717506819234,
+    "final_readback_m": 2.0889717506819234e-06,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 2.262777090072632
+   },
+   "log": "HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm\npixel 0.6087 nm, frame (512, 512)\nframe 1 r=+5000 nm: |df|=2877 nm rho=0.91 rho2=0.58 low/high=8.71 t=1.8s\nsingle: E+=2877 nm -> r*=+2089 nm (bias -33.6 nm)\ndone (single): final rel +2089 nm, readback 2.089e-06 m, frames 1, 2.3 s\n",
+   "twin_calls": 6,
+   "frames": 1,
+   "top_calls": [
+    {
+     "call": "set m.optics.focusing.tem.defocus",
+     "n": 3,
+     "seconds": 0.64
+    },
+    {
+     "call": "get m.optics.focusing.tem.defocus",
+     "n": 2,
+     "seconds": 0.22
+    },
+    {
+     "call": "call m.acquisition.acquire_camera_image",
+     "n": 1,
+     "seconds": 1.32
+    }
+   ],
+   "last_calls": [
+    "get  m.optics.focusing.tem.defocus  [0.11s]",
+    "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.27s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [1.32s]",
+    "set  m.optics.focusing.tem.defocus = 1.9889717506819235e-06  [0.18s]",
+    "set  m.optics.focusing.tem.defocus = 2.0889717506819234e-06  [0.19s]",
+    "get  m.optics.focusing.tem.defocus  [0.10s]"
+   ],
+   "check_seconds": 0.0,
+   "details": {
+    "defocus_nm": -8.287121139424162
+   },
+   "twin_seconds": 12.1
+  },
+  {
+   "seed": 1016,
+   "ok": true,
+   "error": null,
+   "prepare_seconds": 4.5,
+   "params": {},
+   "seconds": 2.0,
+   "truth_metric": "defocus_nm",
+   "truth_trace": [
+    {
+     "after": "start",
+     "call": 0,
+     "value": -1384.0661383443428
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 2,
+     "value": 3621.936347387624
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 4,
+     "value": -107.19599022258116
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 5,
+     "value": -1.1998706489247462
+    }
+   ],
+   "result": {
+    "frames": 1,
+    "E_plus_nm": 3589.53482210887,
+    "rho_plus": 0.9206335182467551,
+    "rho2_plus": 0.4628868969107274,
+    "r_single_nm": 1376.8651778911296,
+    "mode": "single",
+    "final_rel_readback_nm": 1376.8651778911296,
+    "final_readback_m": 1.3768651778911296e-06,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 2.000638961791992
+   },
+   "log": "HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm\npixel 0.6087 nm, frame (512, 512)\nframe 1 r=+5000 nm: |df|=3590 nm rho=0.92 rho2=0.46 low/high=1.12 t=1.6s\nsingle: E+=3590 nm -> r*=+1377 nm (bias -33.6 nm)\ndone (single): final rel +1377 nm, readback 1.377e-06 m, frames 1, 2.0 s\n",
+   "twin_calls": 6,
+   "frames": 1,
+   "top_calls": [
+    {
+     "call": "set m.optics.focusing.tem.defocus",
+     "n": 3,
+     "seconds": 0.53
+    },
+    {
+     "call": "get m.optics.focusing.tem.defocus",
+     "n": 2,
+     "seconds": 0.14
+    },
+    {
+     "call": "call m.acquisition.acquire_camera_image",
+     "n": 1,
+     "seconds": 1.24
+    }
+   ],
+   "last_calls": [
+    "get  m.optics.focusing.tem.defocus  [0.07s]",
+    "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.25s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [1.24s]",
+    "set  m.optics.focusing.tem.defocus = 1.2768651778911297e-06  [0.15s]",
+    "set  m.optics.focusing.tem.defocus = 1.3768651778911296e-06  [0.13s]",
+    "get  m.optics.focusing.tem.defocus  [0.07s]"
+   ],
+   "check_seconds": 0.0,
+   "details": {
+    "defocus_nm": -1.1985741309124447
+   },
+   "twin_seconds": 10.8
+  },
+  {
+   "seed": 1017,
+   "ok": true,
+   "error": null,
+   "prepare_seconds": 5.1,
+   "params": {},
+   "seconds": 2.8,
+   "truth_metric": "defocus_nm",
+   "truth_trace": [
+    {
+     "after": "start",
+     "call": 0,
+     "value": -2931.456387919037
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 2,
+     "value": 2074.545831609334
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 4,
+     "value": -102.34512169586081
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 5,
+     "value": 3.6566328156419545
+    }
+   ],
+   "result": {
+    "frames": 1,
+    "E_plus_nm": 2037.314144579847,
+    "rho_plus": 0.9525459286470848,
+    "rho2_plus": 0.7451181863483606,
+    "r_single_nm": 2929.0858554201527,
+    "mode": "single",
+    "final_rel_readback_nm": 2929.0858554201527,
+    "final_readback_m": 2.9290858554201526e-06,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 2.879934310913086
+   },
+   "log": "HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm\npixel 0.6087 nm, frame (512, 512)\nframe 1 r=+5000 nm: |df|=2037 nm rho=0.95 rho2=0.75 low/high=0.59 t=2.3s\nsingle: E+=2037 nm -> r*=+2929 nm (bias -33.6 nm)\ndone (single): final rel +2929 nm, readback 2.929e-06 m, frames 1, 2.9 s\n",
+   "twin_calls": 6,
+   "frames": 1,
+   "top_calls": [
+    {
+     "call": "set m.optics.focusing.tem.defocus",
+     "n": 3,
+     "seconds": 0.66
+    },
+    {
+     "call": "get m.optics.focusing.tem.defocus",
+     "n": 2,
+     "seconds": 0.23
+    },
+    {
+     "call": "call m.acquisition.acquire_camera_image",
+     "n": 1,
+     "seconds": 1.89
+    }
+   ],
+   "last_calls": [
+    "get  m.optics.focusing.tem.defocus  [0.11s]",
+    "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.19s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [1.89s]",
+    "set  m.optics.focusing.tem.defocus = 2.8290858554201527e-06  [0.24s]",
+    "set  m.optics.focusing.tem.defocus = 2.9290858554201526e-06  [0.23s]",
+    "get  m.optics.focusing.tem.defocus  [0.12s]"
+   ],
+   "check_seconds": 0.0,
+   "details": {
+    "defocus_nm": 3.6509811146314815
+   },
+   "twin_seconds": 12.0
+  },
+  {
+   "seed": 1018,
+   "ok": true,
+   "error": null,
+   "prepare_seconds": 6.1,
+   "params": {},
+   "seconds": 2.8,
+   "truth_metric": "defocus_nm",
+   "truth_trace": [
+    {
+     "after": "start",
+     "call": 0,
+     "value": 2678.778972184559
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 2,
+     "value": 7678.779962623217
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 4,
+     "value": -114.46125097980975
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 5,
+     "value": -8.458356758749215
+    }
+   ],
+   "result": {
+    "frames": 1,
+    "E_plus_nm": 7653.63021410921,
+    "rho_plus": 0.8996725757463592,
+    "rho2_plus": 0.06463454709415635,
+    "r_single_nm": -2687.2302141092105,
+    "mode": "single",
+    "final_rel_readback_nm": -2687.2302141092105,
+    "final_readback_m": -2.6872302141092105e-06,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 2.819936752319336
+   },
+   "log": "HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm\npixel 0.6087 nm, frame (512, 512)\nframe 1 r=+5000 nm: |df|=7654 nm rho=0.90 rho2=0.06 low/high=21.95 t=2.3s\nsingle: E+=7654 nm -> r*=-2687 nm (bias -33.6 nm)\ndone (single): final rel -2687 nm, readback -2.687e-06 m, frames 1, 2.8 s\n",
+   "twin_calls": 6,
+   "frames": 1,
+   "top_calls": [
+    {
+     "call": "set m.optics.focusing.tem.defocus",
+     "n": 3,
+     "seconds": 0.72
+    },
+    {
+     "call": "get m.optics.focusing.tem.defocus",
+     "n": 2,
+     "seconds": 0.21
+    },
+    {
+     "call": "call m.acquisition.acquire_camera_image",
+     "n": 1,
+     "seconds": 1.79
+    }
+   ],
+   "last_calls": [
+    "get  m.optics.focusing.tem.defocus  [0.11s]",
+    "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.30s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [1.79s]",
+    "set  m.optics.focusing.tem.defocus = -2.7872302141092104e-06  [0.21s]",
+    "set  m.optics.focusing.tem.defocus = -2.6872302141092105e-06  [0.22s]",
+    "get  m.optics.focusing.tem.defocus  [0.11s]"
+   ],
+   "check_seconds": 0.0,
+   "details": {
+    "defocus_nm": -8.457863327675357
+   },
+   "twin_seconds": 13.9
+  },
+  {
+   "seed": 1019,
+   "ok": true,
+   "error": null,
+   "prepare_seconds": 6.2,
+   "params": {},
+   "seconds": 2.8,
+   "truth_metric": "defocus_nm",
+   "truth_trace": [
+    {
+     "after": "start",
+     "call": 0,
+     "value": 1667.2170648072367
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 2,
+     "value": 6667.213773675986
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 4,
+     "value": -115.14064411866669
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 5,
+     "value": -9.144666188689175
+    }
+   ],
+   "result": {
+    "frames": 1,
+    "E_plus_nm": 6642.780895588674,
+    "rho_plus": 0.9338310018133039,
+    "rho2_plus": 0.04736875990403928,
+    "r_single_nm": -1676.3808955886748,
+    "mode": "single",
+    "final_rel_readback_nm": -1676.3808955886748,
+    "final_readback_m": -1.676380895588675e-06,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 2.856128454208374
+   },
+   "log": "HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm\npixel 0.6087 nm, frame (512, 512)\nframe 1 r=+5000 nm: |df|=6643 nm rho=0.93 rho2=0.05 low/high=1.85 t=2.1s\nsingle: E+=6643 nm -> r*=-1676 nm (bias -33.6 nm)\ndone (single): final rel -1676 nm, readback -1.676e-06 m, frames 1, 2.9 s\n",
+   "twin_calls": 6,
+   "frames": 1,
+   "top_calls": [
+    {
+     "call": "set m.optics.focusing.tem.defocus",
+     "n": 3,
+     "seconds": 0.96
+    },
+    {
+     "call": "get m.optics.focusing.tem.defocus",
+     "n": 2,
+     "seconds": 0.22
+    },
+    {
+     "call": "call m.acquisition.acquire_camera_image",
+     "n": 1,
+     "seconds": 1.57
+    }
+   ],
+   "last_calls": [
+    "get  m.optics.focusing.tem.defocus  [0.11s]",
+    "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.37s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [1.57s]",
+    "set  m.optics.focusing.tem.defocus = -1.7763808955886747e-06  [0.32s]",
+    "set  m.optics.focusing.tem.defocus = -1.6763808955886748e-06  [0.27s]",
+    "get  m.optics.focusing.tem.defocus  [0.11s]"
+   ],
+   "check_seconds": 0.0,
+   "details": {
+    "defocus_nm": -9.137437094378079
+   },
+   "twin_seconds": 13.9
+  },
+  {
+   "seed": 1020,
+   "ok": true,
+   "error": null,
+   "prepare_seconds": 5.5,
+   "params": {},
+   "seconds": 2.8,
+   "truth_metric": "defocus_nm",
+   "truth_trace": [
+    {
+     "after": "start",
+     "call": 0,
+     "value": 695.2327070897427
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 2,
+     "value": 5695.23506475462
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 4,
+     "value": -109.76463276007505
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 5,
+     "value": -3.764070759694461
+    }
+   ],
+   "result": {
+    "frames": 1,
+    "E_plus_nm": 5665.392403585804,
+    "rho_plus": 0.918994837123447,
+    "rho2_plus": 0.11418463056617953,
+    "r_single_nm": -698.9924035858038,
+    "mode": "single",
+    "final_rel_readback_nm": -698.9924035858038,
+    "final_readback_m": -6.989924035858038e-07,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 2.8137004375457764
+   },
+   "log": "HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm\npixel 0.6087 nm, frame (512, 512)\nframe 1 r=+5000 nm: |df|=5665 nm rho=0.92 rho2=0.11 low/high=1.22 t=2.1s\nsingle: E+=5665 nm -> r*=-699 nm (bias -33.6 nm)\ndone (single): final rel -699 nm, readback -6.990e-07 m, frames 1, 2.8 s\n",
+   "twin_calls": 6,
+   "frames": 1,
+   "top_calls": [
+    {
+     "call": "set m.optics.focusing.tem.defocus",
+     "n": 3,
+     "seconds": 0.93
+    },
+    {
+     "call": "get m.optics.focusing.tem.defocus",
+     "n": 2,
+     "seconds": 0.23
+    },
+    {
+     "call": "call m.acquisition.acquire_camera_image",
+     "n": 1,
+     "seconds": 1.55
+    }
+   ],
+   "last_calls": [
+    "get  m.optics.focusing.tem.defocus  [0.11s]",
+    "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.39s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [1.55s]",
+    "set  m.optics.focusing.tem.defocus = -7.989924035858038e-07  [0.25s]",
+    "set  m.optics.focusing.tem.defocus = -6.989924035858038e-07  [0.30s]",
+    "get  m.optics.focusing.tem.defocus  [0.12s]"
+   ],
+   "check_seconds": 0.0,
+   "details": {
+    "defocus_nm": -3.76405168725867
+   },
+   "twin_seconds": 13.1
+  },
+  {
+   "seed": 1021,
+   "ok": true,
+   "error": null,
+   "prepare_seconds": 6.0,
+   "params": {},
+   "seconds": 2.6,
+   "truth_metric": "defocus_nm",
+   "truth_trace": [
+    {
+     "after": "start",
+     "call": 0,
+     "value": -2978.658435698291
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 2,
+     "value": 2027.342346316022
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 4,
+     "value": -101.05299780337441
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 5,
+     "value": 4.9420890794043935
+    }
+   ],
+   "result": {
+    "frames": 1,
+    "E_plus_nm": 1988.8050903154076,
+    "rho_plus": 0.9409393873718525,
+    "rho2_plus": 0.7391799626944697,
+    "r_single_nm": 2977.594909684592,
+    "mode": "single",
+    "final_rel_readback_nm": 2977.594909684592,
+    "final_readback_m": 2.977594909684592e-06,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 2.659761667251587
+   },
+   "log": "HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm\npixel 0.6087 nm, frame (512, 512)\nframe 1 r=+5000 nm: |df|=1989 nm rho=0.94 rho2=0.74 low/high=4.36 t=1.9s\nsingle: E+=1989 nm -> r*=+2978 nm (bias -33.6 nm)\ndone (single): final rel +2978 nm, readback 2.978e-06 m, frames 1, 2.7 s\n",
+   "twin_calls": 6,
+   "frames": 1,
+   "top_calls": [
+    {
+     "call": "set m.optics.focusing.tem.defocus",
+     "n": 3,
+     "seconds": 0.94
+    },
+    {
+     "call": "get m.optics.focusing.tem.defocus",
+     "n": 2,
+     "seconds": 0.2
+    },
+    {
+     "call": "call m.acquisition.acquire_camera_image",
+     "n": 1,
+     "seconds": 1.38
+    }
+   ],
+   "last_calls": [
+    "get  m.optics.focusing.tem.defocus  [0.10s]",
+    "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.35s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [1.38s]",
+    "set  m.optics.focusing.tem.defocus = 2.877594909684592e-06  [0.36s]",
+    "set  m.optics.focusing.tem.defocus = 2.977594909684592e-06  [0.23s]",
+    "get  m.optics.focusing.tem.defocus  [0.10s]"
+   ],
+   "check_seconds": 0.0,
+   "details": {
+    "defocus_nm": 4.941653188334249
+   },
+   "twin_seconds": 16.3
+  },
+  {
+   "seed": 1022,
+   "ok": true,
+   "error": null,
+   "prepare_seconds": 6.6,
+   "params": {},
+   "seconds": 2.6,
+   "truth_metric": "defocus_nm",
+   "truth_trace": [
+    {
+     "after": "start",
+     "call": 0,
+     "value": -1974.5362273083117
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 2,
+     "value": 3031.4575396695964
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 4,
+     "value": -123.69994279885641
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 5,
+     "value": -17.700427043545968
+    }
+   ],
+   "result": {
+    "frames": 1,
+    "E_plus_nm": 3015.5624456944824,
+    "rho_plus": 0.9261509969856645,
+    "rho2_plus": 0.5496087555159118,
+    "r_single_nm": 1950.8375543055172,
+    "mode": "single",
+    "final_rel_readback_nm": 1950.8375543055172,
+    "final_readback_m": 1.9508375543055173e-06,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 2.7151875495910645
+   },
+   "log": "HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm\npixel 0.6087 nm, frame (512, 512)\nframe 1 r=+5000 nm: |df|=3016 nm rho=0.93 rho2=0.55 low/high=3.05 t=1.9s\nsingle: E+=3016 nm -> r*=+1951 nm (bias -33.6 nm)\ndone (single): final rel +1951 nm, readback 1.951e-06 m, frames 1, 2.7 s\n",
+   "twin_calls": 6,
+   "frames": 1,
+   "top_calls": [
+    {
+     "call": "set m.optics.focusing.tem.defocus",
+     "n": 3,
+     "seconds": 0.86
+    },
+    {
+     "call": "get m.optics.focusing.tem.defocus",
+     "n": 2,
+     "seconds": 0.21
+    },
+    {
+     "call": "call m.acquisition.acquire_camera_image",
+     "n": 1,
+     "seconds": 1.53
+    }
+   ],
+   "last_calls": [
+    "get  m.optics.focusing.tem.defocus  [0.10s]",
+    "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.21s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [1.53s]",
+    "set  m.optics.focusing.tem.defocus = 1.8508375543055174e-06  [0.41s]",
+    "set  m.optics.focusing.tem.defocus = 1.9508375543055173e-06  [0.24s]",
+    "get  m.optics.focusing.tem.defocus  [0.10s]"
+   ],
+   "check_seconds": 0.0,
+   "details": {
+    "defocus_nm": -17.703186716145318
+   },
+   "twin_seconds": 16.4
+  },
+  {
+   "seed": 1023,
+   "ok": true,
+   "error": null,
+   "prepare_seconds": 6.2,
+   "params": {},
+   "seconds": 2.7,
+   "truth_metric": "defocus_nm",
+   "truth_trace": [
+    {
+     "after": "start",
+     "call": 0,
+     "value": -2774.005485744578
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 2,
+     "value": 2232.0131566103914
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 4,
+     "value": -112.6103529343457
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 5,
+     "value": -6.602413513181175
+    }
+   ],
+   "result": {
+    "frames": 1,
+    "E_plus_nm": 2205.0137599824734,
+    "rho_plus": 0.9491561849760386,
+    "rho2_plus": 0.7615700612795651,
+    "r_single_nm": 2761.3862400175262,
+    "mode": "single",
+    "final_rel_readback_nm": 2761.3862400175262,
+    "final_readback_m": 2.7613862400175264e-06,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 2.734622001647949
+   },
+   "log": "HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm\npixel 0.6087 nm, frame (512, 512)\nframe 1 r=+5000 nm: |df|=2205 nm rho=0.95 rho2=0.76 low/high=0.70 t=2.2s\nsingle: E+=2205 nm -> r*=+2761 nm (bias -33.6 nm)\ndone (single): final rel +2761 nm, readback 2.761e-06 m, frames 1, 2.7 s\n",
+   "twin_calls": 6,
+   "frames": 1,
+   "top_calls": [
+    {
+     "call": "set m.optics.focusing.tem.defocus",
+     "n": 3,
+     "seconds": 0.82
+    },
+    {
+     "call": "get m.optics.focusing.tem.defocus",
+     "n": 2,
+     "seconds": 0.2
+    },
+    {
+     "call": "call m.acquisition.acquire_camera_image",
+     "n": 1,
+     "seconds": 1.62
+    }
+   ],
+   "last_calls": [
+    "get  m.optics.focusing.tem.defocus  [0.10s]",
+    "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.35s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [1.62s]",
+    "set  m.optics.focusing.tem.defocus = 2.6613862400175265e-06  [0.24s]",
+    "set  m.optics.focusing.tem.defocus = 2.7613862400175264e-06  [0.24s]",
+    "get  m.optics.focusing.tem.defocus  [0.10s]"
+   ],
+   "check_seconds": 0.0,
+   "details": {
+    "defocus_nm": -6.605935958254224
+   },
+   "twin_seconds": 13.5
+  },
+  {
+   "seed": 1024,
+   "ok": true,
+   "error": null,
+   "prepare_seconds": 5.7,
+   "params": {},
+   "seconds": 3.2,
+   "truth_metric": "defocus_nm",
+   "truth_trace": [
+    {
+     "after": "start",
+     "call": 0,
+     "value": 1431.7958581696932
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 2,
+     "value": 6431.801097501982
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 4,
+     "value": -113.00754555298857
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 5,
+     "value": -7.014829017032231
+    }
+   ],
+   "result": {
+    "frames": 1,
+    "E_plus_nm": 6405.2133937942135,
+    "rho_plus": 0.9132730655975668,
+    "rho2_plus": 0.05364317710558511,
+    "r_single_nm": -1438.8133937942139,
+    "mode": "single",
+    "final_rel_readback_nm": -1438.8133937942139,
+    "final_readback_m": -1.438813393794214e-06,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 3.3012046813964844
+   },
+   "log": "HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm\npixel 0.6087 nm, frame (512, 512)\nframe 1 r=+5000 nm: |df|=6405 nm rho=0.91 rho2=0.05 low/high=1.99 t=2.6s\nsingle: E+=6405 nm -> r*=-1439 nm (bias -33.6 nm)\ndone (single): final rel -1439 nm, readback -1.439e-06 m, frames 1, 3.3 s\n",
+   "twin_calls": 6,
+   "frames": 1,
+   "top_calls": [
+    {
+     "call": "set m.optics.focusing.tem.defocus",
+     "n": 3,
+     "seconds": 0.9
+    },
+    {
+     "call": "get m.optics.focusing.tem.defocus",
+     "n": 2,
+     "seconds": 0.27
+    },
+    {
+     "call": "call m.acquisition.acquire_camera_image",
+     "n": 1,
+     "seconds": 1.97
+    }
+   ],
+   "last_calls": [
+    "get  m.optics.focusing.tem.defocus  [0.14s]",
+    "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.39s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [1.97s]",
+    "set  m.optics.focusing.tem.defocus = -1.5388133937942139e-06  [0.28s]",
+    "set  m.optics.focusing.tem.defocus = -1.438813393794214e-06  [0.23s]",
+    "get  m.optics.focusing.tem.defocus  [0.14s]"
+   ],
+   "check_seconds": 0.0,
+   "details": {
+    "defocus_nm": -7.0089558479552405
+   },
+   "twin_seconds": 13.1
+  },
+  {
+   "seed": 1025,
+   "ok": true,
+   "error": null,
+   "prepare_seconds": 5.8,
+   "params": {},
+   "seconds": 2.9,
+   "truth_metric": "defocus_nm",
+   "truth_trace": [
+    {
+     "after": "start",
+     "call": 0,
+     "value": 911.3563385689288
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 2,
+     "value": 5911.3607837517075
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 4,
+     "value": -113.00860327865537
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 5,
+     "value": -7.013208043715083
+    }
+   ],
+   "result": {
+    "frames": 1,
+    "E_plus_nm": 5884.771205378818,
+    "rho_plus": 0.9382469305564126,
+    "rho2_plus": 0.06794793186769688,
+    "r_single_nm": -918.3712053788186,
+    "mode": "single",
+    "final_rel_readback_nm": -918.3712053788186,
+    "final_readback_m": -9.183712053788187e-07,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 2.9297397136688232
+   },
+   "log": "HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm\npixel 0.6087 nm, frame (512, 512)\nframe 1 r=+5000 nm: |df|=5885 nm rho=0.94 rho2=0.07 low/high=2.56 t=2.4s\nsingle: E+=5885 nm -> r*=-918 nm (bias -33.6 nm)\ndone (single): final rel -918 nm, readback -9.184e-07 m, frames 1, 2.9 s\n",
+   "twin_calls": 6,
+   "frames": 1,
+   "top_calls": [
+    {
+     "call": "set m.optics.focusing.tem.defocus",
+     "n": 3,
+     "seconds": 0.76
+    },
+    {
+     "call": "get m.optics.focusing.tem.defocus",
+     "n": 2,
+     "seconds": 0.21
+    },
+    {
+     "call": "call m.acquisition.acquire_camera_image",
+     "n": 1,
+     "seconds": 1.84
+    }
+   ],
+   "last_calls": [
+    "get  m.optics.focusing.tem.defocus  [0.11s]",
+    "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.33s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [1.84s]",
+    "set  m.optics.focusing.tem.defocus = -1.0183712053788184e-06  [0.23s]",
+    "set  m.optics.focusing.tem.defocus = -9.183712053788186e-07  [0.21s]",
+    "get  m.optics.focusing.tem.defocus  [0.10s]"
+   ],
+   "check_seconds": 0.0,
+   "details": {
+    "defocus_nm": -7.016085686684728
+   },
+   "twin_seconds": 15.1
+  },
+  {
+   "seed": 1026,
+   "ok": true,
+   "error": null,
+   "prepare_seconds": 6.6,
+   "params": {},
+   "seconds": 3.1,
+   "truth_metric": "defocus_nm",
+   "truth_trace": [
+    {
+     "after": "start",
+     "call": 0,
+     "value": 986.4082932478603
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 2,
+     "value": 5986.398242118694
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 4,
+     "value": -116.13031288700618
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 5,
+     "value": -10.132649272615193
+    }
+   ],
+   "result": {
+    "frames": 1,
+    "E_plus_nm": 5962.888177109625,
+    "rho_plus": 0.8974931078230928,
+    "rho2_plus": 0.0854393200988134,
+    "r_single_nm": -996.488177109625,
+    "mode": "single",
+    "final_rel_readback_nm": -996.488177109625,
+    "final_readback_m": -9.96488177109625e-07,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 3.1185429096221924
+   },
+   "log": "HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm\npixel 0.6087 nm, frame (512, 512)\nframe 1 r=+5000 nm: |df|=5963 nm rho=0.90 rho2=0.09 low/high=4.73 t=2.3s\nsingle: E+=5963 nm -> r*=-996 nm (bias -33.6 nm)\ndone (single): final rel -996 nm, readback -9.965e-07 m, frames 1, 3.1 s\n",
+   "twin_calls": 6,
+   "frames": 1,
+   "top_calls": [
+    {
+     "call": "set m.optics.focusing.tem.defocus",
+     "n": 3,
+     "seconds": 0.97
+    },
+    {
+     "call": "get m.optics.focusing.tem.defocus",
+     "n": 2,
+     "seconds": 0.25
+    },
+    {
+     "call": "call m.acquisition.acquire_camera_image",
+     "n": 1,
+     "seconds": 1.79
+    }
+   ],
+   "last_calls": [
+    "get  m.optics.focusing.tem.defocus  [0.11s]",
+    "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.36s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [1.79s]",
+    "set  m.optics.focusing.tem.defocus = -1.096488177109625e-06  [0.32s]",
+    "set  m.optics.focusing.tem.defocus = -9.96488177109625e-07  [0.30s]",
+    "get  m.optics.focusing.tem.defocus  [0.14s]"
+   ],
+   "check_seconds": 0.0,
+   "details": {
+    "defocus_nm": -10.13071993528292
+   },
+   "twin_seconds": 15.3
+  },
+  {
+   "seed": 1027,
+   "ok": true,
+   "error": null,
+   "prepare_seconds": 6.7,
+   "params": {},
+   "seconds": 2.5,
+   "truth_metric": "defocus_nm",
+   "truth_trace": [
+    {
+     "after": "start",
+     "call": 0,
+     "value": -1918.8993820814692
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 2,
+     "value": 3087.093532295144
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 4,
+     "value": -109.3382616490229
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 5,
+     "value": -3.350262166147375
+    }
+   ],
+   "result": {
+    "frames": 1,
+    "E_plus_nm": 3056.809703144785,
+    "rho_plus": 0.9195300998209217,
+    "rho2_plus": 0.5383958292384834,
+    "r_single_nm": 1909.5902968552148,
+    "mode": "single",
+    "final_rel_readback_nm": 1909.5902968552148,
+    "final_readback_m": 1.9095902968552147e-06,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 2.5482230186462402
+   },
+   "log": "HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm\npixel 0.6087 nm, frame (512, 512)\nframe 1 r=+5000 nm: |df|=3057 nm rho=0.92 rho2=0.54 low/high=9.07 t=2.0s\nsingle: E+=3057 nm -> r*=+1910 nm (bias -33.6 nm)\ndone (single): final rel +1910 nm, readback 1.910e-06 m, frames 1, 2.5 s\n",
+   "twin_calls": 6,
+   "frames": 1,
+   "top_calls": [
+    {
+     "call": "set m.optics.focusing.tem.defocus",
+     "n": 3,
+     "seconds": 0.68
+    },
+    {
+     "call": "get m.optics.focusing.tem.defocus",
+     "n": 2,
+     "seconds": 0.22
+    },
+    {
+     "call": "call m.acquisition.acquire_camera_image",
+     "n": 1,
+     "seconds": 1.57
+    }
+   ],
+   "last_calls": [
+    "get  m.optics.focusing.tem.defocus  [0.11s]",
+    "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.21s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [1.57s]",
+    "set  m.optics.focusing.tem.defocus = 1.8095902968552148e-06  [0.23s]",
+    "set  m.optics.focusing.tem.defocus = 1.9095902968552147e-06  [0.24s]",
+    "get  m.optics.focusing.tem.defocus  [0.11s]"
+   ],
+   "check_seconds": 0.0,
+   "details": {
+    "defocus_nm": -3.346682978918736
+   },
+   "twin_seconds": 14.2
+  },
+  {
+   "seed": 1028,
+   "ok": true,
+   "error": null,
+   "prepare_seconds": 7.0,
+   "params": {},
+   "seconds": 1.9,
+   "truth_metric": "defocus_nm",
+   "truth_trace": [
+    {
+     "after": "start",
+     "call": 0,
+     "value": -2188.2762125336617
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 2,
+     "value": 2817.7309300835545
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 4,
+     "value": -115.974833047422
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 5,
+     "value": -9.974670893408781
+    }
+   ],
+   "result": {
+    "frames": 1,
+    "E_plus_nm": 2794.1217527906792,
+    "rho_plus": 0.9207880067764085,
+    "rho2_plus": 0.652987319740981,
+    "r_single_nm": 2172.2782472093204,
+    "mode": "single",
+    "final_rel_readback_nm": 2172.2782472093204,
+    "final_readback_m": 2.1722782472093204e-06,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 1.9607419967651367
+   },
+   "log": "HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm\npixel 0.6087 nm, frame (512, 512)\nframe 1 r=+5000 nm: |df|=2794 nm rho=0.92 rho2=0.65 low/high=5.97 t=1.5s\nsingle: E+=2794 nm -> r*=+2172 nm (bias -33.6 nm)\ndone (single): final rel +2172 nm, readback 2.172e-06 m, frames 1, 2.0 s\n",
+   "twin_calls": 6,
+   "frames": 1,
+   "top_calls": [
+    {
+     "call": "set m.optics.focusing.tem.defocus",
+     "n": 3,
+     "seconds": 0.63
+    },
+    {
+     "call": "get m.optics.focusing.tem.defocus",
+     "n": 2,
+     "seconds": 0.21
+    },
+    {
+     "call": "call m.acquisition.acquire_camera_image",
+     "n": 1,
+     "seconds": 1.05
+    }
+   ],
+   "last_calls": [
+    "get  m.optics.focusing.tem.defocus  [0.14s]",
+    "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.29s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [1.05s]",
+    "set  m.optics.focusing.tem.defocus = 2.0722782472093205e-06  [0.17s]",
+    "set  m.optics.focusing.tem.defocus = 2.1722782472093204e-06  [0.17s]",
+    "get  m.optics.focusing.tem.defocus  [0.07s]"
+   ],
+   "check_seconds": 0.0,
+   "details": {
+    "defocus_nm": -9.980746084233573
+   },
+   "twin_seconds": 14.1
+  },
+  {
+   "seed": 1029,
+   "ok": true,
+   "error": null,
+   "prepare_seconds": 5.2,
+   "params": {},
+   "seconds": 3.3,
+   "truth_metric": "defocus_nm",
+   "truth_trace": [
+    {
+     "after": "start",
+     "call": 0,
+     "value": 622.9965239328427
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 2,
+     "value": 5628.999206582047
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 4,
+     "value": -101.41708040907284
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 5,
+     "value": 4.591216708884529
+    }
+   ],
+   "result": {
+    "frames": 1,
+    "E_plus_nm": 5590.814772552685,
+    "rho_plus": 0.9082845289484844,
+    "rho2_plus": 0.11424549154816252,
+    "r_single_nm": -624.4147725526857,
+    "mode": "single",
+    "final_rel_readback_nm": -624.4147725526857,
+    "final_readback_m": -6.244147725526858e-07,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 3.389153242111206
+   },
+   "log": "HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm\npixel 0.6087 nm, frame (512, 512)\nframe 1 r=+5000 nm: |df|=5591 nm rho=0.91 rho2=0.11 low/high=6.53 t=2.7s\nsingle: E+=5591 nm -> r*=-624 nm (bias -33.6 nm)\ndone (single): final rel -624 nm, readback -6.244e-07 m, frames 1, 3.4 s\n",
+   "twin_calls": 6,
+   "frames": 1,
+   "top_calls": [
+    {
+     "call": "set m.optics.focusing.tem.defocus",
+     "n": 3,
+     "seconds": 1.07
+    },
+    {
+     "call": "get m.optics.focusing.tem.defocus",
+     "n": 2,
+     "seconds": 0.27
+    },
+    {
+     "call": "call m.acquisition.acquire_camera_image",
+     "n": 1,
+     "seconds": 1.92
+    }
+   ],
+   "last_calls": [
+    "get  m.optics.focusing.tem.defocus  [0.15s]",
+    "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.54s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [1.92s]",
+    "set  m.optics.focusing.tem.defocus = -7.244147725526857e-07  [0.26s]",
+    "set  m.optics.focusing.tem.defocus = -6.244147725526857e-07  [0.28s]",
+    "get  m.optics.focusing.tem.defocus  [0.12s]"
+   ],
+   "check_seconds": 0.0,
+   "details": {
+    "defocus_nm": 4.5915166629908875
+   },
+   "twin_seconds": 13.4
+  },
+  {
+   "seed": 1030,
+   "ok": true,
+   "error": null,
+   "prepare_seconds": 7.6,
+   "params": {},
+   "seconds": 3.1,
+   "truth_metric": "defocus_nm",
+   "truth_trace": [
+    {
+     "after": "start",
+     "call": 0,
+     "value": -2538.050520182294
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 2,
+     "value": 2467.934121310096
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 4,
+     "value": -110.26259368187122
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 5,
+     "value": -4.266323845016554
+    }
+   ],
+   "result": {
+    "frames": 1,
+    "E_plus_nm": 2438.6319581340795,
+    "rho_plus": 0.9367929818556812,
+    "rho2_plus": 0.6637572001360947,
+    "r_single_nm": 2527.76804186592,
+    "mode": "single",
+    "final_rel_readback_nm": 2527.76804186592,
+    "final_readback_m": 2.5277680418659203e-06,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 3.106640100479126
+   },
+   "log": "HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm\npixel 0.6087 nm, frame (512, 512)\nframe 1 r=+5000 nm: |df|=2439 nm rho=0.94 rho2=0.66 low/high=0.57 t=2.4s\nsingle: E+=2439 nm -> r*=+2528 nm (bias -33.6 nm)\ndone (single): final rel +2528 nm, readback 2.528e-06 m, frames 1, 3.1 s\n",
+   "twin_calls": 6,
+   "frames": 1,
+   "top_calls": [
+    {
+     "call": "set m.optics.focusing.tem.defocus",
+     "n": 3,
+     "seconds": 0.94
+    },
+    {
+     "call": "get m.optics.focusing.tem.defocus",
+     "n": 2,
+     "seconds": 0.25
+    },
+    {
+     "call": "call m.acquisition.acquire_camera_image",
+     "n": 1,
+     "seconds": 1.77
+    }
+   ],
+   "last_calls": [
+    "get  m.optics.focusing.tem.defocus  [0.13s]",
+    "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.40s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [1.77s]",
+    "set  m.optics.focusing.tem.defocus = 2.4277680418659204e-06  [0.26s]",
+    "set  m.optics.focusing.tem.defocus = 2.5277680418659203e-06  [0.28s]",
+    "get  m.optics.focusing.tem.defocus  [0.12s]"
+   ],
+   "check_seconds": 0.0,
+   "details": {
+    "defocus_nm": -4.267161529583358
+   },
+   "twin_seconds": 16.3
+  },
+  {
+   "seed": 1031,
+   "ok": true,
+   "error": null,
+   "prepare_seconds": 5.8,
+   "params": {},
+   "seconds": 3.2,
+   "truth_metric": "defocus_nm",
+   "truth_trace": [
+    {
+     "after": "start",
+     "call": 0,
+     "value": 2161.3778876346832
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 2,
+     "value": 7161.372608531122
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 4,
+     "value": -108.14251670871032
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 5,
+     "value": -2.1465620286257234
+    }
+   ],
+   "result": {
+    "frames": 1,
+    "E_plus_nm": 7129.937300427765,
+    "rho_plus": 0.9267793335322716,
+    "rho2_plus": 0.0345712392042947,
+    "r_single_nm": -2163.537300427765,
+    "mode": "single",
+    "final_rel_readback_nm": -2163.537300427765,
+    "final_readback_m": -2.163537300427765e-06,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 3.2989537715911865
+   },
+   "log": "HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm\npixel 0.6087 nm, frame (512, 512)\nframe 1 r=+5000 nm: |df|=7130 nm rho=0.93 rho2=0.03 low/high=2.01 t=2.6s\nsingle: E+=7130 nm -> r*=-2164 nm (bias -33.6 nm)\ndone (single): final rel -2164 nm, readback -2.164e-06 m, frames 1, 3.3 s\n",
+   "twin_calls": 6,
+   "frames": 1,
+   "top_calls": [
+    {
+     "call": "set m.optics.focusing.tem.defocus",
+     "n": 3,
+     "seconds": 0.98
+    },
+    {
+     "call": "get m.optics.focusing.tem.defocus",
+     "n": 2,
+     "seconds": 0.24
+    },
+    {
+     "call": "call m.acquisition.acquire_camera_image",
+     "n": 1,
+     "seconds": 1.96
+    }
+   ],
+   "last_calls": [
+    "get  m.optics.focusing.tem.defocus  [0.11s]",
+    "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.40s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [1.96s]",
+    "set  m.optics.focusing.tem.defocus = -2.263537300427765e-06  [0.30s]",
+    "set  m.optics.focusing.tem.defocus = -2.163537300427765e-06  [0.29s]",
+    "get  m.optics.focusing.tem.defocus  [0.12s]"
+   ],
+   "check_seconds": 0.0,
+   "details": {
+    "defocus_nm": -2.142869542420997
+   },
+   "twin_seconds": 15.1
+  },
+  {
+   "seed": 1032,
+   "ok": true,
+   "error": null,
+   "prepare_seconds": 6.2,
+   "params": {},
+   "seconds": 2.9,
+   "truth_metric": "defocus_nm",
+   "truth_trace": [
+    {
+     "after": "start",
+     "call": 0,
+     "value": 2991.236947777626
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 2,
+     "value": 7991.232462391568
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 4,
+     "value": -106.04449427966243
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 5,
+     "value": -0.03730136009972369
+    }
+   ],
+   "result": {
+    "frames": 1,
+    "E_plus_nm": 7957.6803540409,
+    "rho_plus": 0.9040770249520812,
+    "rho2_plus": 0.04719344601204016,
+    "r_single_nm": -2991.280354040901,
+    "mode": "single",
+    "final_rel_readback_nm": -2991.280354040901,
+    "final_readback_m": -2.9912803540409013e-06,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 2.9391543865203857
+   },
+   "log": "HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm\npixel 0.6087 nm, frame (512, 512)\nframe 1 r=+5000 nm: |df|=7958 nm rho=0.90 rho2=0.05 low/high=8.24 t=2.3s\nsingle: E+=7958 nm -> r*=-2991 nm (bias -33.6 nm)\ndone (single): final rel -2991 nm, readback -2.991e-06 m, frames 1, 2.9 s\n",
+   "twin_calls": 6,
+   "frames": 1,
+   "top_calls": [
+    {
+     "call": "set m.optics.focusing.tem.defocus",
+     "n": 3,
+     "seconds": 0.92
+    },
+    {
+     "call": "get m.optics.focusing.tem.defocus",
+     "n": 2,
+     "seconds": 0.25
+    },
+    {
+     "call": "call m.acquisition.acquire_camera_image",
+     "n": 1,
+     "seconds": 1.67
+    }
+   ],
+   "last_calls": [
+    "get  m.optics.focusing.tem.defocus  [0.13s]",
+    "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.39s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [1.67s]",
+    "set  m.optics.focusing.tem.defocus = -3.0912803540409007e-06  [0.28s]",
+    "set  m.optics.focusing.tem.defocus = -2.991280354040901e-06  [0.24s]",
+    "get  m.optics.focusing.tem.defocus  [0.12s]"
+   ],
+   "check_seconds": 0.0,
+   "details": {
+    "defocus_nm": -0.035851183631660954
+   },
+   "twin_seconds": 14.5
+  },
+  {
+   "seed": 1033,
+   "ok": true,
+   "error": null,
+   "prepare_seconds": 6.4,
+   "params": {},
+   "seconds": 2.7,
+   "truth_metric": "defocus_nm",
+   "truth_trace": [
+    {
+     "after": "start",
+     "call": 0,
+     "value": -2807.6523434308574
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 2,
+     "value": 2198.3469670589884
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 4,
+     "value": -115.6945980552482
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 5,
+     "value": -9.685442151152547
+    }
+   ],
+   "result": {
+    "frames": 1,
+    "E_plus_nm": 2174.4464640217516,
+    "rho_plus": 0.9501283453023933,
+    "rho2_plus": 0.7440189759319354,
+    "r_single_nm": 2791.953535978248,
+    "mode": "single",
+    "final_rel_readback_nm": 2791.953535978248,
+    "final_readback_m": 2.791953535978248e-06,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 2.81367826461792
+   },
+   "log": "HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm\npixel 0.6087 nm, frame (512, 512)\nframe 1 r=+5000 nm: |df|=2174 nm rho=0.95 rho2=0.74 low/high=0.77 t=2.0s\nsingle: E+=2174 nm -> r*=+2792 nm (bias -33.6 nm)\ndone (single): final rel +2792 nm, readback 2.792e-06 m, frames 1, 2.8 s\n",
+   "twin_calls": 6,
+   "frames": 1,
+   "top_calls": [
+    {
+     "call": "set m.optics.focusing.tem.defocus",
+     "n": 3,
+     "seconds": 0.89
+    },
+    {
+     "call": "get m.optics.focusing.tem.defocus",
+     "n": 2,
+     "seconds": 0.22
+    },
+    {
+     "call": "call m.acquisition.acquire_camera_image",
+     "n": 1,
+     "seconds": 1.54
+    }
+   ],
+   "last_calls": [
+    "get  m.optics.focusing.tem.defocus  [0.11s]",
+    "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.26s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [1.54s]",
+    "set  m.optics.focusing.tem.defocus = 2.691953535978248e-06  [0.42s]",
+    "set  m.optics.focusing.tem.defocus = 2.791953535978248e-06  [0.21s]",
+    "get  m.optics.focusing.tem.defocus  [0.12s]"
+   ],
+   "check_seconds": 0.0,
+   "details": {
+    "defocus_nm": -9.681194105768185
+   },
+   "twin_seconds": 14.0
+  },
+  {
+   "seed": 1034,
+   "ok": true,
+   "error": null,
+   "prepare_seconds": 6.7,
+   "params": {},
+   "seconds": 2.9,
+   "truth_metric": "defocus_nm",
+   "truth_trace": [
+    {
+     "after": "start",
+     "call": 0,
+     "value": 693.9327893333677
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 2,
+     "value": 5693.938347078733
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 4,
+     "value": -108.90737629246415
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 5,
+     "value": -2.9080492069451807
+    }
+   ],
+   "result": {
+    "frames": 1,
+    "E_plus_nm": 5663.210685879956,
+    "rho_plus": 0.9239421475639861,
+    "rho2_plus": 0.11010624620567336,
+    "r_single_nm": -696.8106858799566,
+    "mode": "single",
+    "final_rel_readback_nm": -696.8106858799566,
+    "final_readback_m": -6.968106858799566e-07,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 2.9600298404693604
+   },
+   "log": "HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm\npixel 0.6087 nm, frame (512, 512)\nframe 1 r=+5000 nm: |df|=5663 nm rho=0.92 rho2=0.11 low/high=1.41 t=2.3s\nsingle: E+=5663 nm -> r*=-697 nm (bias -33.6 nm)\ndone (single): final rel -697 nm, readback -6.968e-07 m, frames 1, 3.0 s\n",
+   "twin_calls": 6,
+   "frames": 1,
+   "top_calls": [
+    {
+     "call": "set m.optics.focusing.tem.defocus",
+     "n": 3,
+     "seconds": 0.89
+    },
+    {
+     "call": "get m.optics.focusing.tem.defocus",
+     "n": 2,
+     "seconds": 0.26
+    },
+    {
+     "call": "call m.acquisition.acquire_camera_image",
+     "n": 1,
+     "seconds": 1.71
+    }
+   ],
+   "last_calls": [
+    "get  m.optics.focusing.tem.defocus  [0.10s]",
+    "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.36s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [1.71s]",
+    "set  m.optics.focusing.tem.defocus = -7.968106858799566e-07  [0.27s]",
+    "set  m.optics.focusing.tem.defocus = -6.968106858799566e-07  [0.27s]",
+    "get  m.optics.focusing.tem.defocus  [0.16s]"
+   ],
+   "check_seconds": 0.0,
+   "details": {
+    "defocus_nm": -2.9075150434149215
+   },
+   "twin_seconds": 14.0
+  },
+  {
+   "seed": 1035,
+   "ok": true,
+   "error": null,
+   "prepare_seconds": 5.0,
+   "params": {},
+   "seconds": 1.9,
+   "truth_metric": "defocus_nm",
+   "truth_trace": [
+    {
+     "after": "start",
+     "call": 0,
+     "value": -2473.503046495855
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 2,
+     "value": 2532.4977299063557
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 4,
+     "value": -101.81635427115138
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 5,
+     "value": 4.182518996960414
+    }
+   ],
+   "result": {
+    "frames": 1,
+    "E_plus_nm": 2494.7102551848125,
+    "rho_plus": 0.922044472141909,
+    "rho2_plus": 0.6601997985256466,
+    "r_single_nm": 2471.689744815187,
+    "mode": "single",
+    "final_rel_readback_nm": 2471.689744815187,
+    "final_readback_m": 2.4716897448151875e-06,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 2.01540207862854
+   },
+   "log": "HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm\npixel 0.6087 nm, frame (512, 512)\nframe 1 r=+5000 nm: |df|=2495 nm rho=0.92 rho2=0.66 low/high=4.78 t=1.5s\nsingle: E+=2495 nm -> r*=+2472 nm (bias -33.6 nm)\ndone (single): final rel +2472 nm, readback 2.472e-06 m, frames 1, 2.0 s\n",
+   "twin_calls": 6,
+   "frames": 1,
+   "top_calls": [
+    {
+     "call": "set m.optics.focusing.tem.defocus",
+     "n": 3,
+     "seconds": 0.6
+    },
+    {
+     "call": "get m.optics.focusing.tem.defocus",
+     "n": 2,
+     "seconds": 0.18
+    },
+    {
+     "call": "call m.acquisition.acquire_camera_image",
+     "n": 1,
+     "seconds": 1.13
+    }
+   ],
+   "last_calls": [
+    "get  m.optics.focusing.tem.defocus  [0.10s]",
+    "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.21s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [1.13s]",
+    "set  m.optics.focusing.tem.defocus = 2.371689744815187e-06  [0.21s]",
+    "set  m.optics.focusing.tem.defocus = 2.471689744815187e-06  [0.18s]",
+    "get  m.optics.focusing.tem.defocus  [0.08s]"
+   ],
+   "check_seconds": 0.0,
+   "details": {
+    "defocus_nm": 4.186288135770562
+   },
+   "twin_seconds": 13.0
+  },
+  {
+   "seed": 1036,
+   "ok": true,
+   "error": null,
+   "prepare_seconds": 5.3,
+   "params": {},
+   "seconds": 2.1,
+   "truth_metric": "defocus_nm",
+   "truth_trace": [
+    {
+     "after": "start",
+     "call": 0,
+     "value": -1747.7017446998118
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 2,
+     "value": 3258.2976646488323
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 4,
+     "value": -106.95510685106325
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 5,
+     "value": -0.9580577061578894
+    }
+   ],
+   "result": {
+    "frames": 1,
+    "E_plus_nm": 3225.6637822596476,
+    "rho_plus": 0.9418410253802189,
+    "rho2_plus": 0.576511382706255,
+    "r_single_nm": 1740.7362177403518,
+    "mode": "single",
+    "final_rel_readback_nm": 1740.7362177403518,
+    "final_readback_m": 1.7407362177403518e-06,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 2.1255476474761963
+   },
+   "log": "HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm\npixel 0.6087 nm, frame (512, 512)\nframe 1 r=+5000 nm: |df|=3226 nm rho=0.94 rho2=0.58 low/high=0.83 t=1.7s\nsingle: E+=3226 nm -> r*=+1741 nm (bias -33.6 nm)\ndone (single): final rel +1741 nm, readback 1.741e-06 m, frames 1, 2.1 s\n",
+   "twin_calls": 6,
+   "frames": 1,
+   "top_calls": [
+    {
+     "call": "set m.optics.focusing.tem.defocus",
+     "n": 3,
+     "seconds": 0.64
+    },
+    {
+     "call": "get m.optics.focusing.tem.defocus",
+     "n": 2,
+     "seconds": 0.15
+    },
+    {
+     "call": "call m.acquisition.acquire_camera_image",
+     "n": 1,
+     "seconds": 1.28
+    }
+   ],
+   "last_calls": [
+    "get  m.optics.focusing.tem.defocus  [0.07s]",
+    "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.25s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [1.28s]",
+    "set  m.optics.focusing.tem.defocus = 1.640736217740352e-06  [0.22s]",
+    "set  m.optics.focusing.tem.defocus = 1.7407362177403518e-06  [0.17s]",
+    "get  m.optics.focusing.tem.defocus  [0.07s]"
+   ],
+   "check_seconds": 0.0,
+   "details": {
+    "defocus_nm": -0.9575047798232392
+   },
+   "twin_seconds": 12.6
+  },
+  {
+   "seed": 1037,
+   "ok": true,
+   "error": null,
+   "prepare_seconds": 4.7,
+   "params": {},
+   "seconds": 2.1,
+   "truth_metric": "defocus_nm",
+   "truth_trace": [
+    {
+     "after": "start",
+     "call": 0,
+     "value": -2028.5749861463091
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 2,
+     "value": 2977.421175760474
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 4,
+     "value": -110.13247125962026
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 5,
+     "value": -4.135427303824417
+    }
+   ],
+   "result": {
+    "frames": 1,
+    "E_plus_nm": 2947.9650964563552,
+    "rho_plus": 0.9418663408927699,
+    "rho2_plus": 0.5622488617973876,
+    "r_single_nm": 2018.4349035436444,
+    "mode": "single",
+    "final_rel_readback_nm": 2018.4349035436444,
+    "final_readback_m": 2.0184349035436445e-06,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 2.1568572521209717
+   },
+   "log": "HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm\npixel 0.6087 nm, frame (512, 512)\nframe 1 r=+5000 nm: |df|=2948 nm rho=0.94 rho2=0.56 low/high=0.46 t=1.7s\nsingle: E+=2948 nm -> r*=+2018 nm (bias -33.6 nm)\ndone (single): final rel +2018 nm, readback 2.018e-06 m, frames 1, 2.2 s\n",
+   "twin_calls": 6,
+   "frames": 1,
+   "top_calls": [
+    {
+     "call": "set m.optics.focusing.tem.defocus",
+     "n": 3,
+     "seconds": 0.66
+    },
+    {
+     "call": "get m.optics.focusing.tem.defocus",
+     "n": 2,
+     "seconds": 0.17
+    },
+    {
+     "call": "call m.acquisition.acquire_camera_image",
+     "n": 1,
+     "seconds": 1.25
+    }
+   ],
+   "last_calls": [
+    "get  m.optics.focusing.tem.defocus  [0.09s]",
+    "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.31s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [1.25s]",
+    "set  m.optics.focusing.tem.defocus = 1.9184349035436446e-06  [0.17s]",
+    "set  m.optics.focusing.tem.defocus = 2.0184349035436445e-06  [0.18s]",
+    "get  m.optics.focusing.tem.defocus  [0.08s]"
+   ],
+   "check_seconds": 0.0,
+   "details": {
+    "defocus_nm": -4.131350236562648
+   },
+   "twin_seconds": 11.3
+  },
+  {
+   "seed": 1038,
+   "ok": true,
+   "error": null,
+   "prepare_seconds": 6.8,
+   "params": {},
+   "seconds": 2.9,
+   "truth_metric": "defocus_nm",
+   "truth_trace": [
+    {
+     "after": "start",
+     "call": 0,
+     "value": 1484.3197874362097
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 2,
+     "value": 6484.30603127125
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 4,
+     "value": -115.99083756720219
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 5,
+     "value": -9.977355809722907
+    }
+   ],
+   "result": {
+    "frames": 1,
+    "E_plus_nm": 6460.684345283494,
+    "rho_plus": 0.9067273208571395,
+    "rho2_plus": 0.05388790062929688,
+    "r_single_nm": -1494.284345283494,
+    "mode": "single",
+    "final_rel_readback_nm": -1494.284345283494,
+    "final_readback_m": -1.494284345283494e-06,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 2.960620880126953
+   },
+   "log": "HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm\npixel 0.6087 nm, frame (512, 512)\nframe 1 r=+5000 nm: |df|=6461 nm rho=0.91 rho2=0.05 low/high=4.92 t=2.3s\nsingle: E+=6461 nm -> r*=-1494 nm (bias -33.6 nm)\ndone (single): final rel -1494 nm, readback -1.494e-06 m, frames 1, 3.0 s\n",
+   "twin_calls": 6,
+   "frames": 1,
+   "top_calls": [
+    {
+     "call": "set m.optics.focusing.tem.defocus",
+     "n": 3,
+     "seconds": 0.87
+    },
+    {
+     "call": "get m.optics.focusing.tem.defocus",
+     "n": 2,
+     "seconds": 0.23
+    },
+    {
+     "call": "call m.acquisition.acquire_camera_image",
+     "n": 1,
+     "seconds": 1.75
+    }
+   ],
+   "last_calls": [
+    "get  m.optics.focusing.tem.defocus  [0.11s]",
+    "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.36s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [1.75s]",
+    "set  m.optics.focusing.tem.defocus = -1.5942843452834939e-06  [0.26s]",
+    "set  m.optics.focusing.tem.defocus = -1.494284345283494e-06  [0.24s]",
+    "get  m.optics.focusing.tem.defocus  [0.11s]"
+   ],
+   "check_seconds": 0.0,
+   "details": {
+    "defocus_nm": -9.977333535833479
+   },
+   "twin_seconds": 16.8
+  },
+  {
+   "seed": 1039,
+   "ok": true,
+   "error": null,
+   "prepare_seconds": 4.2,
+   "params": {},
+   "seconds": 2.1,
+   "truth_metric": "defocus_nm",
+   "truth_trace": [
+    {
+     "after": "start",
+     "call": 0,
+     "value": -1884.7367142573764
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 2,
+     "value": 3121.2637387316863
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 4,
+     "value": -108.75811699742694
+    },
+    {
+     "after": "optics.focusing.tem.defocus",
+     "call": 5,
+     "value": -2.7582668474940166
+    }
+   ],
+   "result": {
+    "frames": 1,
+    "E_plus_nm": 3090.40303055944,
+    "rho_plus": 0.9068979425585793,
+    "rho2_plus": 0.5318735793068899,
+    "r_single_nm": 1875.9969694405595,
+    "mode": "single",
+    "final_rel_readback_nm": 1875.9969694405595,
+    "final_readback_m": 1.8759969694405594e-06,
+    "verified": true,
+    "pixel_nm": 0.60873893,
+    "lambda_pm": 1.9687489008101886,
+    "stage_moves": 0,
+    "time_s": 2.0960946083068848
+   },
+   "log": "HT 300 kV (default), lambda 1.969 pm, k_cs 1.74 /nm\npixel 0.6087 nm, frame (512, 512)\nframe 1 r=+5000 nm: |df|=3090 nm rho=0.91 rho2=0.53 low/high=2.92 t=1.6s\nsingle: E+=3090 nm -> r*=+1876 nm (bias -33.6 nm)\ndone (single): final rel +1876 nm, readback 1.876e-06 m, frames 1, 2.1 s\n",
+   "twin_calls": 6,
+   "frames": 1,
+   "top_calls": [
+    {
+     "call": "set m.optics.focusing.tem.defocus",
+     "n": 3,
+     "seconds": 0.59
+    },
+    {
+     "call": "get m.optics.focusing.tem.defocus",
+     "n": 2,
+     "seconds": 0.16
+    },
+    {
+     "call": "call m.acquisition.acquire_camera_image",
+     "n": 1,
+     "seconds": 1.27
+    }
+   ],
+   "last_calls": [
+    "get  m.optics.focusing.tem.defocus  [0.07s]",
+    "set  m.optics.focusing.tem.defocus = 4.9999999999999996e-06  [0.21s]",
+    "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.2)  [1.27s]",
+    "set  m.optics.focusing.tem.defocus = 1.7759969694405596e-06  [0.21s]",
+    "set  m.optics.focusing.tem.defocus = 1.8759969694405594e-06  [0.17s]",
+    "get  m.optics.focusing.tem.defocus  [0.08s]"
+   ],
+   "check_seconds": 0.0,
+   "details": {
+    "defocus_nm": -2.7584897330797036
+   },
+   "twin_seconds": 11.7
+  }
+ ],
+ "skill": "skills\\tem_autofocus.py",
+ "skill_sha": "b231148ed074",
+ "evaluated": "2026-12-17 14:15:44",
+ "role": "development"
+}

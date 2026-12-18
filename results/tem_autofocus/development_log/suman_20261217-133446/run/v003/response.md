@@ -1,0 +1,383 @@
+**Diagnosis.** v002 passed every seed but spends 5 frames: 2 for the coarse pair and 3 for the fine fit. The logged values show the coarse pair alone already finds focus to under 1 nm, if it is combined differently.
+
+- **Thon bias is constant.** I took the true defocus offset from the final ground truth (D0 = −(r_final − defocus_nm)). On all three seeds the Thon estimate reads about 31–34 nm low at both jumps.
+  - Seed 1 (D0 ≈ +860 nm): it read 5829 and 4108, against true 5860 and 4140.
+  - Seed 2 (D0 ≈ −2535 nm): it read 2430 and 7501, against true 2465 and 7535.
+  - Seed 3 (D0 ≈ +2503 nm): it read 7472 and 2465, against true 7503 and 2497.
+- **The fitted scale was really this bias.** v002 put the bias into c = (E+ + E−)/(2S) ≈ 0.9935. It then divided by c, which created a 0.65 % error in D0 (6–17 nm). The fine stage was there to fix that.
+- **The bias cancels in the difference.** With |D0| < S, D0 = (E+ − E−)/2 exactly, whatever the bias or the lens slope. This gives D0 = 2503.7, 860.7 and −2535.6 nm against true 2503.1, 860.4 and −2535.5 nm. The error is under 1 nm against a 50 nm tolerance.
+
+**New version: 2 frames, with v002's fine stage kept as a fallback.**
+- **Correction:** after the ±S pair, set focus at readback r* = −(E+ − E−)/2.
+- **Consistency check:** E+ and E− must also be consistent through their sum. csum = (E+ + E−)/(2S) must lie in [0.986, 1.002]; the train seeds give 0.9931–0.9938.
+  - This window allows about ±40 nm of error in either ring fit, which keeps D0 within 20 nm.
+  - A misfit (wrong ring order, noise) breaks the sum and is caught.
+- **Fallback:** if the check fails, the rings are weak, or |D0| is near S, the skill runs v002's full fine CTF fit. It now starts from the bias-free r* estimate.
+- The vacuum handling (stage moves on weak rings) is unchanged.
+
+```python
+"""TEM autofocus v3: two large opposite focus jumps (+S, -S). Thon-ring |defocus| at each has a constant
+bias that cancels in the difference, so r* = -(E+ - E-)/2. The sum checks consistency; if it fails, a
+joint multi-frame CTF fit near focus is used as fallback."""
+import math
+import time
+import numpy as np
+from autoscript_tem_microscope_client.enumerations import CameraType
+from autoscript_tem_microscope_client.structures import StagePosition
+
+SKILL = {"name": "tem_autofocus", "task": "tem_autofocus", "instrument": "TEM",
+         "description": "Focus the objective lens: Thon-ring |defocus| at two large opposite jumps gives the "
+                        "signed defocus from their difference; a joint CTF fit near focus is the fallback.",
+         "parameters": {"exposure": 0.2, "cs_mm": 2.7, "default_kv": 300.0, "max_frames": 10,
+                        "jump_um": 5.0, "rho_ok": 0.6, "csum_lo": 0.986, "csum_hi": 1.002}}
+
+_IDX = {}
+
+
+def _radial_index(n):
+    if n not in _IDX:
+        yy, xx = np.indices((n, n))
+        r = np.hypot(yy - n // 2, xx - n // 2)
+        ri = np.round(r).astype(np.int64).ravel()
+        cnt = np.bincount(ri)
+        win = np.hanning(n)
+        _IDX[n] = (ri, cnt, np.outer(win, win))
+    return _IDX[n]
+
+
+def _spectrum(data):
+    n = min(data.shape)
+    d = np.asarray(data[:n, :n], dtype=float)
+    mean = float(d.mean())
+    if abs(mean) < 1e-12:
+        mean = 1.0
+    d = d / mean
+    med = float(np.median(d))
+    mad = 1.4826 * float(np.median(np.abs(d - med))) + 1e-12
+    d = np.clip(d, med - 5 * mad, med + 5 * mad)
+    d = d - d.mean()
+    ri, cnt, w2 = _radial_index(n)
+    F = np.abs(np.fft.fftshift(np.fft.fft2(d * w2))) ** 2
+    s = np.bincount(ri, F.ravel(), minlength=len(cnt))
+    prof = s / np.maximum(cnt, 1)
+    h = n // 2
+    return prof[:h], cnt[:h].astype(float), n
+
+
+def _lowhigh(prof):
+    h = len(prof)
+    lo = prof[max(3, int(0.04 * h)): int(0.15 * h) + 1]
+    hi = prof[int(0.6 * h): int(0.9 * h) + 1]
+    return float(np.median(lo) / max(np.median(hi), 1e-30))
+
+
+def _wavelength(volts):
+    hp, m0, e, c = 6.62607015e-34, 9.1093837e-31, 1.602176634e-19, 2.99792458e8
+    return hp / math.sqrt(2 * m0 * e * volts * (1 + e * volts / (2 * m0 * c * c)))
+
+
+def _read_ht(m):
+    for path in (("gun", "high_voltage"), ("optics", "high_tension"), ("gun", "high_tension"),
+                 ("optics", "high_voltage")):
+        try:
+            o = m
+            for p in path:
+                o = getattr(o, p)
+            if hasattr(o, "value"):
+                o = o.value
+            v = float(o)
+            if 5e4 <= v <= 1e6:
+                return v, ".".join(path)
+            if 50 <= v <= 1000:
+                return v * 1e3, ".".join(path)
+        except Exception:
+            pass
+    return None, None
+
+
+def _thon(prof, cnt, n, px, lam, kcs):
+    """|defocus| from Thon rings: correlate detrended log radial profile with sin^2 templates."""
+    r = np.arange(len(prof), dtype=float)
+    dk = 1.0 / (n * px)
+    k = r * dk
+    r_lo = max(5, int(round(0.025 * n)))
+    r_hi = int(0.92 * (n // 2))
+    sel = np.zeros(len(prof), bool)
+    sel[r_lo:r_hi + 1] = True
+    sel &= (k <= kcs) & (prof > 0)
+    if sel.sum() < 25:
+        return {"ok": False, "df": None, "rho": 0.0, "rho2": 0.0, "reason": "band too small"}
+    kk = k[sel]
+    y = np.log(prof[sel])
+    w = np.sqrt(cnt[sel])
+    kn = (kk - kk[0]) / max(kk[-1] - kk[0], 1e-30)
+    V = np.vstack([kn ** p for p in range(5)]).T * w[:, None]
+    yw = y * w
+    qcache = {}
+    dfs = np.geomspace(0.12e-6, 10e-6, 1600)
+    rho = np.full(len(dfs), np.nan)
+    for i, df in enumerate(dfs):
+        kal = 1.0 / (2 * lam * df * 3.0 * dk)
+        mc = int(np.searchsorted(kk, kal, side="right"))
+        if mc < 25:
+            continue
+        if lam * df * (kk[mc - 1] ** 2 - kk[0] ** 2) < 2.0:
+            continue
+        if mc not in qcache:
+            Q, _ = np.linalg.qr(V[:mc])
+            yr = yw[:mc] - Q @ (Q.T @ yw[:mc])
+            qcache[mc] = (Q, yr, math.sqrt(float(yr @ yr)) + 1e-30)
+        Q, yr, ny = qcache[mc]
+        t = np.sin(np.pi * lam * df * kk[:mc] ** 2 + 0.07) ** 2 * w[:mc]
+        tr = t - Q @ (Q.T @ t)
+        rho[i] = float(yr @ tr) / (ny * (math.sqrt(float(tr @ tr)) + 1e-30))
+    if not np.any(np.isfinite(rho)):
+        return {"ok": False, "df": None, "rho": 0.0, "rho2": 0.0, "reason": "no candidates"}
+    rr = np.where(np.isfinite(rho), rho, -1.0)
+    ib = int(np.argmax(rr))
+    df = float(dfs[ib])
+    if 0 < ib < len(dfs) - 1 and rr[ib - 1] > -1 and rr[ib + 1] > -1:
+        y0, y1, y2 = rr[ib - 1], rr[ib], rr[ib + 1]
+        den = y0 - 2 * y1 + y2
+        if den < 0:
+            off = 0.5 * (y0 - y2) / den
+            off = max(-1.0, min(1.0, off))
+            step = math.log(dfs[1] / dfs[0])
+            df = float(dfs[ib] * math.exp(off * step))
+    far = np.abs(np.log(dfs / dfs[ib])) > 0.08
+    rho2 = float(np.max(rr[far])) if np.any(far) else -1.0
+    return {"ok": True, "df": df, "rho": float(rr[ib]), "rho2": rho2, "kmax": float(kk[-1])}
+
+
+def _solve_coarse(obs):
+    """Find readback r* and a constant Thon bias b with E_i = |r_i - r*| + b."""
+    grid = np.arange(-8e-6, 8e-6 + 1e-12, 5e-9)
+    bs = np.arange(-120e-9, 60.1e-9, 10e-9) if len(obs) >= 2 else np.array([0.0])
+    best = (np.inf, 0.0, 0.0)
+    for b in bs:
+        cost = np.full(grid.shape, (b + 32e-9) ** 2 / (40e-9) ** 2)
+        for r, E in obs:
+            d = np.abs(grid - r)
+            sig = 0.01 * E + 30e-9
+            cost += ((d + b - E) / sig) ** 2
+        i = int(np.argmin(cost))
+        if cost[i] < best[0]:
+            best = (float(cost[i]), float(grid[i]), float(b))
+    return best
+
+
+def _fine_fit(frames, lam_eff, px, n, kcs, center, span):
+    """Joint fit: P_i(k_j) = N_j + B_j sin^2(pi lam k_j^2 (r_i - r*) + phi), B_j >= 0."""
+    h = n // 2
+    k = np.arange(h) / (n * px)
+    kmax = min(k[int(0.92 * h)], kcs)
+    kmin = 0.2 * kmax
+    rr = np.where((k >= kmin) & (k <= kmax) & (np.arange(h) >= 4))[0]
+    nb = max(8, min(48, len(rr) // 3))
+    chunks = [c for c in np.array_split(rr, nb) if len(c) > 0]
+    cnt = frames[0][2]
+    kj = np.array([(k[c] * cnt[c]).sum() / cnt[c].sum() for c in chunks])
+    cj = np.array([cnt[c].sum() for c in chunks])
+    P = np.array([[(fr[1][c] * cnt[c]).sum() / cnt[c].sum() for c in chunks] for fr in frames])
+    ri = np.array([fr[0] for fr in frames])
+    a = np.pi * lam_eff * kj ** 2
+    grid = np.arange(center - span, center + span + 1e-12, 4e-9)
+    phis = np.linspace(-0.15, 0.15, 7)
+    wj = cj / np.maximum(P.mean(0), 1e-30) ** 2
+    y = P - P.mean(0, keepdims=True)
+    Syy = (y ** 2).sum(0)
+    total = float((wj * Syy).sum())
+    costs = np.empty((len(phis), len(grid)))
+    for ip, phi in enumerate(phis):
+        S = np.sin(a[None, :, None] * (ri[:, None, None] - grid[None, None, :]) + phi) ** 2
+        x = S - S.mean(0, keepdims=True)
+        Sxx = (x ** 2).sum(0)
+        Sxy = (x * y[:, :, None]).sum(0)
+        good = (Sxy > 0) & (Sxx > 1e-14)
+        res = np.where(good, Syy[:, None] - Sxy ** 2 / np.maximum(Sxx, 1e-14), Syy[:, None])
+        costs[ip] = (wj[:, None] * res).sum(0)
+    ip, ig = np.unravel_index(int(np.argmin(costs)), costs.shape)
+    prof_g = costs.min(0)
+    cmin = float(prof_g[ig])
+    thr = cmin + max(1.0, 0.02 * cmin)
+    inside = grid[prof_g <= thr]
+    width = float(inside.max() - inside.min()) if len(inside) else 0.0
+    edge = ig <= 2 or ig >= len(grid) - 3
+    return {"r": float(grid[ig]), "phi": float(phis[ip]), "explained": 1.0 - cmin / max(total, 1e-30),
+            "width": width, "edge": bool(edge), "nbins": len(chunks), "kmin": float(kmin), "kmax": float(kmax)}
+
+
+def run(microscope, exposure=0.2, cs_mm=2.7, default_kv=300.0, max_frames=10, jump_um=5.0, rho_ok=0.6,
+        csum_lo=0.986, csum_hi=1.002):
+    m = microscope
+    t0 = time.time()
+    f = m.optics.focusing.tem
+    d0 = float(f.defocus)
+    st = {"cur": 0.0}
+    nfr = [0]
+    store = {}
+    info = {"frames": 0}
+    S = jump_um * 1e-6
+
+    volts, src = _read_ht(m)
+    if volts is None:
+        volts = default_kv * 1e3
+        src = "default"
+    lam = _wavelength(volts)
+    cs = cs_mm * 1e-3
+    kcs = (0.6 / (math.pi * cs * lam ** 3)) ** 0.25
+    print("HT %.0f kV (%s), lambda %.3f pm, k_cs %.2f /nm" % (volts / 1e3, src, lam * 1e12, kcs * 1e-9))
+
+    px_holder = [None]
+    n_holder = [512]
+
+    def set_df(r):
+        if st["cur"] is not None and abs(st["cur"] - r) < 1e-12:
+            return
+        f.defocus = float(d0 + r - 1e-7)
+        f.defocus = float(d0 + r)
+        st["cur"] = r
+
+    def grab(r):
+        set_df(r)
+        img = m.acquisition.acquire_camera_image(CameraType.BM_CETA, 512, exposure)
+        nfr[0] += 1
+        data = np.asarray(img.data, dtype=float)
+        if px_holder[0] is None:
+            try:
+                px_holder[0] = float(img.metadata.binary_result.pixel_size.x)
+            except Exception:
+                px_holder[0] = None
+            if not px_holder[0] or not (1e-12 < px_holder[0] < 1e-6):
+                try:
+                    mag = float(m.optics.magnification.value.nominal)
+                except Exception:
+                    mag = 200000.0
+                px_holder[0] = 112e-6 / mag * 512.0 / min(data.shape)
+            print("pixel %.4f nm, frame %s" % (px_holder[0] * 1e9, str(data.shape)))
+        prof, cnt, n = _spectrum(data)
+        n_holder[0] = n
+        th = _thon(prof, cnt, n, px_holder[0], lam, kcs)
+        ratio = _lowhigh(prof)
+        store[r] = (prof, cnt)
+        print("frame %d r=%+.0f nm: |df|=%s rho=%.2f rho2=%.2f low/high=%.2f t=%.1fs"
+              % (nfr[0], r * 1e9, ("%.0f nm" % (th["df"] * 1e9)) if th["df"] else "-",
+                 th["rho"], th["rho2"], ratio, time.time() - t0))
+        return th, ratio
+
+    try:
+        # ---- coarse: two large opposite jumps, with vacuum handling
+        pos0 = m.specimen.stage.position
+        x0, y0 = float(pos0.x), float(pos0.y)
+        offsets = [(2e-6, 0), (0, 2e-6), (-2e-6, 0), (0, -2e-6), (4e-6, 4e-6)]
+        moves = 0
+        thp = thm = None
+        okp = okm = False
+        while True:
+            thp, _ = grab(+S)
+            thm, _ = grab(-S)
+            okp = thp["ok"] and thp["rho"] >= rho_ok
+            okm = thm["ok"] and thm["rho"] >= rho_ok
+            if (okp and okm) or moves >= len(offsets) or nfr[0] >= max_frames - 4:
+                break
+            dx, dy = offsets[moves]
+            moves += 1
+            print("weak rings (rho %.2f / %.2f): vacuum suspected, stage to %+.1f, %+.1f um"
+                  % (thp["rho"], thm["rho"], dx * 1e6, dy * 1e6))
+            m.specimen.stage.absolute_move(StagePosition(x=x0 + dx, y=y0 + dy))
+            store.clear()
+        info["stage_moves"] = moves
+        Ep = thp["df"] or S
+        Em = thm["df"] or S
+        csum = (Ep + Em) / (2 * S)
+        D0 = (Ep - Em) / 2.0           # constant Thon bias cancels in the difference
+        rstar = -D0
+        print("coarse pair: E+=%.0f E-=%.0f nm -> csum=%.4f D0=%+.0f nm, r*=%+.0f nm"
+              % (Ep * 1e9, Em * 1e9, csum, D0 * 1e9, rstar * 1e9))
+        info.update({"E_plus_nm": Ep * 1e9, "E_minus_nm": Em * 1e9, "csum": csum, "D0_pair_nm": D0 * 1e9,
+                     "r_coarse_nm": rstar * 1e9})
+
+        fast_ok = okp and okm and (csum_lo <= csum <= csum_hi) and abs(D0) < 0.85 * S
+        if fast_ok:
+            set_df(rstar)
+            rb = float(f.defocus)
+            info.update({"mode": "pair", "final_rel_readback_nm": rstar * 1e9, "final_readback_m": rb,
+                         "verified": True, "frames": nfr[0], "pixel_nm": px_holder[0] * 1e9,
+                         "lambda_pm": lam * 1e12, "time_s": time.time() - t0})
+            print("done (pair): final rel %+.0f nm, readback %.3e m, frames %d, %.1f s"
+                  % (rstar * 1e9, rb, nfr[0], time.time() - t0))
+            return info
+
+        # ---- fallback: joint coarse solve + fine CTF fit
+        print("pair check failed (okp=%s okm=%s csum=%.4f): fallback to fine CTF fit" % (okp, okm, csum))
+        info["mode"] = "fine"
+        obs = []
+        if okp:
+            obs.append((+S, Ep))
+        if okm:
+            obs.append((-S, Em))
+        th0, _ = grab(0.0)
+        if th0["ok"] and th0["rho"] >= rho_ok:
+            obs.append((0.0, th0["df"]))
+        if len(obs) >= 2:
+            cost, rstar, b = _solve_coarse(obs)
+            print("joint solve: r*=%+.0f nm bias=%.0f nm cost=%.1f" % (rstar * 1e9, b * 1e9, cost))
+        rstar = max(-3.6e-6, min(3.6e-6, rstar))
+        info["r_coarse_nm"] = rstar * 1e9
+
+        px = px_holder[0]
+        n = n_holder[0]
+        lam_eff = lam
+        kmax = min((0.92 * (n // 2)) / (n * px), kcs)
+        h = 0.9 / (math.pi * lam_eff * kmax ** 2)
+        h = max(80e-9, min(400e-9, h))
+        print("fine step h=%.0f nm (kmax %.2f /nm)" % (h * 1e9, kmax * 1e-9))
+        center = rstar
+        for rr in (center - h, center, center + h):
+            grab(rr)
+        window = max(2.5 * h, 0.45e-6)
+        span = max(0.8e-6, 3 * h)
+        fit = None
+        r_final = center
+        verified = False
+        prev_fit = None
+        fits = []
+        for it in range(4):
+            sel = sorted([q for q in store if abs(q - r_final) <= window + 1e-12])
+            if len(sel) < 3:
+                sel = sorted(sorted(store, key=lambda q: abs(q - r_final))[:3])
+            frames = [(q, store[q][0], store[q][1]) for q in sel]
+            fit = _fine_fit(frames, lam_eff, px, n, kcs, r_final, span)
+            fits.append(fit["r"] * 1e9)
+            print("fine fit %d (%d frames): r*=%+.0f nm phi=%.2f explained=%.3f width=%.0f nm edge=%s"
+                  % (it, len(frames), fit["r"] * 1e9, fit["phi"], fit["explained"], fit["width"] * 1e9,
+                     fit["edge"]))
+            good = fit["explained"] > 0.95 and not fit["edge"]
+            r_new = fit["r"]
+            if it == 0 and good and abs(r_new - center) <= h:
+                r_final = r_new
+                verified = True
+                break
+            if prev_fit is not None and good and abs(r_new - prev_fit) <= 25e-9:
+                r_final = r_new
+                verified = True
+                break
+            r_final = r_new
+            prev_fit = r_new
+            if nfr[0] >= max_frames:
+                break
+            if not any(abs(q - r_new) < 15e-9 for q in store):
+                grab(r_new)
+        set_df(r_final)
+        rb = float(f.defocus)
+        info.update({"final_rel_readback_nm": r_final * 1e9, "final_readback_m": rb, "fine_fit": fit,
+                     "fine_fits_nm": fits, "verified": verified, "frames": nfr[0], "pixel_nm": px * 1e9,
+                     "lambda_pm": lam * 1e12, "fine_step_nm": h * 1e9, "time_s": time.time() - t0})
+        print("done (fine): final rel %+.0f nm (coarse %+.0f), readback %.3e m, frames %d, verified %s, %.1f s"
+              % (r_final * 1e9, rstar * 1e9, rb, nfr[0], verified, time.time() - t0))
+        return info
+    except Exception as exc:
+        info.update({"error": repr(exc), "frames": nfr[0], "time_s": time.time() - t0})
+        print("error: %r" % (exc,))
+        return info
+```

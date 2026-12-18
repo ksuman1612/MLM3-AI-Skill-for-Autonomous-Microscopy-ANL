@@ -89,3 +89,19 @@ find_particles run 2 was scored with the hidden stage error taken out. That was 
 | v05 | ok | 0.959 | 100 % | 67 % |
 
 Specimens never shown to the LLM: 92 % passed, mean 21.5 s.
+
+## Development runs of the hand-in skills (17 December)
+
+The five files in `skills/` come from teammates' factories, not from the runs above. Each row is the run that wrote the
+file; the linked README gives the source file of every number and which attempts failed and why.
+
+| task | factory, run | iterations | LLM calls | tokens in / out | twin time | success in the run | official bench, seeds 900-909 | hand edit after the run | log |
+|---|---|---|---|---|---|---|---|---|---|
+| tem_autofocus | Suman, `20261217-133446` (`4db5a70`) | 5 versions | 6 (1 draft, 4 repairs, 1 lessons) | 53,159 / 85,030 | 9.0 min | train 3/3, holdout 3/3; after: 5/5 + 40/40 | 10/10, 0.9977 | yes (`getattr` removed) | [README](tem_autofocus/development_log/README.md) |
+| eucentric_height | Suman, `20261217-135942` (`4db5a70`) | 6 versions | 7 (1 draft, 5 repairs, 1 lessons) | 54,302 / 85,927 | 8.5 min | train 3/3, holdout 3/3; after: 5/5 | 10/10, 0.9944 | none | [README](eucentric_height/development_log/README.md) |
+| center_c2_aperture | Suman, `20261217-003146` (`6619bca`) | 4 versions | 5 (1 draft, 3 repairs, 1 lessons) | 41,769 / 56,680 | 10.6 min | train 3/3, holdout 3/3; after: 10/10 | 10/10, 0.9947 | none | [README](center_c2_aperture/development_log/README.md) |
+| find_particles | Yuqing, `20261217-045338_v4_all` (`5d82dd6`) | 1 attempt | 1 session (188 turns) + 1 review | 11,337,447 / 116,675 | 27.0 min | dev 5/5, held-out 5/5, final 5/5 | 10/10, 0.9380 | yes (`raster_count` pasted in) | [README](find_particles/development_log/README.md) |
+| raster_count | Yuqing, `20261217-045338_v4_all` (`5d82dd6`) | 1 attempt | 1 session (129 turns) + 1 review | 11,690,451 / 126,085 | 10.9 min | dev 5/5, held-out 5/5, final 5/5 | 10/10, 0.9783 | none | [README](raster_count/development_log/README.md) |
+
+Yuqing's token counts include cache reads; Suman's do not (hers are listed apart in each README). Her twin times are summed
+over every twin event of the run's `log.jsonl`; the factory's own `twin_seconds_dev` is lower (1446 s and 614 s).

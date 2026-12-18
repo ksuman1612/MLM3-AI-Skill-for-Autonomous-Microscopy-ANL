@@ -1,0 +1,2708 @@
+{
+ "task": "eucentric_height",
+ "run_id": "20261217-135942",
+ "llm": "claude-opus-5-5 via Anthropic API (https://api.anthropic.com, own key)",
+ "effort": "high",
+ "config": {
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "max_tokens": 64000,
+  "feedback_images": 1,
+  "port": 7524,
+  "train_seeds": [
+   1,
+   2,
+   3
+  ],
+  "val_seeds": [
+   51,
+   52,
+   53
+  ],
+  "test_seeds": [
+   700,
+   701,
+   702,
+   703,
+   704
+  ],
+  "fail_fast": true,
+  "target_rate": 1.0,
+  "seed_timeout_s": 600,
+  "optimize_score": true,
+  "score_min_gain": 0.005,
+  "score_patience": 1,
+  "max_iterations": 8,
+  "max_llm_calls": 12,
+  "max_twin_minutes": 120,
+  "patience": 4,
+  "plateau_window": 2,
+  "plateau_min_gain": 0.2,
+  "forbidden_calls": [
+   "run_eucentric_height",
+   "run_auto_eucentric",
+   "auto_eucentric"
+  ]
+ },
+ "started": "2026-12-17 13:59:50",
+ "status": "success (score stopped improving)",
+ "attempts": [
+  {
+   "version": 1,
+   "diagnosis": "## Diagnosis and plan (first version, no run evidence yet)\n\n- **Where to measure.** At ~100 kx the field is about 0.5 \u00b5m. A 5-15 \u00b5m height error at a 1\u00b0 tilt shifts the image by up to ~0.26 \u00b5m, which is close to wrapping round. So I measure at a mid magnification near 5 kx (non-LM if possible), where the field is about 10 \u00b5m.\n- **Choosing the tilt.** The tilt is picked at run time from the measured pixel size. I want 20 \u00b5m \u00d7 sin(a) \u2264 0.3 \u00d7 field, with a capped at 10\u00b0. That keeps the worst-case shift (error plus trial step) well inside the frame.\n- **Illumination.** If the beam does not fill the field (dark fraction of a smoothed frame > 5 %), I spread it. I probe `intensity` \u00b10.15, pick the better direction, and step until the field is lit.\n- **Shift measurement.** I flat-field the frames (divide by a heavy blur) and use Hann-windowed, low-pass-weighted phase correlation with parabolic subpixel refinement. Each reading is gated on peak-to-sidelobe ratio (PSR). If the view is weak (a hole), I move the stage 4 \u00b5m in x and restart, at most twice.\n- **Calibration (3 frames).** Take F_ref at tilt 0, z0. Tilt to +a and read back the real angle; take F_a0, giving shift s0. Make a trial Z step of +5 \u00b5m, read back z1; take F_a1, giving s1.\n  - k = (s1 - s0)/(z1 - z0) is a signed 2-D vector in px/m, so no sign assumption is needed.\n  - Eucentric z is where s = k\u00b7z + c crosses zero, from a least-squares fit over all points.\n  - The ratio |k|\u00b7pix/sin(a) is logged as a sanity check (expected \u2248 1).\n- **Correction loop.** Move to the estimate (with a backlash retry from below and readback), take one verify frame at tilt a, and refit. Stop when |residual| < 0.15 \u00b5m; at most 4 rounds.\n- **Final check.** Return the tilt to 0 and take one frame at the same z. Comparing it with the last tilted frame gives the pure tilt shift at the final z, free of the defocus-shift and reference-z biases. If it shows more than 0.2 \u00b5m, I apply one blind Z correction with the calibrated k.\n- **Restore.** Magnification and intensity are restored, and the tilt forced to 0, in `finally`. Every measurement is printed.",
+   "passed_train": false,
+   "plateau_rule": false,
+   "status": "tested",
+   "train": {
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "tested": [
+     1
+    ],
+    "complete": false,
+    "n_ok": 0,
+    "success_rate": 0.0,
+    "success_rate_tested": 0.0,
+    "mean_seconds": 50.9,
+    "score": 0.0,
+    "twin_calls": 43,
+    "twin_seconds": 68.6,
+    "bench_error": false,
+    "runs": [
+     {
+      "seed": 1,
+      "ok": false,
+      "error": "Traceback (most recent call last):\n  File \"<home>\\Box\\Python\\Claude Projects\\ML_AI Challenge\\MLM3_Challenges\\skill_factory_all\\factory\\worker.py\", line 100, in main\n    result = mod.run(Traced(m, tracer), **params) or {}\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<home>\\Box\\Python\\Claude Projects\\ML_AI Challenge\\MLM3_Challenges\\skill_factory_all\\runs\\eucentric_height\\20261217-135942\\v001\\skill.py\", line 240, in run\n    raise RuntimeError(\"no usable correlation after relocations\")\nRuntimeError: no usable correlation after relocations\n",
+      "prepare_seconds": 10.8,
+      "params": {},
+      "seconds": 50.9,
+      "truth_metric": "eucentricZ_um",
+      "truth_trace": [
+       {
+        "after": "start",
+        "call": 0,
+        "value": 14.798747162218206
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 17,
+        "value": 14.798747162218206
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 21,
+        "value": 14.798747162218206
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 23,
+        "value": 14.798747162218206
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 26,
+        "value": 14.798747162218206
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 30,
+        "value": 14.798747162218206
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 32,
+        "value": 14.798747162218206
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 35,
+        "value": 14.798747162218206
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 40,
+        "value": 14.798747162218206
+       }
+      ],
+      "result": {},
+      "log": "start: z=0.000um a=0.000deg mag=98000.0 int=0.4571\nmag set 7300.0 (HM)\nillum: dark_frac=0.980 intensity=0.4571\nillum probe: intensity=0.6071 dark_frac=0.391\nillum probe: intensity=0.3071 dark_frac=0.095\nillum step: intensity=0.1571 dark_frac=0.000\nillum chosen: intensity=0.1571 dark_frac=0.000\npix=15.84nm field=8.11um tilt_cmd=6.99deg\ntilt reached 6.987deg\nF_a0: z=0.000um shift=(-59.84,-9.34)px psr=6.4 |dz|~7.89um\nweak correlation -> relocate\nrelocate: x=4.047um\npix=15.84nm field=8.11um tilt_cmd=6.99deg\ntilt reached 6.957deg\nF_a0: z=0.000um shift=(6.95,52.10)px psr=6.3 |dz|~6.87um\nweak correlation -> relocate\nrelocate: x=8.047um\npix=15.84nm field=8.11um tilt_cmd=6.99deg\ntilt reached 6.912deg\nF_a0: z=0.000um shift=(4.07,-7.15)px psr=6.6 |dz|~1.08um\nweak correlation -> relocate\n",
+      "twin_calls": 43,
+      "frames": 9,
+      "top_calls": [
+       {
+        "call": "get m.specimen.stage.position",
+        "n": 13,
+        "seconds": 0.57
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 9,
+        "seconds": 45.28
+       },
+       {
+        "call": "call m.specimen.stage.absolute_move",
+        "n": 8,
+        "seconds": 0.89
+       },
+       {
+        "call": "set m.optics.intensity",
+        "n": 5,
+        "seconds": 0.32
+       },
+       {
+        "call": "get m.optics.intensity",
+        "n": 4,
+        "seconds": 0.34
+       },
+       {
+        "call": "set m.optics.magnification.value",
+        "n": 2,
+        "seconds": 1.02
+       },
+       {
+        "call": "get m.optics.magnification.value",
+        "n": 1,
+        "seconds": 0.62
+       },
+       {
+        "call": "get m.optics.magnification.available_values",
+        "n": 1,
+        "seconds": 0.71
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.magnification.available_values  [0.71s]",
+       "set  m.optics.magnification.value = MagnificationData(label=Mh 7300 x, magnificatio  [0.41s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [6.42s]",
+       "get  m.optics.intensity  [0.04s]",
+       "get  m.optics.intensity  [0.03s]",
+       "set  m.optics.intensity = 0.607138  [0.02s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [4.36s]",
+       "set  m.optics.intensity = 0.307138  [0.04s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [4.95s]",
+       "set  m.optics.intensity = 0.15713800000000003  [0.03s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [5.35s]",
+       "set  m.optics.intensity = 0.15713800000000003  [0.05s]",
+       "get  m.optics.intensity  [0.02s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0.12194102))  [0.11s]",
+       "get  m.specimen.stage.position  [0.04s]",
+       "get  m.specimen.stage.position  [0.03s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [4.38s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0))  [0.11s]",
+       "get  m.specimen.stage.position  [0.02s]",
+       "call m.specimen.stage.absolute_move(StagePosition(x=4.0472865e-06))  [0.10s]",
+       "get  m.specimen.stage.position  [0.03s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [5.03s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0.12194102))  [0.12s]",
+       "get  m.specimen.stage.position  [0.04s]",
+       "get  m.specimen.stage.position  [0.02s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [5.21s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0))  [0.13s]",
+       "get  m.specimen.stage.position  [0.02s]",
+       "call m.specimen.stage.absolute_move(StagePosition(x=8.0472865e-06))  [0.09s]",
+       "get  m.specimen.stage.position  [0.04s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [4.72s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0.12194102))  [0.11s]",
+       "get  m.specimen.stage.position  [0.03s]",
+       "get  m.specimen.stage.position  [0.02s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [4.85s]",
+       "get  m.specimen.stage.position  [0.03s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0))  [0.11s]",
+       "get  m.specimen.stage.position  [0.03s]",
+       "set  m.optics.magnification.value = MagnificationData(label=Mh 98000 x, magnificati  [0.61s]",
+       "set  m.optics.intensity = 0.457138  [0.19s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "start_um": 14.798747162218206,
+       "end_um": 14.798747162218206
+      },
+      "twin_seconds": 68.6
+     }
+    ]
+   },
+   "mean_seconds": 50.9,
+   "fail_reason": "seed 1: RuntimeError: no usable correlation after relocations",
+   "score": null,
+   "progress": 14.798747162218206
+  },
+  {
+   "version": 2,
+   "diagnosis": "## Diagnosis\n\n- **Seed 1 failed on image quality, not on the algorithm.**\n  - The skill changed magnification from 98 kx to 7.3 kx. At the default intensity the beam then lit only about 2 % of the field, a disc roughly 1.3 \u00b5m wide.\n  - It spread the beam to intensity 0.157 to light the 8 \u00b5m field. That cut the dose per pixel by a factor of roughly 50\u201380, so the frames were pure shot noise (the thumbnail has no structure).\n  - All three relocations gave PSR of about 6.4, which is the noise floor. The \"shifts\" (\u221260,\u22129), (7,52) and (4,\u22127) are random.\n  - The true error was 14.8 \u00b5m, so the real shift should have been about 114 px.\n- **Fix: stay at the starting magnification (~100 kx), where the default beam lights the field, and keep the tilts small.**\n  - The field is about 0.6 \u00b5m. A tilt of about 0.34\u00b0 (sin \u2248 0.006) keeps the shift for a 25 \u00b5m error under a quarter of the field, so there is no wrap.\n  - Precision is still about 0.06 \u00b5m per pair.\n- **Avoid errors from column misalignment.** A beam-tilt misalignment shifts the image whenever Z (and so defocus) changes.\n  - Every height reading now comes from a tilt pair taken at constant Z.\n  - The sign and scale come from two such pairs at Z values a known \u0394 apart (\u0394 = +|h\u2080 estimate|, at least 3 \u00b5m): G = (q\u2081 \u2212 q\u2080)/\u0394. This removes the misalignment term.\n- **Stage backlash:** every computation uses tilt and Z readbacks, and each pair uses its own sin(a) \u2212 sin(a\u2080).\n- **Refinement:** after the first correction, one tilt pair at a larger tilt (bounded so the expected residual cannot wrap) measures the residual precisely. A blind Z fix follows, and the tilt returns to 0.\n- **Weak correlation (PSR below 8):** relocate by 1.5 \u00b5m and retake the pair at the same Z.\n- **Budget:** about 6 frames. Illumination is only adjusted if the first frame is not lit.",
+   "passed_train": false,
+   "plateau_rule": false,
+   "status": "tested",
+   "train": {
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "tested": [
+     1
+    ],
+    "complete": false,
+    "n_ok": 0,
+    "success_rate": 0.0,
+    "success_rate_tested": 0.0,
+    "mean_seconds": 34.5,
+    "score": 0.0,
+    "twin_calls": 33,
+    "twin_seconds": 59.2,
+    "bench_error": false,
+    "runs": [
+     {
+      "seed": 1,
+      "ok": false,
+      "error": null,
+      "prepare_seconds": 10.5,
+      "params": {},
+      "seconds": 34.5,
+      "truth_metric": "eucentricZ_um",
+      "truth_trace": [
+       {
+        "after": "start",
+        "call": 0,
+        "value": 14.798747162218206
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 5,
+        "value": 14.798747162218206
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 9,
+        "value": 29.572803344000086
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 11,
+        "value": 29.572803344000086
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 14,
+        "value": 29.572803344000086
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 18,
+        "value": 21.60037922526172
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 20,
+        "value": 21.60037922526172
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 23,
+        "value": 21.60037922526172
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 27,
+        "value": 21.626793302641396
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 29,
+        "value": 21.626793302641396
+       }
+      ],
+      "result": {
+       "z_start_um": 0.0,
+       "dark_frac_start": 0.045207977294921875,
+       "pixel_nm": 1.19509298,
+       "small_tilt_deg": 0.3505879611938559,
+       "G_ratio": 1.5539062325030797,
+       "h0_um": -6.801632063043512,
+       "step_um": 14.774056181781877,
+       "perp_um": 10.323124233149107,
+       "rounds": [
+        {
+         "tilt_deg": 3.452070505773042,
+         "resid_um": -0.02641407737967655,
+         "psr": 16.828231909637104,
+         "z_after_um": 6.828046140423187
+        }
+       ],
+       "z_final_um": 6.828046140423187,
+       "z_move_total_um": 6.828046140423187,
+       "tilt_final_deg": 0.0,
+       "relocations": 0,
+       "frames": 6,
+       "seconds": 34.995747089385986
+      },
+      "log": "start: z=0.000um a=0.000deg int=0.4571\nillum: dark_frac=0.045 intensity=0.4571\npix=1.195nm field=0.612um small tilt=0.351deg\npair z=0.000um a0=0.0000 a=0.3506deg shift=(7.82,-75.24)px psr=220.5\n|h0| (nominal scale) ~ 14.77um\npair z=14.774um a0=0.0292 a=0.3506deg shift=(-75.69,-0.09)px psr=35.8\nG=(-999.865,831.199)px/um |G|*pix=1.554 h0=-6.802um perp=10.323um z_euc_est=6.802um\npair z=6.802um a0=0.0679 a=3.4105deg shift=(1.55,-1.27)px psr=16.8\nround0: tilt=3.45deg resid=-0.026um -> z=6.828um\ndone: z=6.828um frames=6 time=35.0s\n",
+      "twin_calls": 33,
+      "frames": 6,
+      "top_calls": [
+       {
+        "call": "get m.specimen.stage.position",
+        "n": 15,
+        "seconds": 4.77
+       },
+       {
+        "call": "call m.specimen.stage.absolute_move",
+        "n": 9,
+        "seconds": 6.26
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 6,
+        "seconds": 21.62
+       },
+       {
+        "call": "get m.optics.intensity",
+        "n": 3,
+        "seconds": 0.77
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.intensity  [0.25s]",
+       "get  m.specimen.stage.position  [0.26s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [4.20s]",
+       "get  m.optics.intensity  [0.21s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0.0061189142))  [0.70s]",
+       "get  m.specimen.stage.position  [0.19s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [4.08s]",
+       "get  m.specimen.stage.position  [0.20s]",
+       "call m.specimen.stage.absolute_move(StagePosition(z=1.4774056e-05))  [0.59s]",
+       "get  m.specimen.stage.position  [0.22s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0.0061189142))  [0.96s]",
+       "get  m.specimen.stage.position  [0.22s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [3.08s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0))  [0.67s]",
+       "get  m.specimen.stage.position  [0.21s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [3.28s]",
+       "get  m.specimen.stage.position  [0.55s]",
+       "call m.specimen.stage.absolute_move(StagePosition(z=6.8016321e-06))  [0.49s]",
+       "get  m.specimen.stage.position  [0.18s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0.060249996))  [0.79s]",
+       "get  m.specimen.stage.position  [0.12s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [2.83s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0))  [0.84s]",
+       "get  m.specimen.stage.position  [0.45s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [4.14s]",
+       "get  m.specimen.stage.position  [0.48s]",
+       "call m.specimen.stage.absolute_move(StagePosition(z=6.8280461e-06))  [0.52s]",
+       "get  m.specimen.stage.position  [0.22s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0))  [0.69s]",
+       "get  m.specimen.stage.position  [0.22s]",
+       "get  m.specimen.stage.position  [0.45s]",
+       "get  m.specimen.stage.position  [0.79s]",
+       "get  m.optics.intensity  [0.31s]"
+      ],
+      "check_seconds": 0.1,
+      "details": {
+       "start_um": 14.798747162218206,
+       "end_um": 21.626793302641396
+      },
+      "twin_seconds": 59.2
+     }
+    ]
+   },
+   "mean_seconds": 34.5,
+   "fail_reason": "seed 1: {\"start_um\": 14.798747162218206, \"end_um\": 21.626793302641396}",
+   "score": null,
+   "progress": 21.626793302641396
+  },
+  {
+   "version": 3,
+   "diagnosis": "## Diagnosis\n\n1. **Pair 1 (z = 0, tilt 0 \u2192 0.35\u00b0) was accurate.** It measured |dz| = 14.77 \u00b5m against a true 14.80 \u00b5m, with PSR 220. The small-tilt pair at the starting Z is reliable.\n2. **The trial Z step broke v002.** After the +14.77 \u00b5m step, the true error was 29.57 \u00b5m, so the expected shift was about 139 px along the pair-1 direction. The pair measured 75.7 px, rotated about 90\u00b0. Pair readings taken far from the start Z cannot be trusted. The fitted G (|G|\u00b7pix = 1.55, a large perpendicular part) put the sign the wrong way, and Z went to +6.8 \u00b5m.\n3. **The refinement round read a confident ~0.** At 3.45\u00b0 tilt and a 21.6 \u00b5m error, the specimen moved about 1000 px, far out of the field. The correlation found a static feature, probably the beam edge, and returned a near-zero shift.\n\nChanges:\n- **Sign from seed 1, not a Z step.** The pair-1 shift is projected onto the image direction seed 1 showed for a specimen above eucentric with +tilt, (0.103, \u22120.995) in (row, col). This direction is an instrument constant. Image direction is measured each run; only the sign comes from the constant.\n- **One small tilt for every pair.** It is about 0.47\u00b0, sized so even a sign-flipped 30 \u00b5m error stays within 0.4 field, so shifts never leave the field.\n- **Verification pair at the corrected Z.** It reuses the tilt (frames taken at +a, then 0).\n  - Small residual: apply it as a fix.\n  - Large residual (sign wrong): fit a line through the two signed readings, move to its zero crossing, and verify once more.\n- **Frame count.** About 4 frames normally; the fallback costs 2 more.",
+   "passed_train": true,
+   "plateau_rule": false,
+   "status": "tested",
+   "train": {
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "tested": [
+     1,
+     2,
+     3
+    ],
+    "complete": true,
+    "n_ok": 3,
+    "success_rate": 1.0,
+    "success_rate_tested": 1.0,
+    "mean_seconds": 8.1,
+    "score": 0.9738151915169876,
+    "twin_calls": 63,
+    "twin_seconds": 55.1,
+    "bench_error": false,
+    "runs": [
+     {
+      "seed": 1,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 3.8,
+      "params": {},
+      "seconds": 8.6,
+      "truth_metric": "eucentricZ_um",
+      "truth_trace": [
+       {
+        "after": "start",
+        "call": 0,
+        "value": 14.798747162218206
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 6,
+        "value": 14.798747162218206
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 9,
+        "value": -0.06669582913155203
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 12,
+        "value": -0.06669582913155203
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 15,
+        "value": -0.12349580289283324
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 17,
+        "value": -0.12349580289283324
+       }
+      ],
+      "result": {
+       "z_start_um": 0.0,
+       "dark_frac_start": 0.045196533203125,
+       "pixel_nm": 1.19509298,
+       "tilt_deg": 0.467452883749854,
+       "h0_um": 14.865442991349758,
+       "dir_cos": 0.9999596373548179,
+       "psr1": 303.55522010294567,
+       "ds1": 0.008158501410133334,
+       "verify_resid_um": 0.05679997376128089,
+       "verify_psr": 22.315614900597826,
+       "sign_flip": false,
+       "z_final_um": -14.922242965111039,
+       "z_move_total_um": -14.922242965111039,
+       "tilt_final_deg": 0.0,
+       "relocations": 0,
+       "frames": 4,
+       "seconds": 8.744641065597534
+      },
+      "log": "start: z=0.000um a=0.000deg int=0.4571\nillum: dark_frac=0.045 intensity=0.4571\npix=1.195nm field=0.612um tilt=0.467deg\npair: a_lo=0.0000 a_hi=0.4675deg shift=(10.37,-100.95)px psr=303.6\npair1: z=0.000um |dz|=14.865um cos(dir,ref)=1.000 signed h0=+14.865um\nmoved z -> -14.865um\npair: a_lo=0.0365 a_hi=0.4675deg shift=(-0.29,-0.39)px psr=22.3\nverify: z=-14.865um resid=+0.057um perp=0.053um psr=22.3\nfix -> z=-14.922um\ndone: z=-14.922um frames=4 time=8.7s\n",
+      "twin_calls": 21,
+      "frames": 4,
+      "top_calls": [
+       {
+        "call": "get m.specimen.stage.position",
+        "n": 9,
+        "seconds": 1.06
+       },
+       {
+        "call": "call m.specimen.stage.absolute_move",
+        "n": 5,
+        "seconds": 1.36
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 4,
+        "seconds": 5.54
+       },
+       {
+        "call": "get m.optics.intensity",
+        "n": 3,
+        "seconds": 0.35
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.intensity  [0.10s]",
+       "get  m.specimen.stage.position  [0.10s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.42s]",
+       "get  m.optics.intensity  [0.17s]",
+       "get  m.specimen.stage.position  [0.12s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0.0081585919))  [0.21s]",
+       "get  m.specimen.stage.position  [0.08s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.46s]",
+       "call m.specimen.stage.absolute_move(StagePosition(z=-1.4865443e-05))  [0.22s]",
+       "get  m.specimen.stage.position  [0.08s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.39s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0))  [0.31s]",
+       "get  m.specimen.stage.position  [0.08s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.26s]",
+       "call m.specimen.stage.absolute_move(StagePosition(z=-1.4922243e-05))  [0.28s]",
+       "get  m.specimen.stage.position  [0.08s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0))  [0.35s]",
+       "get  m.specimen.stage.position  [0.09s]",
+       "get  m.specimen.stage.position  [0.14s]",
+       "get  m.specimen.stage.position  [0.28s]",
+       "get  m.optics.intensity  [0.09s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "start_um": 14.798747162218206,
+       "end_um": -0.12349580289283324
+      },
+      "twin_seconds": 18.7
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 4.5,
+      "params": {},
+      "seconds": 7.6,
+      "truth_metric": "eucentricZ_um",
+      "truth_trace": [
+       {
+        "after": "start",
+        "call": 0,
+        "value": -6.078914064634592
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 6,
+        "value": -6.078914064634592
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 9,
+        "value": 0.04812948567195274
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 12,
+        "value": 0.04812948567195274
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 15,
+        "value": -0.19209816205655272
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 17,
+        "value": -0.19209816205655272
+       }
+      ],
+      "result": {
+       "z_start_um": 0.0,
+       "dark_frac_start": 0.0,
+       "pixel_nm": 1.19509298,
+       "tilt_deg": 0.467452883749854,
+       "h0_um": -6.127043550306545,
+       "dir_cos": 0.9999552439636078,
+       "psr1": 308.1559334006956,
+       "ds1": 0.008158501410133334,
+       "verify_resid_um": 0.24022764772850463,
+       "verify_psr": 9.731075070515894,
+       "sign_flip": false,
+       "z_final_um": 5.886815902578039,
+       "z_move_total_um": 5.886815902578039,
+       "tilt_final_deg": 0.0,
+       "relocations": 0,
+       "frames": 4,
+       "seconds": 7.654831171035767
+      },
+      "log": "start: z=0.000um a=0.000deg int=0.4571\nillum: dark_frac=0.000 intensity=0.4571\npix=1.195nm field=0.612um tilt=0.467deg\npair: a_lo=0.0000 a_hi=0.4675deg shift=(-4.19,41.62)px psr=308.2\npair1: z=0.000um |dz|=6.127um cos(dir,ref)=1.000 signed h0=-6.127um\nmoved z -> 6.127um\npair: a_lo=0.0741 a_hi=0.4675deg shift=(-2.93,-1.68)px psr=9.7\nverify: z=6.127um resid=+0.240um perp=0.536um psr=9.7\nfix -> z=5.887um\ndone: z=5.887um frames=4 time=7.7s\n",
+      "twin_calls": 21,
+      "frames": 4,
+      "top_calls": [
+       {
+        "call": "get m.specimen.stage.position",
+        "n": 9,
+        "seconds": 0.92
+       },
+       {
+        "call": "call m.specimen.stage.absolute_move",
+        "n": 5,
+        "seconds": 1.22
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 4,
+        "seconds": 4.86
+       },
+       {
+        "call": "get m.optics.intensity",
+        "n": 3,
+        "seconds": 0.28
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.intensity  [0.08s]",
+       "get  m.specimen.stage.position  [0.08s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.08s]",
+       "get  m.optics.intensity  [0.08s]",
+       "get  m.specimen.stage.position  [0.09s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0.0081585919))  [0.24s]",
+       "get  m.specimen.stage.position  [0.06s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.26s]",
+       "call m.specimen.stage.absolute_move(StagePosition(z=6.1270436e-06))  [0.22s]",
+       "get  m.specimen.stage.position  [0.07s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.22s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0))  [0.27s]",
+       "get  m.specimen.stage.position  [0.08s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.31s]",
+       "call m.specimen.stage.absolute_move(StagePosition(z=5.8868159e-06))  [0.30s]",
+       "get  m.specimen.stage.position  [0.07s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0))  [0.20s]",
+       "get  m.specimen.stage.position  [0.08s]",
+       "get  m.specimen.stage.position  [0.14s]",
+       "get  m.specimen.stage.position  [0.24s]",
+       "get  m.optics.intensity  [0.12s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "start_um": -6.078914064634592,
+       "end_um": -0.19209816205655272
+      },
+      "twin_seconds": 18.7
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 3.8,
+      "params": {},
+      "seconds": 8.0,
+      "truth_metric": "eucentricZ_um",
+      "truth_trace": [
+       {
+        "after": "start",
+        "call": 0,
+        "value": 10.420811523101293
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 6,
+        "value": 10.420811523101293
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 9,
+        "value": 0.011685895024985626
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 12,
+        "value": 0.011685895024985626
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 15,
+        "value": 0.1161150073982391
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 17,
+        "value": 0.1161150073982391
+       }
+      ],
+      "result": {
+       "z_start_um": 0.0,
+       "dark_frac_start": 0.00506591796875,
+       "pixel_nm": 1.19509298,
+       "tilt_deg": 0.467452883749854,
+       "h0_um": 10.409125628076307,
+       "dir_cos": 0.999958956612717,
+       "psr1": 175.9293204492091,
+       "ds1": 0.008158501410133334,
+       "verify_resid_um": -0.10442911237325239,
+       "verify_psr": 31.051392107678478,
+       "sign_flip": false,
+       "z_final_um": -10.304696515703052,
+       "z_move_total_um": -10.304696515703052,
+       "tilt_final_deg": 0.0,
+       "relocations": 0,
+       "frames": 4,
+       "seconds": 8.097469329833984
+      },
+      "log": "start: z=0.000um a=0.000deg int=0.4571\nillum: dark_frac=0.005 intensity=0.4571\npix=1.195nm field=0.612um tilt=0.467deg\npair: a_lo=0.0000 a_hi=0.4675deg shift=(7.23,-70.69)px psr=175.9\npair1: z=0.000um |dz|=10.409um cos(dir,ref)=1.000 signed h0=+10.409um\nmoved z -> -10.409um\npair: a_lo=0.0569 a_hi=0.4675deg shift=(0.01,0.63)px psr=31.1\nverify: z=-10.409um resid=-0.104um perp=0.012um psr=31.1\nfix -> z=-10.305um\ndone: z=-10.305um frames=4 time=8.1s\n",
+      "twin_calls": 21,
+      "frames": 4,
+      "top_calls": [
+       {
+        "call": "get m.specimen.stage.position",
+        "n": 9,
+        "seconds": 0.95
+       },
+       {
+        "call": "call m.specimen.stage.absolute_move",
+        "n": 5,
+        "seconds": 1.25
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 4,
+        "seconds": 5.24
+       },
+       {
+        "call": "get m.optics.intensity",
+        "n": 3,
+        "seconds": 0.26
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.intensity  [0.07s]",
+       "get  m.specimen.stage.position  [0.09s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.12s]",
+       "get  m.optics.intensity  [0.11s]",
+       "get  m.specimen.stage.position  [0.08s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0.0081585919))  [0.20s]",
+       "get  m.specimen.stage.position  [0.08s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.37s]",
+       "call m.specimen.stage.absolute_move(StagePosition(z=-1.0409126e-05))  [0.29s]",
+       "get  m.specimen.stage.position  [0.08s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.37s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0))  [0.25s]",
+       "get  m.specimen.stage.position  [0.08s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.38s]",
+       "call m.specimen.stage.absolute_move(StagePosition(z=-1.0304697e-05))  [0.29s]",
+       "get  m.specimen.stage.position  [0.07s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0))  [0.21s]",
+       "get  m.specimen.stage.position  [0.09s]",
+       "get  m.specimen.stage.position  [0.12s]",
+       "get  m.specimen.stage.position  [0.27s]",
+       "get  m.optics.intensity  [0.07s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "start_um": 10.420811523101293,
+       "end_um": 0.1161150073982391
+      },
+      "twin_seconds": 17.7
+     }
+    ]
+   },
+   "mean_seconds": 8.1,
+   "val": {
+    "seeds": [
+     51,
+     52,
+     53
+    ],
+    "tested": [
+     51,
+     52,
+     53
+    ],
+    "complete": true,
+    "n_ok": 3,
+    "success_rate": 1.0,
+    "success_rate_tested": 1.0,
+    "mean_seconds": 8.1,
+    "score": 0.9736045002163566,
+    "twin_calls": 59,
+    "twin_seconds": 54.2,
+    "bench_error": false,
+    "runs": [
+     {
+      "seed": 51,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 4.9,
+      "params": {},
+      "seconds": 8.4,
+      "result": {
+       "z_start_um": 0.0,
+       "dark_frac_start": 0.00362396240234375,
+       "pixel_nm": 1.19509298,
+       "tilt_deg": 0.467452883749854,
+       "h0_um": -14.518061818545908,
+       "dir_cos": 0.9999517653075828,
+       "psr1": 236.60328854829788,
+       "ds1": 0.008158501410133334,
+       "verify_resid_um": 0.03216563360767449,
+       "verify_psr": 26.7129260401224,
+       "sign_flip": false,
+       "z_final_um": 14.518061818545908,
+       "z_move_total_um": 14.518061818545908,
+       "tilt_final_deg": 0.0,
+       "relocations": 0,
+       "frames": 4,
+       "seconds": 8.425163984298706
+      },
+      "log": "start: z=0.000um a=0.000deg int=0.4571\nillum: dark_frac=0.004 intensity=0.4571\npix=1.195nm field=0.612um tilt=0.467deg\npair: a_lo=0.0000 a_hi=0.4675deg shift=(-9.84,98.62)px psr=236.6\npair1: z=0.000um |dz|=14.518um cos(dir,ref)=1.000 signed h0=-14.518um\nmoved z -> 14.518um\npair: a_lo=0.0283 a_hi=0.4675deg shift=(0.01,-0.21)px psr=26.7\nverify: z=14.518um resid=+0.032um perp=0.002um psr=26.7\ndone: z=14.518um frames=4 time=8.4s\n",
+      "twin_calls": 19,
+      "frames": 4,
+      "top_calls": [
+       {
+        "call": "get m.specimen.stage.position",
+        "n": 8,
+        "seconds": 1.02
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 4,
+        "seconds": 5.77
+       },
+       {
+        "call": "call m.specimen.stage.absolute_move",
+        "n": 4,
+        "seconds": 1.04
+       },
+       {
+        "call": "get m.optics.intensity",
+        "n": 3,
+        "seconds": 0.29
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.intensity  [0.12s]",
+       "get  m.specimen.stage.position  [0.11s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.61s]",
+       "get  m.optics.intensity  [0.11s]",
+       "get  m.specimen.stage.position  [0.09s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0.0081585919))  [0.26s]",
+       "get  m.specimen.stage.position  [0.12s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.27s]",
+       "call m.specimen.stage.absolute_move(StagePosition(z=1.4518062e-05))  [0.23s]",
+       "get  m.specimen.stage.position  [0.09s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.40s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0))  [0.28s]",
+       "get  m.specimen.stage.position  [0.10s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.48s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0))  [0.27s]",
+       "get  m.specimen.stage.position  [0.09s]",
+       "get  m.specimen.stage.position  [0.16s]",
+       "get  m.specimen.stage.position  [0.26s]",
+       "get  m.optics.intensity  [0.07s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "start_um": -14.48751285430044,
+       "end_um": 0.030548964245467047
+      },
+      "twin_seconds": 18.9
+     },
+     {
+      "seed": 52,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 4.7,
+      "params": {},
+      "seconds": 8.0,
+      "result": {
+       "z_start_um": 0.0,
+       "dark_frac_start": 0.0,
+       "pixel_nm": 1.19509298,
+       "tilt_deg": 0.467452883749854,
+       "h0_um": -11.398269910543045,
+       "dir_cos": 0.9999575247844168,
+       "psr1": 208.53267139202015,
+       "ds1": 0.008158501410133334,
+       "verify_resid_um": -0.13374985691617156,
+       "verify_psr": 18.620146193241677,
+       "sign_flip": false,
+       "z_final_um": 11.532019767459216,
+       "z_move_total_um": 11.532019767459216,
+       "tilt_final_deg": 0.0,
+       "relocations": 0,
+       "frames": 4,
+       "seconds": 8.045571565628052
+      },
+      "log": "start: z=0.000um a=0.000deg int=0.4571\nillum: dark_frac=0.000 intensity=0.4571\npix=1.195nm field=0.612um tilt=0.467deg\npair: a_lo=0.0000 a_hi=0.4675deg shift=(-7.86,77.41)px psr=208.5\npair1: z=0.000um |dz|=11.398um cos(dir,ref)=1.000 signed h0=-11.398um\nmoved z -> 11.398um\npair: a_lo=0.0471 a_hi=0.4675deg shift=(-0.02,0.82)px psr=18.6\nverify: z=11.398um resid=-0.134um perp=0.010um psr=18.6\nfix -> z=11.532um\ndone: z=11.532um frames=4 time=8.0s\n",
+      "twin_calls": 21,
+      "frames": 4,
+      "top_calls": [
+       {
+        "call": "get m.specimen.stage.position",
+        "n": 9,
+        "seconds": 1.04
+       },
+       {
+        "call": "call m.specimen.stage.absolute_move",
+        "n": 5,
+        "seconds": 1.28
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 4,
+        "seconds": 5.23
+       },
+       {
+        "call": "get m.optics.intensity",
+        "n": 3,
+        "seconds": 0.21
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.intensity  [0.07s]",
+       "get  m.specimen.stage.position  [0.08s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.15s]",
+       "get  m.optics.intensity  [0.07s]",
+       "get  m.specimen.stage.position  [0.08s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0.0081585919))  [0.22s]",
+       "get  m.specimen.stage.position  [0.06s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.33s]",
+       "call m.specimen.stage.absolute_move(StagePosition(z=1.139827e-05))  [0.24s]",
+       "get  m.specimen.stage.position  [0.10s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.40s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0))  [0.23s]",
+       "get  m.specimen.stage.position  [0.10s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.36s]",
+       "call m.specimen.stage.absolute_move(StagePosition(z=1.153202e-05))  [0.31s]",
+       "get  m.specimen.stage.position  [0.12s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0))  [0.28s]",
+       "get  m.specimen.stage.position  [0.09s]",
+       "get  m.specimen.stage.position  [0.15s]",
+       "get  m.specimen.stage.position  [0.26s]",
+       "get  m.optics.intensity  [0.07s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "start_um": -11.392854271712714,
+       "end_um": 0.13916549574650183
+      },
+      "twin_seconds": 18.6
+     },
+     {
+      "seed": 53,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 4.5,
+      "params": {},
+      "seconds": 8.0,
+      "result": {
+       "z_start_um": 0.0,
+       "dark_frac_start": 0.002223968505859375,
+       "pixel_nm": 1.19509298,
+       "tilt_deg": 0.467452883749854,
+       "h0_um": -14.403302423627803,
+       "dir_cos": 0.9999573776229802,
+       "psr1": 167.1494831772083,
+       "ds1": 0.008158501410133334,
+       "verify_resid_um": 0.001457936674857865,
+       "verify_psr": 45.19874924236974,
+       "sign_flip": false,
+       "z_final_um": 14.403302423627803,
+       "z_move_total_um": 14.403302423627803,
+       "tilt_final_deg": 0.0,
+       "relocations": 0,
+       "frames": 4,
+       "seconds": 7.986181259155273
+      },
+      "log": "start: z=0.000um a=0.000deg int=0.4571\nillum: dark_frac=0.002 intensity=0.4571\npix=1.195nm field=0.612um tilt=0.467deg\npair: a_lo=0.0000 a_hi=0.4675deg shift=(-9.93,97.82)px psr=167.1\npair1: z=0.000um |dz|=14.403um cos(dir,ref)=1.000 signed h0=-14.403um\nmoved z -> 14.403um\npair: a_lo=0.0729 a_hi=0.4675deg shift=(0.04,-0.00)px psr=45.2\nverify: z=14.403um resid=+0.001um perp=0.007um psr=45.2\ndone: z=14.403um frames=4 time=8.0s\n",
+      "twin_calls": 19,
+      "frames": 4,
+      "top_calls": [
+       {
+        "call": "get m.specimen.stage.position",
+        "n": 8,
+        "seconds": 0.91
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 4,
+        "seconds": 5.5
+       },
+       {
+        "call": "call m.specimen.stage.absolute_move",
+        "n": 4,
+        "seconds": 1.06
+       },
+       {
+        "call": "get m.optics.intensity",
+        "n": 3,
+        "seconds": 0.21
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.intensity  [0.08s]",
+       "get  m.specimen.stage.position  [0.09s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.21s]",
+       "get  m.optics.intensity  [0.07s]",
+       "get  m.specimen.stage.position  [0.09s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0.0081585919))  [0.25s]",
+       "get  m.specimen.stage.position  [0.09s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.46s]",
+       "call m.specimen.stage.absolute_move(StagePosition(z=1.4403302e-05))  [0.22s]",
+       "get  m.specimen.stage.position  [0.07s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.44s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0))  [0.31s]",
+       "get  m.specimen.stage.position  [0.11s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.39s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0))  [0.27s]",
+       "get  m.specimen.stage.position  [0.08s]",
+       "get  m.specimen.stage.position  [0.13s]",
+       "get  m.specimen.stage.position  [0.24s]",
+       "get  m.optics.intensity  [0.06s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "start_um": -14.391726328781807,
+       "end_um": 0.011576094845995755
+      },
+      "twin_seconds": 16.7
+     }
+    ]
+   },
+   "score": 0.9737,
+   "progress": 0.14390299078254168
+  },
+  {
+   "version": 4,
+   "diagnosis": "**Diagnosis.** v003 passed all 6 seeds with 4 frames: pair 1 plus a verification pair. The ground truth shows the verification pair makes the result worse. The metric equals start_um + z_final; for example seed 1 gives 14.799 \u2212 14.922 = \u22120.123.\n\n| seed | true error (\u00b5m) | pair-1 estimate (\u00b5m) | error after one shot (\u00b5m) | verify \"fix\" | final error (\u00b5m) |\n|---|---|---|---|---|---|\n| 1 | 14.799 | 14.865 | \u22120.067 | +0.057, wrong sign | \u22120.123 |\n| 2 | \u22126.079 | \u22126.127 | +0.048 | +0.240 | \u22120.192 |\n| 3 | 10.421 | 10.409 | +0.012 | \u22120.104 | +0.116 |\n\n- **One shot is enough.** Pair 1 alone is accurate to under 0.07 \u00b5m, well below the 0.5 \u00b5m tolerance. The verification pair works in the weak-signal regime (PSR 9-31, shifts under 1 px) and adds noise.\n- **Sign is a stable instrument constant.** The tilt-shift direction matched the built-in reference with cos \u2265 0.99995 on every seed, and no sign flip ever occurred.\n- **No wrap risk.** The largest expected shift (~102 px at 15 \u00b5m) is far below the 306 px half-field.\n\n**Change.**\n- Make it a one-shot correction with 2 frames:\n  1. Take pair 1.\n  2. Return the tilt to 0.\n  3. Move Z by \u2212h0 (with backlash-checked readback).\n- Keep the full v003 verify / sign-flip path as a fallback, run only when pair 1 looks suspicious:\n  - PSR < 40 (observed 176-308);\n  - direction cos < 0.95;\n  - shift norm < 8 px while |h0| would be meaningful;\n  - |h0| > 22 \u00b5m.\n- Keep illumination probing and relocation as fallbacks.",
+   "passed_train": true,
+   "plateau_rule": false,
+   "status": "tested",
+   "train": {
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "tested": [
+     1,
+     2,
+     3
+    ],
+    "complete": true,
+    "n_ok": 3,
+    "success_rate": 1.0,
+    "success_rate_tested": 1.0,
+    "mean_seconds": 5.9,
+    "score": 0.9807126511932004,
+    "twin_calls": 51,
+    "twin_seconds": 49.8,
+    "bench_error": false,
+    "runs": [
+     {
+      "seed": 1,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 5.4,
+      "params": {},
+      "seconds": 6.9,
+      "truth_metric": "eucentricZ_um",
+      "truth_trace": [
+       {
+        "after": "start",
+        "call": 0,
+        "value": 14.798747162218206
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 6,
+        "value": 14.798747162218206
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 9,
+        "value": 14.798747162218206
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 11,
+        "value": 0.030133192568740697
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 13,
+        "value": 0.030133192568740697
+       }
+      ],
+      "result": {
+       "z_start_um": 0.0,
+       "dark_frac_start": 0.045215606689453125,
+       "pixel_nm": 1.19509298,
+       "tilt_deg": 0.467452883749854,
+       "h0_um": 14.768613969649465,
+       "dir_cos": 0.9999598725947131,
+       "psr1": 156.0841622015263,
+       "ds1": 0.008158501410133334,
+       "one_shot": true,
+       "z_final_um": -14.768613969649463,
+       "z_move_total_um": -14.768613969649463,
+       "tilt_final_deg": 0.0,
+       "relocations": 0,
+       "frames": 2,
+       "seconds": 6.9151177406311035
+      },
+      "log": "start: z=0.000um a=0.000deg int=0.4571\nillum: dark_frac=0.045 intensity=0.4571\npix=1.195nm field=0.612um tilt=0.467deg\npair: a_lo=0.0000 a_hi=0.4675deg shift=(10.33,-100.29)px psr=156.1\npair1: z=0.000um |dz|=14.769um cos(dir,ref)=1.000 signed h0=+14.769um psr=156.1\nmoved z -> -14.769um (one_shot=True)\ndone: z=-14.769um frames=2 time=6.9s\n",
+      "twin_calls": 17,
+      "frames": 2,
+      "top_calls": [
+       {
+        "call": "get m.specimen.stage.position",
+        "n": 8,
+        "seconds": 1.02
+       },
+       {
+        "call": "call m.specimen.stage.absolute_move",
+        "n": 4,
+        "seconds": 1.61
+       },
+       {
+        "call": "get m.optics.intensity",
+        "n": 3,
+        "seconds": 0.28
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 2,
+        "seconds": 3.83
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.intensity  [0.11s]",
+       "get  m.specimen.stage.position  [0.13s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.86s]",
+       "get  m.optics.intensity  [0.11s]",
+       "get  m.specimen.stage.position  [0.11s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0.0081585919))  [0.40s]",
+       "get  m.specimen.stage.position  [0.11s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.97s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0))  [0.28s]",
+       "get  m.specimen.stage.position  [0.07s]",
+       "call m.specimen.stage.absolute_move(StagePosition(z=-1.4768614e-05))  [0.46s]",
+       "get  m.specimen.stage.position  [0.07s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0))  [0.47s]",
+       "get  m.specimen.stage.position  [0.10s]",
+       "get  m.specimen.stage.position  [0.14s]",
+       "get  m.specimen.stage.position  [0.29s]",
+       "get  m.optics.intensity  [0.06s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "start_um": 14.798747162218206,
+       "end_um": 0.030133192568740697
+      },
+      "twin_seconds": 17.8
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 5.6,
+      "params": {},
+      "seconds": 5.9,
+      "truth_metric": "eucentricZ_um",
+      "truth_trace": [
+       {
+        "after": "start",
+        "call": 0,
+        "value": -6.078914064634592
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 6,
+        "value": -6.078914064634592
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 9,
+        "value": -6.078914064634592
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 11,
+        "value": 0.047995535064553785
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 13,
+        "value": 0.047995535064553785
+       }
+      ],
+      "result": {
+       "z_start_um": 0.0,
+       "dark_frac_start": 0.0,
+       "pixel_nm": 1.19509298,
+       "tilt_deg": 0.467452883749854,
+       "h0_um": -6.126909599699146,
+       "dir_cos": 0.9999560384988988,
+       "psr1": 302.62836971373605,
+       "ds1": 0.008158501410133334,
+       "one_shot": true,
+       "z_final_um": 6.126909599699146,
+       "z_move_total_um": 6.126909599699146,
+       "tilt_final_deg": 0.0,
+       "relocations": 0,
+       "frames": 2,
+       "seconds": 5.925556182861328
+      },
+      "log": "start: z=0.000um a=0.000deg int=0.4571\nillum: dark_frac=0.000 intensity=0.4571\npix=1.195nm field=0.612um tilt=0.467deg\npair: a_lo=0.0000 a_hi=0.4675deg shift=(-4.20,41.61)px psr=302.6\npair1: z=0.000um |dz|=6.127um cos(dir,ref)=1.000 signed h0=-6.127um psr=302.6\nmoved z -> 6.127um (one_shot=True)\ndone: z=6.127um frames=2 time=5.9s\n",
+      "twin_calls": 17,
+      "frames": 2,
+      "top_calls": [
+       {
+        "call": "get m.specimen.stage.position",
+        "n": 8,
+        "seconds": 0.88
+       },
+       {
+        "call": "call m.specimen.stage.absolute_move",
+        "n": 4,
+        "seconds": 1.41
+       },
+       {
+        "call": "get m.optics.intensity",
+        "n": 3,
+        "seconds": 0.29
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 2,
+        "seconds": 3.13
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.intensity  [0.10s]",
+       "get  m.specimen.stage.position  [0.09s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.56s]",
+       "get  m.optics.intensity  [0.13s]",
+       "get  m.specimen.stage.position  [0.13s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0.0081585919))  [0.39s]",
+       "get  m.specimen.stage.position  [0.10s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.57s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0))  [0.30s]",
+       "get  m.specimen.stage.position  [0.07s]",
+       "call m.specimen.stage.absolute_move(StagePosition(z=6.1269096e-06))  [0.35s]",
+       "get  m.specimen.stage.position  [0.07s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0))  [0.38s]",
+       "get  m.specimen.stage.position  [0.07s]",
+       "get  m.specimen.stage.position  [0.11s]",
+       "get  m.specimen.stage.position  [0.23s]",
+       "get  m.optics.intensity  [0.06s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "start_um": -6.078914064634592,
+       "end_um": 0.047995535064553785
+      },
+      "twin_seconds": 17.1
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 3.6,
+      "params": {},
+      "seconds": 4.9,
+      "truth_metric": "eucentricZ_um",
+      "truth_trace": [
+       {
+        "after": "start",
+        "call": 0,
+        "value": 10.420811523101293
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 6,
+        "value": 10.420811523101293
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 9,
+        "value": 10.420811523101293
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 11,
+        "value": 0.011754649423352248
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 13,
+        "value": 0.011754649423352248
+       }
+      ],
+      "result": {
+       "z_start_um": 0.0,
+       "dark_frac_start": 0.00504302978515625,
+       "pixel_nm": 1.19509298,
+       "tilt_deg": 0.467452883749854,
+       "h0_um": 10.40905687367794,
+       "dir_cos": 0.9999597077481478,
+       "psr1": 156.7781496108615,
+       "ds1": 0.008158501410133334,
+       "one_shot": true,
+       "z_final_um": -10.40905687367794,
+       "z_move_total_um": -10.40905687367794,
+       "tilt_final_deg": 0.0,
+       "relocations": 0,
+       "frames": 2,
+       "seconds": 4.943906307220459
+      },
+      "log": "start: z=0.000um a=0.000deg int=0.4571\nillum: dark_frac=0.005 intensity=0.4571\npix=1.195nm field=0.612um tilt=0.467deg\npair: a_lo=0.0000 a_hi=0.4675deg shift=(7.43,-70.67)px psr=156.8\npair1: z=0.000um |dz|=10.409um cos(dir,ref)=1.000 signed h0=+10.409um psr=156.8\nmoved z -> -10.409um (one_shot=True)\ndone: z=-10.409um frames=2 time=4.9s\n",
+      "twin_calls": 17,
+      "frames": 2,
+      "top_calls": [
+       {
+        "call": "get m.specimen.stage.position",
+        "n": 8,
+        "seconds": 0.79
+       },
+       {
+        "call": "call m.specimen.stage.absolute_move",
+        "n": 4,
+        "seconds": 1.22
+       },
+       {
+        "call": "get m.optics.intensity",
+        "n": 3,
+        "seconds": 0.25
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 2,
+        "seconds": 2.49
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.intensity  [0.07s]",
+       "get  m.specimen.stage.position  [0.06s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.14s]",
+       "get  m.optics.intensity  [0.11s]",
+       "get  m.specimen.stage.position  [0.08s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0.0081585919))  [0.22s]",
+       "get  m.specimen.stage.position  [0.06s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.35s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0))  [0.24s]",
+       "get  m.specimen.stage.position  [0.07s]",
+       "call m.specimen.stage.absolute_move(StagePosition(z=-1.0409057e-05))  [0.40s]",
+       "get  m.specimen.stage.position  [0.07s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0))  [0.36s]",
+       "get  m.specimen.stage.position  [0.07s]",
+       "get  m.specimen.stage.position  [0.13s]",
+       "get  m.specimen.stage.position  [0.25s]",
+       "get  m.optics.intensity  [0.06s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "start_um": 10.420811523101293,
+       "end_um": 0.011754649423352248
+      },
+      "twin_seconds": 14.9
+     }
+    ]
+   },
+   "mean_seconds": 5.9,
+   "val": {
+    "seeds": [
+     51,
+     52,
+     53
+    ],
+    "tested": [
+     51,
+     52,
+     53
+    ],
+    "complete": true,
+    "n_ok": 3,
+    "success_rate": 1.0,
+    "success_rate_tested": 1.0,
+    "mean_seconds": 5.9,
+    "score": 0.9806057964698193,
+    "twin_calls": 51,
+    "twin_seconds": 51.8,
+    "bench_error": false,
+    "runs": [
+     {
+      "seed": 51,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 4.1,
+      "params": {},
+      "seconds": 6.4,
+      "result": {
+       "z_start_um": 0.0,
+       "dark_frac_start": 0.003627777099609375,
+       "pixel_nm": 1.19509298,
+       "tilt_deg": 0.467452883749854,
+       "h0_um": -14.507358889966897,
+       "dir_cos": 0.999953729508035,
+       "psr1": 226.89088943011564,
+       "ds1": 0.008158501410133334,
+       "one_shot": true,
+       "z_final_um": 14.507358889966895,
+       "z_move_total_um": 14.507358889966895,
+       "tilt_final_deg": 0.0,
+       "relocations": 0,
+       "frames": 2,
+       "seconds": 6.373237133026123
+      },
+      "log": "start: z=0.000um a=0.000deg int=0.4571\nillum: dark_frac=0.004 intensity=0.4571\npix=1.195nm field=0.612um tilt=0.467deg\npair: a_lo=0.0000 a_hi=0.4675deg shift=(-9.88,98.54)px psr=226.9\npair1: z=0.000um |dz|=14.507um cos(dir,ref)=1.000 signed h0=-14.507um psr=226.9\nmoved z -> 14.507um (one_shot=True)\ndone: z=14.507um frames=2 time=6.4s\n",
+      "twin_calls": 17,
+      "frames": 2,
+      "top_calls": [
+       {
+        "call": "get m.specimen.stage.position",
+        "n": 8,
+        "seconds": 1.02
+       },
+       {
+        "call": "call m.specimen.stage.absolute_move",
+        "n": 4,
+        "seconds": 1.74
+       },
+       {
+        "call": "get m.optics.intensity",
+        "n": 3,
+        "seconds": 0.35
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 2,
+        "seconds": 3.06
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.intensity  [0.11s]",
+       "get  m.specimen.stage.position  [0.10s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.43s]",
+       "get  m.optics.intensity  [0.17s]",
+       "get  m.specimen.stage.position  [0.10s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0.0081585919))  [0.29s]",
+       "get  m.specimen.stage.position  [0.09s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.63s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0))  [0.34s]",
+       "get  m.specimen.stage.position  [0.10s]",
+       "call m.specimen.stage.absolute_move(StagePosition(z=1.4507359e-05))  [0.53s]",
+       "get  m.specimen.stage.position  [0.10s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0))  [0.59s]",
+       "get  m.specimen.stage.position  [0.07s]",
+       "get  m.specimen.stage.position  [0.13s]",
+       "get  m.specimen.stage.position  [0.32s]",
+       "get  m.optics.intensity  [0.08s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "start_um": -14.48751285430044,
+       "end_um": 0.01984603566645582
+      },
+      "twin_seconds": 17.5
+     },
+     {
+      "seed": 52,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 5.0,
+      "params": {},
+      "seconds": 5.8,
+      "result": {
+       "z_start_um": 0.0,
+       "dark_frac_start": 0.0,
+       "pixel_nm": 1.19509298,
+       "tilt_deg": 0.467452883749854,
+       "h0_um": -11.404278142365214,
+       "dir_cos": 0.9999590960113486,
+       "psr1": 326.58208070067184,
+       "ds1": 0.008158501410133334,
+       "one_shot": true,
+       "z_final_um": 11.404278142365213,
+       "z_move_total_um": 11.404278142365213,
+       "tilt_final_deg": 0.0,
+       "relocations": 0,
+       "frames": 2,
+       "seconds": 5.7554380893707275
+      },
+      "log": "start: z=0.000um a=0.000deg int=0.4571\nillum: dark_frac=0.000 intensity=0.4571\npix=1.195nm field=0.612um tilt=0.467deg\npair: a_lo=0.0000 a_hi=0.4675deg shift=(-7.93,77.45)px psr=326.6\npair1: z=0.000um |dz|=11.404um cos(dir,ref)=1.000 signed h0=-11.404um psr=326.6\nmoved z -> 11.404um (one_shot=True)\ndone: z=11.404um frames=2 time=5.8s\n",
+      "twin_calls": 17,
+      "frames": 2,
+      "top_calls": [
+       {
+        "call": "get m.specimen.stage.position",
+        "n": 8,
+        "seconds": 1.02
+       },
+       {
+        "call": "call m.specimen.stage.absolute_move",
+        "n": 4,
+        "seconds": 1.52
+       },
+       {
+        "call": "get m.optics.intensity",
+        "n": 3,
+        "seconds": 0.27
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 2,
+        "seconds": 2.78
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.intensity  [0.08s]",
+       "get  m.specimen.stage.position  [0.09s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.21s]",
+       "get  m.optics.intensity  [0.09s]",
+       "get  m.specimen.stage.position  [0.13s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0.0081585919))  [0.31s]",
+       "get  m.specimen.stage.position  [0.08s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.57s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0))  [0.27s]",
+       "get  m.specimen.stage.position  [0.10s]",
+       "call m.specimen.stage.absolute_move(StagePosition(z=1.1404278e-05))  [0.45s]",
+       "get  m.specimen.stage.position  [0.09s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0))  [0.49s]",
+       "get  m.specimen.stage.position  [0.09s]",
+       "get  m.specimen.stage.position  [0.17s]",
+       "get  m.specimen.stage.position  [0.26s]",
+       "get  m.optics.intensity  [0.10s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "start_um": -11.392854271712714,
+       "end_um": 0.011423870652500057
+      },
+      "twin_seconds": 15.8
+     },
+     {
+      "seed": 53,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 4.8,
+      "params": {},
+      "seconds": 5.6,
+      "result": {
+       "z_start_um": 0.0,
+       "dark_frac_start": 0.002223968505859375,
+       "pixel_nm": 1.19509298,
+       "tilt_deg": 0.467452883749854,
+       "h0_um": -14.4050801446686,
+       "dir_cos": 0.9999573131634374,
+       "psr1": 167.9466688073174,
+       "ds1": 0.008158501410133334,
+       "one_shot": true,
+       "z_final_um": 14.4050801446686,
+       "z_move_total_um": 14.4050801446686,
+       "tilt_final_deg": 0.0,
+       "relocations": 0,
+       "frames": 2,
+       "seconds": 5.5685131549835205
+      },
+      "log": "start: z=0.000um a=0.000deg int=0.4571\nillum: dark_frac=0.002 intensity=0.4571\npix=1.195nm field=0.612um tilt=0.467deg\npair: a_lo=0.0000 a_hi=0.4675deg shift=(-9.93,97.84)px psr=167.9\npair1: z=0.000um |dz|=14.405um cos(dir,ref)=1.000 signed h0=-14.405um psr=167.9\nmoved z -> 14.405um (one_shot=True)\ndone: z=14.405um frames=2 time=5.6s\n",
+      "twin_calls": 17,
+      "frames": 2,
+      "top_calls": [
+       {
+        "call": "get m.specimen.stage.position",
+        "n": 8,
+        "seconds": 1.0
+       },
+       {
+        "call": "call m.specimen.stage.absolute_move",
+        "n": 4,
+        "seconds": 1.5
+       },
+       {
+        "call": "get m.optics.intensity",
+        "n": 3,
+        "seconds": 0.28
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 2,
+        "seconds": 2.62
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.intensity  [0.11s]",
+       "get  m.specimen.stage.position  [0.11s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.17s]",
+       "get  m.optics.intensity  [0.08s]",
+       "get  m.specimen.stage.position  [0.09s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0.0081585919))  [0.25s]",
+       "get  m.specimen.stage.position  [0.11s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.45s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0))  [0.32s]",
+       "get  m.specimen.stage.position  [0.07s]",
+       "call m.specimen.stage.absolute_move(StagePosition(z=1.440508e-05))  [0.46s]",
+       "get  m.specimen.stage.position  [0.08s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0))  [0.47s]",
+       "get  m.specimen.stage.position  [0.10s]",
+       "get  m.specimen.stage.position  [0.15s]",
+       "get  m.specimen.stage.position  [0.30s]",
+       "get  m.optics.intensity  [0.10s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "start_um": -14.391726328781807,
+       "end_um": 0.013353815886793186
+      },
+      "twin_seconds": 18.5
+     }
+    ]
+   },
+   "score": 0.9807,
+   "progress": 0.02996112568554891
+  },
+  {
+   "version": 5,
+   "diagnosis": "**Diagnosis.** v004 passed all 6 seeds with 2 frames, which is the minimum: one stage-tilt pair is the only way to see the height error. Its residuals were 0.012\u20130.048 \u00b5m against a 0.5 \u00b5m tolerance, so the one-shot model (instrument tilt-shift direction, cos > 0.9999 on every seed) is reliable and needs no change. Run time varied from 4.9 to 6.9 s at the same frame count. So what is left beyond the two frames is server load and stage or network round-trips, and only the round-trips can be cut.\n\nChanges are kept small so reliability is not put at risk:\n1. **Tilt-back and Z correction in one stage call.** The return to a = 0 and the Z move now go in a single `absolute_move(StagePosition(z=..., a=0))`, followed by one position read. This replaces two moves and two reads. The backlash retry only runs if Z misses by more than 30 nm, and the tilt is re-zeroed separately only if the readback shows it is not ~0.\n2. **No redundant reads in `finally`.** The cached tilt and an \"intensity changed\" flag replace the extra position and intensity reads on the normal path. The safety restore still runs if the skill aborts early.\n3. **Logic unchanged.** The whole measurement path and the verification and sign-flip fallback for suspicious pairs (low PSR, odd direction, implausible size) are as in v004.\n\nThe expected gain is small, a fraction of a second.",
+   "passed_train": true,
+   "plateau_rule": false,
+   "status": "tested",
+   "train": {
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "tested": [
+     1,
+     2,
+     3
+    ],
+    "complete": true,
+    "n_ok": 3,
+    "success_rate": 1.0,
+    "success_rate_tested": 1.0,
+    "mean_seconds": 3.9,
+    "score": 0.987166831194472,
+    "twin_calls": 30,
+    "twin_seconds": 44.2,
+    "bench_error": false,
+    "runs": [
+     {
+      "seed": 1,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 3.6,
+      "params": {},
+      "seconds": 3.7,
+      "truth_metric": "eucentricZ_um",
+      "truth_trace": [
+       {
+        "after": "start",
+        "call": 0,
+        "value": 14.798747162218206
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 4,
+        "value": 14.798747162218206
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 7,
+        "value": 0.03223163926106132
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 9,
+        "value": 0.03223163926106132
+       }
+      ],
+      "result": {
+       "z_start_um": 0.0,
+       "dark_frac_start": 0.045223236083984375,
+       "pixel_nm": 1.19509298,
+       "tilt_deg": 0.467452883749854,
+       "h0_um": 14.766515522957144,
+       "dir_cos": 0.9999597373704642,
+       "psr1": 159.0713395355598,
+       "ds1": 0.008158501410133334,
+       "one_shot": true,
+       "z_final_um": -14.766515522957143,
+       "z_move_total_um": -14.766515522957143,
+       "tilt_final_deg": 0.0,
+       "relocations": 0,
+       "frames": 2,
+       "seconds": 3.8454272747039795
+      },
+      "log": "start: z=0.000um a=0.000deg int=0.4571\nillum: dark_frac=0.045 intensity=0.4571\npix=1.195nm field=0.612um tilt=0.467deg\npair: a_lo=0.0000 a_hi=0.4675deg shift=(10.31,-100.28)px psr=159.1\npair1: z=0.000um |dz|=14.767um cos(dir,ref)=1.000 signed h0=+14.767um psr=159.1\nmoved z -> -14.767um a=0.0000deg (one_shot=True)\ndone: z=-14.767um frames=2 time=3.8s\n",
+      "twin_calls": 10,
+      "frames": 2,
+      "top_calls": [
+       {
+        "call": "get m.specimen.stage.position",
+        "n": 4,
+        "seconds": 0.41
+       },
+       {
+        "call": "call m.specimen.stage.absolute_move",
+        "n": 3,
+        "seconds": 0.81
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 2,
+        "seconds": 2.33
+       },
+       {
+        "call": "get m.optics.intensity",
+        "n": 1,
+        "seconds": 0.09
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.intensity  [0.09s]",
+       "get  m.specimen.stage.position  [0.08s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.04s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0.0081585919))  [0.30s]",
+       "get  m.specimen.stage.position  [0.17s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.28s]",
+       "call m.specimen.stage.absolute_move(StagePosition(z=-1.4766516e-05, a=0))  [0.17s]",
+       "get  m.specimen.stage.position  [0.09s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0))  [0.34s]",
+       "get  m.specimen.stage.position  [0.07s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "start_um": 14.798747162218206,
+       "end_um": 0.03223163926106132
+      },
+      "twin_seconds": 13.9
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 4.1,
+      "params": {},
+      "seconds": 4.1,
+      "truth_metric": "eucentricZ_um",
+      "truth_trace": [
+       {
+        "after": "start",
+        "call": 0,
+        "value": -6.078914064634592
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 4,
+        "value": -6.078914064634592
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 7,
+        "value": 0.04656903857790606
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 9,
+        "value": 0.04656903857790606
+       }
+      ],
+      "result": {
+       "z_start_um": 0.0,
+       "dark_frac_start": 0.0,
+       "pixel_nm": 1.19509298,
+       "tilt_deg": 0.467452883749854,
+       "h0_um": -6.125483103212498,
+       "dir_cos": 0.9999559521765139,
+       "psr1": 299.45875866456754,
+       "ds1": 0.008158501410133334,
+       "one_shot": true,
+       "z_final_um": 6.125483103212498,
+       "z_move_total_um": 6.125483103212498,
+       "tilt_final_deg": 0.0,
+       "relocations": 0,
+       "frames": 2,
+       "seconds": 4.261518955230713
+      },
+      "log": "start: z=0.000um a=0.000deg int=0.4571\nillum: dark_frac=0.000 intensity=0.4571\npix=1.195nm field=0.612um tilt=0.467deg\npair: a_lo=0.0000 a_hi=0.4675deg shift=(-4.20,41.61)px psr=299.5\npair1: z=0.000um |dz|=6.125um cos(dir,ref)=1.000 signed h0=-6.125um psr=299.5\nmoved z -> 6.125um a=0.0000deg (one_shot=True)\ndone: z=6.125um frames=2 time=4.3s\n",
+      "twin_calls": 10,
+      "frames": 2,
+      "top_calls": [
+       {
+        "call": "get m.specimen.stage.position",
+        "n": 4,
+        "seconds": 0.58
+       },
+       {
+        "call": "call m.specimen.stage.absolute_move",
+        "n": 3,
+        "seconds": 0.85
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 2,
+        "seconds": 2.49
+       },
+       {
+        "call": "get m.optics.intensity",
+        "n": 1,
+        "seconds": 0.08
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.intensity  [0.08s]",
+       "get  m.specimen.stage.position  [0.11s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.11s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0.0081585919))  [0.27s]",
+       "get  m.specimen.stage.position  [0.13s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.38s]",
+       "call m.specimen.stage.absolute_move(StagePosition(z=6.1254831e-06, a=0))  [0.18s]",
+       "get  m.specimen.stage.position  [0.17s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0))  [0.40s]",
+       "get  m.specimen.stage.position  [0.17s]"
+      ],
+      "check_seconds": 0.1,
+      "details": {
+       "start_um": -6.078914064634592,
+       "end_um": 0.04656903857790606
+      },
+      "twin_seconds": 16.2
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 3.5,
+      "params": {},
+      "seconds": 3.9,
+      "truth_metric": "eucentricZ_um",
+      "truth_trace": [
+       {
+        "after": "start",
+        "call": 0,
+        "value": 10.420811523101293
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 4,
+        "value": 10.420811523101293
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 7,
+        "value": 0.012354263833762147
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 9,
+        "value": 0.012354263833762147
+       }
+      ],
+      "result": {
+       "z_start_um": 0.0,
+       "dark_frac_start": 0.00507354736328125,
+       "pixel_nm": 1.19509298,
+       "tilt_deg": 0.467452883749854,
+       "h0_um": 10.40845725926753,
+       "dir_cos": 0.9999591216559381,
+       "psr1": 176.13854934190408,
+       "ds1": 0.008158501410133334,
+       "one_shot": true,
+       "z_final_um": -10.40845725926753,
+       "z_move_total_um": -10.40845725926753,
+       "tilt_final_deg": 0.0,
+       "relocations": 0,
+       "frames": 2,
+       "seconds": 3.865919828414917
+      },
+      "log": "start: z=0.000um a=0.000deg int=0.4571\nillum: dark_frac=0.005 intensity=0.4571\npix=1.195nm field=0.612um tilt=0.467deg\npair: a_lo=0.0000 a_hi=0.4675deg shift=(7.24,-70.69)px psr=176.1\npair1: z=0.000um |dz|=10.408um cos(dir,ref)=1.000 signed h0=+10.408um psr=176.1\nmoved z -> -10.408um a=0.0000deg (one_shot=True)\ndone: z=-10.408um frames=2 time=3.9s\n",
+      "twin_calls": 10,
+      "frames": 2,
+      "top_calls": [
+       {
+        "call": "get m.specimen.stage.position",
+        "n": 4,
+        "seconds": 0.33
+       },
+       {
+        "call": "call m.specimen.stage.absolute_move",
+        "n": 3,
+        "seconds": 0.77
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 2,
+        "seconds": 2.52
+       },
+       {
+        "call": "get m.optics.intensity",
+        "n": 1,
+        "seconds": 0.08
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.intensity  [0.08s]",
+       "get  m.specimen.stage.position  [0.10s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.16s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0.0081585919))  [0.20s]",
+       "get  m.specimen.stage.position  [0.08s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.36s]",
+       "call m.specimen.stage.absolute_move(StagePosition(z=-1.0408457e-05, a=0))  [0.23s]",
+       "get  m.specimen.stage.position  [0.08s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0))  [0.33s]",
+       "get  m.specimen.stage.position  [0.07s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "start_um": 10.420811523101293,
+       "end_um": 0.012354263833762147
+      },
+      "twin_seconds": 14.1
+     }
+    ]
+   },
+   "mean_seconds": 4.1,
+   "val": {
+    "seeds": [
+     51,
+     52,
+     53
+    ],
+    "tested": [
+     51,
+     52,
+     53
+    ],
+    "complete": true,
+    "n_ok": 3,
+    "success_rate": 1.0,
+    "success_rate_tested": 1.0,
+    "mean_seconds": 4.3,
+    "score": 0.9859772129710781,
+    "twin_calls": 30,
+    "twin_seconds": 46.0,
+    "bench_error": false,
+    "runs": [
+     {
+      "seed": 51,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 4.2,
+      "params": {},
+      "seconds": 3.9,
+      "result": {
+       "z_start_um": 0.0,
+       "dark_frac_start": 0.00362396240234375,
+       "pixel_nm": 1.19509298,
+       "tilt_deg": 0.467452883749854,
+       "h0_um": -14.506402194379096,
+       "dir_cos": 0.999954074422602,
+       "psr1": 226.29967317200337,
+       "ds1": 0.008158501410133334,
+       "one_shot": true,
+       "z_final_um": 14.506402194379096,
+       "z_move_total_um": 14.506402194379096,
+       "tilt_final_deg": 0.0,
+       "relocations": 0,
+       "frames": 2,
+       "seconds": 3.856346607208252
+      },
+      "log": "start: z=0.000um a=0.000deg int=0.4571\nillum: dark_frac=0.004 intensity=0.4571\npix=1.195nm field=0.612um tilt=0.467deg\npair: a_lo=0.0000 a_hi=0.4675deg shift=(-9.89,98.54)px psr=226.3\npair1: z=0.000um |dz|=14.506um cos(dir,ref)=1.000 signed h0=-14.506um psr=226.3\nmoved z -> 14.506um a=0.0000deg (one_shot=True)\ndone: z=14.506um frames=2 time=3.9s\n",
+      "twin_calls": 10,
+      "frames": 2,
+      "top_calls": [
+       {
+        "call": "get m.specimen.stage.position",
+        "n": 4,
+        "seconds": 0.4
+       },
+       {
+        "call": "call m.specimen.stage.absolute_move",
+        "n": 3,
+        "seconds": 0.89
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 2,
+        "seconds": 2.32
+       },
+       {
+        "call": "get m.optics.intensity",
+        "n": 1,
+        "seconds": 0.1
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.intensity  [0.10s]",
+       "get  m.specimen.stage.position  [0.08s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.16s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0.0081585919))  [0.28s]",
+       "get  m.specimen.stage.position  [0.21s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.16s]",
+       "call m.specimen.stage.absolute_move(StagePosition(z=1.4506402e-05, a=0))  [0.21s]",
+       "get  m.specimen.stage.position  [0.06s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0))  [0.40s]",
+       "get  m.specimen.stage.position  [0.06s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "start_um": -14.48751285430044,
+       "end_um": 0.018889340078654726
+      },
+      "twin_seconds": 16.0
+     },
+     {
+      "seed": 52,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 3.7,
+      "params": {},
+      "seconds": 4.7,
+      "result": {
+       "z_start_um": 0.0,
+       "dark_frac_start": 0.0,
+       "pixel_nm": 1.19509298,
+       "tilt_deg": 0.467452883749854,
+       "h0_um": -11.397396715695974,
+       "dir_cos": 0.9999576932251636,
+       "psr1": 207.98860963292472,
+       "ds1": 0.008158501410133334,
+       "one_shot": true,
+       "z_final_um": 11.397396715695974,
+       "z_move_total_um": 11.397396715695974,
+       "tilt_final_deg": 0.0,
+       "relocations": 0,
+       "frames": 2,
+       "seconds": 4.748042821884155
+      },
+      "log": "start: z=0.000um a=0.000deg int=0.4571\nillum: dark_frac=0.000 intensity=0.4571\npix=1.195nm field=0.612um tilt=0.467deg\npair: a_lo=0.0000 a_hi=0.4675deg shift=(-7.87,77.41)px psr=208.0\npair1: z=0.000um |dz|=11.397um cos(dir,ref)=1.000 signed h0=-11.397um psr=208.0\nmoved z -> 11.397um a=0.0000deg (one_shot=True)\ndone: z=11.397um frames=2 time=4.7s\n",
+      "twin_calls": 10,
+      "frames": 2,
+      "top_calls": [
+       {
+        "call": "get m.specimen.stage.position",
+        "n": 4,
+        "seconds": 0.43
+       },
+       {
+        "call": "call m.specimen.stage.absolute_move",
+        "n": 3,
+        "seconds": 1.03
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 2,
+        "seconds": 2.97
+       },
+       {
+        "call": "get m.optics.intensity",
+        "n": 1,
+        "seconds": 0.14
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.intensity  [0.14s]",
+       "get  m.specimen.stage.position  [0.11s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.45s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0.0081585919))  [0.35s]",
+       "get  m.specimen.stage.position  [0.14s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.52s]",
+       "call m.specimen.stage.absolute_move(StagePosition(z=1.1397397e-05, a=0))  [0.31s]",
+       "get  m.specimen.stage.position  [0.11s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0))  [0.38s]",
+       "get  m.specimen.stage.position  [0.08s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "start_um": -11.392854271712714,
+       "end_um": 0.0045424439832597585
+      },
+      "twin_seconds": 16.7
+     },
+     {
+      "seed": 53,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 4.1,
+      "params": {},
+      "seconds": 4.2,
+      "result": {
+       "z_start_um": 0.0,
+       "dark_frac_start": 0.002223968505859375,
+       "pixel_nm": 1.19509298,
+       "tilt_deg": 0.467452883749854,
+       "h0_um": -14.403547579948086,
+       "dir_cos": 0.9999570654387342,
+       "psr1": 167.6045916794212,
+       "ds1": 0.008158501410133334,
+       "one_shot": true,
+       "z_final_um": 14.403547579948086,
+       "z_move_total_um": 14.403547579948086,
+       "tilt_final_deg": 0.0,
+       "relocations": 0,
+       "frames": 2,
+       "seconds": 4.194033145904541
+      },
+      "log": "start: z=0.000um a=0.000deg int=0.4571\nillum: dark_frac=0.002 intensity=0.4571\npix=1.195nm field=0.612um tilt=0.467deg\npair: a_lo=0.0000 a_hi=0.4675deg shift=(-9.92,97.83)px psr=167.6\npair1: z=0.000um |dz|=14.404um cos(dir,ref)=1.000 signed h0=-14.404um psr=167.6\nmoved z -> 14.404um a=0.0000deg (one_shot=True)\ndone: z=14.404um frames=2 time=4.2s\n",
+      "twin_calls": 10,
+      "frames": 2,
+      "top_calls": [
+       {
+        "call": "get m.specimen.stage.position",
+        "n": 4,
+        "seconds": 0.32
+       },
+       {
+        "call": "call m.specimen.stage.absolute_move",
+        "n": 3,
+        "seconds": 0.83
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 2,
+        "seconds": 2.8
+       },
+       {
+        "call": "get m.optics.intensity",
+        "n": 1,
+        "seconds": 0.08
+       }
+      ],
+      "last_calls": [
+       "get  m.optics.intensity  [0.08s]",
+       "get  m.specimen.stage.position  [0.10s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.40s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0.0081585919))  [0.22s]",
+       "get  m.specimen.stage.position  [0.08s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.41s]",
+       "call m.specimen.stage.absolute_move(StagePosition(z=1.4403548e-05, a=0))  [0.21s]",
+       "get  m.specimen.stage.position  [0.08s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0))  [0.40s]",
+       "get  m.specimen.stage.position  [0.06s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "start_um": -14.391726328781807,
+       "end_um": 0.011821251166278302
+      },
+      "twin_seconds": 13.3
+     }
+    ]
+   },
+   "score": 0.9865,
+   "progress": 0.030384980557576508
+  },
+  {
+   "version": 6,
+   "diagnosis": "**Diagnosis.** v005 passed all 6 seeds using 2 frames, and its residuals (0.012\u20130.047 \u00b5m) are far inside the 0.5 \u00b5m tolerance.\n\n- **Frames.** Two frames is the floor for this task. The height error only shows up as the image shift between two stage tilts, so one frame cannot measure it. The first frame is already reused as the 0-tilt frame. The Z move and the tilt return already share one stage call.\n- **Remaining time.** The run is about 2 \u00d7 frame time plus a few stage moves and reads, roughly 4 s.\n- **What a trim is worth.** Shaving the remaining ~0.05 s of reads changes the score by under 0.001.\n- **What would break things.** Cutting a frame would leave the measurement without a second tilt. Dropping the suspicious-case verification would remove the guard against a wrapped or weak correlation. Either costs far more than it saves.\n\n**Change:** none to the measurement or the controller. The only edit is that the starting `optics.intensity` is now read only when the illumination actually needs adjusting, which saves one network read on lit seeds. Otherwise this is v005, kept as the reliable final version.",
+   "passed_train": true,
+   "plateau_rule": false,
+   "status": "tested",
+   "train": {
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "tested": [
+     1,
+     2,
+     3
+    ],
+    "complete": true,
+    "n_ok": 3,
+    "success_rate": 1.0,
+    "success_rate_tested": 1.0,
+    "mean_seconds": 4.5,
+    "score": 0.9851138353765324,
+    "twin_calls": 27,
+    "twin_seconds": 40.0,
+    "bench_error": false,
+    "runs": [
+     {
+      "seed": 1,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 4.2,
+      "params": {},
+      "seconds": 4.3,
+      "truth_metric": "eucentricZ_um",
+      "truth_trace": [
+       {
+        "after": "start",
+        "call": 0,
+        "value": 14.798747162218206
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 3,
+        "value": 14.798747162218206
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 6,
+        "value": 0.03162309798769769
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 8,
+        "value": 0.03162309798769769
+       }
+      ],
+      "result": {
+       "z_start_um": 0.0,
+       "dark_frac_start": 0.04521942138671875,
+       "pixel_nm": 1.19509298,
+       "tilt_deg": 0.467452883749854,
+       "h0_um": 14.767124064230508,
+       "dir_cos": 0.9999597967320589,
+       "psr1": 160.25898630729986,
+       "ds1": 0.008158501410133334,
+       "one_shot": true,
+       "z_final_um": -14.767124064230506,
+       "z_move_total_um": -14.767124064230506,
+       "tilt_final_deg": 0.0,
+       "relocations": 0,
+       "frames": 2,
+       "seconds": 4.371093988418579
+      },
+      "log": "start: z=0.000um a=0.000deg\nillum: dark_frac=0.045\npix=1.195nm field=0.612um tilt=0.467deg\npair: a_lo=0.0000 a_hi=0.4675deg shift=(10.32,-100.28)px psr=160.3\npair1: z=0.000um |dz|=14.767um cos(dir,ref)=1.000 signed h0=+14.767um psr=160.3\nmoved z -> -14.767um a=0.0000deg (one_shot=True)\ndone: z=-14.767um frames=2 time=4.4s\n",
+      "twin_calls": 9,
+      "frames": 2,
+      "top_calls": [
+       {
+        "call": "get m.specimen.stage.position",
+        "n": 4,
+        "seconds": 0.5
+       },
+       {
+        "call": "call m.specimen.stage.absolute_move",
+        "n": 3,
+        "seconds": 0.98
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 2,
+        "seconds": 2.65
+       }
+      ],
+      "last_calls": [
+       "get  m.specimen.stage.position  [0.08s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.28s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0.0081585919))  [0.32s]",
+       "get  m.specimen.stage.position  [0.09s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.37s]",
+       "call m.specimen.stage.absolute_move(StagePosition(z=-1.4767124e-05, a=0))  [0.28s]",
+       "get  m.specimen.stage.position  [0.16s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0))  [0.38s]",
+       "get  m.specimen.stage.position  [0.17s]"
+      ],
+      "check_seconds": 0.1,
+      "details": {
+       "start_um": 14.798747162218206,
+       "end_um": 0.03162309798769769
+      },
+      "twin_seconds": 13.4
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 3.6,
+      "params": {},
+      "seconds": 4.1,
+      "truth_metric": "eucentricZ_um",
+      "truth_trace": [
+       {
+        "after": "start",
+        "call": 0,
+        "value": -6.078914064634592
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 3,
+        "value": -6.078914064634592
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 6,
+        "value": 0.059183104530344366
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 8,
+        "value": 0.059183104530344366
+       }
+      ],
+      "result": {
+       "z_start_um": 0.0,
+       "dark_frac_start": 0.0,
+       "pixel_nm": 1.19509298,
+       "tilt_deg": 0.467452883749854,
+       "h0_um": -6.138097169164936,
+       "dir_cos": 0.9999576181561932,
+       "psr1": 281.36638053574563,
+       "ds1": 0.008158501410133334,
+       "one_shot": true,
+       "z_final_um": 6.1380971691649355,
+       "z_move_total_um": 6.1380971691649355,
+       "tilt_final_deg": 0.0,
+       "relocations": 0,
+       "frames": 2,
+       "seconds": 4.155747413635254
+      },
+      "log": "start: z=0.000um a=0.000deg\nillum: dark_frac=0.000\npix=1.195nm field=0.612um tilt=0.467deg\npair: a_lo=0.0000 a_hi=0.4675deg shift=(-4.24,41.69)px psr=281.4\npair1: z=0.000um |dz|=6.138um cos(dir,ref)=1.000 signed h0=-6.138um psr=281.4\nmoved z -> 6.138um a=0.0000deg (one_shot=True)\ndone: z=6.138um frames=2 time=4.2s\n",
+      "twin_calls": 9,
+      "frames": 2,
+      "top_calls": [
+       {
+        "call": "get m.specimen.stage.position",
+        "n": 4,
+        "seconds": 0.4
+       },
+       {
+        "call": "call m.specimen.stage.absolute_move",
+        "n": 3,
+        "seconds": 1.0
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 2,
+        "seconds": 2.51
+       }
+      ],
+      "last_calls": [
+       "get  m.specimen.stage.position  [0.06s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.15s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0.0081585919))  [0.35s]",
+       "get  m.specimen.stage.position  [0.17s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.35s]",
+       "call m.specimen.stage.absolute_move(StagePosition(z=6.1380972e-06, a=0))  [0.27s]",
+       "get  m.specimen.stage.position  [0.08s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0))  [0.38s]",
+       "get  m.specimen.stage.position  [0.09s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "start_um": -6.078914064634592,
+       "end_um": 0.059183104530344366
+      },
+      "twin_seconds": 12.5
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 3.7,
+      "params": {},
+      "seconds": 5.2,
+      "truth_metric": "eucentricZ_um",
+      "truth_trace": [
+       {
+        "after": "start",
+        "call": 0,
+        "value": 10.420811523101293
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 3,
+        "value": 10.420811523101293
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 6,
+        "value": 0.012410019624025992
+       },
+       {
+        "after": "specimen.stage.absolute_move",
+        "call": 8,
+        "value": 0.012410019624025992
+       }
+      ],
+      "result": {
+       "z_start_um": 0.0,
+       "dark_frac_start": 0.00506591796875,
+       "pixel_nm": 1.19509298,
+       "tilt_deg": 0.467452883749854,
+       "h0_um": 10.408401503477267,
+       "dir_cos": 0.9999591116204196,
+       "psr1": 175.88454872042414,
+       "ds1": 0.008158501410133334,
+       "one_shot": true,
+       "z_final_um": -10.408401503477267,
+       "z_move_total_um": -10.408401503477267,
+       "tilt_final_deg": 0.0,
+       "relocations": 0,
+       "frames": 2,
+       "seconds": 5.3175048828125
+      },
+      "log": "start: z=0.000um a=0.000deg\nillum: dark_frac=0.005\npix=1.195nm field=0.612um tilt=0.467deg\npair: a_lo=0.0000 a_hi=0.4675deg shift=(7.24,-70.69)px psr=175.9\npair1: z=0.000um |dz|=10.408um cos(dir,ref)=1.000 signed h0=+10.408um psr=175.9\nmoved z -> -10.408um a=0.0000deg (one_shot=True)\ndone: z=-10.408um frames=2 time=5.3s\n",
+      "twin_calls": 9,
+      "frames": 2,
+      "top_calls": [
+       {
+        "call": "get m.specimen.stage.position",
+        "n": 4,
+        "seconds": 0.45
+       },
+       {
+        "call": "call m.specimen.stage.absolute_move",
+        "n": 3,
+        "seconds": 1.34
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 2,
+        "seconds": 3.19
+       }
+      ],
+      "last_calls": [
+       "get  m.specimen.stage.position  [0.09s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.37s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0.0081585919))  [0.37s]",
+       "get  m.specimen.stage.position  [0.10s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.82s]",
+       "call m.specimen.stage.absolute_move(StagePosition(z=-1.0408402e-05, a=0))  [0.33s]",
+       "get  m.specimen.stage.position  [0.11s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0))  [0.64s]",
+       "get  m.specimen.stage.position  [0.15s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "start_um": 10.420811523101293,
+       "end_um": 0.012410019624025992
+      },
+      "twin_seconds": 14.1
+     }
+    ]
+   },
+   "mean_seconds": 4.2,
+   "val": {
+    "seeds": [
+     51,
+     52,
+     53
+    ],
+    "tested": [
+     51,
+     52,
+     53
+    ],
+    "complete": true,
+    "n_ok": 3,
+    "success_rate": 1.0,
+    "success_rate_tested": 1.0,
+    "mean_seconds": 3.8,
+    "score": 0.9873834339001646,
+    "twin_calls": 27,
+    "twin_seconds": 39.0,
+    "bench_error": false,
+    "runs": [
+     {
+      "seed": 51,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 4.1,
+      "params": {},
+      "seconds": 4.0,
+      "result": {
+       "z_start_um": 0.0,
+       "dark_frac_start": 0.00362396240234375,
+       "pixel_nm": 1.19509298,
+       "tilt_deg": 0.467452883749854,
+       "h0_um": -14.50722764625461,
+       "dir_cos": 0.9999541465887323,
+       "psr1": 225.73810400360426,
+       "ds1": 0.008158501410133334,
+       "one_shot": true,
+       "z_final_um": 14.507227646254607,
+       "z_move_total_um": 14.507227646254607,
+       "tilt_final_deg": 0.0,
+       "relocations": 0,
+       "frames": 2,
+       "seconds": 3.9563491344451904
+      },
+      "log": "start: z=0.000um a=0.000deg\nillum: dark_frac=0.004\npix=1.195nm field=0.612um tilt=0.467deg\npair: a_lo=0.0000 a_hi=0.4675deg shift=(-9.89,98.54)px psr=225.7\npair1: z=0.000um |dz|=14.507um cos(dir,ref)=1.000 signed h0=-14.507um psr=225.7\nmoved z -> 14.507um a=0.0000deg (one_shot=True)\ndone: z=14.507um frames=2 time=4.0s\n",
+      "twin_calls": 9,
+      "frames": 2,
+      "top_calls": [
+       {
+        "call": "get m.specimen.stage.position",
+        "n": 4,
+        "seconds": 0.33
+       },
+       {
+        "call": "call m.specimen.stage.absolute_move",
+        "n": 3,
+        "seconds": 0.78
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 2,
+        "seconds": 2.69
+       }
+      ],
+      "last_calls": [
+       "get  m.specimen.stage.position  [0.09s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.28s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0.0081585919))  [0.19s]",
+       "get  m.specimen.stage.position  [0.06s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.41s]",
+       "call m.specimen.stage.absolute_move(StagePosition(z=1.4507228e-05, a=0))  [0.23s]",
+       "get  m.specimen.stage.position  [0.10s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0))  [0.36s]",
+       "get  m.specimen.stage.position  [0.07s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "start_um": -14.48751285430044,
+       "end_um": 0.019714791954168476
+      },
+      "twin_seconds": 13.4
+     },
+     {
+      "seed": 52,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 4.0,
+      "params": {},
+      "seconds": 3.6,
+      "result": {
+       "z_start_um": 0.0,
+       "dark_frac_start": 0.0,
+       "pixel_nm": 1.19509298,
+       "tilt_deg": 0.467452883749854,
+       "h0_um": -11.398546594912135,
+       "dir_cos": 0.9999574779750177,
+       "psr1": 206.62571094050222,
+       "ds1": 0.008158501410133334,
+       "one_shot": true,
+       "z_final_um": 11.398546594912133,
+       "z_move_total_um": 11.398546594912133,
+       "tilt_final_deg": 0.0,
+       "relocations": 0,
+       "frames": 2,
+       "seconds": 3.584577798843384
+      },
+      "log": "start: z=0.000um a=0.000deg\nillum: dark_frac=0.000\npix=1.195nm field=0.612um tilt=0.467deg\npair: a_lo=0.0000 a_hi=0.4675deg shift=(-7.86,77.42)px psr=206.6\npair1: z=0.000um |dz|=11.399um cos(dir,ref)=1.000 signed h0=-11.399um psr=206.6\nmoved z -> 11.399um a=0.0000deg (one_shot=True)\ndone: z=11.399um frames=2 time=3.6s\n",
+      "twin_calls": 9,
+      "frames": 2,
+      "top_calls": [
+       {
+        "call": "get m.specimen.stage.position",
+        "n": 4,
+        "seconds": 0.32
+       },
+       {
+        "call": "call m.specimen.stage.absolute_move",
+        "n": 3,
+        "seconds": 0.76
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 2,
+        "seconds": 2.34
+       }
+      ],
+      "last_calls": [
+       "get  m.specimen.stage.position  [0.09s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.12s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0.0081585919))  [0.22s]",
+       "get  m.specimen.stage.position  [0.07s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.22s]",
+       "call m.specimen.stage.absolute_move(StagePosition(z=1.1398547e-05, a=0))  [0.20s]",
+       "get  m.specimen.stage.position  [0.09s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0))  [0.34s]",
+       "get  m.specimen.stage.position  [0.07s]"
+      ],
+      "check_seconds": 0.0,
+      "details": {
+       "start_um": -11.392854271712714,
+       "end_um": 0.005692323199420812
+      },
+      "twin_seconds": 12.7
+     },
+     {
+      "seed": 53,
+      "ok": true,
+      "error": null,
+      "prepare_seconds": 3.9,
+      "params": {},
+      "seconds": 3.9,
+      "result": {
+       "z_start_um": 0.0,
+       "dark_frac_start": 0.002223968505859375,
+       "pixel_nm": 1.19509298,
+       "tilt_deg": 0.467452883749854,
+       "h0_um": -14.40395244263565,
+       "dir_cos": 0.9999573551557521,
+       "psr1": 166.3950882282969,
+       "ds1": 0.008158501410133334,
+       "one_shot": true,
+       "z_final_um": 14.40395244263565,
+       "z_move_total_um": 14.40395244263565,
+       "tilt_final_deg": 0.0,
+       "relocations": 0,
+       "frames": 2,
+       "seconds": 3.867906093597412
+      },
+      "log": "start: z=0.000um a=0.000deg\nillum: dark_frac=0.002\npix=1.195nm field=0.612um tilt=0.467deg\npair: a_lo=0.0000 a_hi=0.4675deg shift=(-9.93,97.83)px psr=166.4\npair1: z=0.000um |dz|=14.404um cos(dir,ref)=1.000 signed h0=-14.404um psr=166.4\nmoved z -> 14.404um a=0.0000deg (one_shot=True)\ndone: z=14.404um frames=2 time=3.9s\n",
+      "twin_calls": 9,
+      "frames": 2,
+      "top_calls": [
+       {
+        "call": "get m.specimen.stage.position",
+        "n": 4,
+        "seconds": 0.55
+       },
+       {
+        "call": "call m.specimen.stage.absolute_move",
+        "n": 3,
+        "seconds": 0.95
+       },
+       {
+        "call": "call m.acquisition.acquire_camera_image",
+        "n": 2,
+        "seconds": 2.21
+       }
+      ],
+      "last_calls": [
+       "get  m.specimen.stage.position  [0.08s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.05s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0.0081585919))  [0.23s]",
+       "get  m.specimen.stage.position  [0.09s]",
+       "call m.acquisition.acquire_camera_image('BM-Ceta', 512, 0.1)  [1.16s]",
+       "call m.specimen.stage.absolute_move(StagePosition(z=1.4403952e-05, a=0))  [0.31s]",
+       "get  m.specimen.stage.position  [0.18s]",
+       "call m.specimen.stage.absolute_move(StagePosition(a=0))  [0.41s]",
+       "get  m.specimen.stage.position  [0.20s]"
+      ],
+      "check_seconds": 0.1,
+      "details": {
+       "start_um": -14.391726328781807,
+       "end_um": 0.01222611385384198
+      },
+      "twin_seconds": 12.9
+     }
+    ]
+   },
+   "score": 0.9862,
+   "progress": 0.03440540738068935
+  }
+ ],
+ "lessons_at_start": "de3ac4604d97",
+ "general_lessons": "knowledge/general.md",
+ "seeds": {
+  "train": [
+   1,
+   2,
+   3
+  ],
+  "val": [
+   51,
+   52,
+   53
+  ]
+ },
+ "best_version": 5,
+ "iterations": 6,
+ "twin_seconds": 507.9,
+ "twin_calls": 414,
+ "wall_seconds": 1355.5,
+ "llm_calls": 7,
+ "llm_failed_calls": 0,
+ "tokens": {
+  "input": 54302,
+  "output": 85927,
+  "cache_read": 22430,
+  "cache_write": 8972
+ },
+ "llm_seconds": 761.2,
+ "delivered": "<home>\\Box\\Python\\Claude Projects\\ML_AI Challenge\\MLM3_Challenges\\skill_factory_all\\skills\\eucentric_height.py",
+ "delivered_score": 0.9865,
+ "lessons_written": [
+  "<home>\\Box\\Python\\Claude Projects\\ML_AI Challenge\\MLM3_Challenges\\skill_factory_all\\knowledge\\general.md",
+  "<home>\\Box\\Python\\Claude Projects\\ML_AI Challenge\\MLM3_Challenges\\skill_factory_all\\knowledge\\tasks\\eucentric_height.md"
+ ],
+ "distill_calls": 1
+}
