@@ -83,24 +83,29 @@ Joseph's find particles run was handed a hand-found recipe in the task file, Sum
 
 ## What the jury should know about the delivered skills
 
-The set as it stands (`results/official_17dec/README.md`) scores 50/50 on 10 starts, total 0.974.
+Each skill we hand in is the one that did best on the neutral seeds 900-909, whichever factory made it. The organizers' scorer was
+then run once on exactly these five files, on their suggested starts 100-104 and 110-114
+(`results/official_17dec/final/official_100-104.json`, `official_110-114.json`):
 
-| Skill | Passed | Mean time | Score | Made by | Hand work |
-|---|---|---|---|---|---|
-| `tem_autofocus` | 10/10 | 8.0 s | 0.974 | Joseph's factory, run 1 then run 2 repair | none |
-| `eucentric_height` | 10/10 | 8.2 s | 0.973 | Joseph's factory | 2 lines edited by hand |
-| `center_c2_aperture` | 10/10 | 1.3 s | 0.996 | Suman's factory | none in this copy |
-| `find_particles` | 10/10 | 11.2 s | 0.964 | Joseph's factory, run 2 v03 | start settings found by hand with the true answers |
-| `raster_count` | 10/10 | 11.8 s | 0.962 | Joseph's factory | none |
+| Skill | 100-104 | 110-114 | Made by | Hand work |
+|---|---|---|---|---|
+| `tem_autofocus` | 5/5, 0.7 s, 0.998 | 5/5, 0.7 s, 0.998 | Suman's factory | one generic attribute walk replaced by four explicit readers, to pass our rule checker; same output on dev seeds 1-5 |
+| `eucentric_height` | 5/5, 1.7 s, 0.994 | 5/5, 1.8 s, 0.994 | Suman's factory | none |
+| `center_c2_aperture` | 5/5, 1.3 s, 0.996 | 5/5, 1.5 s, 0.995 | Suman's factory | none |
+| `find_particles` | 5/5, 27.0 s, 0.917 | 5/5, 20.0 s, 0.938 | Yuqing's factory | her `raster_count` code copied into the file so it stands alone; same output on dev seeds 1-5 |
+| `raster_count` | 5/5, 7.2 s, 0.977 | 5/5, 6.6 s, 0.979 | Yuqing's factory | none |
+| **Total** | **25/25, 0.976** | **25/25, 0.981** | | |
 
-**This table is to be filled from `results/official_17dec/final/` once the last official run lands.** That folder does not exist
-yet. To slot in: the final choice of the C2 skill, ours at 3.2 s and 0.989 with two numbers changed by hand
-(`results/official_17dec/our_corrected_c2_100-104.txt`) or Suman's at 1.3 s and 0.996; the final choice for raster count and for
-eucentric height, where teammates have alternatives; and the passes, times and scores of one run over exactly the files handed in.
-A faster hand-tuned set is a candidate as well. Its evidence is not yet under `results/`, so no number for it is printed here.
+The previous set, made with Joseph's loop, scored 0.973 on the same starts and is kept as the git tag `handin-fallback` and in
+`results/<task>/previous_handin/`. None of the five skills we hand in was made by Joseph's loop: his loop is the frame of the
+repository, the skills come from the loops that did best on each task.
 
-Limits of this evidence. Every skill above was scored on 10 starts and the organizers grade on 3, and the `find_particles` margin is
-thin enough that one unlucky start would drop it. The set has been run on one Mac only. The C2 skill in `skills/` carries a
-calibration constant taken from the twin's true values, so a real microscope needs its own. `find_particles` was developed with the
-hidden stage error removed from the score, before exact stage moves became the official rule. We have not shown that our prompts or
+What these skills still carry, read from their source (`results/*/README.md`, section "Hand-in file"): the autofocus has a fixed
+bias of -33.6 nm that was calibrated against the twin's true focus on three training seeds; the C2 and eucentric skills make one
+correction without a confirming image; the raster count assumes a default focus when its fit fails. None of these breaks a rule, and
+all of them would need checking on a real microscope.
+
+Limits of this evidence. Each skill was scored on 10 neutral starts and 10 check starts, and the organizers grade on 3 they keep
+hidden. The `find_particles` skill has the most margin of any we had (lowest F1 0.80 on the neutral starts, limit 0.60) but is also
+the slowest, 20 to 27 s per start. The set has been run on one Mac only, with other twins running, so the times are upper bounds. We have not shown that our prompts or
 our experiments help, because we ran no comparison over them.

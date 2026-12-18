@@ -47,18 +47,17 @@ loop never collapsed on a task and costs 3 to 20 times more. The single-reply lo
 
 ### Skills we hand in
 
-Picked per task from the same neutral test, not per factory. The table below is the state before the final run of the evening; the
-numbers of the files actually handed in land in [results/official_17dec/final](results/official_17dec/final) and are listed in
-[CHECKLIST.md](CHECKLIST.md).
+Picked per task from the same neutral test, not per factory. The organizers' scorer, run once on exactly these five files
+([results/official_17dec/final](results/official_17dec/final)):
 
-| Skill | Passed | Mean time | Score | Notes |
+| Skill | Made by | Starts 100-104 | Starts 110-114 | Notes |
 |---|---|---|---|---|
-| `tem_autofocus` | 10/10 | 8.0 s | 0.974 | [details](results/tem_autofocus/README.md) |
-| `eucentric_height` | 10/10 | 8.2 s | 0.973 | two lines edited by hand, [details](results/eucentric_height/README.md) |
-| `center_c2_aperture` | 5/5 | 3.2 s | 0.989 | two numbers changed by hand after the rule change, [details](results/center_c2_aperture/README.md) |
-| `find_particles` | 10/10 | 11.2 s | 0.964 | thin margin, and it fails seed 906 of the neutral set, [details](results/find_particles/README.md) |
-| `raster_count` | 10/10 | 11.8 s | 0.962 | [details](results/raster_count/README.md) |
-| **Total** | 45/45 | | **0.973** | 26 LLM calls, $11.83 list price, 234 min of twin time |
+| `tem_autofocus` | Suman's factory | 5/5, 0.7 s, 0.998 | 5/5, 0.7 s, 0.998 | one attribute walk rewritten to pass the checker, [details](results/tem_autofocus/README.md) |
+| `eucentric_height` | Suman's factory | 5/5, 1.7 s, 0.994 | 5/5, 1.8 s, 0.994 | [details](results/eucentric_height/README.md) |
+| `center_c2_aperture` | Suman's factory | 5/5, 1.3 s, 0.996 | 5/5, 1.5 s, 0.995 | [details](results/center_c2_aperture/README.md) |
+| `find_particles` | Yuqing's factory | 5/5, 27.0 s, 0.917 | 5/5, 20.0 s, 0.938 | made to stand alone, [details](results/find_particles/README.md) |
+| `raster_count` | Yuqing's factory | 5/5, 7.2 s, 0.977 | 5/5, 6.6 s, 0.979 | [details](results/raster_count/README.md) |
+| **Total** | | **25/25, 0.976** | **25/25, 0.981** | previous set: 0.973, tag `handin-fallback` |
 
 **New, sixth task:** `objective_astigmatism` by Sukriti, not scored by the organizers. Task, start, check and a hand-made reference are in
 place ([results](results/objective_astigmatism/README.md)); no factory run yet.

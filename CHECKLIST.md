@@ -30,8 +30,12 @@
 - [ ] Who does the video and presses the hand-in button
 
 ## 3 Should do
-- [ ] Make find particles more reliable: it fails seed 906 of the neutral set at F1 0.58, limit 0.60. No factory rebuilt it
-      successfully today; Yuqing's delivered skill passes 10/10 but loads a sibling file, which the strict checker forbids
+- [x] Hand-in skill set chosen per task from the neutral test (900-909) and run once on the official starts: 25/25 at
+      0.976 (100-104) and 25/25 at 0.981 (110-114), `results/official_17dec/final/`. find_particles is now Yuqing's (lowest F1 0.80 on
+      900-909), so the seed-906 failure of the old one no longer applies. Previous files in `results/<task>/previous_handin/`
+- [ ] Decide (Joseph): keep this set, or swap in the faster hand-tuned particle files from `speed_17dec` (+0.008 total, but tuned
+      without dev-seed evidence; lane H2 did not adopt them)
+- [ ] Jury disclosure: autofocus `thon_bias_nm=-33.6` was calibrated against the twin's true focus on three train seeds (Suman's run log)
 - [ ] A teammate tries the setup on Windows or Linux (`setup.ps1` or `setup.sh`, then the self-test)
 - [ ] Rerun the official scorer once on exactly the files we hand in
 - [ ] Update `HOW_IT_WORKS.md`
