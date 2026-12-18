@@ -10,7 +10,7 @@ The organizers' scorer, seeds 2000-2009, run after our other builds and tests ha
 | Task | Passed | Mean time | Score |
 |---|---|---|---|
 | `tem_autofocus` | 10/10 | 0.7 s | 0.998 |
-| `eucentric_height` | 10/10 | 1.7 s | 0.994 |
+| `eucentric_height` | 10/10 | 1.8 s | 0.994 |
 | `center_c2_aperture` | 10/10 | 1.6 s | 0.995 |
 | `find_particles` | 10/10 | 20.4 s | 0.936 |
 | `raster_count` | 10/10 | 6.7 s | 0.978 |
@@ -33,11 +33,13 @@ another job, so their times mean nothing.
 | `tem_autofocus` | **all** | **16/21** |
 | `eucentric_height` | backlash 0.05,0.25 | 3/3 |
 | `eucentric_height` | backlash 0 | 3/3 |
-| `eucentric_height` | z_offset_um -120 | 0/3 |
-| `eucentric_height` | z_offset_um 150 | 0/3 |
-| `eucentric_height` | **all** | **6/12** |
+| `eucentric_height` | z_offset_um -120 | 3/3 |
+| `eucentric_height` | z_offset_um 150 | 3/3 |
+| `eucentric_height` | **all** | **12/12** |
 
-The hand-in `eucentric_height` fails every start with a height error of -120 or +150 um. The official starts we looked at were 18 to 45 um off.
+`eucentric_height` was replaced at 22:10 EST by the version the merged factory built live. The one before passed 6 of these 12: it failed every
+start with a height error of -120 or +150 um (`harder_starts_previous_eucentric.json`). The new one was repaired against these same 12 starts,
+so its 12/12 shows that it handles them, not that it handles harder starts it has never seen. The official starts we looked at were 18 to 45 um off.
 
 ## 3. Effort per working skill
 

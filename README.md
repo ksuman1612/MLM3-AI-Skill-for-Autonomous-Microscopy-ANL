@@ -88,11 +88,14 @@ Picked per task from the same neutral test, not per factory. The organizers' sco
 | Skill | Made by | Starts 100-104 | Starts 110-114 | Notes |
 |---|---|---|---|---|
 | `tem_autofocus` | Suman's factory | 5/5, 0.7 s, 0.998 | 5/5, 0.7 s, 0.998 | one attribute walk rewritten to pass the checker, [details](results/tem_autofocus/README.md) |
-| `eucentric_height` | Suman's factory | 5/5, 1.7 s, 0.994 | 5/5, 1.8 s, 0.994 | [details](results/eucentric_height/README.md) |
+| `eucentric_height` | merged factory, Suman's loop, live | 5/5, 1.7 s, 0.994 | 5/5, 0.994 | replaced on 17 December, 22:10, [details](results/eucentric_height/README.md) |
 | `center_c2_aperture` | Suman's factory | 5/5, 1.3 s, 0.996 | 5/5, 1.5 s, 0.995 | [details](results/center_c2_aperture/README.md) |
 | `find_particles` | Yuqing's factory | 5/5, 27.0 s, 0.917 | 5/5, 20.0 s, 0.938 | made to stand alone, [details](results/find_particles/README.md) |
 | `raster_count` | Yuqing's factory | 5/5, 7.2 s, 0.977 | 5/5, 6.6 s, 0.979 | [details](results/raster_count/README.md) |
 | **Total** | | **25/25, 0.976** | **25/25, 0.981** | previous set: 0.973, tag `handin-fallback` |
+
+The totals were measured before `eucentric_height` was replaced. The exact set we hand in was run once more on starts 100-104:
+**25/25, 0.979** ([file](results/official_17dec/final/official_100-104_new_eucentric.json)).
 
 **New, sixth task:** `objective_astigmatism` by Sukriti, not scored by the organizers. Task, start, check and a hand-made reference are in
 place ([results](results/objective_astigmatism/README.md)); no factory run yet.

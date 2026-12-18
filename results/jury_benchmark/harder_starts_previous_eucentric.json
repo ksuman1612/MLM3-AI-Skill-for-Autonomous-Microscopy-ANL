@@ -1,0 +1,173 @@
+{
+ "sha256": "c00d2fc40a6d",
+ "runs": [
+  {
+   "list": "stress",
+   "case": {
+    "seed": 6,
+    "backlash": "0.05,0.25"
+   },
+   "ok": true,
+   "seconds": 1.8,
+   "check": {
+    "start_um": -7.029523295257241,
+    "end_um": 0.04721901119065741
+   },
+   "error": ""
+  },
+  {
+   "list": "stress",
+   "case": {
+    "seed": 7,
+    "backlash": "0.05,0.25"
+   },
+   "ok": true,
+   "seconds": 1.6,
+   "check": {
+    "start_um": -12.1752386899665,
+    "end_um": 0.04038853859939984
+   },
+   "error": ""
+  },
+  {
+   "list": "stress",
+   "case": {
+    "seed": 8,
+    "backlash": "0.05,0.25"
+   },
+   "ok": true,
+   "seconds": 1.63,
+   "check": {
+    "start_um": -5.545366840227508,
+    "end_um": 0.05421977807578138
+   },
+   "error": ""
+  },
+  {
+   "list": "stress",
+   "case": {
+    "seed": 6,
+    "backlash": "0"
+   },
+   "ok": true,
+   "seconds": 1.55,
+   "check": {
+    "start_um": -7.029523295257241,
+    "end_um": 0.0478002265843962
+   },
+   "error": ""
+  },
+  {
+   "list": "stress",
+   "case": {
+    "seed": 7,
+    "backlash": "0"
+   },
+   "ok": true,
+   "seconds": 1.35,
+   "check": {
+    "start_um": -12.1752386899665,
+    "end_um": 0.04153245969234476
+   },
+   "error": ""
+  },
+  {
+   "list": "stress",
+   "case": {
+    "seed": 8,
+    "backlash": "0"
+   },
+   "ok": true,
+   "seconds": 1.36,
+   "check": {
+    "start_um": -5.545366840227508,
+    "end_um": 0.05569759726323742
+   },
+   "error": ""
+  },
+  {
+   "list": "stress",
+   "case": {
+    "seed": 6,
+    "z_offset_um": -120
+   },
+   "ok": false,
+   "seconds": 8.32,
+   "check": {
+    "start_um": -127.02952329525722,
+    "end_um": -127.02952329525722
+   },
+   "error": "                 ^^^^^^^^^^^\n  File \"<repo>/skills/eucentric_height.py\", line 221, in good_pair\n    raise RuntimeError(\"no usable correlation after relocations\")\nRuntimeError: no usable correlation after relocations\n"
+  },
+  {
+   "list": "stress",
+   "case": {
+    "seed": 7,
+    "z_offset_um": -120
+   },
+   "ok": false,
+   "seconds": 8.49,
+   "check": {
+    "start_um": -132.17523868996648,
+    "end_um": -132.17523868996648
+   },
+   "error": "                 ^^^^^^^^^^^\n  File \"<repo>/skills/eucentric_height.py\", line 221, in good_pair\n    raise RuntimeError(\"no usable correlation after relocations\")\nRuntimeError: no usable correlation after relocations\n"
+  },
+  {
+   "list": "stress",
+   "case": {
+    "seed": 8,
+    "z_offset_um": -120
+   },
+   "ok": false,
+   "seconds": 8.55,
+   "check": {
+    "start_um": -125.54536684022749,
+    "end_um": -125.54536684022749
+   },
+   "error": "                 ^^^^^^^^^^^\n  File \"<repo>/skills/eucentric_height.py\", line 221, in good_pair\n    raise RuntimeError(\"no usable correlation after relocations\")\nRuntimeError: no usable correlation after relocations\n"
+  },
+  {
+   "list": "stress",
+   "case": {
+    "seed": 6,
+    "z_offset_um": 150
+   },
+   "ok": false,
+   "seconds": 8.2,
+   "check": {
+    "start_um": 142.97047670474277,
+    "end_um": 142.97047670474277
+   },
+   "error": "                 ^^^^^^^^^^^\n  File \"<repo>/skills/eucentric_height.py\", line 221, in good_pair\n    raise RuntimeError(\"no usable correlation after relocations\")\nRuntimeError: no usable correlation after relocations\n"
+  },
+  {
+   "list": "stress",
+   "case": {
+    "seed": 7,
+    "z_offset_um": 150
+   },
+   "ok": false,
+   "seconds": 8.25,
+   "check": {
+    "start_um": 137.8247613100335,
+    "end_um": 137.8247613100335
+   },
+   "error": "                 ^^^^^^^^^^^\n  File \"<repo>/skills/eucentric_height.py\", line 221, in good_pair\n    raise RuntimeError(\"no usable correlation after relocations\")\nRuntimeError: no usable correlation after relocations\n"
+  },
+  {
+   "list": "stress",
+   "case": {
+    "seed": 8,
+    "z_offset_um": 150
+   },
+   "ok": false,
+   "seconds": 8.57,
+   "check": {
+    "start_um": 144.4546331597725,
+    "end_um": 144.4546331597725
+   },
+   "error": "                 ^^^^^^^^^^^\n  File \"<repo>/skills/eucentric_height.py\", line 221, in good_pair\n    raise RuntimeError(\"no usable correlation after relocations\")\nRuntimeError: no usable correlation after relocations\n"
+  }
+ ]
+}

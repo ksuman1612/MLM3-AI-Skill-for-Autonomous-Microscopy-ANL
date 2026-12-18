@@ -39,7 +39,7 @@
       the delivered bytes). Two files have no run log of their own because of the hand edits (autofocus `getattr`, find particles
       made single-file); both edits have equivalence evidence
 - [x] Live build of all five tasks with the merged factory: four delivered, autofocus not (`results/live_build_17dec/README.md`)
-- [ ] Decide (Joseph): swap in the new `eucentric_height` (same score, 12/12 stress cases). The other new skills stay out: find
+- [x] Swapped in the new `eucentric_height` (Joseph's decision; same score, 12/12 stress cases). The other new skills stay out: find
       particles fails seed 906, raster count has the larger error, C2 is equal
 - [ ] Jury disclosure: the teammates' factories used organizer check seeds as a final test after delivery (Suman: 100-104 for
       autofocus, 700-704 for eucentric; Yuqing: 110-114). Used once, not tuned on, but our official numbers on 100-104 and 110-114

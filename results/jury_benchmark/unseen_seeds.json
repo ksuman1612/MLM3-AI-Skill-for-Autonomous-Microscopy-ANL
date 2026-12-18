@@ -3,12 +3,12 @@
  "seeds": 10,
  "sha256": {
   "center_c2_aperture": "f1096598624d",
-  "eucentric_height": "c00d2fc40a6d",
+  "eucentric_height": "3b5a6cadcb32",
   "find_particles": "0ea641077fcb",
   "raster_count": "5afd81dc490f",
   "tem_autofocus": "f3f45ca11317"
  },
- "score": 0.9802681610798357,
+ "score": 0.9802022479623942,
  "tasks": {
   "tem_autofocus": {
    "score": 0.9976720984369805,
@@ -88,9 +88,9 @@
    ]
   },
   "eucentric_height": {
-   "score": 0.9944971159583637,
+   "score": 0.9941675503711559,
    "success_rate": 1.0,
-   "mean_seconds": 1.6599999999999997,
+   "mean_seconds": 1.7600000000000002,
    "runs": [
     {
      "seed": 2000,
@@ -98,31 +98,31 @@
      "seconds": 1.8,
      "error": null,
      "start_um": 6.728519441722892,
-     "end_um": -0.02142076741054577
+     "end_um": -0.022220726633787713
     },
     {
      "seed": 2001,
      "ok": true,
-     "seconds": 1.6,
+     "seconds": 1.7,
      "error": null,
      "start_um": 6.9112970237620175,
-     "end_um": -0.0032166583329127363
+     "end_um": -0.005839926012151331
     },
     {
      "seed": 2002,
      "ok": true,
-     "seconds": 1.6,
+     "seconds": 1.7,
      "error": null,
      "start_um": -6.265989911346697,
-     "end_um": 0.055621103029830365
+     "end_um": 0.05526618687223106
     },
     {
      "seed": 2003,
      "ok": true,
-     "seconds": 1.7,
+     "seconds": 1.8,
      "error": null,
      "start_um": 10.921351331449115,
-     "end_um": -0.0005328008266651807
+     "end_um": -0.0005601850471492753
     },
     {
      "seed": 2004,
@@ -130,39 +130,39 @@
      "seconds": 1.7,
      "error": null,
      "start_um": -7.03091454282403,
-     "end_um": 0.024743730557270638
+     "end_um": 0.024851844419141678
     },
     {
      "seed": 2005,
      "ok": true,
-     "seconds": 1.6,
+     "seconds": 1.8,
      "error": null,
      "start_um": -8.089391528069973,
-     "end_um": 0.014421425246558428
+     "end_um": 0.01493905858544231
     },
     {
      "seed": 2006,
      "ok": true,
-     "seconds": 1.6,
+     "seconds": 1.8,
      "error": null,
      "start_um": -8.290666196588427,
-     "end_um": 0.027612807296241826
+     "end_um": 0.028798327346232
     },
     {
      "seed": 2007,
      "ok": true,
-     "seconds": 1.6,
+     "seconds": 1.7,
      "error": null,
      "start_um": -7.243768632248976,
-     "end_um": 0.005218874842990218
+     "end_um": 0.02505518380452454
     },
     {
      "seed": 2008,
      "ok": true,
-     "seconds": 1.6,
+     "seconds": 1.8,
      "error": null,
      "start_um": 8.523130913148634,
-     "end_um": -0.0196045607874602
+     "end_um": -0.018925436899854375
     },
     {
      "seed": 2009,
@@ -170,7 +170,7 @@
      "seconds": 1.8,
      "error": null,
      "start_um": 7.591625748504885,
-     "end_um": 0.004428287848344148
+     "end_um": 0.006805513442845523
     }
    ]
   },
@@ -465,5 +465,6 @@
     }
    ]
   }
- }
+ },
+ "note": "eucentric_height measured in a separate run after it was replaced; score = mean of the five tasks"
 }

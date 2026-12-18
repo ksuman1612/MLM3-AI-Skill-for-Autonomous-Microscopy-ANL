@@ -1,7 +1,7 @@
 {
  "sha256": {
   "center_c2_aperture": "f1096598624d",
-  "eucentric_height": "c00d2fc40a6d",
+  "eucentric_height": "3b5a6cadcb32",
   "find_particles": "0ea641077fcb",
   "raster_count": "5afd81dc490f",
   "tem_autofocus": "f3f45ca11317"
@@ -290,10 +290,10 @@
      "backlash": "0.05,0.25"
     },
     "ok": true,
-    "seconds": 1.8,
+    "seconds": 1.69,
     "check": {
      "start_um": -7.029523295257241,
-     "end_um": 0.04721901119065741
+     "end_um": 0.04725798643690382
     },
     "error": ""
    },
@@ -304,10 +304,10 @@
      "backlash": "0.05,0.25"
     },
     "ok": true,
-    "seconds": 1.6,
+    "seconds": 1.68,
     "check": {
      "start_um": -12.1752386899665,
-     "end_um": 0.04038853859939984
+     "end_um": 0.040792622766730346
     },
     "error": ""
    },
@@ -318,10 +318,10 @@
      "backlash": "0.05,0.25"
     },
     "ok": true,
-    "seconds": 1.63,
+    "seconds": 1.72,
     "check": {
      "start_um": -5.545366840227508,
-     "end_um": 0.05421977807578138
+     "end_um": 0.05277504313052361
     },
     "error": ""
    },
@@ -332,10 +332,10 @@
      "backlash": "0"
     },
     "ok": true,
-    "seconds": 1.55,
+    "seconds": 1.57,
     "check": {
      "start_um": -7.029523295257241,
-     "end_um": 0.0478002265843962
+     "end_um": 0.04703229289830446
     },
     "error": ""
    },
@@ -346,10 +346,10 @@
      "backlash": "0"
     },
     "ok": true,
-    "seconds": 1.35,
+    "seconds": 1.41,
     "check": {
      "start_um": -12.1752386899665,
-     "end_um": 0.04153245969234476
+     "end_um": 0.04051428939705204
     },
     "error": ""
    },
@@ -360,10 +360,10 @@
      "backlash": "0"
     },
     "ok": true,
-    "seconds": 1.36,
+    "seconds": 1.42,
     "check": {
      "start_um": -5.545366840227508,
-     "end_um": 0.05569759726323742
+     "end_um": 0.05466164871602963
     },
     "error": ""
    },
@@ -373,13 +373,13 @@
      "seed": 6,
      "z_offset_um": -120
     },
-    "ok": false,
-    "seconds": 8.32,
+    "ok": true,
+    "seconds": 3.14,
     "check": {
      "start_um": -127.02952329525722,
-     "end_um": -127.02952329525722
+     "end_um": 0.0288705515415133
     },
-    "error": "                 ^^^^^^^^^^^\n  File \"<repo>/skills/eucentric_height.py\", line 221, in good_pair\n    raise RuntimeError(\"no usable correlation after relocations\")\nRuntimeError: no usable correlation after relocations\n"
+    "error": ""
    },
    {
     "list": "stress",
@@ -387,13 +387,13 @@
      "seed": 7,
      "z_offset_um": -120
     },
-    "ok": false,
-    "seconds": 8.49,
+    "ok": true,
+    "seconds": 2.45,
     "check": {
      "start_um": -132.17523868996648,
-     "end_um": -132.17523868996648
+     "end_um": 0.05427179714464714
     },
-    "error": "                 ^^^^^^^^^^^\n  File \"<repo>/skills/eucentric_height.py\", line 221, in good_pair\n    raise RuntimeError(\"no usable correlation after relocations\")\nRuntimeError: no usable correlation after relocations\n"
+    "error": ""
    },
    {
     "list": "stress",
@@ -401,13 +401,13 @@
      "seed": 8,
      "z_offset_um": -120
     },
-    "ok": false,
-    "seconds": 8.55,
+    "ok": true,
+    "seconds": 2.49,
     "check": {
      "start_um": -125.54536684022749,
-     "end_um": -125.54536684022749
+     "end_um": 0.04106980264293281
     },
-    "error": "                 ^^^^^^^^^^^\n  File \"<repo>/skills/eucentric_height.py\", line 221, in good_pair\n    raise RuntimeError(\"no usable correlation after relocations\")\nRuntimeError: no usable correlation after relocations\n"
+    "error": ""
    },
    {
     "list": "stress",
@@ -415,13 +415,13 @@
      "seed": 6,
      "z_offset_um": 150
     },
-    "ok": false,
-    "seconds": 8.2,
+    "ok": true,
+    "seconds": 2.64,
     "check": {
      "start_um": 142.97047670474277,
-     "end_um": 142.97047670474277
+     "end_um": 0.06065137974629131
     },
-    "error": "                 ^^^^^^^^^^^\n  File \"<repo>/skills/eucentric_height.py\", line 221, in good_pair\n    raise RuntimeError(\"no usable correlation after relocations\")\nRuntimeError: no usable correlation after relocations\n"
+    "error": ""
    },
    {
     "list": "stress",
@@ -429,13 +429,13 @@
      "seed": 7,
      "z_offset_um": 150
     },
-    "ok": false,
-    "seconds": 8.25,
+    "ok": true,
+    "seconds": 2.5,
     "check": {
      "start_um": 137.8247613100335,
-     "end_um": 137.8247613100335
+     "end_um": 0.022912999540077195
     },
-    "error": "                 ^^^^^^^^^^^\n  File \"<repo>/skills/eucentric_height.py\", line 221, in good_pair\n    raise RuntimeError(\"no usable correlation after relocations\")\nRuntimeError: no usable correlation after relocations\n"
+    "error": ""
    },
    {
     "list": "stress",
@@ -443,13 +443,13 @@
      "seed": 8,
      "z_offset_um": 150
     },
-    "ok": false,
-    "seconds": 8.57,
+    "ok": true,
+    "seconds": 2.49,
     "check": {
      "start_um": 144.4546331597725,
-     "end_um": 144.4546331597725
+     "end_um": 0.06277901596728341
     },
-    "error": "                 ^^^^^^^^^^^\n  File \"<repo>/skills/eucentric_height.py\", line 221, in good_pair\n    raise RuntimeError(\"no usable correlation after relocations\")\nRuntimeError: no usable correlation after relocations\n"
+    "error": ""
    }
   ]
  }

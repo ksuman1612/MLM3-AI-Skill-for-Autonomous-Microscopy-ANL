@@ -69,4 +69,4 @@ ran live only in the first build, where her loop crashed at start. The `--jobs 5
 at the same time on one Mac, so its mean times are about twice those of a lone run (center_c2_aperture: 2.8 s there,
 1.4 s alone in the stub check); candidates of one task were scored one after another, so the ranking within a task is
 fair, but compare times across runs with care. The scorer runs 900-909 only; the stress cases of the task files (where
-the hand-in `eucentric_height` fails the +150 um case on seed 6, lane L) are not part of the selection.
+the earlier hand-in `eucentric_height` failed the +150 um case on seed 6) are not part of the selection.

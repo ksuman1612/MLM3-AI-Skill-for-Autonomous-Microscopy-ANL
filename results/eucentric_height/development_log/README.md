@@ -1,3 +1,6 @@
+> This log belongs to the earlier hand-in file, now `../previous_handin/eucentric_height_c00d2fc4.py`. The log of the current one is in
+> `../../live_build_17dec/stateless/eucentric_height/20261217-185710/`, summarised in `../README.md`.
+
 # Development log of the hand-in `skills/eucentric_height.py`
 
 The hand-in file was made by Suman Kumari's factory, run `20261217-135942` (branch `skill-factory-c2-aperture`,

@@ -90,19 +90,23 @@ then run once on exactly these five files, on their suggested starts 100-104 and
 | Skill | 100-104 | 110-114 | Made by | Hand work |
 |---|---|---|---|---|
 | `tem_autofocus` | 5/5, 0.7 s, 0.998 | 5/5, 0.7 s, 0.998 | Suman's factory | one generic attribute walk replaced by four explicit readers, to pass our rule checker; same output on dev seeds 1-5 |
-| `eucentric_height` | 5/5, 1.7 s, 0.994 | 5/5, 1.8 s, 0.994 | Suman's factory | none |
+| `eucentric_height` | 5/5, 1.7 s, 0.994 | 5/5, 0.994 | merged factory, Suman's loop | none |
 | `center_c2_aperture` | 5/5, 1.3 s, 0.996 | 5/5, 1.5 s, 0.995 | Suman's factory | none |
 | `find_particles` | 5/5, 27.0 s, 0.917 | 5/5, 20.0 s, 0.938 | Yuqing's factory | her `raster_count` code copied into the file so it stands alone; same output on dev seeds 1-5 |
 | `raster_count` | 5/5, 7.2 s, 0.977 | 5/5, 6.6 s, 0.979 | Yuqing's factory | none |
 | **Total** | **25/25, 0.976** | **25/25, 0.981** | | |
+
+The totals were measured with an earlier eucentric skill of equal score. We replaced it with the one the merged factory built live, because
+the earlier one failed 6 of our 12 harder starts; the new one passes all 12, but it was repaired against them. The exact set we hand in
+scored 25/25, 0.979 on 100-104 (`results/official_17dec/final/official_100-104_new_eucentric.json`).
 
 The previous set, made with Joseph's loop, scored 0.973 on the same starts and is kept as the git tag `handin-fallback` and in
 `results/<task>/previous_handin/`. None of the five skills we hand in was made by Joseph's loop: his loop is the frame of the
 repository, the skills come from the loops that did best on each task.
 
 What these skills still carry, read from their source (`results/*/README.md`, section "Hand-in file"): the autofocus has a fixed
-bias of -33.6 nm that was calibrated against the twin's true focus on three training seeds; the C2 and eucentric skills make one
-correction without a confirming image; the raster count assumes a default focus when its fit fails. None of these breaks a rule, and
+bias of -33.6 nm that was calibrated against the twin's true focus on three training seeds; the C2 skill makes one
+correction without a confirming image, and so does the eucentric skill when its first reading is clear, with the direction of the tilt shift fixed in the file; the raster count assumes a default focus when its fit fails. None of these breaks a rule, and
 all of them would need checking on a real microscope.
 
 The development log of each delivered skill is in `results/<task>/development_log/`. Two of the teammates' runs used organizer
