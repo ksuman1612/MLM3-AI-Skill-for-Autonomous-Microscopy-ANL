@@ -118,7 +118,8 @@ autofocus reached 8 of 9 of our stress cases and delivered nothing. On seeds 900
 above, the new raster count is faster but less exact (largest error 5.5 % against 1.5 %), and the new find particles fails one start.
 That run also exposed three bugs in our harness, now fixed. The fallback to Yuqing's loop
 first failed on two start-up faults; with both fixed it built a C2 skill in one session (10/10, 0.975 on seeds 900-909). Each task now goes
-straight to the loop with the best record on it: `find_particles` to Yuqing's, the rest to Suman's, with the other loop as fallback. This
+straight to the loop with the best record on it: `find_particles` to Yuqing's, the rest to Suman's, with the other loop as fallback and Joseph's as
+backup when both deliver nothing. This
 routing comes from our own test results on these five tasks, so it saves time here and says nothing about a new task, which starts with
 the cheaper loop. It was checked with a dry run, not with a live build.
 

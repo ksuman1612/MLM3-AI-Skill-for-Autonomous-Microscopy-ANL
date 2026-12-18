@@ -31,16 +31,20 @@ because a measured comparison showed that none of them wins every task.
 
 ### One factory: build all five and pick the best
 
+![The whole workflow: a job goes to the loop with the best record on it, the primary, secondary and backup loops, then one contest for every skill](docs/workflow/factory_workflow.png)
+
+In the picture, the primary loop is Suman's, the secondary loop Yuqing's and the backup loop Joseph's.
+
 ```
 pixi run python -m factory all --llm cli          # Suman's loop on all five tasks, on the Claude Code subscription
-pixi run python -m factory.build_all --install    # each task on its best loop, the other as fallback, best skill chosen
+pixi run python -m factory.build_all --install    # each task on its best loop, the others as fallback, best skill chosen
 ```
 
 1. **Build.** Each task goes straight to the loop with the best record on it: `find_particles` to Yuqing's, the other four, and any new
    task, to Suman's (`FIRST` in `factory/build_all.py`). Suman's loop (`factory/modes/stateless/`) works like this: write, strict rule check, train seeds, stress cases,
    held-out seeds, repair, then a speed phase once a version passes. Yuqing's
-   (`factories/yuqing/`) lets Claude experiment in one long session first. If the first loop delivers nothing that passes, the other one runs. `--escalate always` runs both. Joseph's single-reply loop (`factory/loop.py`) is not in the chain;
-   `python -m factory <task> --mode single` runs it by itself.
+   (`factories/yuqing/`) lets Claude experiment in one long session first. If the first loop delivers nothing that passes, the other one runs. If both deliver nothing, Joseph's
+   single-reply loop (`factory/loop.py`) is the backup. `--escalate always` runs all three.
 2. **Gate.** Every candidate goes through `factory/checker.py`; a file that breaks a rule is out.
 3. **Choose.** The organizers' scorer runs each candidate on a fresh twin on selection seeds 900-909, which no loop trains or
    validates on. Ranking: success rate, then score, then time; on a tie the current skill stays.

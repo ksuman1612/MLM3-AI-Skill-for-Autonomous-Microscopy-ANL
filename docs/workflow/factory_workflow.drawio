@@ -1,0 +1,231 @@
+<mxfile host="drawio">
+  <diagram name="factory workflow" id="c-factory-workflow">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" math="0" shadow="0" dx="1400" dy="900" pageWidth="1920" pageHeight="1400">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c1" value="&lt;b&gt;How the factory makes a microscope skill&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=40;fontFamily=CMU Sans Serif;" vertex="1" parent="1">
+          <mxGeometry x="40" y="12" width="1840" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" value="&lt;b&gt;One job&lt;/b&gt;&lt;br&gt;for example, focus" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;fontSize=29;fontFamily=CMU Sans Serif;" vertex="1" parent="1">
+          <mxGeometry x="40" y="84" width="420" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="&lt;b&gt;Start with the loop that has the best record on this job&lt;/b&gt;&lt;br&gt;Nothing delivered? The other loop tries, and the backup comes last" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=29;fontFamily=CMU Sans Serif;" vertex="1" parent="1">
+          <mxGeometry x="560" y="84" width="1320" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=29;labelBackgroundColor=#ffffff;fontFamily=CMU Sans Serif;" edge="1" parent="1" source="c2" target="c3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="" style="rounded=1;whiteSpace=wrap;html=1;arcSize=5;strokeWidth=2;fillColor=#f5f5f5;strokeColor=#666666;fontFamily=CMU Sans Serif;" vertex="1" parent="1">
+          <mxGeometry x="40" y="290" width="530" height="808" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="&lt;b&gt;&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=29;align=left;fontColor=#555555;fontFamily=CMU Sans Serif;" vertex="1" parent="1">
+          <mxGeometry x="54" y="300" width="348" height="41" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" value="&lt;b&gt;Primary loop: quick tries&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=29;fontFamily=CMU Sans Serif;" vertex="1" parent="1">
+          <mxGeometry x="60" y="298" width="490" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" value="&lt;b&gt;1.&lt;/b&gt; Claude gets the job, rules,&lt;br&gt;commands and past lessons" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=29;fontFamily=CMU Sans Serif;" vertex="1" parent="1">
+          <mxGeometry x="96" y="352" width="454" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" value="&lt;b&gt;2.&lt;/b&gt; Claude writes a whole&lt;br&gt;skill in one reply" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=29;fontFamily=CMU Sans Serif;" vertex="1" parent="1">
+          <mxGeometry x="96" y="482" width="454" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" value="&lt;b&gt;3.&lt;/b&gt; Rule check" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#f8cecc;strokeColor=#b85450;fontSize=29;fontFamily=CMU Sans Serif;" vertex="1" parent="1">
+          <mxGeometry x="96" y="612" width="454" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" value="&lt;b&gt;4.&lt;/b&gt; Test: 3 practice starts,&lt;br&gt;3 hidden, then harder ones*" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#f8cecc;strokeColor=#b85450;fontSize=29;fontFamily=CMU Sans Serif;" vertex="1" parent="1">
+          <mxGeometry x="96" y="708" width="454" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" value="&lt;b&gt;5.&lt;/b&gt; Failed: back to 2 with&lt;br&gt;results and pictures. Passed:&lt;br&gt;ask for a faster skill" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=29;fontFamily=CMU Sans Serif;" vertex="1" parent="1">
+          <mxGeometry x="96" y="838" width="454" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" value="&lt;b&gt;6.&lt;/b&gt; Save lessons for next time" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=29;fontFamily=CMU Sans Serif;" vertex="1" parent="1">
+          <mxGeometry x="96" y="1004" width="454" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=29;labelBackgroundColor=#ffffff;fontFamily=CMU Sans Serif;" edge="1" parent="1" source="c8" target="c9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=29;labelBackgroundColor=#ffffff;fontFamily=CMU Sans Serif;" edge="1" parent="1" source="c9" target="c10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=29;labelBackgroundColor=#ffffff;fontFamily=CMU Sans Serif;" edge="1" parent="1" source="c10" target="c11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=29;labelBackgroundColor=#ffffff;fontFamily=CMU Sans Serif;" edge="1" parent="1" source="c11" target="c12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=29;labelBackgroundColor=#ffffff;fontFamily=CMU Sans Serif;" edge="1" parent="1" source="c12" target="c13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=0;entryY=0.5;fontSize=29;labelBackgroundColor=#ffffff;dashed=1;strokeColor=#b85450;fontFamily=CMU Sans Serif;" edge="1" parent="1" source="c12" target="c9">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="66" y="908" />
+              <mxPoint x="66" y="534" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c20" value="" style="rounded=1;whiteSpace=wrap;html=1;arcSize=5;strokeWidth=2;fillColor=#f5f5f5;strokeColor=#666666;fontFamily=CMU Sans Serif;" vertex="1" parent="1">
+          <mxGeometry x="695" y="290" width="530" height="808" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" value="&lt;b&gt;&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=29;align=left;fontColor=#555555;fontFamily=CMU Sans Serif;" vertex="1" parent="1">
+          <mxGeometry x="709" y="300" width="348" height="41" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" value="&lt;b&gt;Secondary loop: experiment first&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=29;fontFamily=CMU Sans Serif;" vertex="1" parent="1">
+          <mxGeometry x="715" y="298" width="490" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" value="&lt;b&gt;1.&lt;/b&gt; Claude gets the job, rules&lt;br&gt;and a microscopy course" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=29;fontFamily=CMU Sans Serif;" vertex="1" parent="1">
+          <mxGeometry x="751" y="352" width="454" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" value="&lt;b&gt;2.&lt;/b&gt; Long session: Claude tries&lt;br&gt;ideas on practice starts" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=29;fontFamily=CMU Sans Serif;" vertex="1" parent="1">
+          <mxGeometry x="751" y="482" width="454" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" value="&lt;b&gt;3.&lt;/b&gt; Rule check" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#f8cecc;strokeColor=#b85450;fontSize=29;fontFamily=CMU Sans Serif;" vertex="1" parent="1">
+          <mxGeometry x="751" y="612" width="454" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" value="&lt;b&gt;4.&lt;/b&gt; Test: 5 practice starts,&lt;br&gt;5 hidden (4 must pass)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#f8cecc;strokeColor=#b85450;fontSize=29;fontFamily=CMU Sans Serif;" vertex="1" parent="1">
+          <mxGeometry x="751" y="708" width="454" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" value="&lt;b&gt;5.&lt;/b&gt; A second Claude looks for&lt;br&gt;cheating. Failed or flagged:&lt;br&gt;back to 2" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#f8cecc;strokeColor=#b85450;fontSize=29;fontFamily=CMU Sans Serif;" vertex="1" parent="1">
+          <mxGeometry x="751" y="838" width="454" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="c28" value="&lt;b&gt;6.&lt;/b&gt; Save checked notes" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=29;fontFamily=CMU Sans Serif;" vertex="1" parent="1">
+          <mxGeometry x="751" y="1004" width="454" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c29" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=29;labelBackgroundColor=#ffffff;fontFamily=CMU Sans Serif;" edge="1" parent="1" source="c23" target="c24">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c30" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=29;labelBackgroundColor=#ffffff;fontFamily=CMU Sans Serif;" edge="1" parent="1" source="c24" target="c25">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c31" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=29;labelBackgroundColor=#ffffff;fontFamily=CMU Sans Serif;" edge="1" parent="1" source="c25" target="c26">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c32" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=29;labelBackgroundColor=#ffffff;fontFamily=CMU Sans Serif;" edge="1" parent="1" source="c26" target="c27">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c33" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=29;labelBackgroundColor=#ffffff;fontFamily=CMU Sans Serif;" edge="1" parent="1" source="c27" target="c28">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c34" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=0;entryY=0.5;fontSize=29;labelBackgroundColor=#ffffff;dashed=1;strokeColor=#b85450;fontFamily=CMU Sans Serif;" edge="1" parent="1" source="c27" target="c24">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="721" y="908" />
+              <mxPoint x="721" y="534" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c35" value="" style="rounded=1;whiteSpace=wrap;html=1;arcSize=5;strokeWidth=2;fillColor=#f5f5f5;strokeColor=#666666;fontFamily=CMU Sans Serif;" vertex="1" parent="1">
+          <mxGeometry x="1350" y="290" width="530" height="808" as="geometry" />
+        </mxCell>
+        <mxCell id="c36" value="&lt;b&gt;&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=29;align=left;fontColor=#555555;fontFamily=CMU Sans Serif;" vertex="1" parent="1">
+          <mxGeometry x="1364" y="300" width="348" height="41" as="geometry" />
+        </mxCell>
+        <mxCell id="c37" value="&lt;b&gt;Backup loop: last resort&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=29;fontFamily=CMU Sans Serif;" vertex="1" parent="1">
+          <mxGeometry x="1370" y="298" width="490" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c38" value="&lt;b&gt;1.&lt;/b&gt; Claude gets the job, rules,&lt;br&gt;commands and past lessons" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=29;fontFamily=CMU Sans Serif;" vertex="1" parent="1">
+          <mxGeometry x="1406" y="352" width="454" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="c39" value="&lt;b&gt;2.&lt;/b&gt; Claude writes a skill, or runs&lt;br&gt;a small experiment first" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=29;fontFamily=CMU Sans Serif;" vertex="1" parent="1">
+          <mxGeometry x="1406" y="482" width="454" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="c40" value="&lt;b&gt;3.&lt;/b&gt; Rule check" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#f8cecc;strokeColor=#b85450;fontSize=29;fontFamily=CMU Sans Serif;" vertex="1" parent="1">
+          <mxGeometry x="1406" y="612" width="454" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c41" value="&lt;b&gt;4.&lt;/b&gt; Test: 5 practice starts,&lt;br&gt;15 hidden, then harder ones*" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#f8cecc;strokeColor=#b85450;fontSize=29;fontFamily=CMU Sans Serif;" vertex="1" parent="1">
+          <mxGeometry x="1406" y="708" width="454" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="c42" value="&lt;b&gt;5.&lt;/b&gt; Failed: back to 2 with the&lt;br&gt;evidence. Stop after 3 versions&lt;br&gt;without progress" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=29;fontFamily=CMU Sans Serif;" vertex="1" parent="1">
+          <mxGeometry x="1406" y="838" width="454" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="c43" value="&lt;b&gt;6.&lt;/b&gt; Exam: 20 or 40 new starts" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#f8cecc;strokeColor=#b85450;fontSize=29;fontFamily=CMU Sans Serif;" vertex="1" parent="1">
+          <mxGeometry x="1406" y="1004" width="454" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c44" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=29;labelBackgroundColor=#ffffff;fontFamily=CMU Sans Serif;" edge="1" parent="1" source="c38" target="c39">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c45" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=29;labelBackgroundColor=#ffffff;fontFamily=CMU Sans Serif;" edge="1" parent="1" source="c39" target="c40">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c46" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=29;labelBackgroundColor=#ffffff;fontFamily=CMU Sans Serif;" edge="1" parent="1" source="c40" target="c41">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c47" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=29;labelBackgroundColor=#ffffff;fontFamily=CMU Sans Serif;" edge="1" parent="1" source="c41" target="c42">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c48" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=29;labelBackgroundColor=#ffffff;fontFamily=CMU Sans Serif;" edge="1" parent="1" source="c42" target="c43">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c49" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=0;entryY=0.5;fontSize=29;labelBackgroundColor=#ffffff;dashed=1;strokeColor=#b85450;fontFamily=CMU Sans Serif;" edge="1" parent="1" source="c42" target="c39">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1376" y="908" />
+              <mxPoint x="1376" y="534" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c50" value="most jobs, any new job" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=29;labelBackgroundColor=#ffffff;exitX=0.1061;fontFamily=CMU Sans Serif;" edge="1" parent="1" source="c3" target="c5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="232" />
+              <mxPoint x="305" y="232" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c51" value="finding particles" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;exitX=0.303;exitY=1;entryX=0.5;entryY=0;fontSize=29;labelBackgroundColor=#ffffff;fontFamily=CMU Sans Serif;" edge="1" parent="1" source="c3" target="c20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c52" value="no skill" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=29;labelBackgroundColor=#ffffff;startArrow=classic;fontFamily=CMU Sans Serif;" edge="1" parent="1" source="c5" target="c20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c53" value="no skill" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=29;labelBackgroundColor=#ffffff;fontFamily=CMU Sans Serif;" edge="1" parent="1" source="c20" target="c35">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c54" value="" style="rounded=1;whiteSpace=wrap;html=1;arcSize=5;strokeWidth=2;fillColor=#f5f5f5;strokeColor=#666666;fontFamily=CMU Sans Serif;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1148" width="1840" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="c55" value="&lt;b&gt;&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=29;align=left;fontColor=#555555;fontFamily=CMU Sans Serif;" vertex="1" parent="1">
+          <mxGeometry x="54" y="1158" width="348" height="41" as="geometry" />
+        </mxCell>
+        <mxCell id="c56" value="&lt;b&gt;The same contest for every skill, whichever loop made it&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=29;fontFamily=CMU Sans Serif;" vertex="1" parent="1">
+          <mxGeometry x="400" y="1158" width="1120" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c57" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.144;entryY=0;fontSize=29;labelBackgroundColor=#ffffff;fontFamily=CMU Sans Serif;" edge="1" parent="1" source="c5" target="c54">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c58" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=29;labelBackgroundColor=#ffffff;fontFamily=CMU Sans Serif;" edge="1" parent="1" source="c20" target="c54">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c59" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.856;entryY=0;fontSize=29;labelBackgroundColor=#ffffff;fontFamily=CMU Sans Serif;" edge="1" parent="1" source="c35" target="c54">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c60" value="&lt;b&gt;Strict rule check&lt;/b&gt;&lt;br&gt;one broken rule: out" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#f8cecc;strokeColor=#b85450;fontSize=29;fontFamily=CMU Sans Serif;" vertex="1" parent="1">
+          <mxGeometry x="64" y="1214" width="412" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c61" value="&lt;b&gt;Ten unseen starts&lt;/b&gt;&lt;br&gt;organizers' scorer" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#f8cecc;strokeColor=#b85450;fontSize=29;fontFamily=CMU Sans Serif;" vertex="1" parent="1">
+          <mxGeometry x="524" y="1214" width="412" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c62" value="&lt;b&gt;Best one wins&lt;/b&gt;&lt;br&gt;passes, score, speed" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=29;fontFamily=CMU Sans Serif;" vertex="1" parent="1">
+          <mxGeometry x="984" y="1214" width="412" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c63" value="&lt;b&gt;Five finished skills&lt;/b&gt;&lt;br&gt;run without Claude" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=29;fontFamily=CMU Sans Serif;" vertex="1" parent="1">
+          <mxGeometry x="1444" y="1214" width="412" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c64" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=29;labelBackgroundColor=#ffffff;fontFamily=CMU Sans Serif;" edge="1" parent="1" source="c60" target="c61">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c65" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=29;labelBackgroundColor=#ffffff;fontFamily=CMU Sans Serif;" edge="1" parent="1" source="c61" target="c62">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c66" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=29;labelBackgroundColor=#ffffff;fontFamily=CMU Sans Serif;" edge="1" parent="1" source="c62" target="c63">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c67" value="* harder starts: only for jobs that have them.   Dashed red: a failed skill goes back for repair." style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=29;fontFamily=CMU Sans Serif;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1348" width="1840" height="44" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

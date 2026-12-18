@@ -4,8 +4,7 @@
                                          [--port 7601] [--jobs 1] [--install] [--dry-run] [--llm cli|api]
 
 Build: per task, the loop named in FIRST, else Suman's stateless loop (python -m factory <task>). If that one does not deliver a skill that
-passes its own tests, the other one runs (Yuqing's agentic loop: factories/yuqing). Joseph's loop is not in the chain:
-`python -m factory <task> --mode single` runs it by itself.
+passes its own tests, the other one runs (Yuqing's agentic loop: factories/yuqing). Backup, when both deliver nothing: Joseph's single loop (factory/loop.py).
 Each product is a candidate. --no-build takes the skills already in the repository instead.
 Gate: factory/checker.py on every candidate. Select: the organizers' scorer on the selection seeds, a fresh twin per
 candidate; rank by success rate, then score, then mean time; on a full tie the earlier candidate (the incumbent) wins.
@@ -25,8 +24,8 @@ from .config import ROOT, SELECTION, check_selection
 
 TASKS = ["tem_autofocus", "eucentric_height", "center_c2_aperture", "find_particles", "raster_count"]
 # Escalation order. Evidence that no single loop wins everywhere: results/factory_comparison/raw/ (seeds 900-909) and
-# docs/factory_comparison/index.html. Stateless was best on three tasks, agentic on two, single on none, so single is left out.
-ESCALATION = ["stateless", "agentic"]          # default, also for a task no loop has a record on: the cheaper loop first
+# docs/factory_comparison/index.html. Stateless was best on three tasks, agentic on two, single on none, so single only runs when both others deliver nothing.
+ESCALATION = ["stateless", "agentic", "single"]  # primary, secondary, backup; also the order for a task no loop has a record on
 # Tasks that go straight to the other loop. find_particles: stateless found no working skill in the comparison and 9/10 live
 # (results/live_build_17dec/README.md); the hand-in, 10/10, came from agentic. Routing uses our own test seeds, never the skill.
 FIRST = {"find_particles": "agentic"}
